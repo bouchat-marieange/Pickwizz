@@ -11,7 +11,9 @@ import { boutonSon } from './reglages.js';
 
 const app = $('#app'), params = new URLSearchParams(location.search), banc = LOCAL && params.has('joueur') ? `-${params.get('joueur')}` : '', lire = (k) => { try { return (LOCAL ? sessionStorage : localStorage).getItem(k + banc); } catch { return null; } }, ecrire = (k, v) => { try { (LOCAL ? sessionStorage : localStorage).setItem(k + banc, v); } catch { /* navigation privée */ } };
 let pid = lire('kwizz-pid'); if (!/^[a-z0-9]{12,24}$/.test(pid || '')) { pid = Array.from(crypto.getRandomValues(new Uint8Array(12)), (x) => (x % 36).toString(36)).join('') + 'kwiz'; ecrire('kwizz-pid', pid); }
-let code = (location.hash.slice(1) || params.get('code') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5), nom = pseudo(params.get('nom') || lire('kwizz-nom') || ''), fiche; try { fiche = valider(JSON.parse(lire('kwizz-avatar'))); if (!lire('kwizz-avatar')) throw 0; } catch { fiche = hasard(); }
+// Adresse du QR code : cinq lettres, puis le sceau du grand écran (voir reseau.js)
+const diese = location.hash.slice(1); let sceau = /^[a-z]{5}([\w-]{16})$/i.exec(diese)?.[1] || '';
+let code = (diese || params.get('code') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5), nom = pseudo(params.get('nom') || lire('kwizz-nom') || ''), fiche; try { fiche = valider(JSON.parse(lire('kwizz-avatar'))); if (!lire('kwizz-avatar')) throw 0; } catch { fiche = hasard(); }
 let liaison = null, vue = null, etape = '', cle = '', vitrine = null, choisi = [], fini = false, dejaDit = '';
 const toile = h('canvas.vitrine', { 'aria-hidden': 'true' });
 const plusTard = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 700 }) : (f) => setTimeout(f, 50), vibrer = (x) => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(x); };
@@ -28,12 +30,12 @@ function entree(message) {
   liaison?.fermer(); liaison = null; vue = null; cle = '';
   const c = h('input.champ.code', { type: 'text', value: code, maxlength: 5, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Code de la partie', placeholder: 'CODE', oninput: () => { c.value = c.value.toUpperCase().replace(/[^A-Z]/g, ''); } });
   const n = h('input.champ', { type: 'text', value: nom, maxlength: 15, autocomplete: 'nickname', 'aria-label': 'Ton pseudo', placeholder: 'Ton pseudo', enterkeyhint: 'go' }), e = h('p.erreur', { role: 'alert' }, message || '');
-  montrer('entree', h('form', { onsubmit: (ev) => { ev.preventDefault(); reveiller(); if (c.value.length !== 5) { e.textContent = 'Le code compte 5 lettres : il est affiché sur le grand écran.'; c.focus(); return; } if (!pseudo(n.value)) { e.textContent = 'Choisis un pseudo pour entrer en piste.'; n.focus(); return; } code = c.value; nom = pseudo(n.value); ecrire('kwizz-nom', nom); jouer('lever'); atelier(); } },
+  montrer('entree', h('form', { onsubmit: (ev) => { ev.preventDefault(); reveiller(); if (c.value.length !== 5) { e.textContent = 'Le code compte 5 lettres : il est affiché sur le grand écran.'; c.focus(); return; } if (!pseudo(n.value)) { e.textContent = 'Choisis un pseudo pour entrer en piste.'; n.focus(); return; } if (c.value !== code) sceau = ''; code = c.value; nom = pseudo(n.value); ecrire('kwizz-nom', nom); jouer('lever'); atelier(); } },
     h('h1', {}, 'Kwizz en piste !'), h('div.scene3d', {}, scene3d()), h('label', {}, 'Code de la partie', c), h('label', {}, 'Ton pseudo', n), h('p.aide', {}, 'Un surnom suffit : tout le monde le verra à l’écran.'), e, h('button.btn.grand', { type: 'submit' }, h('span', {}, 'Choisir mon personnage'))));
 }
 function connecter() {
   if (liaison) { liaison.envoyer({ t: 'bonjour', nom, avatar: fiche }); return; }
-  liaison = new Liaison(code, pid, { surMessage: recevoir, surEtat: (e) => { document.body.dataset.lien = e; if (e === 'ok') { liaison?.envoyer({ t: 'bonjour', nom, avatar: fiche }); if (etape === 'attente-lien' || dejaDit === 'perdu') dejaDit = ''; } if (e === 'perdu' && dejaDit !== 'perdu') { dejaDit = 'perdu'; avis('Liaison perdue. Je me reconnecte…', { icone: 'annuler' }); } } });
+  liaison = new Liaison(code, pid, { sceau, surMessage: recevoir, surEtat: (e) => { document.body.dataset.lien = e; if (e === 'ok') { liaison?.envoyer({ t: 'bonjour', nom, avatar: fiche }); if (etape === 'attente-lien' || dejaDit === 'perdu') dejaDit = ''; } if (e === 'perdu' && dejaDit !== 'perdu') { dejaDit = 'perdu'; avis('Liaison perdue. Je me reconnecte…', { icone: 'annuler' }); } } });
   setTimeout(() => { if (liaison && !vue && !fini) { const p = $('.attente-aide'); if (p) p.hidden = false; } }, 14000);
 }
 function recevoir(m) {

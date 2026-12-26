@@ -25,7 +25,7 @@ export const typo = (t) => String(t).replace(/[ \u00A0]([?!:;»])/g, '\u202F$1')
 
 export function interrupteur(texte, valeur, change, aide) {
   const e = h('button.inter', { type: 'button', role: 'switch', 'aria-checked': String(!!valeur), onclick: () => { valeur = !valeur; e.setAttribute('aria-checked', String(valeur)); jouer(valeur ? 'pop' : 'clic'); change(valeur); } }, h('span.inter-t', {}, texte, aide && h('small', {}, aide)), h('span.inter-b', {}, h('i')));
-  return e;
+  e.definir = (v) => { valeur = !!v; e.setAttribute('aria-checked', String(valeur)); }; return e;
 }
 export function choix(options, valeur, change, { nom = '' } = {}) {
   const e = h('div.choix', { role: 'radiogroup', 'aria-label': nom }), maj = () => [...e.children].forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === String(valeur))));

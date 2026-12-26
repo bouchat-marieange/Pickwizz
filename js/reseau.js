@@ -72,12 +72,17 @@ class Mqtt {
 
 // ---------- chiffrement du relais ----------
 // Deux couches. Le code de la partie donne le sujet et une clé commune : c'est le ticket d'entrée.
-// À l'intérieur, chaque GSM convient d'une clé à lui avec le grand écran (ECDH) :
-// connaître le code ne suffit donc ni à lire les messages des autres, ni à jouer à leur place.
+// À l'intérieur, chaque GSM convient d'une clé à lui avec le grand écran (ECDH).
+// Le QR code porte le sceau du grand écran (une empreinte de sa clé) : un GSM qui l'a scanné refuse
+// toute autre clé, donc connaître le code ne permet pas de se faire passer pour le grand écran.
+// Si le code est tapé à la main, il n'y a pas de sceau : le GSM garde la première clé reçue et refuse les suivantes.
 const P256 = { name: 'ECDH', namedCurve: 'P-256' }, TAILLE_PUB = 65;
 const coller = (...l) => { const r = new Uint8Array(l.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of l) { r.set(x, i); i += x.length; } return r; };
 const hexa = (u) => [...u].map((x) => x.toString(16).padStart(2, '0')).join('');
-const empreinte = async (u) => hexa(new Uint8Array(await crypto.subtle.digest('SHA-256', u)).slice(0, 12));
+const condense = async (u) => new Uint8Array(await crypto.subtle.digest('SHA-256', u)).slice(0, 12);
+const empreinte = async (u) => hexa(await condense(u));
+// 96 bits en 16 caractères, permis dans une adresse
+const sceller = async (pub) => btoa(String.fromCharCode(...await condense(pub))).replace(/\+/g, '-').replace(/\//g, '_');
 function serrure(cle) {
   return {
     async fermer(octets) { const iv = crypto.getRandomValues(new Uint8Array(12)); return coller(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cle, octets))); },
@@ -110,6 +115,8 @@ export class Central {
     this.routes = new Map(); // pid -> { envoyer, vu }
     this.etats = { direct: false, relais: false, local: false };
     this.arrets = [];
+    this.moi = LOCAL || !globalThis.crypto?.subtle ? null : identite();
+    this.sceau = Promise.resolve(this.moi).then((i) => (i ? sceller(i.pub) : '')).catch(() => '');
     if (LOCAL) this.ouvrirLocal(); else { if (!FORCE_RELAIS) this.ouvrirDirect(); this.ouvrirRelais(); }
     this.garde = setInterval(() => {
       const t = Date.now();
@@ -159,7 +166,8 @@ export class Central {
   async ouvrirRelais() {
     const k = await coffre(this.code);
     if (!k) return;
-    const moi = await identite(), gsm = new Map(); let actifs = 0;
+    const moi = await this.moi, gsm = new Map(); let actifs = 0;
+    if (this.fermee) return; // la partie a été quittée entre-temps
     const correspondant = async (pub) => {
       const id = await empreinte(pub);
       if (!gsm.has(id)) { if (gsm.size > 400) gsm.clear(); gsm.set(id, { cle: await moi.accord(pub), canal: `${k.sujet}/j/${id}` }); }
@@ -176,13 +184,13 @@ export class Central {
       this.arrets.push(() => m.fermer());
     }
   }
-  fermer() { clearInterval(this.garde); this.arrets.forEach((f) => f()); this.arrets = []; }
+  fermer() { this.fermee = true; clearInterval(this.garde); this.arrets.forEach((f) => f()); this.arrets = []; }
 }
 
 // ---------- côté GSM ----------
 export class Liaison {
-  constructor(code, pid, { surMessage, surEtat }) {
-    Object.assign(this, { code, pid, surMessage, surEtat });
+  constructor(code, pid, { surMessage, surEtat, sceau = '' }) {
+    Object.assign(this, { code, pid, surMessage, surEtat, sceau });
     this.canal = null; this.vu = 0; this.fermee = false; this.arrets = []; this.generation = 0;
     this.changer('connexion');
     this.lancer();
@@ -255,7 +263,12 @@ export class Liaison {
       const ping = () => env({ t: 'ping', pid: this.pid });
       const q = new Mqtt(url, [canal], (_, charge) => entree(async () => {
         const o = await k.ouvrir(charge);
-        if (o[0] === 1) { if (Date.now() - change < 1500) return; cle = await moi.accord(o.slice(1)); change = Date.now(); ping(); return; }
+        if (o[0] === 1) {
+          if (Date.now() - change < 1500) return;
+          const pub = o.slice(1), neuve = await moi.accord(pub), s = await sceller(pub);
+          if (s !== (this.sceau ||= s)) return; // ce n'est pas la clé du grand écran
+          cle = neuve; change = Date.now(); ping(); return;
+        }
         if (cle) this.recu(gen, url, await cle.lire(o.slice(1)), env);
       }), (oui) => { if (oui) ping(); });
       this.arrets.push(() => q.fermer());

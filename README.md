@@ -36,6 +36,8 @@ Après une mise à jour, compte une dizaine de minutes avant que tous les GSM re
 
 Un GSM qui se déconnecte ou se recharge retrouve sa place et ses points. Garde la page du grand écran ouverte : c'est elle qui tient la partie.
 
+Pour écarter quelqu'un : « Joueurs », puis la croix à côté du surnom. Le jeu propose alors de fermer la piste, car une personne retirée pourrait revenir sous un autre surnom.
+
 ## Raccourcis du grand écran
 
 | Touche | Effet |
@@ -77,7 +79,7 @@ Pour le publier avec le site, place le fichier dans `quiz/`, ajoute son entrée 
 
 ## Vie privée
 
-Aucun compte, aucune base de données : la partie vit dans la page du grand écran et disparaît avec elle. Les surnoms, avatars et réponses passent directement d'un appareil à l'autre, avec un serveur de mise en relation public (PeerJS) et un relais de secours chiffré (MQTT). Demande des surnoms plutôt que des noms complets. Le fichier de résultats se télécharge seulement si on le demande.
+Aucun compte, aucune base de données : la partie vit dans la page du grand écran et disparaît avec elle. Les surnoms, avatars et réponses passent directement d'un appareil à l'autre, avec un serveur de mise en relation public (PeerJS) et un relais de secours chiffré (MQTT). Le QR code contient une empreinte du grand écran : un GSM qui l'a scanné n'accepte aucun autre écran. Taper le code à la main marche aussi, sans cette vérification. Demande des surnoms plutôt que des noms complets. Le fichier de résultats se télécharge seulement si on le demande.
 
 ## Modifier
 

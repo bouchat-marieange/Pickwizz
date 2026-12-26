@@ -51,7 +51,7 @@ async function choisir(q) {
 }
 
 // ================= partie et réseau =================
-const adresse = () => { const u = new URL('joueur.html', location.href); u.search = LOCAL ? '?reseau=local' : ''; u.hash = jeu.partie.code; return u; };
+const adresse = (sceau = '') => { const u = new URL('joueur.html', location.href); u.search = LOCAL ? '?reseau=local' : ''; u.hash = jeu.partie.code + sceau; return u; };
 function demarrer(quiz) {
   const code = params.get('code') || nouveauCode(), p = (jeu.partie = new Partie({ quiz, code, reglages })); piste.vider();
   p.surChange = (phase) => { ({ salon, intro, question, resultat, classement, podium })[phase]?.(); if (['pause', 'temps'].includes(phase)) majChrono(true); diffuser(); };
@@ -80,20 +80,27 @@ let regroupe; function regrouper() { clearTimeout(regroupe); regroupe = setTimeo
 // ================= salon =================
 async function salon() {
   const p = jeu.partie, u = adresse(), local = !LOCAL && ICI; bMaison.hidden = false; piste.oublier(); piste.ranger(); piste.annoncer(p.code); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.tendre(0); piste.vue('salon'); piste.noms(true); piste.ronde([...p.joueurs.keys()], { max: 1.35 });
-  const qr = h('div.qr', { role: 'img', 'aria-label': 'Code QR pour rejoindre la partie' }); import('qrcode').then(({ default: Q }) => { const q = Q(0, 'M'); q.addData(u.href); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { qr.textContent = 'Code QR indisponible : utilise l’adresse.'; });
+  const qr = h('div.qr', { role: 'img', 'aria-label': 'Code QR pour rejoindre la partie' }); Promise.all([import('qrcode'), jeu.central?.sceau]).then(([{ default: Q }, sceau]) => { const q = Q(0, 'M'); q.addData(adresse(sceau).href); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { qr.textContent = 'Code QR indisponible : utilise l’adresse.'; });
   montrer('salon', h('div.invitation.ticket', {}, qr, h('div.invitation-t', {}, h('p', {}, 'Scanne le code, ou va sur'), h('p.adresse', {}, h('span', {}, `${u.host}/`), h('wbr'), h('span', {}, new URL('j', u).pathname.slice(1))), h('p', {}, 'et tape'), h('p.code', { 'aria-label': [...p.code].join(' ') }, p.code), h('p.reseau', {}))),
     local && h('p.alerte', {}, 'Cette adresse n’existe que sur cet ordinateur : les GSM ne pourront pas la rejoindre tant que le dossier n’est pas publié (voir README).'),
     h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {})), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Réglages', panneauReglages, { icone: 'reglages', classe: 'papier' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }))));
   majCompteurs(); majReseau(); attenuer(0.8); if (eveille()) lancerMusique('cuistax');
 }
-function majReseau() { const e = $('.reseau'); if (!e) return; const x = jeu.etat || {}, ok = x.direct || x.relais || x.local; e.classList.toggle('ok', !!ok); e.textContent = ok ? (x.direct || x.local ? 'La piste est ouverte' : 'La piste est ouverte (liaison de secours)') : 'Connexion en cours…'; }
+function majReseau() { const e = $('.reseau'); if (!e) return; const x = jeu.etat || {}, clos = jeu.partie?.reglages.verrou, ok = x.direct || x.relais || x.local; e.classList.toggle('ok', !!ok && !clos); e.textContent = clos ? 'La piste est fermée aux nouveaux' : ok ? (x.direct || x.local ? 'La piste est ouverte' : 'La piste est ouverte (liaison de secours)') : 'Connexion en cours…'; }
 function majCompteurs() {
   const p = jeu.partie; if (!p) return; const c = $('.salon .compte'), n = p.presents.length; if (c) c.textContent = n ? `${pluriel(n, 'joueur')} en piste` : 'La piste est vide. Les premiers GSM peuvent se connecter.'; const b = $('.lancer'); if (b) b.disabled = !n;
   const r = $('.recu'); if (r) { r.textContent = `${p.nRepondu} sur ${n}`; r.parentElement.classList.toggle('plein', n > 0 && p.nRepondu === n); }
 }
 function panneauJoueurs() {
-  const p = jeu.partie, L = h('div.joueurs'), maj = () => L.replaceChildren(...(p.joueurs.size ? [...p.joueurs.values()].map((j) => h('div.joueur', {}, photo(j.avatar, { taille: 96, cadre: 'tete' }), h('b', {}, j.nom), h('small', {}, PERSONNAGES[j.avatar.p].nom), pastille('fermer', `Retirer ${j.nom}`, () => { jeu.central?.envoyer(j.pid, { t: 'non', pourquoi: 'exclu' }); jeu.robots = jeu.robots.filter((r) => r.pid !== j.pid || r.fermer()); p.exclure(j.pid); maj(); }, 'plate'))) : [h('p', {}, 'Personne pour l’instant.')]));
-  maj(); feuillet('Joueurs', [L, interrupteur('Fermer la piste', p.reglages.verrou, (v) => { p.reglages.verrou = v; }, 'Plus personne ne peut entrer, sauf un GSM qui se reconnecte'), h('div.rang', {}, bouton('Ajouter 5 robots', () => { ajouterRobots(5); setTimeout(maj, 1700); }, { icone: 'plus', classe: 'papier' })), h('p.aide', {}, 'Les robots servent à répéter seul·e : ils répondent plus ou moins bien, comme une vraie classe.')]);
+  // Sans compte, rien n'empêche une personne retirée de revenir avec un navigateur vidé : seule la piste fermée l'arrête.
+  const fermerPiste = (v) => { p.reglages.verrou = v; majReseau(); }, verrou = interrupteur('Fermer la piste', jeu.partie.reglages.verrou, fermerPiste, 'Plus personne ne peut entrer, sauf un GSM qui se reconnecte');
+  const retirer = async (j) => {
+    const robot = jeu.robots.some((r) => r.pid === j.pid); jeu.central?.envoyer(j.pid, { t: 'non', pourquoi: 'exclu' }); jeu.robots = jeu.robots.filter((r) => r.pid !== j.pid || r.fermer()); p.exclure(j.pid); maj();
+    if (robot || p.reglages.verrou) return;
+    if (await confirmer(`${j.nom} est hors piste`, 'Cette personne pourrait revenir sous un autre surnom. Si tu fermes la piste, plus personne ne peut entrer ; les GSM déjà en jeu gardent leur place.', 'Fermer la piste', 'Laisser ouverte')) { fermerPiste(true); verrou.definir(true); }
+  };
+  const p = jeu.partie, L = h('div.joueurs'), maj = () => L.replaceChildren(...(p.joueurs.size ? [...p.joueurs.values()].map((j) => h('div.joueur', {}, photo(j.avatar, { taille: 96, cadre: 'tete' }), h('b', {}, j.nom), h('small', {}, PERSONNAGES[j.avatar.p].nom), pastille('fermer', `Retirer ${j.nom}`, () => retirer(j), 'plate'))) : [h('p', {}, 'Personne pour l’instant.')]));
+  maj(); feuillet('Joueurs', [L, verrou, h('div.rang', {}, bouton('Ajouter 5 robots', () => { ajouterRobots(5); setTimeout(maj, 1700); }, { icone: 'plus', classe: 'papier' })), h('p.aide', {}, 'Les robots servent à répéter seul·e : ils répondent plus ou moins bien, comme une vraie classe.')]);
 }
 function panneauReglages() {
   const r = reglages, p = jeu.partie, poser = (k, v) => { r[k] = v; if (p) p.reglages[k] = v; garder(); };

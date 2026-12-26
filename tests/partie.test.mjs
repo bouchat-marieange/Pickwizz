@@ -55,6 +55,11 @@ test('le CSV ne laisse passer aucune formule', () => { const { p } = monter(); p
 test('la tension : cinq dernières minutes d’un long chrono, dernier tiers d’une question', () => {
   assert.equal(fenetre(3600), 300); assert.equal(fenetre(20), 7); assert.equal(fenetre(60), 21); assert.equal(tension(301, 3600), 0); assert.ok(tension(299, 3600) > 0); assert.ok(tension(10, 3600) > tension(200, 3600)); assert.ok(TEMPO(1) <= 1.25);
 });
+test('un joueur retiré ne revient pas quand la piste est fermée, les autres gardent leur place', () => {
+  const { p } = monter(); p.rejoindre(pid(1), 'Ada', {}); p.rejoindre(pid(2), 'Bob', {}); p.lancer(); p.exclure(pid(2)); p.reglages.verrou = true;
+  assert.equal(p.rejoindre(pid(2), 'Bob', {}).erreur, 'exclu'); assert.equal(p.rejoindre(pid(3), 'Bobby', {}).erreur, 'verrou');
+  p.presence(pid(1), false); assert.ok(p.rejoindre(pid(1), 'Ada', {}).j); assert.equal(p.joueurs.size, 1);
+});
 test('les questionnaires fournis sont complets et leurs images existent', () => {
   const liste = JSON.parse(readFileSync('quiz/index.json', 'utf8')); assert.equal(liste.length, readdirSync('quiz').filter((f) => f.endsWith('.json') && !['index.json', 'perso.json'].includes(f)).length);
   if (existsSync('quiz/perso.json')) liste.push(...JSON.parse(readFileSync('quiz/perso.json', 'utf8'))); // sur l'ordinateur seulement
