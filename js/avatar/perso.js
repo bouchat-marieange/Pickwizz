@@ -1,0 +1,306 @@
+// Assemble un personnage (corps + accessoires) et le fait vivre.
+// La fiche d'un avatar : { p: 'renard', tete, yeux, visage, cou, main, aura }.
+import { THREE, geo, maille, fuseau, etoile, coeur, croixForme, relief, toileTexture, teindre, souder, jeter, lisse } from './outils.js';
+import { Deformeur, Boudin, Ballant, Ressort } from './elastique.js';
+import { Volume } from './volume.js';
+import { valider } from './catalogue.js';
+import { CORPS } from './corps.js';
+import { ACCESSOIRES } from './accessoires.js';
+import { CARACTERES } from './caractere.js';
+import { Bouffees } from './bouffees.js';
+
+export const MARINE = '#171A42', BLANC = '#FFFFFF';
+export const nuance = (c, k) => { const x = new THREE.Color(c), h = {}; x.getHSL(h); return '#' + x.setHSL(h.h, h.s, Math.min(0.97, Math.max(0.03, h.l * k))).getHexString(); };
+const TENIR = [1.4, 0.45, 0.6, 1.3]; // bras tendu qui montre l'objet, à côté de la tête
+const toiles = new Map(); // les textures sont communes à tous les exemplaires d'un même personnage
+
+const poseNeutre = () => ({ e: 1, px: 0, pz: 0, to: 0, dy: 0, dx: 0, ry: 0, rx: 0, rz: 0, tx: 0, ty: 0, tz: 0, g: [0.42, 0.35, 0, 1], d: [0.42, 0.35, 0, 1], jg: [0.05, 0, 0, 1], jd: [0.05, 0, 0, 1], yeux: 'ouvert', bouche: 'repos', o: 1, b: 1, gx: null, gy: null, or: 0, qu: 0, ai: 0, z: 1, pivot: 0 });
+
+export class Perso {
+  constructor(fiche, { hd = true } = {}) {
+    this.f = valider(fiche); this.hd = hd; this.c = CORPS[this.f.p]; this.car = CARACTERES[this.f.p];
+    this.objet = new THREE.Group();   // placé par le décor
+    this.racine = new THREE.Group();  // sauts et pirouettes ; repère de la déformation
+    this.corps = new THREE.Group(); this.corps.position.y = this.c.jambe ?? 0.2;
+    this.objet.add(this.racine); this.racine.add(this.corps);
+    this.mats = new Map(); this.yeux = []; this.ballants = []; this.tics = []; this.p = poseNeutre();
+    const c = this.c;
+    this.T = new Volume(c.tete); this.C = c.tronc ? new Volume(c.tronc) : this.T;
+    this.tete = new THREE.Group(); this.tete.position.set(0, c.tronc ? c.pivot : 0, c.avance || 0); this.corps.add(this.tete);
+    this.gC = c.tronc ? this.corps : this.tete;            // porte les bras et les accessoires de cou
+    this.nez = new THREE.Group(); this.tete.add(this.nez); // remplacé par le nez de clown
+    this.w = this.T.a(this.fy(c.yeux[0][1]));              // demi-largeur du visage à hauteur des yeux
+    this.hauteur = this.corps.position.y + this.tete.position.y + this.T.H;
+    this.batirCorps(); this.batirMembres(); c.batir?.(this); this.batirVisage();
+    for (const s of ['tete', 'yeux', 'visage', 'cou', 'main', 'aura']) if (this.f[s]) ACCESSOIRES[s][this.f[s]].poser(this);
+    souder(this.racine);
+    this.def = new Deformeur(this.racine, this.hauteur); this.def.habiller(this.racine);
+    if (this.dehors) souder(this.dehors);
+    this.R = { tx: new Ressort(0, 150, 11), ty: new Ressort(0, 130, 12), tz: new Ressort(0, 140, 9), o: new Ressort(1, 260, 9), b: new Ressort(1, 260, 9), gx: new Ressort(0, 120, 13), gy: new Ressort(0, 120, 13), z: new Ressort(1, 160, 10) };
+    this.t = Math.random() * 40; this.mode = 'repos'; this.tMode = 0; this.geste = null; this.vol = null; this.faits = new Set();
+    this.clin = 1 + Math.random() * 3; this.prochain = 2 + Math.random() * 6; this.avantPos = null; this.vit = new THREE.Vector3();
+    this.regard0('ouvert'); this.levres('repos'); this.tic(0.001);
+  }
+  get voix() { return this.car.voix; }
+  fy(k) { return this.T.H * k; } // hauteur sur le visage, en proportion
+
+  // ---------- matières ----------
+  mat(nom) {
+    if (this.mats.has(nom)) return this.mats.get(nom);
+    const hd = this.hd, P = (o) => (hd ? new THREE.MeshPhysicalMaterial(o) : new THREE.MeshStandardMaterial((delete o.clearcoat, delete o.clearcoatRoughness, o)));
+    const m = {
+      vinyle: () => P({ vertexColors: true, roughness: 0.36, clearcoat: 0.75, clearcoatRoughness: 0.2 }),
+      vinyle2: () => P({ vertexColors: true, roughness: 0.36, clearcoat: 0.75, clearcoatRoughness: 0.2, side: THREE.DoubleSide }),
+      tissu: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: THREE.DoubleSide }),
+      metal: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.24, metalness: 0.7 }),
+      lueur: () => new THREE.MeshBasicMaterial({ vertexColors: true }),
+      mat: () => new THREE.MeshLambertMaterial({ vertexColors: true }),
+      verre: () => P({ vertexColors: true, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, transparent: true, opacity: 0.42, depthWrite: false }),
+      bulle: () => P({ vertexColors: true, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.86 }),
+    }[nom]();
+    m.userData.vinyle = !['lueur', 'metal', 'mat'].includes(nom);
+    this.mats.set(nom, m); return m;
+  }
+  matMap(cle, map, { trans = false, rug = 0.36, double = false, plat = false } = {}) {
+    if (plat) { const m = new THREE.MeshBasicMaterial({ map }); this.mats.set(cle, m); return m; }
+    const o = { map, roughness: rug, transparent: trans, side: double ? THREE.DoubleSide : THREE.FrontSide };
+    const m = this.hd && !trans ? new THREE.MeshPhysicalMaterial({ ...o, clearcoat: 0.75, clearcoatRoughness: 0.2 }) : new THREE.MeshStandardMaterial(o);
+    if (trans) { m.depthWrite = false; m.polygonOffset = true; m.polygonOffsetFactor = -2; }
+    m.userData.vinyle = !trans; this.mats.set(cle, m); return m;
+  }
+  // Une pièce = une forme + une couleur. Tout partage la même matière, donc se soude en une seule maille.
+  piece(g, couleur, opts = {}, mat = 'vinyle') { const k = g.userData.partage ? g.clone() : g; k.userData = {}; return maille(teindre(k, couleur), this.mat(mat), opts); }
+  // Pose un objet sur le visage, axe Z vers l'extérieur
+  surFace(o, x, y, off = 0, penche = 1) {
+    const n = this.T.NF(x, y).lerp(new THREE.Vector3(0, 0, 1), 1 - penche).normalize();
+    o.position.set(x, y, this.T.z(x, y)).addScaledVector(n, off); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); this.tete.add(o); return o;
+  }
+  // Pose un objet debout sur un volume (axe Y vers l'extérieur)
+  dresser(o, V, u, y, off = 0, parent = this.tete) { const n = V.N(u, y); o.position.copy(V.P(u, y)).addScaledVector(n, off); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); parent.add(o); return o; }
+  groupe(parent = this.tete, x = 0, y = 0, z = 0) { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; }
+  paire(f) { return [-1, 1].map((s) => f(s)); }
+  ballant(g, o) { const b = new Ballant(g, o); this.ballants.push(b); return b; }
+  anime(f) { this.tics.push(f); }
+  // Touffes de fourrure en vinyle, plantées en quinconce et couchées vers le bas
+  fourrure(V, parent, { y0, y1, rangs, tours, l, r, couleur, saute = null, bas = 1.1 }) {
+    const o = new THREE.Object3D(), axe = new THREE.Vector3(0, 1, 0);
+    for (let j = 0; j < rangs; j++) {
+      const y = y0 + ((y1 - y0) * j) / Math.max(1, rangs - 1), n = Math.max(5, Math.round((tours * V.a(y)) / V.A));
+      for (let i = 0; i < n; i++) {
+        const u = (i + (j % 2) * 0.5) / n; if (saute?.(u, y)) continue;
+        const N = V.N(u, y), d = N.clone().addScaledVector(axe, -bas * (0.75 + 0.5 * Math.abs(Math.sin(i * 7.3 + j)))).normalize(), k = 0.8 + 0.4 * Math.abs(Math.sin(i * 3.7 + j * 1.9));
+        o.position.copy(V.P(u, y)).addScaledVector(N, -r * 0.25).addScaledVector(d, l * k * 0.3); o.quaternion.setFromUnitVectors(axe, d); o.scale.set(r * k, l * k * 0.5, r * k * 0.62);
+        parent.add(this.piece(geo.meche(), typeof couleur === 'function' ? couleur(u, y) : couleur, { p: o.position.toArray(), s: o.scale.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z] }));
+      }
+    }
+  }
+
+  // ---------- corps ----------
+  toile(cle, V, fond, peindre) {
+    const k = `${this.f.p}.${cle}.${this.hd ? 1024 : 512}`;
+    if (!toiles.has(k)) { const t = V.toile(fond, peindre, this.hd ? 1024 : 512); t.userData.commun = true; toiles.set(k, t); }
+    return this.matMap(cle, toiles.get(k));
+  }
+  batirCorps() {
+    const { c, T, C } = this;
+    const forme = (V, cle, peindre, parent) => { const m = maille(V.peau(0, V.H, 0, { nu: this.hd ? 56 : 40, nv: this.hd ? 34 : 24 }), this.toile(cle, V, c.fond, peindre)); parent.add(m); return m; };
+    if (!c.sansTete) this.mTete = forme(T, 'tete', c.peindreT, this.tete);
+    if (c.tronc) this.mTronc = forme(C, 'tronc', c.peindreC, this.corps);
+    for (const b of T.bosses) if (b.c) this.tete.add(this.piece(geo.boule(28), b.c, { p: [b.x, b.y, b.z], s: [b.rx, b.ry, b.rz] }));
+  }
+  batirMembres() {
+    const { c, C } = this, B = c.bras, J = c.pattes ?? {};
+    if (B) {
+      const y = C.H * B.y, cb = typeof B.c === 'function' ? B.c : () => B.c || c.fond, bout = B.main || cb(1);
+      this.bras = this.paire((s) => {
+        const b = new Boudin(this.mat('vinyle'), { long: B.l ?? 0.42, r0: B.r ?? 0.13, r1: B.r1 ?? 0.115, plat: B.plat ?? 1, couleur: cb });
+        const att = this.groupe(this.gC, s * (C.a(y) - (B.rentre ?? 0.06)), y, B.z ?? 0); att.scale.x = s; att.add(b.groupe); // miroir : mêmes angles à gauche et à droite
+        att.add(this.piece(geo.boule(14), cb(0), { s: [(B.r ?? 0.13) * 0.98, (B.r ?? 0.13) * 0.98, (B.r ?? 0.13) * 0.98 * (B.plat ?? 1)] }));
+        b.main = new THREE.Group(); b.bout.add(b.main);
+        if (B.batirMain) B.batirMain(this, b.main, s); else { const r = B.rm ?? 0.125; b.main.add(this.piece(geo.boule(18), bout, { p: [0, -r * 0.25, 0], s: [r, r * 0.95, r * (B.plat ?? 1)] })); }
+        return b;
+      });
+      [this.brasG, this.brasD] = this.bras;
+    }
+    if (c.pattes !== null) {
+      const j = this.corps.position.y, r = J.r ?? 0.17, cj = J.c || c.fond, pied = J.pied || cj;
+      this.jambes = this.paire((s) => {
+        const b = new Boudin(this.mat('vinyle'), { long: j + 0.02, r0: r, r1: r * 0.94, seg: 6, couleur: () => cj });
+        const att = this.groupe(this.racine, s * (J.x ?? C.a(C.H * 0.18) * 0.52), j + 0.1, J.z ?? 0); att.scale.x = s; att.add(b.groupe); b.pli.poser(0.001); b.pli.k = 160; b.pli.c = 10;
+        if (J.batir) J.batir(this, b.bout, s); else b.bout.add(this.piece(geo.boule(18), pied, { p: [0, 0.015, 0.03], s: [r * 1.02, r * 0.72, r * 1.2] }));
+        return b;
+      });
+    }
+  }
+
+  // ---------- visage ----------
+  batirVisage() {
+    const { c, T } = this;
+    this.lentilles = [];
+    const ajouter = (x, y, rx, ry, rot, cote) => {
+      const g = this.surFace(new THREE.Group(), x, y, -rx * 0.12); if (rot) g.rotateZ(rot);
+      const o = { g, rx, ry, x, y, s: cote, base: g.position.clone(), rot, etats: {} }; this.yeux.push(o); this.lentilles.push(o); return o;
+    };
+    for (const [x, k, rx, ry, rot = 0] of c.yeux) { const y = this.fy(k); if (x === 0) ajouter(0, y, rx, ry, rot, 0); else this.paire((s) => ajouter(s * x, y, rx, ry, -s * rot, s)); }
+    const b = c.bouche; this.yb = this.fy(b?.y ?? 0.35);
+    if (b && !b.bec) { this.bL = b.l ?? this.w * 0.75; this.dessinerBouche(); }
+    if (c.joues) this.joues = this.paire((s) => this.decal(s * c.joues.x, this.fy(c.joues.y), c.joues.l ?? 0.2, (c.joues.l ?? 0.2) * 0.62, (g, W, H) => { g.fillStyle = c.joues.c || '#F2647F'; g.globalAlpha = 0.75; g.beginPath(); g.ellipse(W / 2, H / 2, W * 0.44, H * 0.42, 0, 0, 7); g.fill(); }, 128));
+  }
+  decal(cx, cy, w, h, dessiner, res = 256, off = 0.007) {
+    const g = this.T.decal(cx, cy, w, h, off), map = toileTexture(res, Math.round((res * h) / w), (k, W, H) => { k.lineCap = k.lineJoin = 'round'; dessiner(k, W, H); });
+    const m = maille(g, this.matMap('d' + this.mats.size, map, { trans: true, rug: 0.45 }), { p: g.userData.centre, ombre: false });
+    m.renderOrder = 2; this.tete.add(m); return m;
+  }
+  dessinerBouche(style = this.c.bouche.style || 'sourire') {
+    const N = 8, L = this.bL, off = 0.008; this.mBouche?.removeFromParent();
+    const map = toileTexture(1024, 256, (k) => { k.lineCap = k.lineJoin = 'round'; BOUCHES.forEach((nom, i) => { k.save(); k.translate((i % 4) * 256, Math.floor(i / 4) * 128); k.beginPath(); k.rect(0, 0, 256, 128); k.clip(); k.scale(256, 256); dessinBouche(k, nom, style); k.restore(); }); });
+    map.repeat.set(4 / N * 0.5, 0.5);
+    const g = this.T.decal(this.c.bouche.x || 0, this.yb, L, L / 2, off);
+    this.mBouche = maille(g, this.matMap('bouche', map, { trans: true, rug: 0.4 }), { p: g.userData.centre, ombre: false }); this.mBouche.renderOrder = 3; this.tete.add(this.mBouche);
+  }
+  levres(nom) {
+    if (nom === this.levre) return; this.levre = nom;
+    if (this.mBouche) { const i = Math.max(0, BOUCHES.indexOf(nom)); this.mBouche.material.map.offset.set((i % 4) / 4, i < 4 ? 0.5 : 0); }
+  }
+  // Chaque expression est une forme d'œil à part, fabriquée la première fois qu'elle sert.
+  regard0(etat) {
+    if (etat === this.etatYeux) return; this.etatYeux = etat;
+    for (const o of this.yeux) {
+      if (!o.etats[etat]) { const g = this.oeil(o, etat); o.etats[etat] = g; o.g.add(g); if (this.def) { souder(o.g); this.def.habiller(g); } }
+      for (const [k, g] of Object.entries(o.etats)) g.visible = k === etat;
+    }
+  }
+  oeil({ rx, ry, s }, etat) {
+    const g = new THREE.Group(), rz = rx * 0.5, plat = (x, y) => rz * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2 - (y / ry) ** 2));
+    const trait = (pts, k = 0.17) => g.add(this.piece(fuseau(pts.map(([x, y]) => [x * rx, y * ry, plat(x * rx * 0.7, 0) * 0.75 + 0.012]), rx * k, rx * k, { seg: 14, cotes: 8 }), MARINE, { ombre: false }));
+    const bouchon = (x, y, k = 0.17) => g.add(this.piece(geo.boule(8), MARINE, { p: [x * rx, y * ry, plat(x * rx * 0.7, 0) * 0.75 + 0.012], s: rx * k, ombre: false }));
+    const relie = (sh, c, k) => g.add(this.piece(relief(sh, 0.3, 0.12), c, { p: [0, 0, rz * 0.55], s: k, ombre: false }));
+    if (etat === 'joie') { trait([[-0.95, -0.35], [-0.55, 0.22], [0, 0.42], [0.55, 0.22], [0.95, -0.35]]); bouchon(-0.95, -0.35); bouchon(0.95, -0.35); return g; }
+    if (etat === 'ferme') { trait([[-0.95, 0.05], [-0.5, -0.28], [0, -0.4], [0.5, -0.28], [0.95, 0.05]]); bouchon(-0.95, 0.05); bouchon(0.95, 0.05); return g; }
+    if (etat === 'etoile') { relie(etoile(5, 1, 0.5), '#FFC233', Math.max(rx, ry) * 1.05); return g; }
+    if (etat === 'coeur') { relie(coeur(), '#F0386B', Math.max(rx, ry) * 0.95); return g; }
+    if (etat === 'croix') { relie(croixForme(), MARINE, Math.max(rx, ry) * 0.72); return g; }
+    // Œil taillé par une paupière : droite, fâchée (vers le nez) ou triste (vers l'extérieur)
+    const coupe = { mi: () => 0.06, fache: (x) => 0.32 + 0.5 * x * (s || 1) * (s ? 1 : 0), triste: (x) => 0.36 - 0.48 * x * s, malin: (x) => 0.12 + 0.22 * x * s }[etat];
+    const globe = this.piece(geo.boule(26), MARINE, { ombre: false }), p = globe.geometry.attributes.position;
+    if (coupe) for (let i = 0; i < p.count; i++) { const y = coupe(p.getX(i)); if (p.getY(i) > y) p.setY(i, y); }
+    globe.scale.set(rx, ry, rz); if (coupe) globe.geometry.computeVertexNormals(); g.add(globe);
+    if (coupe) {
+      const l = this.piece(geo.boule(26), this.c.paupiere || nuance(this.c.fond, 0.86), { ombre: false }), q = l.geometry.attributes.position;
+      for (let i = 0; i < q.count; i++) { const y = coupe(q.getX(i)) - 0.03; if (q.getY(i) < y) q.setY(i, y); }
+      l.geometry.computeVertexNormals(); l.scale.set(rx * 1.07, ry * 1.05, rz * 1.12); g.add(l);
+    }
+    const eclat = (x, y, a, b, c) => { if (coupe && y + b * 0.6 > coupe(x)) return; g.add(this.piece(geo.boule(12), c, { p: [x * rx, y * ry, plat(x * rx, y * ry) * 0.96], s: [a * rx, b * ry, rz * 0.13], r: [-y * 0.5, x * 0.6, 0.35], ombre: false }, 'lueur')); };
+    eclat(-0.28, coupe ? -0.2 : 0.42, 0.3, 0.27, BLANC); eclat(0.34, -0.48, 0.17, 0.15, '#7C79B8'); if (!coupe) eclat(-0.02, 0.04, 0.09, 0.07, BLANC);
+    return g;
+  }
+
+  // ---------- commandes ----------
+  // mode : ce que fait le personnage en continu (repos, pense, repondu, joie, peine)
+  passer(mode) { if (mode === this.mode) return this; this.mode = mode; this.tMode = 0; this.faitsMode = new Set(); this.geste = null; this.def.choc(0.35); return this; }
+  // geste : une petite scène unique (salut, tic, joie…) qui prend le dessus puis s'efface
+  faire(nom, d) { const f = this.car.gestes[nom] || GENERIQUES[nom]; if (!f) return this; this.geste = { nom, f: f[1], d: d ?? f[0], t: 0 }; this.faits = new Set(); this.vol = null; return this; }
+  get enAction() { return !!this.geste || !!this.vol; }
+  bondir(h = 0.6, d = 0.5) { this.vol = { t: 0, h, d }; this.def.elan(0.9); }
+  dire(quoi, ...a) { this.surSon?.(quoi, ...a); }
+  emettre(type, n = 1, o = {}) { (this.bouffees ||= new Bouffees(this.objet)).emettre(type, n, { y: this.hauteur * 0.8, ...o }); }
+
+  // ---------- à chaque image ----------
+  tic(dt) {
+    this.t += dt; this.tMode += dt;
+    const { t, def: d, R, car } = this, p = Object.assign(this.p, poseNeutre());
+    if (this.tient) p.d = [...TENIR];
+    const x = this; // « x » dans les fiches de caractère
+    x.une = (cle, vrai, f) => { if (vrai && !this.faits.has(cle)) { this.faits.add(cle); f(); } };
+    car.repos(t, p, x);
+    if (this.tient && this.mode !== 'joie' && !this.geste) { p.d = [...TENIR]; p.d[0] += 0.1 * Math.sin(t * 2.1); }
+    if (this.mode !== 'repos') {
+      const une = x.une; x.une = (cle, vrai, f) => { if (vrai && !this.faitsMode.has(cle)) { this.faitsMode.add(cle); f(); } };
+      (car[this.mode] || GENERIQUES.modes[this.mode])?.(this.tMode, p, x); x.une = une;
+    }
+    if (this.geste) { const g = this.geste; g.t += dt; const k = Math.min(1, g.t / g.d); g.f(k, p, x, g.t); if (k >= 1 && this.geste === g) this.geste = null; } else if (!this.calme && ['repos', 'pense'].includes(this.mode)) {
+      this.prochain -= dt; if (this.prochain < 0) { this.prochain = (car.rythme || 6) * (0.6 + Math.random() * 0.9); this.faire(car.gestes.bis && Math.random() < 0.45 ? 'bis' : 'tic'); }
+
+    }
+    // Vol : trajectoire du saut, écrasement à l'arrivée
+    let dy = p.dy;
+    if (this.vol) { const v = this.vol; v.t += dt; const k = v.t / v.d; if (k >= 1) { this.vol = null; d.choc(0.9 + v.h * 0.5); this.surSol?.(); } else { dy += 4 * v.h * k * (1 - k); p.jg = [0.3, -0.7, 0.35, 1.1]; p.jd = [0.3, -0.7, -0.2, 1.1]; } }
+    d.etire.cible = p.e; d.pliX.cible = p.px; d.pliZ.cible = p.pz; d.torsion.cible = p.to;
+    this.racine.position.y += (dy - this.racine.position.y) * (this.vol || dy === 0 ? 1 : Math.min(1, dt * 14)); this.racine.position.x = p.dx; this.racine.position.z = 0;
+    if (p.pivot) { const h = p.pivot * this.hauteur; this.racine.position.x += h * Math.sin(p.rz); this.racine.position.y = dy + h * (1 - Math.cos(p.rz) * Math.cos(p.rx)); this.racine.position.z = -h * Math.sin(p.rx); } // pirouette autour du ventre, pas des pieds
+    this.racine.rotation.set(p.rx, p.ry, p.rz); this.racine.scale.setScalar(Math.max(0.02, (R.z.cible = p.z, R.z.tic(dt))));
+    R.tx.cible = p.tx; R.ty.cible = p.ty; R.tz.cible = p.tz;
+    if (this.c.tronc) this.tete.rotation.set(R.tx.tic(dt), R.ty.tic(dt), R.tz.tic(dt)); else this.tete.rotation.set(R.tx.tic(dt) * 0.6, R.ty.tic(dt) * 0.8, R.tz.tic(dt) * 0.6);
+    if (this.bras) { this.brasG.viser(p.g[0], p.g[1], -p.g[2], p.g[3]); this.brasD.viser(p.d[0], p.d[1], -p.d[2], p.d[3]); }
+    if (this.jambes) { const air = Math.min(1, Math.max(0, this.racine.position.y) * 3); [p.jg, p.jd].forEach((j, i) => this.jambes[i].viser(j[0] + air * 0.2, j[1] - air * 0.4, -j[2], j[3])); }
+    // Inertie : tout ce qui bouge laisse le haut du corps et les accessoires en arrière
+    const w = this.objet.getWorldPosition(new THREE.Vector3()); w.y += this.racine.position.y;
+    if (this.avantPos && dt > 0.0005) {
+      const v = w.clone().sub(this.avantPos).divideScalar(dt); if (v.length() > 30) v.set(0, 0, 0);
+      const dv = v.clone().sub(this.vit); this.vit.copy(v); dv.clampLength(0, 8);
+      dv.applyQuaternion(this.objet.getWorldQuaternion(new THREE.Quaternion()).invert());
+      d.pliX.pousser(-dv.x * 0.8); d.pliZ.pousser(-dv.z * 0.8);
+      for (const b of this.ballants) b.secouer(dv.x * 0.9, dv.y * 0.8, dv.z * 0.9);
+      this.bras?.forEach((b) => b.angle.pousser(-dv.y * 0.5));
+    }
+    this.avantPos = w;
+    // Regard, clignements, expressions
+    if (Math.random() < dt * 0.45 && !this.calme) { R.gx.cible = (Math.random() - 0.5) * 1.6; R.gy.cible = (Math.random() - 0.5) * 0.9; }
+    if (p.gx !== null) { R.gx.cible = p.gx; R.gy.cible = p.gy ?? 0; }
+    this.clin -= dt; const cl = this.clin < 0 ? Math.max(0.07, Math.abs(this.clin + 0.07) / 0.07) : 1; if (this.clin < -0.14) this.clin = 1.6 + Math.random() * 3.6;
+    this.regard0(p.yeux); this.levres(p.bouche); R.o.cible = p.o; R.b.cible = p.b;
+    const o = R.o.tic(dt), b = R.b.tic(dt), gx = R.gx.tic(dt), gy = R.gy.tic(dt), peutCligner = !['joie', 'ferme', 'etoile', 'coeur', 'croix'].includes(p.yeux);
+    this.yeux.forEach((y, i) => { const c1 = this.c.clinAlterne ? (Math.floor(t * 0.7) % this.yeux.length === i ? cl : 1) : cl; y.g.scale.set(0.5 + o * 0.5, Math.max(0.06, o * (peutCligner ? c1 : 1)), 1); y.g.position.set(y.base.x + gx * y.rx * 0.22, y.base.y + gy * y.ry * 0.16, y.base.z); });
+    if (this.mBouche) this.mBouche.scale.set(0.7 + b * 0.3, b, 1);
+    if (this.bec) this.bec.rotation.x = ({ rire: 0.62, oh: 0.4, parle: 0.3, langue: 0.5, grimace: 0.18 }[p.bouche] || 0) * b;
+    if (this.objetMain) this.objetMain.rotation.set(this.brasD.avant.v * -1 + 0.1, 0, -this.brasD.angle.v - this.brasD.pli.v - 0.14, 'ZXY'); // l'objet reste debout quoi que fasse le bras
+    for (const f of this.tics) f(t, dt, p);
+    for (const m of [...(this.bras || []), ...(this.jambes || []), ...this.ballants]) m.tic(dt);
+    this.bouffees?.tic(dt); d.tic(dt);
+  }
+  detruire() { this.bouffees?.detruire(); this.def.detruire(); jeterPerso(this.objet); this.mats.forEach((m) => { if (m.map && !m.map.userData.commun) m.map.dispose(); m.dispose(); }); }
+}
+function jeterPerso(racine) { racine.traverse((o) => { if (o.geometry && !o.geometry.userData.partage) o.geometry.dispose(); }); racine.removeFromParent(); }
+
+// ---------- bouches ----------
+export const BOUCHES = ['repos', 'rire', 'oh', 'triste', 'plat', 'grimace', 'langue', 'parle'];
+const GORGE = '#6B1B3F', LANGUE = '#FF7E93';
+// Repère : 1 de large, 0.5 de haut, centre (0.5, 0.25)
+function dessinBouche(c, nom, style) {
+  const tr = (w = 0.026) => { c.lineWidth = w; c.strokeStyle = MARINE; c.stroke(); };
+  const arc = (l, y, d) => { c.beginPath(); c.moveTo(0.5 - l, y); c.quadraticCurveTo(0.5, y + d, 0.5 + l, y); };
+  const fossettes = (l, y) => { for (const s of [-1, 1]) { c.beginPath(); c.moveTo(0.5 + s * (l - 0.018), y + 0.022); c.quadraticCurveTo(0.5 + s * (l + 0.012), y + 0.004, 0.5 + s * (l + 0.03), y - 0.018); tr(0.022); } };
+  const ouverte = (l, y, d, { langue = 0.55, dents = false } = {}) => {
+    const T = () => { c.beginPath(); c.moveTo(0.5 - l, y); c.quadraticCurveTo(0.5, y + d * 0.16, 0.5 + l, y); c.bezierCurveTo(0.5 + l * 0.95, y + d * 1.28, 0.5 - l * 0.95, y + d * 1.28, 0.5 - l, y); c.closePath(); };
+    T(); c.fillStyle = GORGE; c.fill(); c.save(); c.clip(); c.fillStyle = LANGUE; c.beginPath(); c.ellipse(0.5, y + d * 1.02, l * langue, d * 0.42, 0, 0, 7); c.fill();
+    if (dents) { c.fillStyle = BLANC; c.fillRect(0, y - 0.02, 1, d * 0.3); }
+    if (style === 'vampire') { c.fillStyle = '#FFF4E0'; for (const s of [-1, 1]) { const x = 0.5 + s * l * 0.56; c.beginPath(); c.moveTo(x - 0.035, y); c.lineTo(x, y + d * 0.52); c.lineTo(x + 0.035, y); c.fill(); c.lineWidth = 0.012; c.strokeStyle = MARINE; c.stroke(); } }
+    c.restore(); T(); tr();
+  };
+  if (style === 'vampire' && ['repos', 'parle', 'rire', 'langue'].includes(nom)) { ouverte(nom === 'repos' ? 0.27 : 0.32, 0.12, nom === 'repos' ? 0.2 : 0.29); return fossettes(nom === 'repos' ? 0.27 : 0.32, 0.12); }
+  if (nom === 'repos') {
+    if (style === 'chat') { c.beginPath(); c.moveTo(0.34, 0.21); c.bezierCurveTo(0.35, 0.33, 0.49, 0.33, 0.5, 0.21); c.bezierCurveTo(0.51, 0.33, 0.65, 0.33, 0.66, 0.21); return tr(); }
+    if (style === 'large') { arc(0.4, 0.17, 0.26); tr(0.024); return fossettes(0.4, 0.17); }
+    if (style === 'ouvert') return ouverte(0.11, 0.18, 0.13);
+    if (style === 'ravi') return ouverte(0.2, 0.15, 0.2);
+    if (style === 'mince') { arc(0.18, 0.22, 0.1); return tr(); }
+    arc(0.15, 0.2, 0.18); return tr();
+  }
+  if (nom === 'rire') return ouverte(style === 'large' ? 0.36 : 0.27, 0.1, 0.31);
+  if (nom === 'parle') return ouverte(0.17, 0.17, 0.17);
+  if (nom === 'oh') { c.beginPath(); c.ellipse(0.5, 0.25, 0.085, 0.115, 0, 0, 7); c.fillStyle = GORGE; c.fill(); c.save(); c.clip(); c.fillStyle = LANGUE; c.beginPath(); c.ellipse(0.5, 0.35, 0.07, 0.05, 0, 0, 7); c.fill(); c.restore(); c.beginPath(); c.ellipse(0.5, 0.25, 0.085, 0.115, 0, 0, 7); return tr(); }
+  if (nom === 'triste') { arc(0.17, 0.32, -0.19); return tr(); }
+  if (nom === 'plat') { c.beginPath(); c.moveTo(0.36, 0.25); c.quadraticCurveTo(0.47, 0.215, 0.55, 0.25); c.quadraticCurveTo(0.6, 0.27, 0.64, 0.24); return tr(); }
+  if (nom === 'grimace') { c.beginPath(); c.roundRect(0.28, 0.16, 0.44, 0.17, 0.08); c.fillStyle = BLANC; c.fill(); tr(); c.beginPath(); c.moveTo(0.29, 0.245); c.lineTo(0.71, 0.245); for (const q of [0.39, 0.5, 0.61]) { c.moveTo(q, 0.165); c.lineTo(q, 0.325); } return tr(0.014); }
+  if (nom === 'langue') { arc(0.2, 0.17, 0.16); tr(); c.beginPath(); c.moveTo(0.47, 0.245); c.bezierCurveTo(0.45, 0.47, 0.66, 0.47, 0.64, 0.225); c.fillStyle = LANGUE; c.fill(); tr(0.018); c.beginPath(); c.moveTo(0.555, 0.27); c.lineTo(0.56, 0.35); return tr(0.011); }
+}
+
+// ---------- gestes communs, quand une fiche n'a pas le sien ----------
+const S = Math.sin;
+export const GENERIQUES = {
+  entree: [0.9, (k, p, x) => { p.e = k < 0.15 ? 0.6 : 1.1; x.une('s', k > 0.12, () => x.bondir(0.7, 0.55)); p.g = [2.3, 0.7, 0, 1.1]; p.d = [2.3, 0.7, 0, 1.1]; p.bouche = 'rire'; }],
+  touche: [0.8, (k, p) => { p.e = 1 - 0.4 * S(k * 9) * (1 - k); p.o = 1.35; p.bouche = 'oh'; p.to = 0.8 * S(k * 14) * (1 - k); }],
+  chute: [1.4, (k, p) => { p.yeux = 'ouvert'; p.o = 1.5; p.bouche = 'oh'; p.e = 1.25; p.g = [2.6 + 0.5 * S(k * 60), 0.4, 0, 1.3]; p.d = [2.6 - 0.5 * S(k * 60), 0.4, 0, 1.3]; }],
+  modes: { repondu: (t, p) => { p.yeux = 'joie'; p.g = [0.9, -1.6, 0.2, 1]; }, joie: (t, p) => { p.yeux = 'joie'; p.bouche = 'rire'; p.dy = 0.25 * Math.abs(S(t * 6)); }, peine: (t, p) => { p.yeux = 'triste'; p.bouche = 'triste'; p.tx = 0.35; p.e = 0.9; } },
+};
+export { lisse };

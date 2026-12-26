@@ -1,0 +1,15 @@
+[
+ {
+  "id": "chauffe",
+  "titre": "Tour de chauffe belge",
+  "sujet": "Sept questions légères pour tester le son et les GSM",
+  "n": 7,
+  "duree": 145,
+  "vedette": {
+   "p": "frites",
+   "tete": "melon",
+   "main": "micro"
+  },
+  "couleur": "#E8384F"
+ }
+]

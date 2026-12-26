@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répétition générale | Kwizz en piste !</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/commun.css">
+<style>
+  body.sombre { display: grid; grid-template: auto 1fr / 1fr auto; gap: .8rem 1rem; height: 100vh; padding: .8rem; color: var(--creme); }
+  header { grid-column: 1 / -1; display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; } header h1 { font-size: 1.5rem; margin-right: .6rem; } header p { margin-right: auto; }
+  .ecran-b { position: relative; overflow: hidden; border-radius: .8rem; background: #0C1030; } .ecran-b iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; }
+  .gsms { display: grid; grid-template-rows: auto 1fr; gap: .5rem; width: min(23rem, 32vw); min-height: 0; } .onglets { display: flex; gap: .4rem; flex-wrap: wrap; } .onglets button { padding: .3em .9em; border-radius: 1em; background: rgba(255, 255, 255, .16); font-weight: 650; } .onglets button[aria-pressed=true] { background: var(--jaune); color: var(--marine); }
+  .pile { position: relative; } .pile iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: .4rem solid #0C1030; border-radius: 1.6rem; background: #2446B8; visibility: hidden; } .pile iframe.la { visibility: visible; }
+</style>
+</head>
+<body class="sombre">
+<header><h1>Répétition générale</h1><p>Grand écran et GSM dans la même fenêtre, sans Internet entre les deux.</p><button class="btn" id="gsm" type="button">Ajouter un GSM</button><button class="btn papier" id="robots" type="button">Ajouter 5 robots</button></header>
+<div class="ecran-b"><iframe id="ecran" title="Grand écran" allow="autoplay; fullscreen"></iframe></div>
+<section class="gsms" aria-label="GSM"><div class="onglets"></div><div class="pile"></div></section>
+<script type="module">
+  const p = new URLSearchParams(location.search), code = 'TESTS', e = document.getElementById('ecran'), boite = e.parentElement, onglets = document.querySelector('.onglets'), pile = document.querySelector('.pile'); let n = 0;
+  const q = new URLSearchParams({ reseau: 'local', code }); if (p.has('quiz') || p.has('robots') || p.has('auto')) q.set('quiz', p.get('quiz') || 'chauffe'); if (p.has('robots')) q.set('robots', p.get('robots')); if (p.has('auto')) q.set('auto', ''); e.src = `index.html?${q}`;
+  const cadrer = () => { const k = Math.min(boite.clientWidth / 1280, boite.clientHeight / 720); e.style.transform = `translate(${(boite.clientWidth - 1280 * k) / 2}px, ${(boite.clientHeight - 720 * k) / 2}px) scale(${k})`; }; new ResizeObserver(cadrer).observe(boite);
+  const voir = (i) => { [...pile.children].forEach((x) => x.classList.toggle('la', x.dataset.i === String(i))); [...onglets.children].forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.i === String(i)))); };
+  const ajouter = () => { const i = ++n, f = document.createElement('iframe'); f.dataset.i = i; f.title = `GSM ${i}`; f.src = `joueur.html?reseau=local&joueur=${i}&nom=Test ${i}${p.has('direct') ? '&direct' : ''}#${code}`; pile.append(f); const b = document.createElement('button'); b.type = 'button'; b.dataset.i = i; b.textContent = `GSM ${i}`; b.onclick = () => voir(i); onglets.append(b); voir(i); };
+  document.getElementById('gsm').onclick = ajouter; document.getElementById('robots').onclick = () => e.contentWindow.jeu?.ajouterRobots?.(5); ajouter();
+</script>
+</body>
+</html>

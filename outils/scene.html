@@ -1,0 +1,24 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Banc d'essai du chapiteau</title><link rel="stylesheet" href="../css/commun.css"><link rel="stylesheet" href="../css/ecran.css"><script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+    "qrcode": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs"
+  },
+  "integrity": {
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js": "sha384-kpr3QEh3zBB1JNRR3Gw6ivsRaHFnU6x5SBj7N0Pu3WQQp2BBy+C6pUvpRFEmHj41",
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.core.min.js": "sha384-/G9KyhRndq5peZHkugkg7ilFZtpCWJ+pcSqJV3w6O25tUsZpFYX6tZVuEXKSKZGh",
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/geometries/RoundedBoxGeometry.js": "sha384-gHmgcgYfabbVCqiNiLLSop7dMvxAqZsQsjokoDYKyrHmCD5jCPvDvFaXaAkHtTfM",
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/environments/RoomEnvironment.js": "sha384-vBQfaHIRdSnkUJcsOCavG/3jpvBJ67UdYmJIR/i8o2plEQWhnpJTKvj3Iz3uRKUi",
+    "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-65p+GPQcBt/f6G9qP+LWQ5IX0YnfcR8fYP/cmA/jfQZdLl4vyNHljgic0CpKDABy",
+    "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs": "sha384-xHtsZTi0cOhTiha4kloGDUR5e5A8ixkKsF1Mmpqq3tkDpAhkA4YOKIDua/Tc0Ecd"
+  }
+}
+</script></head><body class="ecran sombre"><canvas id="piste"></canvas><div id="etiquettes"></div><pre id="e" style="position:fixed;left:0;bottom:0;color:#fff;margin:4px;font-size:11px"></pre>
+<script type="module">
+const E = document.getElementById('e'); addEventListener('error', (e) => { E.textContent += e.message + ' ' + e.filename + ':' + e.lineno + '\n'; }); addEventListener('unhandledrejection', (e) => { E.textContent += (e.reason?.stack || e.reason) + '\n'; });
+const { Piste } = await import('../js/scene.js'); const { hasard, PERSONNAGES } = await import('../js/avatar/catalogue.js'); const { REPONSES } = await import('../js/partie.js');
+const q = new URLSearchParams(location.search), n = +(q.get('n') || 8), P = (window.P = new Piste(document.getElementById('piste'), document.getElementById('etiquettes'))); window.R = REPONSES;
+const ids = Object.keys(PERSONNAGES); for (let i = 0; i < n; i++) P.ajouter('j' + i, hasard(ids[(i * 7) % 30]), PERSONNAGES[ids[(i * 7) % 30]].nom); P.vue(q.get('vue') || 'accueil', {}, true); P.ronde(undefined, { net: q.get('net') !== '0' }); if (q.get('noms')) P.noms(true); if (q.get('k')) P.chrono(+q.get('k')); document.title = 'ok';
+window.info = () => { const i = P.rendu.info.render; return `${i.calls} appels, ${i.triangles} triangles, ${P.moy.toFixed(1)} ms, ratio ${P.ratio}, ombres ${P.ombres}`; };
+</script></body></html>

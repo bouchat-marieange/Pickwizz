@@ -1,0 +1,25 @@
+# Par défaut, rien de ce dossier n'est publié.
+# Seuls les fichiers du quiz cités ci-dessous partent en ligne.
+/*
+!/.gitattributes
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/Essayer le quiz.bat
+!/icone.svg
+!/index.html
+!/joueur.html
+!/labo.html
+!/package.json
+!/css/
+!/j/
+!/js/
+!/outils/
+/outils/convertir.py
+!/quiz/
+/quiz/*
+!/quiz/index.json
+!/quiz/chauffe.json
+!/tests/
+__pycache__/
+*.csv

@@ -1,0 +1,14 @@
+{
+ "id": "chauffe",
+ "titre": "Tour de chauffe belge",
+ "sujet": "Sept questions légères pour tester le son et les GSM",
+ "questions": [
+  { "type": "sondage", "texte": "Avant de commencer : quelle est ta forme du jour ?", "duree": 15, "choix": ["Croustillante", "Bien refermée", "Fondante", "Minuscule mais fière"] },
+  { "type": "quiz", "texte": "L’Atomium a été construit pour…", "duree": 20, "choix": ["l’Exposition universelle de 1958", "les Jeux olympiques d’Anvers", "l’arrivée de l’euro", "un parc aquatique"], "bonnes": [0] },
+  { "type": "quiz", "texte": "Le saxophone a été inventé par un Belge.", "duree": 10, "choix": ["Vrai", "Faux"], "bonnes": [0] },
+  { "type": "multi", "texte": "Quelles sont les langues officielles de la Belgique ?", "duree": 25, "choix": ["le néerlandais", "le français", "l’allemand", "le luxembourgeois"], "bonnes": [0, 1, 2] },
+  { "type": "quiz", "texte": "Combien de provinces compte la Belgique ?", "duree": 15, "choix": ["10", "9", "12", "19"], "bonnes": [0] },
+  { "type": "ordre", "texte": "Remets ces villes dans l’ordre, du nord au sud.", "duree": 40, "choix": ["Anvers", "Bruxelles", "Namur", "Arlon"] },
+  { "type": "quiz", "texte": "Quel dessinateur belge a créé les Schtroumpfs ?", "duree": 20, "x": 2, "choix": ["Peyo", "Hergé", "Franquin", "Morris"], "bonnes": [0] }
+ ]
+}
