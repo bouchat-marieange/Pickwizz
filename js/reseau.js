@@ -1,11 +1,11 @@
 // Liaison grand écran <-> GSM, sans serveur à soi (compatible GitHub Pages).
 //   1. WebRTC direct via PeerJS : rapide, les réponses passent d'un appareil à l'autre.
 //   2. Relais MQTT chiffré : secours quand le wifi de l'école bloque le WebRTC.
-//   3. BroadcastChannel : mode labo, tout dans le même navigateur (?reseau=local).
+//   3. BroadcastChannel : tout dans le même navigateur. Le labo n'utilise que lui (?reseau=local) ; le GSM de la vue partagée aussi (?reseau=integre).
 const PREFIXE = 'kwizz-en-piste-v1-';
 const RELAIS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
 const params = new URLSearchParams(location.search);
-export const LOCAL = params.get('reseau') === 'local';
+export const LOCAL = ['local', 'integre'].includes(params.get('reseau'));
 const FORCE_RELAIS = params.get('reseau') === 'relais';
 
 // ---------- petit client MQTT 3.1.1 (QoS 0) ----------
@@ -117,7 +117,7 @@ export class Central {
     this.arrets = [];
     this.moi = LOCAL || !globalThis.crypto?.subtle ? null : identite();
     this.sceau = Promise.resolve(this.moi).then((i) => (i ? sceller(i.pub) : '')).catch(() => '');
-    if (LOCAL) this.ouvrirLocal(); else { if (!FORCE_RELAIS) this.ouvrirDirect(); this.ouvrirRelais(); }
+    this.ouvrirLocal(); if (!LOCAL) { if (!FORCE_RELAIS) this.ouvrirDirect(); this.ouvrirRelais(); }
     this.garde = setInterval(() => {
       const t = Date.now();
       for (const [pid, r] of this.routes) if (t - r.vu > 9000) { this.routes.delete(pid); this.surPresence(pid, false); }
@@ -141,7 +141,7 @@ export class Central {
     const c = new BroadcastChannel(PREFIXE + this.code);
     c.onmessage = ({ data }) => { if (data.a === 'central') this.recevoir(data.m, (m) => c.postMessage({ a: data.m.pid, m })); };
     this.arrets.push(() => c.close());
-    this.etat('local', true);
+    if (LOCAL) this.etat('local', true); // sur le grand écran d'une vraie partie, ce canal ne sert qu'à la vue partagée
   }
   ouvrirDirect() {
     if (!globalThis.Peer) return;

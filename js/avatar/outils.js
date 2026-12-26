@@ -5,18 +5,21 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 const memo = new Map();
 const G = (cle, f) => { if (!memo.has(cle)) { const g = f(); g.userData.partage = true; memo.set(cle, g); } return memo.get(cle); };
+// Finesse des formes : 1 pour un personnage vu de près, moins dans la foule. Réglée le temps d'une fabrication.
+let fin = 1; export const finesse = (k, f) => { const av = fin; fin = k; try { return f(); } finally { fin = av; } };
+const F = (d, m = 8) => (fin === 1 || d <= m ? d : Math.max(m, Math.round(d * fin)));
 export const geo = {
-  boule: (d = 24) => G('b' + d, () => new THREE.SphereGeometry(1, d, Math.round(d * 0.7))),
-  dome: (d = 28) => G('d' + d, () => new THREE.SphereGeometry(1, d, 14, 0, Math.PI * 2, 0, Math.PI / 2)),
-  cyl: (rh = 1, rb = 1, d = 28, ouvert = false) => G(`c${rh},${rb},${d},${ouvert}`, () => new THREE.CylinderGeometry(rh, rb, 1, d, 1, ouvert)),
-  cone: (d = 20) => G('k' + d, () => new THREE.ConeGeometry(1, 1, d)),
-  tore: (t = 0.2, arc = Math.PI * 2, d = 36) => G(`t${t},${arc},${d}`, () => new THREE.TorusGeometry(1, t, 12, d, arc)),
-  capsule: (r, l, c = 6, d = 16) => G(`p${r},${l},${c},${d}`, () => new THREE.CapsuleGeometry(r, l, c, d)),
+  boule: (d = 24) => { d = F(d); return G('b' + d, () => new THREE.SphereGeometry(1, d, Math.round(d * 0.7))); },
+  dome: (d = 28) => { d = F(d); return G('d' + d, () => new THREE.SphereGeometry(1, d, Math.min(14, Math.round(d * 0.5)), 0, Math.PI * 2, 0, Math.PI / 2)); },
+  cyl: (rh = 1, rb = 1, d = 28, ouvert = false) => { d = F(d); return G(`c${rh},${rb},${d},${ouvert}`, () => new THREE.CylinderGeometry(rh, rb, 1, d, 1, ouvert)); },
+  cone: (d = 20) => (d = F(d)) && G('k' + d, () => new THREE.ConeGeometry(1, 1, d)),
+  tore: (t = 0.2, arc = Math.PI * 2, d = 36) => { d = F(d, 10); const c = F(12, 5); return G(`t${t},${arc},${d},${c}`, () => new THREE.TorusGeometry(1, t, c, d, arc)); },
+  capsule: (r, l, c = 6, d = 16) => (d = F(d, 6)) && (c = F(c, 2)) && G(`p${r},${l},${c},${d}`, () => new THREE.CapsuleGeometry(r, l, c, d)),
   brique: (r = 0.2) => G('q' + r, () => new RoundedBoxGeometry(1, 1, 1, 1, r)), // boîte légère, pour les motifs répétés
-  boite: (r = 0.12) => G('x' + r, () => new RoundedBoxGeometry(1, 1, 1, 3, r)),
+  boite: (r = 0.12) => (fin < 1 ? geo.brique(r) : G('x' + r, () => new RoundedBoxGeometry(1, 1, 1, 3, r))),
   // Mèche de fourrure : ronde à la racine, effilée au bout (axe Y)
   meche: () => G('meche', () => { const g = new THREE.SphereGeometry(1, 9, 7), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), k = y > -0.2 ? Math.max(0, 1 - (y + 0.2) / 1.2) ** 0.75 / Math.sqrt(Math.max(0.02, 1 - y * y)) : 1; p.setXYZ(i, p.getX(i) * Math.min(1.1, k), y * (y > 0 ? 1.35 : 1), p.getZ(i) * Math.min(1.1, k)); } g.computeVertexNormals(); return g; }),
-  bloc: (w, h, d, r) => G(`X${w},${h},${d},${r}`, () => new RoundedBoxGeometry(w, h, d, 4, r)),
+  bloc: (w, h, d, r) => { const n = F(4, 1); return G(`X${w},${h},${d},${r},${n}`, () => new RoundedBoxGeometry(w, h, d, n, r)); },
 };
 
 export function maille(g, m, { p, r, s, ombre = true } = {}) {
@@ -30,6 +33,7 @@ export function maille(g, m, { p, r, s, ombre = true } = {}) {
 
 // Tube qui s'affine : cornes, tentacules, moustaches, mèches.
 export function fuseau(points, r0, r1, { seg = 18, cotes = 10, milieu = null } = {}) {
+  seg = F(seg, 4); cotes = F(cotes, 5);
   const c = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
   const f = c.computeFrenetFrames(seg, false);
   const pos = [], uv = [], idx = [];
@@ -69,7 +73,7 @@ export function coeur() {
 export const eclairForme = () => forme([[0.15, 1], [-0.55, -0.12], [-0.05, -0.12], [-0.25, -1], [0.6, 0.22], [0.08, 0.22], [0.42, 1]]);
 export const croixForme = () => { const e = 0.28, L = 0.95; const p = [[-e, L], [e, L], [e, e], [L, e], [L, -e], [e, -e], [e, -L], [-e, -L], [-e, -e], [-L, -e], [-L, e], [-e, e]]; const c = Math.SQRT1_2; return forme(p.map(([x, y]) => [x * c - y * c, x * c + y * c])); };
 export function relief(shape, ep = 0.3, biseau = 0.08) {
-  const g = new THREE.ExtrudeGeometry(shape, { depth: ep, bevelEnabled: biseau > 0, bevelSize: biseau, bevelThickness: biseau, bevelSegments: 3, curveSegments: 10 });
+  const g = new THREE.ExtrudeGeometry(shape, { depth: ep, bevelEnabled: biseau > 0, bevelSize: biseau, bevelThickness: biseau, bevelSegments: fin < 1 ? 1 : 3, curveSegments: F(10, 4) });
   g.translate(0, 0, -ep / 2); return g;
 }
 
@@ -107,11 +111,12 @@ export function souder(racine) {
       const teint = l.some((m) => m.geometry.attributes.color);
       const gs = l.map((m) => {
         m.updateMatrix();
-        const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        const g = m.geometry.clone(); g.userData = {}; // un index partout : trois fois moins de sommets à calculer
+        if (!g.index) g.setIndex(Array.from({ length: g.attributes.position.count }, (_, i) => i));
         for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv', 'color'].includes(a)) g.deleteAttribute(a);
         if (teint && !g.attributes.color) teindre(g, '#fff');
-        g.applyMatrix4(m.matrix);
-        if (m.matrix.determinant() < 0) { const p = g.attributes; for (const a of Object.values(p)) { const n = a.itemSize; for (let i = 0; i < a.count; i += 3) for (let q = 0; q < n; q++) { const u = a.array[i * n + q]; a.array[i * n + q] = a.array[(i + 1) * n + q]; a.array[(i + 1) * n + q] = u; } } }
+        g.applyMatrix4(m.matrix); g.clearGroups();
+        if (m.matrix.determinant() < 0) { const x = g.index.array; for (let i = 0; i < x.length; i += 3) { const u = x[i]; x[i] = x[i + 1]; x[i + 1] = u; } }
         return g;
       });
       const g = mergeGeometries(gs);

@@ -1,6 +1,7 @@
 // Les règles du jeu, sans écran ni réseau : phases, réponses, points, classement.
 // Le grand écran est seul maître ; un GSM ne reçoit jamais la bonne réponse avant la fin du chrono.
 import { valider } from './avatar/catalogue.js';
+import { MOODS } from './moods.js';
 
 export const REPONSES = [
   { l: 'A', nom: 'Frite', icone: 'frite', c: '#FFC233', encre: '#22223B' },
@@ -8,7 +9,7 @@ export const REPONSES = [
   { l: 'C', nom: 'Praline', icone: 'praline', c: '#F06AB5', encre: '#22223B' },
   { l: 'D', nom: 'Chou', icone: 'chou', c: '#2EBD6B', encre: '#22223B' },
 ];
-export const EMOTES = ['tic', 'bis', 'salut'];
+export const EMOTES = ['tic', 'bis', 'salut'], REPOS_MOOD = 2200; // millisecondes entre deux moods d'une même personne
 export const TYPES = {
   quiz: 'Choisis une réponse', multi: 'Coche toutes les bonnes réponses', ordre: 'Remets dans l’ordre', sondage: 'Donne ton avis, sans points',
 };
@@ -17,6 +18,17 @@ export const LETTRES = 'BCDFGHJKLMNPQRSTVWXZ';
 export const nouveauCode = (r = Math.random) => Array.from({ length: 5 }, () => LETTRES[Math.floor(r() * LETTRES.length)]).join('');
 
 // ---------- questionnaires ----------
+// ---------- illustrations ----------
+// Une vidéo est un fichier, une adresse directe ou un lien YouTube ; on peut n'en garder qu'un morceau (« debut » et « fin », en secondes ou en 1:23).
+export const youtube = (u) => /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(String(u).trim())?.[1] || null;
+export const estVideo = (u) => /^data:video\/|^[^?#]+\.(mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i.test(u) || !!youtube(u);
+export function secondes(t) { if (typeof t === 'string' && /^\d+(:\d{1,2}){0,2}$/.test(t.trim())) t = t.trim().split(':').reduce((a, x) => a * 60 + +x, 0); return Number.isFinite(t) && t > 0 ? t : 0; }
+function illustration(x) {
+  const v = x.video ?? (typeof x.image === 'string' && estVideo(x.image) ? x.image : null), src = typeof v === 'string' ? v : v?.src;
+  if (typeof src !== 'string' || !src) return { image: typeof x.image === 'string' && x.image ? x.image : null, video: null };
+  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0 } };
+}
+
 export function verifierQuiz(q) {
   const erreurs = [], questions = [];
   if (!q || typeof q !== 'object' || !Array.isArray(q.questions)) return { erreurs: ['Ce fichier ne contient pas de liste « questions ».'], quiz: null };
@@ -26,10 +38,10 @@ export function verifierQuiz(q) {
     if (choix.length < 2) erreurs.push(`${ou}il faut au moins deux réponses.`);
     const bonnes = type === 'ordre' ? choix.map((_, k) => k) : [...new Set((x.bonnes || []).filter((b) => Number.isInteger(b) && b >= 0 && b < choix.length))];
     if (['quiz', 'multi'].includes(type) && !bonnes.length) erreurs.push(`${ou}aucune bonne réponse n’est indiquée.`);
-    questions.push({ type, texte: String(x.texte || '').trim(), choix, bonnes: type === 'sondage' ? [] : bonnes, duree: Math.min(900, Math.max(5, Math.round(+x.duree) || 20)), x: type === 'sondage' ? 0 : [0, 1, 2].includes(x.x) ? x.x : 1, image: typeof x.image === 'string' ? x.image : null });
+    questions.push({ type, texte: String(x.texte || '').trim(), choix, bonnes: type === 'sondage' ? [] : bonnes, duree: Math.min(900, Math.max(5, Math.round(+x.duree) || 20)), x: type === 'sondage' ? 0 : [0, 1, 2].includes(x.x) ? x.x : 1, ...illustration(x) });
   });
   if (!questions.length) erreurs.push('Ce questionnaire est vide.');
-  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), questions } };
+  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, questions } };
 }
 export function melanger(l, r = Math.random) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const vraiFaux = (q) => q.choix.length === 2 && q.choix.every((c) => /^(vrai|faux|oui|non)$/i.test(c));
@@ -57,14 +69,20 @@ export function pseudo(t) { return String(t ?? '').normalize('NFC').replace(/[\p
 export class Partie {
   constructor({ quiz, code = nouveauCode(), reglages = {}, horloge = () => Date.now(), hasard = Math.random } = {}) {
     this.quiz = quiz; this.code = code; this.t = horloge; this.r = hasard; this.joueurs = new Map(); this.exclus = new Set();
-    this.reglages = { melange: true, vitesse: true, temps: 1, auto: false, verrou: false, ...reglages };
-    this.phase = 'salon'; this.i = -1; this.ordre = []; this.depart = 0; this.fin = 0; this.pause = null; this.surChange = null; this.surJoueur = null; this.historique = [];
+    this.reglages = { melange: true, vitesse: true, temps: 1, auto: false, verrou: false, moods: 'toujours', ...reglages };
+    this.phase = 'salon'; this.i = -1; this.ordre = []; this.depart = 0; this.fin = 0; this.pause = null; this.extrait = false; this.surChange = null; this.surJoueur = null; this.historique = [];
   }
   get q() { return this.quiz.questions[this.i]; }
   get duree() { return this.q ? Math.round(this.q.duree * this.reglages.temps) : 0; }
   get derniere() { return this.i >= this.quiz.questions.length - 1; }
   get presents() { return [...this.joueurs.values()].filter((j) => j.present); }
   get nRepondu() { return this.presents.filter((j) => j.rep).length; }
+  // Moods : toujours, seulement hors des questions, ou jamais (au choix de l'enseignant·e)
+  get moodsOuverts() { const m = this.reglages.moods; return m !== 'jamais' && !(m === 'hors' && this.phase === 'question'); }
+  mood(pid, q) {
+    const j = this.joueurs.get(pid), t = this.t(); if (!j || !this.moodsOuverts || !Object.hasOwn(MOODS, q) || this.phase === 'intro' || (this.phase === 'question' && !j.rep) || t - (j.mood ?? -1e9) < REPOS_MOOD) return false; // pendant une question, on répond d'abord
+    j.mood = t; return true;
+  }
   reste(t = this.t()) { if (this.phase !== 'question') return 0; return Math.max(0, (this.fin - (this.pause ?? t)) / 1000); }
   aller(phase) { this.phase = phase; this.quand = this.t(); this.surChange?.(phase); }
 
@@ -85,11 +103,15 @@ export class Partie {
   // ---------- déroulé ----------
   lancer() { if (this.phase !== 'salon' || !this.joueurs.size) return false; this.question(0); return true; }
   question(i) {
-    this.i = i; this.ordre = ordreAffiche(this.q, this.reglages.melange, this.r); this.pause = null;
+    this.i = i; this.ordre = ordreAffiche(this.q, this.reglages.melange, this.r); this.pause = null; this.extrait = false;
     for (const j of this.joueurs.values()) Object.assign(j, { rep: null, delai: 0, gain: 0, bonus: 0, part: null });
     this.lecture = Math.min(7, 2.6 + this.q.texte.length * 0.035); this.aller('intro');
   }
-  ouvrir() { if (this.phase !== 'intro') return; this.depart = this.t(); this.fin = this.depart + this.duree * 1000; this.aller('question'); }
+  ouvrir() { if (this.phase !== 'intro') return; this.depart = this.t(); this.fin = this.depart + this.duree * 1000; this.extrait = !!this.q.video; if (this.extrait) this.pause = this.depart; this.aller('question'); }
+  // Pendant un extrait vidéo, le chrono attend : personne ne perd de temps à regarder
+  finExtrait() { if (!this.extrait) return; this.extrait = false; this.reprendre(); this.surChange?.('extrait'); }
+  revoir() { if (this.phase !== 'question' || !this.q.video || this.extrait) return; this.extrait = true; this.pause ??= this.t(); this.tousPrets = 0; this.surChange?.('extrait'); }
+  reprendre() { if (!this.pause) return; const d = this.t() - this.pause; this.fin += d; this.depart += d; this.pause = null; this.verifierTous(); }
   // Les positions affichées deviennent des numéros de réponse d'origine
   traduire(rep) { if (!Array.isArray(rep)) return null; const r = [...new Set(rep.filter((x) => Number.isInteger(x) && x >= 0 && x < this.ordre.length).map((x) => this.ordre[x]))]; return r.length ? r : null; }
   repondre(pid, rep) {
@@ -99,10 +121,10 @@ export class Partie {
     j.rep = r; j.delai = Math.min(this.duree * 1000, t - this.depart); this.surJoueur?.('repond', j); this.verifierTous(); return true;
   }
   verifierTous() { if (this.phase === 'question' && !this.pause && this.presents.length && this.presents.every((j) => j.rep)) this.tousPrets = this.t() + 900; else this.tousPrets = 0; }
-  pauser() { if (this.phase !== 'question') return; const t = this.t(); if (this.pause) { const d = t - this.pause; this.fin += d; this.depart += d; this.pause = null; this.verifierTous(); } else { this.pause = t; this.tousPrets = 0; } this.surChange?.('pause'); }
+  pauser() { if (this.phase !== 'question' || this.extrait) return; if (this.pause) this.reprendre(); else { this.pause = this.t(); this.tousPrets = 0; } this.surChange?.('pause'); }
   ajouter(s) { if (this.phase !== 'question') return; this.fin = Math.max(this.t() + 1000, this.fin + s * 1000); this.surChange?.('temps'); }
   resultat() {
-    if (this.phase !== 'question') return; const q = this.q, avant = this.classement(); avant.forEach((j, i) => { j.avant = this.i ? i + 1 : null; }); this.pause = null; this.tousPrets = 0;
+    if (this.phase !== 'question') return; const q = this.q, avant = this.classement(); avant.forEach((j, i) => { j.avant = this.i ? i + 1 : null; }); this.pause = null; this.extrait = false; this.tousPrets = 0;
     for (const j of this.joueurs.values()) {
       j.part = q.type === 'sondage' ? null : juste(q, j.rep); if (j.part === null) continue;
       if (j.part === 1) { j.serie++; j.bonnes++; } else j.serie = 0; j.meilleure = Math.max(j.meilleure, j.serie);
@@ -115,7 +137,7 @@ export class Partie {
   }
   // Le bouton « suite » : un seul geste pour faire avancer la partie
   suite() {
-    if (this.phase === 'salon') return this.lancer(); if (this.phase === 'intro') return this.ouvrir(); if (this.phase === 'question') return this.resultat();
+    if (this.phase === 'salon') return this.lancer(); if (this.phase === 'intro') return this.ouvrir(); if (this.phase === 'question') return this.extrait ? this.finExtrait() : this.resultat();
     if (this.phase === 'resultat') { if (this.derniere) return this.aller('podium'); return this.q.type === 'sondage' || !this.q.x ? this.question(this.i + 1) : this.aller('classement'); }
     if (this.phase === 'classement') return this.question(this.i + 1);
   }
@@ -130,10 +152,10 @@ export class Partie {
   // ---------- ce que chaque GSM a le droit de savoir ----------
   vue(pid) {
     const j = this.joueurs.get(pid); if (!j) return { phase: this.exclus.has(pid) ? 'exclu' : 'dehors', titre: this.quiz.titre };
-    const v = { phase: this.phase, nom: j.nom, avatar: j.avatar, score: j.score, titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length };
+    const v = { phase: this.phase, nom: j.nom, avatar: j.avatar, score: j.score, titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length, moods: this.moodsOuverts };
     if (this.phase === 'salon') return v; const q = this.q;
     if (this.phase === 'intro') return { ...v, texte: q.texte, type: q.type, x: q.x };
-    if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!this.pause, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null };
+    if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!this.pause, extrait: this.extrait, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null };
     if (this.phase === 'resultat') return { ...v, type: q.type, part: j.part, gain: j.gain, bonus: j.bonus, serie: j.serie, rang: j.rang, sur: this.joueurs.size, repondu: !!j.rep, bonnes: q.type === 'ordre' ? q.choix : q.bonnes.map((k) => q.choix[k]), devant: this.devant(j) };
     if (this.phase === 'classement') return { ...v, rang: j.rang, avant: j.avant, sur: this.joueurs.size, devant: this.devant(j) };
     return { ...v, rang: j.rang, sur: this.joueurs.size, bonnesN: j.bonnes, notees: this.quiz.questions.filter((x) => x.type !== 'sondage').length, meilleure: j.meilleure };

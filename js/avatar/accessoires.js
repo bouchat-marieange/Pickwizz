@@ -3,30 +3,33 @@
 // tour de cou…) puis se fabrique à ses mesures. C'est ce qui les fait tomber juste partout.
 import { THREE, geo, fuseau, relief, forme, etoile, coeur, eclairForme, toileTexture, maille } from './outils.js';
 import { Volume } from './volume.js';
+import { habit } from './vetements.js';
+import { pieds } from './chaussures.js';
 
 const MARINE = '#171A42', NUIT = '#2A3563', CREME = '#FCE8C6', FRAMBOISE = '#DB2F56', OR = '#FFC233', BLANC = '#FFFFFF', BRUN = '#7E4C2C';
 const { sin: S, cos: C, PI, abs, max, min } = Math, TAU = PI * 2;
-const tour = (n, f) => Array.from({ length: n }, (_, i) => f(i / n, i));
+export const tour = (n, f) => Array.from({ length: n }, (_, i) => f(i / n, i));
 
 // ================= outils de mesure =================
 // Tour de tête à la hauteur du chapeau. Renvoie un groupe posé là, et les mesures.
-function coiffe(p, { monte = 0, force = null, souple = 120, incl = 0 } = {}) {
+export function coiffe(p, { monte = 0, force = null, souple = 120, incl = 0, tondre = true } = {}) {
   const c = p.c.chapeau, SC = p.c.sousChapeau, V = SC ? new Volume(SC) : p.T, y0 = SC?.y0 || 0, r = (SC ? SC.r : c.r);
   let y = V.yPour(r * V.A); const bas = SC ? 0 : p.fy(p.c.yeux[0][1]) + p.c.yeux[0][3] * 1.25; y = max(y, min(bas, V.H * 0.96));
   if (force) y = V.yPour(min(r, force) * V.A);
+  if (tondre && !SC) p.uPeau.uChapeau.value.x = p.corps.position.y + p.tete.position.y + y + monte - 0.02; // sous un chapeau, le poil est aplati
   const R = V.a(y), g = p.groupe(p.tete, 0, y0 + y - (c.bas || 0) + monte, c.z || 0), i = p.groupe(g); g.rotation.x = (c.incl || 0) + incl;
   p.ballant(i, { raideur: souple, amorti: 6, force: 0.28 });
   return { g: i, A: R + 0.028, B: R * V.D + 0.028, toit: V.H - y, m: max(2, min(3.4, V.m)), n: V.n };
 }
 // Coupole qui contient forcément le dessus du crâne
-function coupole(o, h, off = 0) {
+export function coupole(o, h, off = 0) {
   const H = max(h, o.toit + 0.06), V = new Volume({ A: o.A + off, H: 2 * H, D: (o.B + off) / (o.A + off), m: o.m, n: o.n });
   V.h = H; V.sommet = (u, y, e = 0) => V.P(u, H + y, e).setY(y + e * (y / H)); V.dessus = (e = 0) => { const g = V.peau(H, 2 * H, e, { nu: 48, nv: 18 }); g.translate(0, -H, 0); return g; };
   return V;
 }
-const ourlet = (o, r, off = 0, haut = 1) => { const V = new Volume({ A: o.A, H: 1, D: o.B / o.A, m: 30, n: o.n }); const g = V.anneau(0.5, r, off, { haut }); g.translate(0, -0.5, 0); return g; };
+export const ourlet = (o, r, off = 0, haut = 1) => { const V = new Volume({ A: o.A, H: 1, D: o.B / o.A, m: 30, n: o.n }); const g = V.anneau(0.5, r, off, { haut }); g.translate(0, -0.5, 0); return g; };
 // Bord de chapeau : une couronne plate, ondulée si on veut
-function bord(o, l, { ep = 0.05, onde = () => 0, ang = [0, TAU], avant = () => 1 } = {}) {
+export function bord(o, l, { ep = 0.05, onde = () => 0, ang = [0, TAU], avant = () => 1 } = {}) {
   const N = 72, M = 6, pos = [], idx = [], [a0, a1] = ang;
   for (const f of [1, -1]) for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) {
     const a = a0 + ((a1 - a0) * i) / N, t = j / M, L = l * avant(a), e = ep * 0.5 * Math.sqrt(max(0.02, 1 - (t * 2 - 1) ** 6)) * f, rx = o.A - 0.05 + (L + 0.05) * t, rz = o.B - 0.05 + (L + 0.05) * t;
@@ -37,7 +40,7 @@ function bord(o, l, { ep = 0.05, onde = () => 0, ang = [0, TAU], avant = () => 1
   return g;
 }
 // Feuille souple découpée, qui épouse le personnage : masque, cravate, ruban…
-function feuille(p, V, parent, { cx = 0, cy, pts, trous = [], couleur, dessiner, off = 0.03, ep = 0.014, lisere = null, res = 512, rond = true }) {
+export function feuille(p, V, parent, { cx = 0, cy, pts, trous = [], couleur, dessiner, off = 0.03, ep = 0.014, lisere = null, res = 512, rond = true }) {
   const xs = pts.map((q) => q[0]), ys = pts.map((q) => q[1]), m = 0.03, x0 = min(...xs) - m, x1 = max(...xs) + m, y0 = min(...ys) - m, y1 = max(...ys) + m, w = x1 - x0, h = y1 - y0, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
   const lisse = (l) => (rond ? new THREE.CatmullRomCurve3(l.map(([x, y]) => new THREE.Vector3(x, y, 0)), true, 'catmullrom', 0.5).getPoints(90).slice(0, -1).map((v) => [v.x, v.y]) : l), P = lisse(pts), T = trous.map(lisse);
   const map = toileTexture(res, Math.round((res * h) / w), (c, W, H) => {
@@ -52,16 +55,16 @@ function feuille(p, V, parent, { cx = 0, cy, pts, trous = [], couleur, dessiner,
   return M;
 }
 // Petit minois : deux yeux, un sourire, des joues, pour les objets
-function minois(p, g, x, y, z, k = 1, clair = false) {
+export function minois(p, g, x, y, z, k = 1, clair = false) {
   const c = clair ? CREME : MARINE;
   for (const s of [-1, 1]) g.add(p.piece(geo.boule(12), c, { p: [x + s * 0.06 * k, y, z], s: [0.022 * k, 0.027 * k, 0.014], ombre: false }), p.piece(geo.boule(10), '#FF8FA6', { p: [x + s * 0.09 * k, y - 0.045 * k, z - 0.004], s: [0.022 * k, 0.013 * k, 0.008], ombre: false }));
   g.add(p.piece(fuseau([[x - 0.026 * k, y - 0.022 * k, z + 0.004], [x, y - 0.042 * k, z + 0.006], [x + 0.026 * k, y - 0.022 * k, z + 0.004]], 0.008 * k, 0.008 * k, { seg: 8, cotes: 6 }), c, { ombre: false }));
 }
 
 // ---------- lunettes : une monture par œil, calée hors du visage ----------
-const ROND = () => { const s = new THREE.Shape(); s.absarc(0, 0, 1, 0, TAU); return s; };
-const RECT = (w = 1.12, h = 0.86, r = 0.34) => () => { const s = new THREE.Shape(); s.moveTo(-w + r, h); s.lineTo(w - r, h); s.quadraticCurveTo(w, h, w * 0.98, h - r); s.lineTo(w * 0.9, -h + r); s.quadraticCurveTo(w * 0.84, -h, w * 0.84 - r, -h); s.lineTo(-w * 0.84 + r, -h); s.quadraticCurveTo(-w * 0.84, -h, -w * 0.9, -h + r); s.lineTo(-w * 0.98, h - r); s.quadraticCurveTo(-w, h, -w + r, h); return s; };
-function lunettes(p, { forme: F, monture, verre, matVerre = 'verre', ep = 0.2, k = 1.4, metal = false, pont = 0.03, branches = true, yeux = null, rot = 0, sx = 1 }) {
+export const ROND = () => { const s = new THREE.Shape(); s.absarc(0, 0, 1, 0, TAU); return s; };
+export const RECT = (w = 1.12, h = 0.86, r = 0.34) => () => { const s = new THREE.Shape(); s.moveTo(-w + r, h); s.lineTo(w - r, h); s.quadraticCurveTo(w, h, w * 0.98, h - r); s.lineTo(w * 0.9, -h + r); s.quadraticCurveTo(w * 0.84, -h, w * 0.84 - r, -h); s.lineTo(-w * 0.84 + r, -h); s.quadraticCurveTo(-w * 0.84, -h, -w * 0.9, -h + r); s.lineTo(-w * 0.98, h - r); s.quadraticCurveTo(-w, h, -w + r, h); return s; };
+export function lunettes(p, { forme: F, monture, verre, matVerre = 'verre', ep = 0.2, k = 1.4, metal = false, pont = 0.03, branches = true, yeux = null, rot = 0, sx = 1 }) {
   const mat = metal ? 'metal' : 'vinyle', V = p.T, res = [];
   for (const o of p.lentilles) {
     if (!o.s && p.lentilles.length > 1) continue; if (yeux && !yeux.includes(o.s)) continue;
@@ -79,38 +82,38 @@ function lunettes(p, { forme: F, monture, verre, matVerre = 'verre', ep = 0.2, k
   return res;
 }
 // La branche part de la monture, suit la tempe et se perd derrière l'oreille.
-function branche(p, dep, s, faire) {
+export function branche(p, dep, s, faire) {
   const V = p.T, y1 = min(dep.y, V.H * 0.66), l = [dep], a = max(0.05, V.a(dep.y)), c = Math.acos(max(-1, min(1, (abs(dep.x) / a) ** (V.n / 2)))), u0 = 0.25 + (Number.isFinite(c) ? c : 0) / TAU;
   const du = max(0.03, min(0.2, u0 - 0.25)); for (let i = 1; i <= 6; i++) { const u = 0.25 + du * 0.72 - (i / 6) * (du * 0.72 + 0.09), y = dep.y + (y1 - dep.y) * min(1, i / 3) - (i > 4 ? (i - 4) * 0.035 : 0), q = V.P(s < 0 ? u : 1 - u, y, 0.04); l.push(q); }
   faire(l);
 }
-const sangle = (p, y, c, r, u0, u1, haut = 2.2, off = 0.015) => { const V = p.T, l = tour(28, (k) => V.P(u0 + (u1 - u0) * k * (28 / 27), min(y, V.H * 0.7), off)), g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l), 60, r, 8); const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, y + (q.getY(i) - min(y, V.H * 0.7)) * haut); g.computeVertexNormals(); p.tete.add(p.piece(g, c)); };
+export const sangle = (p, y, c, r, u0, u1, haut = 2.2, off = 0.015) => { const V = p.T, l = tour(28, (k) => V.P(u0 + (u1 - u0) * k * (28 / 27), min(y, V.H * 0.7), off)), g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l), 60, r, 8); const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, y + (q.getY(i) - min(y, V.H * 0.7)) * haut); g.computeVertexNormals(); p.tete.add(p.piece(g, c)); };
 
 // ---------- cou ----------
-const yCou = (p) => p.C.H * p.c.cou;
-const devant = (p, dy = 0, off = 0.03, x = 0, ballant = true) => { const y = yCou(p) + dy, g = p.groupe(p.gC, x, y, p.C.z(x, y) + off), i = p.groupe(g); if (ballant) p.ballant(i, { raideur: 60, amorti: 3.6, force: 0.5 }); return i; };
-const bande = (p, h, off, c, mat) => p.gC.add(p.piece(p.C.peau(yCou(p) - h / 2, yCou(p) + h / 2, off, { nu: 56, nv: 4 }), c, {}, mat), p.piece(p.C.anneau(yCou(p) + h / 2, off * 0.75, off * 0.4), c, {}, mat), p.piece(p.C.anneau(yCou(p) - h / 2, off * 0.75, off * 0.4), c, {}, mat));
-const petale = (p, g, n, r, c, coeurC, z = 0.02) => { for (let i = 0; i < n; i++) { const a = (i / n) * TAU; g.add(p.piece(geo.boule(10), c, { p: [C(a) * r * 0.6, z, S(a) * r * 0.6], s: [r * 0.5, r * 0.2, r * 0.42], r: [0, -a, 0] })); } g.add(p.piece(geo.boule(10), coeurC, { p: [0, z + r * 0.16, 0], s: [r * 0.28, r * 0.16, r * 0.28] })); };
+export const yCou = (p) => p.C.H * p.c.cou;
+export const devant = (p, dy = 0, off = 0.03, x = 0, ballant = true) => { const y = yCou(p) + dy, g = p.groupe(p.gC, x, y, p.C.z(x, y) + off), i = p.groupe(g); if (ballant) p.ballant(i, { raideur: 60, amorti: 3.6, force: 0.5 }); return i; };
+export const bande = (p, h, off, c, mat) => p.gC.add(p.piece(p.C.peau(yCou(p) - h / 2, yCou(p) + h / 2, off, { nu: 56, nv: 4 }), c, {}, mat), p.piece(p.C.anneau(yCou(p) + h / 2, off * 0.75, off * 0.4), c, {}, mat), p.piece(p.C.anneau(yCou(p) - h / 2, off * 0.75, off * 0.4), c, {}, mat));
+export const petale = (p, g, n, r, c, coeurC, z = 0.02) => { for (let i = 0; i < n; i++) { const a = (i / n) * TAU; g.add(p.piece(geo.boule(10), c, { p: [C(a) * r * 0.6, z, S(a) * r * 0.6], s: [r * 0.5, r * 0.2, r * 0.42], r: [0, -a, 0] })); } g.add(p.piece(geo.boule(10), coeurC, { p: [0, z + r * 0.16, 0], s: [r * 0.28, r * 0.16, r * 0.28] })); };
 
 // ---------- visage ----------
-const kv = (p) => min(1.25, max(0.72, p.w / 0.68)); // échelle selon la largeur du visage
-const yMous = (p) => p.yb + 0.075 * kv(p) + (p.bec ? -0.09 : 0);
-function moustache(p, c, { y = yMous(p), l = 1, off = 0.035, pointe = true } = {}) {
+export const kv = (p) => min(1.25, max(0.72, p.w / 0.68)); // échelle selon la largeur du visage
+export const yMous = (p) => p.yb + 0.075 * kv(p) + (p.bec ? -0.09 : 0);
+export function moustache(p, c, { y = yMous(p), l = 1, off = 0.035, pointe = true } = {}) {
   const k = kv(p) * l; p.paire((s) => {
     const pts = pointe ? [[0, 0], [0.1, 0.035], [0.21, -0.02], [0.33, -0.015], [0.4, 0.06], [0.36, 0.11]] : [[0, 0], [0.1, 0.03], [0.2, -0.01], [0.27, -0.05]];
     const g = fuseau(pts.map(([x, q]) => [s * x * k, q * k, 0]), 0.045 * k, 0.012, { milieu: (pointe ? 0.072 : 0.06) * k, seg: 26, cotes: 12 }); p.tete.add(p.piece(p.T.plaquer(g, 0, y, off), c));
   });
 }
-const aLaBouche = (p, x = 0.07, off = 0.01) => { const g = p.surFace(new THREE.Group(), x * kv(p), p.yb + 0.005, off + (p.bec ? 0.1 : 0), 0.5); return g; };
+export const aLaBouche = (p, x = 0.07, off = 0.01) => { const g = p.surFace(new THREE.Group(), x * kv(p), p.yb + 0.005, off + (p.bec ? 0.1 : 0), 0.5); return g; };
 
 // ---------- main ----------
-function enMain(p) { const g = new THREE.Group(); g.position.y = -0.1; p.brasD.main.add(g); p.objetMain = g; p.tient = true; return g; }
-const manche = (p, c, l, r = 0.032, y = l / 2 - 0.12, mat) => p.piece(geo.cyl(), c, { p: [0, y, 0], s: [r, l, r] }, mat);
+export function enMain(p) { const g = new THREE.Group(); g.position.y = -0.1; p.brasD.main.add(g); p.objetMain = g; p.tient = true; return g; }
+export const manche = (p, c, l, r = 0.032, y = l / 2 - 0.12, mat) => p.piece(geo.cyl(), c, { p: [0, y, 0], s: [r, l, r] }, mat);
 
 // ---------- aura ----------
-function autour(p) { p.dehors ||= p.groupe(p.objet); return { g: p.dehors, R: p.hauteur * 0.5 + 0.26, y: p.hauteur * 0.52 }; }
+export function autour(p) { p.dehors ||= p.groupe(p.objet); return { g: p.dehors, R: p.hauteur * 0.5 + 0.26, y: p.hauteur * 0.52 }; }
 // Couronne de petits objets derrière le personnage, en deux cercles qui tournent en sens inverse
-function ronde(p, n, faire, { v = 0.25, ecart = 0.16, z = -0.32, battre = 0.12 } = {}) {
+export function ronde(p, n, faire, { v = 0.25, ecart = 0.16, z = -0.32, battre = 0.12 } = {}) {
   const { g, R, y } = autour(p);
   [0, 1].forEach((c) => { const t = p.groupe(g, 0, y, z - c * 0.1); for (let i = 0; i < n; i++) { const a = ((i + c * 0.5) / n) * TAU, q = p.groupe(t, C(a) * (R + c * ecart), S(a) * (R + c * ecart), 0); q.rotation.z = a - PI / 2; faire(q, i, c, a); } p.anime((h) => { t.rotation.z = (c ? -1 : 1) * h * v; t.scale.setScalar(1 + battre * 0.4 * S(h * 2.4 + c * 2)); }); });
 }
@@ -175,10 +178,10 @@ const tete = {
     tube(o.A * 1.0, o.A * 1.12, 0, h, NUIT); tube(o.A * 1.03, o.A * 1.05, 0.02, h * 0.27, FRAMBOISE); o.g.add(p.piece(ourlet({ ...o, A: o.A * 1.12, B: o.B * 1.12 }, 0.022), '#3A4880', { p: [0, h, 0] }), p.piece(geo.boule(24), '#1E2750', { p: [0, h, 0], s: [o.A * 1.1, 0.012, o.B * 1.1] }), p.piece(bord(o, max(0.17, o.A * 0.36), { ep: 0.05, onde: (a, t) => 0.12 * t * t * abs(S(a)) ** 2 }), NUIT));
   } },
   // ---- nouveautés ----
-  melon: { nom: 'Chapeau melon', neuf: true, poser(p) {
+  melon: { nom: 'Chapeau melon', poser(p) {
     const o = coiffe(p, { souple: 100 }), V = coupole({ ...o, m: 2.7 }, o.A * 0.92, 0.01); o.g.add(p.piece(V.dessus(), '#23274A'), p.piece(bord(o, max(0.13, o.A * 0.28), { ep: 0.055, onde: (a, t) => 0.11 * t * t * abs(S(a)) ** 1.5 + 0.02 * t }), '#23274A'), p.piece(ourlet(o, 0.045, 0.005, 1.7), '#4A5286', { p: [0, 0.07, 0] }));
   } },
-  cornet: { nom: 'Cornet de frites', neuf: true, poser(p) {
+  cornet: { nom: 'Cornet de frites', poser(p) {
     const o = coiffe(p, { souple: 80 }), g = p.groupe(o.g, 0, o.toit - 0.02, 0), h = 0.36, rayes = (x, y, z) => (S(Math.atan2(x, z) * 6) > 0 ? '#E5344E' : '#FFF0D4');
     g.add(p.piece(new THREE.CylinderGeometry(0.27, 0.17, h, 48, 1, true), rayes, { p: [0, h / 2, 0] }, 'vinyle2'), p.piece(geo.cyl(), '#A81F38', { p: [0, h * 0.86, 0], s: [0.25, 0.02, 0.25] }), p.piece(geo.tore(0.07), '#FFF0D4', { p: [0, h, 0], r: [PI / 2, 0, 0], s: 0.27 }), p.piece(geo.cyl(), '#C5224A', { p: [0, 0.01, 0], s: [0.18, 0.03, 0.18] }));
     for (let i = 0; i < 13; i++) { const a = i * 2.4, r = 0.055 * Math.sqrt(i) * 0.95; g.add(p.piece(geo.boite(0.14), i % 2 ? '#FFC542' : '#F9B82F', { p: [C(a) * r, h + 0.06 + 0.07 * S(i * 5), S(a) * r], s: [0.065, 0.34, 0.065], r: [S(a) * r * 1.6, i, -C(a) * r * 1.6] })); }
@@ -211,7 +214,7 @@ const yeux = {
   scotch: { nom: 'Lunettes rafistolées', poser(p) { const r = lunettes(p, { forme: RECT(), monture: NUIT, verre: '#F2F6FF', k: 1.36, pont: 0.05 }), [a, b] = [r.find((x) => x.o.s < 0), r.find((x) => x.o.s > 0)]; if (a && b) { const q = a.bord(0.15, 0.92).lerp(b.bord(PI - 0.15, 0.92), 0.5); q.z = max(q.z, p.T.z(0, q.y) + 0.04) + 0.012; p.tete.add(p.piece(geo.boite(0.2), CREME, { p: [q.x, q.y + 0.01, q.z], s: [0.12, 0.13, 0.12], r: [0, 0, 0.12] })); } } },
   etoiles: { nom: 'Lunettes étoile', poser: (p) => lunettes(p, { forme: () => etoile(5, 1.12, 0.62), monture: OR, verre: '#8E7BA8', ep: 0.27, k: 1.6, metal: true }) },
   // ---- nouveautés ----
-  hypnose: { nom: 'Lunettes hypnose', neuf: true, poser(p) {
+  hypnose: { nom: 'Lunettes hypnose', poser(p) {
     for (const m of lunettes(p, { forme: ROND, monture: '#2EBD6B', verre: null, ep: 0.17, k: 1.5 })) {
       const map = toileTexture(256, 256, (c) => { c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, 256, 256); c.strokeStyle = MARINE; c.lineWidth = 15; c.beginPath(); for (let a = 0; a < 25; a += 0.12) { const q = a * 5.2; c.lineTo(128 + C(a) * q, 128 + S(a) * q); } c.stroke(); });
       const d = maille(new THREE.CircleGeometry(m.r * 0.88, 32), p.matMap('hyp' + m.o.s, map, { plat: true }), { ombre: false }); d.userData.libre = true; m.g.add(d); p.anime((t) => { d.rotation.z = -m.o.s * t * 2.4; });
@@ -246,7 +249,7 @@ const visage = {
   } },
   joues: { nom: 'Joues à taches de rousseur', poser(p) { p.joues?.forEach((m) => m.removeFromParent()); const o = p.lentilles.find((l) => l.s > 0), x = min((o?.x || 0.25) * 1.28, p.w * 0.66), y = min(p.yb + 0.1, (o?.y ?? p.yb + 0.3) - (o?.ry ?? 0.1) * 1.15), l = 0.3 * kv(p); p.paire((s) => p.decal(s * x, y, l, l * 0.8, (c, W, H) => { const g = c.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W * 0.42); g.addColorStop(0, 'rgba(255,72,96,.85)'); g.addColorStop(0.55, 'rgba(255,90,110,.6)'); g.addColorStop(1, 'rgba(255,90,110,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = '#8E3327'; for (const [a, b] of [[0.34, 0.48], [0.5, 0.36], [0.66, 0.48], [0.5, 0.62]]) { c.beginPath(); c.arc(a * W, b * H, W * 0.034, 0, 7); c.fill(); } }, 128, 0.009)); } },
   // ---- nouveauté ----
-  pomme: { nom: 'Pomme surréaliste', neuf: true, poser(p) { const y = p.yb + 0.06, g = p.groupe(p.tete, 0, y, p.T.z(0, y) + 0.3); g.add(p.piece(geo.boule(28), (x, Y) => (Y > 0.6 ? '#8FD14A' : '#6CBF35'), { p: [0, 0, 0], s: [0.19, 0.175, 0.19] }), p.piece(fuseau([[0, 0.13, 0], [0.01, 0.2, 0], [0.04, 0.25, 0]], 0.012, 0.016), '#5D3420'), p.piece(geo.boule(14), '#3F8F2E', { p: [0.1, 0.23, 0], s: [0.09, 0.02, 0.05], r: [0, 0, 0.35] }), p.piece(geo.boule(14), '#3F8F2E', { p: [-0.05, 0.22, 0.02], s: [0.07, 0.018, 0.04], r: [0, 0.4, -0.5] })); p.anime((t) => { g.position.y = y + 0.03 * S(t * 1.8); g.rotation.y = 0.4 * S(t * 0.7); }); } },
+  pomme: { nom: 'Pomme surréaliste', poser(p) { const y = p.yb + 0.06, g = p.groupe(p.tete, 0, y, p.T.z(0, y) + 0.3); g.add(p.piece(geo.boule(28), (x, Y) => (Y > 0.6 ? '#8FD14A' : '#6CBF35'), { p: [0, 0, 0], s: [0.19, 0.175, 0.19] }), p.piece(fuseau([[0, 0.13, 0], [0.01, 0.2, 0], [0.04, 0.25, 0]], 0.012, 0.016), '#5D3420'), p.piece(geo.boule(14), '#3F8F2E', { p: [0.1, 0.23, 0], s: [0.09, 0.02, 0.05], r: [0, 0, 0.35] }), p.piece(geo.boule(14), '#3F8F2E', { p: [-0.05, 0.22, 0.02], s: [0.07, 0.018, 0.04], r: [0, 0.4, -0.5] })); p.anime((t) => { g.position.y = y + 0.03 * S(t * 1.8); g.rotation.y = 0.4 * S(t * 0.7); }); } },
 };
 
 // ================= D. cou et torse =================
@@ -262,7 +265,7 @@ const cou = {
   } },
   perles: { nom: 'Collier de perles', poser(p) { const V = p.C, n = Math.round((V.a(yCou(p)) * TAU) / 0.115); tour(n, (u, i) => { const y = yCou(p) - 0.1 * max(0, C((u - 0.5) * PI * 2.2)); p.dresser(p.piece(geo.boule(16), i % 2 ? '#FFF6E6' : '#FBE9CF', { s: 0.058 }), V, u, max(0.05, y), 0.035, p.gC); }); } },
   medaille: { nom: 'Médaille', poser(p) {
-    const bas = p.C === p.T && yCou(p) < 0.42, V = p.C, y = yCou(p) + (bas ? 0.08 : 0), L = max(0.13, min(0.3, y - 0.2));
+    const bas = !p.c.tronc && yCou(p) < 0.42, V = p.C, y = yCou(p) + (bas ? 0.08 : 0), L = max(0.13, min(0.3, y - 0.2));
     p.paire((s) => { for (const [o, c, r] of [[-0.032, '#2D5FD8', 0.022], [0, '#E8384F', 0.022], [0.032, '#2D5FD8', 0.022]]) p.gC.add(p.piece(fuseau(tour(8, (k) => { const q = k * (8 / 7), x = s * ((1 - q) * min(V.a(y) * 0.62, 0.1 + L) + 0.012) + o, Y = y + 0.05 - q * L; return [x, Y, V.z(x, Y) + 0.022]; }), r, r, { cotes: 8, seg: 16 }), c)); });
     const g = p.groupe(p.gC, 0, y - L + 0.03, V.z(0, max(0.05, y - L - 0.1)) + 0.035), k = 0.14; g.add(p.piece(geo.cyl(1, 1, 36), '#F2A81D', { p: [0, -k, 0], r: [PI / 2, 0, 0], s: [k, 0.05, k] }, 'metal'), p.piece(geo.tore(0.1), OR, { p: [0, -k, 0.02], s: k * 0.92 }, 'metal'), p.piece(relief(etoile(), 0.18, 0.08), '#FFE07A', { p: [0, -k, 0.032], s: k * 0.52 }, 'metal'), p.piece(geo.boite(0.3), OR, { p: [0, 0, 0], s: [0.1, 0.035, 0.035] }, 'metal')); p.ballant(g, { raideur: 60, amorti: 3.4, force: 0.6 });
   } },
@@ -275,7 +278,7 @@ const cou = {
     const g = devant(p, 0.06 - L * 0.75, 0.06); g.add(p.piece(geo.boule(16), NUIT, { s: [0.06, 0.055, 0.045] })); p.paire((s) => g.add(p.piece(geo.boule(16), NUIT, { p: [s * 0.075, -0.09, -0.005], s: [0.055, 0.1, 0.03], r: [0, 0, s * 0.6] })));
   } },
   // ---- nouveautés ----
-  gaufrettes: { nom: 'Collier de gaufres', neuf: true, poser(p) { const V = p.C, n = max(7, Math.round((V.a(yCou(p)) * TAU) / 0.24)); tour(n, (u, i) => { const g = new THREE.Group(); p.dresser(g, V, u + 0.5, max(0.08, yCou(p) - 0.06 * max(0, C(u * TAU))), 0.04, p.gC); g.rotateY(i % 2 ? 0.25 : -0.2); g.add(p.piece(geo.brique(0.2), '#D97D1F', { s: [0.15, 0.04, 0.17] })); for (let a = -1; a <= 1; a++) g.add(p.piece(geo.brique(0.3), '#F9A13C', { p: [a * 0.056, 0.018, 0], s: [0.026, 0.035, 0.175] }), p.piece(geo.brique(0.3), '#F9A13C', { p: [0, 0.018, a * 0.064], s: [0.155, 0.035, 0.026] })); }); p.gC.add(p.piece(V.anneau((u) => max(0.08, yCou(p) - 0.06 * max(0, C((u - 0.5) * TAU))), 0.012, 0.02), FRAMBOISE)); } },
+  gaufrettes: { nom: 'Collier de gaufres', poser(p) { const V = p.C, n = max(7, Math.round((V.a(yCou(p)) * TAU) / 0.24)); tour(n, (u, i) => { const g = new THREE.Group(); p.dresser(g, V, u + 0.5, max(0.08, yCou(p) - 0.06 * max(0, C(u * TAU))), 0.04, p.gC); g.rotateY(i % 2 ? 0.25 : -0.2); g.add(p.piece(geo.brique(0.2), '#D97D1F', { s: [0.15, 0.04, 0.17] })); for (let a = -1; a <= 1; a++) g.add(p.piece(geo.brique(0.3), '#F9A13C', { p: [a * 0.056, 0.018, 0], s: [0.026, 0.035, 0.175] }), p.piece(geo.brique(0.3), '#F9A13C', { p: [0, 0.018, a * 0.064], s: [0.155, 0.035, 0.026] })); }); p.gC.add(p.piece(V.anneau((u) => max(0.08, yCou(p) - 0.06 * max(0, C((u - 0.5) * TAU))), 0.012, 0.02), FRAMBOISE)); } },
 };
 
 // ================= E. objets tenus =================
@@ -294,13 +297,13 @@ const main = {
   parapluie: { nom: 'Parapluie', poser(p) { const g = enMain(p), h = 0.98; g.add(p.piece(geo.cyl(), '#AEB7C8', { p: [0, 0.42, 0], s: [0.02, 0.95, 0.02] }, 'metal'), p.piece(fuseau([[0, 0.06, 0], [0, -0.12, 0], [-0.05, -0.19, 0], [-0.11, -0.15, 0]], 0.032, 0.032), NUIT), p.piece(geo.cone(12), NUIT, { p: [0, h + 0.05, 0], s: [0.03, 0.12, 0.03] })); const n = 8, N = 64, M = 10, pos = [], idx = []; for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) { const a = (i / N) * TAU, t = j / M, f = abs(C((a * n) / 2)), r = 0.52 * S(t * 1.35) / S(1.35) * (1 - 0.07 * t * (1 - f)); pos.push(S(a) * r, h - 0.36 * (1 - C(t * 1.35)) / (1 - C(1.35)) + 0.04 * t * t * (1 - f), C(a) * r); if (i < N && j < M) { const q = i * (M + 1) + j; idx.push(q, q + 1, q + M + 1, q + 1, q + M + 2, q + M + 1); } } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); G.setIndex(idx); G.computeVertexNormals(); const d = p.groupe(g); d.add(p.piece(G, (x, y, z) => (Math.floor((Math.atan2(x, z) / TAU) * 8 + 8.5) % 2 ? '#DB2F56' : '#C4264B'), {}, 'vinyle2')); p.anime((t) => { d.rotation.y = 0.5 * S(t * 0.8); }); minois(p, g, 0, h - 0.17, 0.43, 1.2); } },
   glace: { nom: 'Glace deux boules', poser(p) { const g = enMain(p); g.add(p.piece(geo.cone(28), (x, y, z) => (abs(S(Math.atan2(x, z) * 5 + y * 9)) < 0.22 || abs(S(Math.atan2(x, z) * 5 - y * 9)) < 0.22 ? '#C98544' : '#EDB26B'), { p: [0, 0.13, 0], r: [PI, 0, 0], s: [0.15, 0.44, 0.15] })); [['#7FDDB0', 0.42, 0.175], ['#F46FA8', 0.67, 0.155]].forEach(([c, y, r]) => { g.add(p.piece(geo.boule(24), c, { p: [0, y, 0], s: r })); tour(11, (k, i) => g.add(p.piece(geo.boule(10), c, { p: [S(k * TAU) * r * 0.92, y - r * 0.5 - 0.015 * (i % 2), C(k * TAU) * r * 0.92], s: 0.045 }))); minois(p, g, 0, y + 0.03, r * 0.98, 0.85); }); for (let i = 0; i < 7; i++) { const a = i * 2.1; g.add(p.piece(geo.capsule(0.008, 0.03), ['#7A3F8C', '#FFE07A', '#2EBD6B'][i % 3], { p: [S(a) * 0.09, 0.795 - (i % 3) * 0.02, C(a) * 0.09], r: [a, a, 0], ombre: false })); } } },
   // ---- nouveautés ----
-  casserole: { nom: 'Casserole de moules', neuf: true, poser(p) { const g = enMain(p), b = p.groupe(g, 0, 0.14, 0); b.add(p.piece(new THREE.CylinderGeometry(0.25, 0.23, 0.26, 32, 1, true), '#2F6FD8', {}, 'vinyle2'), p.piece(geo.cyl(), '#204E9E', { p: [0, -0.12, 0], s: [0.23, 0.03, 0.23] }), p.piece(geo.tore(0.07), '#F4F7FF', { p: [0, 0.13, 0], r: [PI / 2, 0, 0], s: 0.25 })); p.paire((s) => b.add(p.piece(geo.tore(0.22), '#204E9E', { p: [s * 0.27, 0.05, 0], r: [PI / 2, 0, 0], s: [0.07, 0.09, 0.09] }))); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.055 * Math.sqrt(i); b.add(p.piece(geo.boule(14), i % 3 ? '#232A57' : '#33407C', { p: [C(a) * r, 0.14 + 0.045 * S(i * 3), S(a) * r], s: [0.055, 0.045, 0.1], r: [0.5 * S(i), a, 0.5 * C(i * 2)] })); if (i % 3 === 1) b.add(p.piece(geo.boule(10), '#FF9A4A', { p: [C(a) * r, 0.18 + 0.045 * S(i * 3), S(a) * r], s: [0.035, 0.025, 0.06], r: [0, a, 0] })); } minois(p, b, 0, 0.02, 0.245, 1.25, true); } },
-  poulet: { nom: 'Poulet en plastique', neuf: true, poser(p) { const g = enMain(p), j = '#FFD04A'; g.add(p.piece(fuseau([[0, -0.1, 0], [0.02, 0.14, 0], [-0.02, 0.36, 0], [0.04, 0.6, 0], [0.12, 0.74, 0]], 0.045, 0.06, { milieu: 0.15, cotes: 14 }), j), p.piece(geo.boule(18), j, { p: [0.12, 0.78, 0], s: 0.1 }), p.piece(geo.cone(12), '#FF8A3D', { p: [0.24, 0.78, 0], r: [0, 0, -PI / 2], s: [0.042, 0.13, 0.042] })); [-1, 0, 1].forEach((i) => g.add(p.piece(geo.boule(10), '#E8384F', { p: [0.1 + i * 0.045, 0.885, 0], s: [0.035, 0.055, 0.025] }))); p.paire((s) => g.add(p.piece(geo.boule(10), MARINE, { p: [0.16, 0.81, s * 0.078], s: 0.02 }), p.piece(fuseau([[0, 0.36, s * 0.08], [-0.04, 0.28, s * 0.22], [-0.08, 0.15, s * 0.24]], 0.045, 0.018), j))); } },
+  casserole: { nom: 'Casserole de moules', poser(p) { const g = enMain(p), b = p.groupe(g, 0, 0.14, 0); b.add(p.piece(new THREE.CylinderGeometry(0.25, 0.23, 0.26, 32, 1, true), '#2F6FD8', {}, 'vinyle2'), p.piece(geo.cyl(), '#204E9E', { p: [0, -0.12, 0], s: [0.23, 0.03, 0.23] }), p.piece(geo.tore(0.07), '#F4F7FF', { p: [0, 0.13, 0], r: [PI / 2, 0, 0], s: 0.25 })); p.paire((s) => b.add(p.piece(geo.tore(0.22), '#204E9E', { p: [s * 0.27, 0.05, 0], r: [PI / 2, 0, 0], s: [0.07, 0.09, 0.09] }))); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.055 * Math.sqrt(i); b.add(p.piece(geo.boule(14), i % 3 ? '#232A57' : '#33407C', { p: [C(a) * r, 0.14 + 0.045 * S(i * 3), S(a) * r], s: [0.055, 0.045, 0.1], r: [0.5 * S(i), a, 0.5 * C(i * 2)] })); if (i % 3 === 1) b.add(p.piece(geo.boule(10), '#FF9A4A', { p: [C(a) * r, 0.18 + 0.045 * S(i * 3), S(a) * r], s: [0.035, 0.025, 0.06], r: [0, a, 0] })); } minois(p, b, 0, 0.02, 0.245, 1.25, true); } },
+  poulet: { nom: 'Poulet en plastique', poser(p) { const g = enMain(p), j = '#FFD04A'; g.add(p.piece(fuseau([[0, -0.1, 0], [0.02, 0.14, 0], [-0.02, 0.36, 0], [0.04, 0.6, 0], [0.12, 0.74, 0]], 0.045, 0.06, { milieu: 0.15, cotes: 14 }), j), p.piece(geo.boule(18), j, { p: [0.12, 0.78, 0], s: 0.1 }), p.piece(geo.cone(12), '#FF8A3D', { p: [0.24, 0.78, 0], r: [0, 0, -PI / 2], s: [0.042, 0.13, 0.042] })); [-1, 0, 1].forEach((i) => g.add(p.piece(geo.boule(10), '#E8384F', { p: [0.1 + i * 0.045, 0.885, 0], s: [0.035, 0.055, 0.025] }))); p.paire((s) => g.add(p.piece(geo.boule(10), MARINE, { p: [0.16, 0.81, s * 0.078], s: 0.02 }), p.piece(fuseau([[0, 0.36, s * 0.08], [-0.04, 0.28, s * 0.22], [-0.08, 0.15, s * 0.24]], 0.045, 0.018), j))); } },
 };
 
 // ================= F. auras =================
 const flamme = () => { const s = new THREE.Shape(); s.moveTo(0, -0.35); s.bezierCurveTo(-0.62, -0.35, -0.72, 0.25, -0.38, 0.72); s.bezierCurveTo(-0.36, 0.5, -0.26, 0.42, -0.16, 0.4); s.bezierCurveTo(-0.22, 0.95, 0.02, 1.3, 0.34, 1.6); s.bezierCurveTo(0.22, 1.2, 0.42, 0.98, 0.54, 0.62); s.bezierCurveTo(0.74, 0.1, 0.5, -0.35, 0, -0.35); return s; };
-const objetAura = (p, g, sh, c, s, mat = 'lueur') => { const m = p.piece(relief(sh, 0.22, 0.09), c, { s, ombre: false }, mat); g.add(m); return m; };
+export const objetAura = (p, g, sh, c, s, mat = 'lueur') => { const m = p.piece(relief(sh, 0.22, 0.09), c, { s, ombre: false }, mat); g.add(m); return m; };
 const aura = {
   etoiles: { nom: 'Étoiles', poser: (p) => ronde(p, 9, (g, i, c) => { objetAura(p, g, etoile(4, 1, 0.3), i % 3 ? '#FFD94F' : '#FFC02B', i % 3 === 0 ? 0.13 : 0.065); if (i % 2) g.add(p.piece(geo.boule(8), '#FFE58A', { p: [0.14, 0.06, 0], s: 0.022, ombre: false }, 'lueur')); }) },
   eclairs: { nom: 'Éclairs', poser(p) { ronde(p, 7, (g, i, c) => { const k = i % 3 === 0 && !c ? 0.27 : 0.12; objetAura(p, g, eclairForme(), '#25A3E8', k * 1.16).position.z = -0.03; objetAura(p, g, eclairForme(), '#A8ECFF', k); p.anime((t) => { g.visible = S(t * 7 + i * 2.7 + c) > -0.72; }); }, { v: 0.12 }); } },
@@ -311,13 +314,13 @@ const aura = {
   arcenciel: { nom: 'Arc-en-ciel', poser(p) { const { g, R } = autour(p), k = p.groupe(g, 0, 0.12, -0.42), cs = ['#F2557F', '#FF9A3D', '#FFDB4A', '#5FD693', '#45B0F2']; cs.forEach((c, i) => k.add(p.piece(new THREE.TorusGeometry(1, 0.05, 10, 56, PI), c, { s: [R + 0.22 - i * 0.095, p.hauteur + 0.36 - i * 0.095, 1], ombre: false }))); p.paire((s) => { const n = p.groupe(k, s * (R + 0.03), 0.06, 0.05); [[0, 0.04, 0.2], [-0.2, -0.04, 0.14], [0.2, -0.04, 0.14], [0.09, 0.02, 0.15]].forEach(([x, y, r]) => n.add(p.piece(geo.boule(16), '#EAF7FF', { p: [x, y, 0], s: r }))); p.anime((t) => { n.position.y = 0.06 + 0.03 * S(t * 2 + s); }); }); } },
   lauriers: { nom: 'Auréole et lauriers', poser(p) { const { g, R, y } = autour(p), h = p.groupe(g, 0, p.hauteur + 0.3 + (p.f.tete ? 0.36 : 0), 0); h.add(p.piece(geo.tore(0.14), '#FFD23F', { r: [PI / 2 - 0.2, 0, 0], s: [0.34, 0.34, 0.34], ombre: false }, 'metal')); const y0 = h.position.y; p.anime((t) => { h.position.y = y0 + 0.05 * S(t * 2) + p.racine.position.y; h.rotation.z = 0.08 * S(t * 1.4); }); p.paire((s) => { const b = p.groupe(g, 0, y - 0.1, -0.3), pt = (k) => { const a = -PI / 2 + s * (0.35 + k * 1.95); return [C(a) * R * 0.98, S(a) * R * 0.98, 0]; }; b.add(p.piece(fuseau(tour(12, (k) => pt(k * (12 / 11))), 0.016, 0.01, { seg: 30, cotes: 7 }), '#2C8F5C', { ombre: false })); for (let i = 0; i < 9; i++) { const q = pt(0.06 + i * 0.108), a = Math.atan2(q[1], q[0]) + s * PI / 2; for (const e of [-1, 1]) b.add(p.piece(geo.boule(12), e > 0 ? '#5FD39A' : '#43BD80', { p: [q[0] + C(a + e * 0.7) * 0.1, q[1] + S(a + e * 0.7) * 0.1, 0], s: [0.105, 0.045, 0.022], r: [0, 0, a + e * 0.7], ombre: false })); } p.anime((t) => { b.rotation.z = s * 0.03 * S(t * 2); }); }); } },
   cape: { nom: 'Cape', poser(p) {
-    const V = p.C, seul = p.C === p.T, y = seul ? V.H * 0.6 : min(V.H * 0.9, yCou(p) + 0.06), jambe = p.corps.position.y, g = p.groupe(p.gC, 0, y, 0), N = 40, M = 18, pos = [], idx = [], L = y + jambe * 0.55, a0 = seul ? 0.56 : 0.42, r = (t) => max(V.a(y) * (seul ? 1 : 0.6), V.a(max(0.12, y - t * L))) + 0.05 + (seul ? 0.34 : 0.5) * t ** 1.25;
+    const V = p.C, seul = !p.c.tronc, y = seul ? V.H * 0.6 : min(V.H * 0.9, yCou(p) + 0.06), jambe = p.corps.position.y, g = p.groupe(p.gC, 0, y, 0), N = 40, M = 18, pos = [], idx = [], L = y + jambe * 0.55, a0 = seul ? 0.56 : 0.42, r = (t) => max(V.a(y) * (seul ? 1 : 0.6), V.a(max(0.12, y - t * L))) + 0.05 + (seul ? 0.34 : 0.5) * t ** 1.25;
     for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) { const a = PI * (a0 + (2 - 2 * a0) * (i / N)), t = j / M, R = r(t) + 0.035 * t * S(i * 0.95), d = V.D; pos.push(S(a) * R, -t * L, C(a) * R * d - 0.05 - 0.2 * t * t); if (i < N && j < M) { const q = i * (M + 1) + j; idx.push(q, q + 1, q + M + 1, q + 1, q + M + 2, q + M + 1); } }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); G.setIndex(idx); G.computeVertexNormals(); g.add(p.piece(G, '#D42E55', {}, 'vinyle2')); if (!seul) p.gC.add(p.piece(V.anneau(y, 0.045, 0.02), '#B51E45')); p.paire((s) => { const q = V.P(0.5 + s * (seul ? 0.225 : 0.09), y, 0.06); p.gC.add(p.piece(geo.boule(16), OR, { p: q.toArray(), s: 0.05 }, 'metal')); });
     p.ballant(g, { raideur: 40, amorti: 3.2, force: 0.7 }); p.anime((t) => { g.rotation.y = 0.05 * S(t * 1.7); });
   } },
   // ---- nouveautés ----
-  drache: { nom: 'Petite drache', neuf: true, poser(p) { const { g } = autour(p), y = p.hauteur + 0.52 + (p.f.tete ? 0.3 : 0), n = p.groupe(g, 0, y, -0.05); [[0, 0.02, 0.24], [-0.26, -0.03, 0.17], [0.27, -0.03, 0.18], [0.12, 0.1, 0.18], [-0.12, 0.09, 0.17]].forEach(([x, Y, r]) => n.add(p.piece(geo.boule(18), '#8C9BC4', { p: [x, Y, 0], s: [r, r * 0.86, r * 0.8] }))); minois(p, n, 0, 0, 0.2, 1.3); let q = 0; p.anime((t, dt) => { n.position.x = 0.06 * S(t); n.scale.setScalar(1 + 0.03 * S(t * 3)); q -= dt; if (q < 0 && !p.calme) { q = 0.09; p.emettre('pluie', 1, { x: n.position.x, y: y - 0.2, z: 0, large: 0.34 }); } }); } },
+  drache: { nom: 'Petite drache', poser(p) { const { g } = autour(p), y = p.hauteur + 0.52 + (p.f.tete ? 0.3 : 0), n = p.groupe(g, 0, y, -0.05); [[0, 0.02, 0.24], [-0.26, -0.03, 0.17], [0.27, -0.03, 0.18], [0.12, 0.1, 0.18], [-0.12, 0.09, 0.17]].forEach(([x, Y, r]) => n.add(p.piece(geo.boule(18), '#8C9BC4', { p: [x, Y, 0], s: [r, r * 0.86, r * 0.8] }))); minois(p, n, 0, 0, 0.2, 1.3); let q = 0; p.anime((t, dt) => { n.position.x = 0.06 * S(t); n.scale.setScalar(1 + 0.03 * S(t * 3)); q -= dt; if (q < 0 && !p.calme) { q = 0.09; p.emettre('pluie', 1, { x: n.position.x, y: y - 0.2, z: 0, large: 0.34 }); } }); } },
 };
 
-export const ACCESSOIRES = { tete, yeux, visage, cou, main, aura };
+export const ACCESSOIRES = { tete, yeux, visage, cou, main, aura, habit, pieds };

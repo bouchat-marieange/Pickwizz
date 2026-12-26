@@ -1,36 +1,41 @@
-// Bruitages, voix babillées et chef d'orchestre : tout est fabriqué en direct, aucun fichier audio.
-import { orchestre, PISTES, ORDRE, TEMPO, tendre } from './musique.js';
+// Le son du jeu : les vrais cris et bruitages (echantillons.js), quelques petits effets fabriqués en direct, la voix du robot ; et le chef d'orchestre, qui lance les enregistrements de musique.js.
+import { PISTES, ORDRE, TEMPO, BRUITS, adresses, gainDe } from './musique.js';
+import { AMBIANCES } from './ambiances.js';
+import { entendre, preparer, brancher, connu, aHumeur, partagee } from './echantillons.js';
 
 const CLE = 'kwizz-son';
-export const son = { musique: 0.5, bruitages: 0.75, piste: 'melange', muet: false };
-try { Object.assign(son, JSON.parse(localStorage.getItem(CLE) || '{}')); } catch { /* navigation privée */ }
+// piste : « lieu » = les musiques du décor ; « melange » = le jeu varie ; sinon une ambiance de PISTES, ou « aucune »
+export const son = { musique: 0.5, bruitages: 0.75, piste: 'lieu', fond: true, muet: false };
+try { const x = JSON.parse(localStorage.getItem(CLE) || '{}'); if (!('fond' in x) && x.piste === 'melange') delete x.piste; Object.assign(son, x); } catch { /* navigation privée */ }
+if (!['aucune', 'melange', 'lieu'].includes(son.piste) && !PISTES[son.piste]) son.piste = 'lieu'; // un ancien choix qui n'existe plus
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(son)); } catch { /* idem */ } };
 const douceur = (v) => v * v; // l'oreille n'entend pas le volume de façon linéaire
 const alea = (l) => l[Math.floor(Math.random() * l.length)], R = Math.random;
 
-let ctx, sortie, busFx, busMus, sourdine, reverb, blanc, versFx;
+let ctx, sortie, busFx, busMus, sourdine, blanc, versFx, rideau, muette = false;
 const FORCE = { froufrou: 1.62, ronron: 4.2, lape: 1.1, clic: 4.1, boing: 3.1, gloup: 1.23, pouf: 3.7, flamme: 2.1, pschit: 3.8, inspire: 2.6, glou: 1.26, splotch: 2.1, plouf: 1.58, pop: 2.8, badaboum: 1.22, boum: 3.7, eclat: 2.5, gargouille: 2.6, tapote: 2.4, bisou: 4, teleporte: 2.2, friture: 2.2, tonnerre: 6, clac: 5.1, castagnette: 2.7, ronfle: 4, bzz: 2.7, maracas: 1.19, croustille: 1.88, croque: 2.2, toupie: 3.7, galop: 3.2, renifle: 2.1, fond: 3, arrive: 1.36, part: 1.91, lever: 2.1, question: 2.1, choix: 2.1, repondu: 3.5, decompte: 4.1, gong: 1.51, trappe: 2.3, bonne: 1.22, perdu: 1.6, serie: 1.53, rang: 2.4, roulement: 4.1, cymbale: 2.3, bravo: 3, podium: 1.27, canon: 3.5, couic: 5.3, halete: 1.7, chuchote: 2.3, bip: 4.2, panne: 2.2 }; // mesuré avec outils/sons.html
 // Chaque bruitage passe par son propre bouton de volume, réglé une fois pour toutes
 function regle(nom, k = 1) { const f = (FORCE[nom] ?? 1) * k; if (f === 1) { versFx = busFx; return; } versFx = ctx.createGain(); versFx.gain.value = f; versFx.connect(busFx); }
 function monter(c) {
-  ctx = c; sortie = ctx.createDynamicsCompressor(); sortie.threshold.value = -14; sortie.ratio.value = 6; sortie.connect(ctx.destination);
-  busFx = ctx.createGain(); busFx.connect(sortie); busMus = ctx.createGain(); sourdine = ctx.createGain(); busMus.connect(sourdine).connect(sortie);
-  const n = Math.floor(ctx.sampleRate * 2.4), b = ctx.createBuffer(2, n, ctx.sampleRate); // petite réverbération de salle
-  for (let k = 0; k < 2; k++) { const d = b.getChannelData(k); for (let i = 0; i < n; i++) d[i] = (R() * 2 - 1) * (1 - i / n) ** 3.2; }
-  reverb = ctx.createConvolver(); reverb.buffer = b; const g = ctx.createGain(); g.gain.value = 0.35; reverb.connect(g).connect(busMus); blanc = null;
+  ctx = c; rideau = ctx.createGain(); rideau.gain.value = muette ? 0 : 1; rideau.connect(ctx.destination);
+  sortie = ctx.createDynamicsCompressor(); sortie.threshold.value = -14; sortie.ratio.value = 6; sortie.connect(rideau);
+  busFx = ctx.createGain(); busFx.connect(sortie); busMus = ctx.createGain(); sourdine = ctx.createGain(); busMus.connect(sourdine);
+  // La musique a son propre chemin : passer par le compresseur des bruitages écraserait ses nuances. Ici, on n'arrête que les pointes.
+  const l = ctx.createDynamicsCompressor(); l.threshold.value = -3; l.knee.value = 3; l.ratio.value = 20; l.attack.value = 0.002; l.release.value = 0.2; sourdine.connect(l).connect(rideau);
+  blanc = null;
 }
 export function reveiller() {
-  if (!ctx) { const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C) return; monter(new C()); appliquer(); }
+  if (!ctx) { const C = globalThis.AudioContext || globalThis.webkitAudioContext; if (!C) return; monter(new C()); appliquer(); brancher(ctx); poserFond(); }
   if (ctx.state === 'suspended') ctx.resume?.();
 }
 export const eveille = () => ctx?.state === 'running';
 function appliquer() {
   if (!ctx) return; const t = ctx.currentTime;
-  busFx.gain.setTargetAtTime(son.muet ? 0 : douceur(son.bruitages) * 0.9, t, 0.04); busMus.gain.setTargetAtTime(son.muet ? 0 : douceur(son.musique) * 3, t, 0.08);
+  busFx.gain.setTargetAtTime(son.muet ? 0 : douceur(son.bruitages) * 0.9, t, 0.04); busMus.gain.setTargetAtTime(son.muet ? 0 : douceur(son.musique) * 2.5, t, 0.08);
 }
 const abonnes = new Set(); export const surReglage = (f) => { abonnes.add(f); return () => abonnes.delete(f); };
 export function regler(modif) {
-  const avant = son.piste; Object.assign(son, modif); garder(); appliquer(); abonnes.forEach((f) => f(son));
+  const avant = son.piste; Object.assign(son, modif); garder(); appliquer(); suivreReglage(); abonnes.forEach((f) => f(son));
   if (son.piste !== avant && voulue) { arreterPiste(0.25); demarrerPiste(); }
 }
 
@@ -156,46 +161,175 @@ export const sons = {
   canon: () => { bruit(0, 0.2, { f: 220, v: 0.8, type: 'lowpass' }); note(160, 0, 0.2, { type: 'sine', v: 0.45, vers: 50 }); bruit(0.05, 0.7, { f: 3800, v: 0.09, q: 0.5 }); },
 };
 const pret = () => ctx && ctx.state !== 'suspended' && !son.muet && son.bruitages > 0;
-export function jouer(nom, ...a) { if (!pret()) return; try { regle(nom); sons[nom]?.(...a); } catch { /* audio indisponible */ } }
+// Un bruitage : le vrai enregistrement s'il est prêt, sinon l'effet fabriqué. L'argument règle la hauteur (nombre de réponses, taille du ressort…).
+const TON = { repondu: (n = 0) => 0.9 * 2 ** ([0, 2, 4, 7, 9][n % 5] / 12 + (Math.floor(n / 5) % 2) * 0.5), pop: (i = 0) => 1 + i * 0.12, boing: (k = 1) => 1 / Math.sqrt(Math.max(0.4, k)) };
+const COMME = { tonnerre: 'tonnerre', flamme: 'feu', eclat: 'clochette', gargouille: 'bulles', ronfle: 'ronflement', halete: 'chien' }; // des sons communs aux personnages
+function bruiter(nom, ...a) {
+  const c = COMME[nom] || `#${nom}`; if (connu(c) && entendre(c, nom === 'halete' ? 'content' : 'appel', ctx, busFx, { ton: (TON[nom]?.(...a) ?? 1) * (0.97 + R() * 0.06), v: NIVEAU[nom] ?? 1 })) return;
+  regle(nom); (sons[nom] || VOCAL[nom])?.(...(sons[nom] ? a : [NEUTRE, ...a]));
+}
+const NIVEAU = { arrive: 0.5, part: 0.45, trappe: 0.7, clic: 0.5, choix: 0.7, repondu: 0.8, roulement: 0.55, boing: 0.7, pop: 0.8, perdu: 0.8, clochette: 0.7, eclat: 0.5, flamme: 0.6, gargouille: 0.7, tonnerre: 0.9 };
+export function jouer(nom, ...a) { if (!pret()) return; try { bruiter(nom, ...a); } catch { /* audio indisponible */ } }
+export const prechauffer = (noms) => preparer(noms || ['clic', 'choix', 'repondu', 'arrive', 'pop', 'boing', 'trappe', 'bonne', 'roulement', 'cymbale', 'gong', 'bravo', 'part'].map((n) => `#${n}`));
+export { preparer };
 // Un personnage dit ou fait quelque chose. Trop de monde à la fois : on en laisse passer quelques-uns.
 let recents = [];
 export function voix(V, quoi, ...a) {
   if (!pret()) return; const t = performance.now(); recents = recents.filter((x) => t - x < 260); if (recents.length > 3) return; recents.push(t);
-  try { regle(quoi, VOCAL[quoi] ? V.g || 1 : 1); if (VOCAL[quoi]) VOCAL[quoi](V, ...a); else sons[quoi]?.(...a); } catch { /* idem */ }
+  try {
+    if (quoi === 'riff') return riff(); if (!VOCAL[quoi] && quoi !== 'cri') return bruiter(quoi, ...a);
+    if (V.id !== 'robot' && quoi in HUMEUR) return crier(V, quoi === 'cri' ? a[0] || 'appel' : a[0] < 0 ? 'triste' : HUMEUR[quoi], quoi);
+    if (quoi === 'cri') { [quoi, a] = { content: ['bip', [3]], triste: ['panne', []], rire: ['rire', []], surpris: ['bip', [1]] }[a[0]] || ['parle', []]; } regle(quoi, V.g || 1); VOCAL[quoi](V, ...a);
+  } catch { /* idem */ }
+}
+// Chaque espèce a son vrai cri, choisi selon l'humeur ; s'il n'est pas encore chargé, elle se tait plutôt que de parler comme une machine.
+const HUMEUR = { cri: 'appel', parle: 'appel', hou: 'appel', ouhou: 'appel', miaou: 'appel', croa: 'appel', couac: 'appel', groin: 'appel', couic: 'appel', grogne: 'appel', grommelle: 'triste', soupir: 'triste', snif: 'triste', baille: 'triste', content: 'content', wahou: 'content', fanfare: 'content', rire: 'rire', ricane: 'rire', oh: 'surpris', bouh: 'surpris', halete: 'content' };
+const PRETE = { baille: 'baillement', soupir: 'soupir', snif: 'soupir' }; // un bâillement ou un soupir de bébé, si l'espèce n'a pas de cri triste à elle
+function crier(V, h, quoi) {
+  const cle = !V.id || (PRETE[quoi] && (quoi === 'baille' || !aHumeur(V.id, 'triste'))) ? PRETE[quoi] || 'rire' : V.id;
+  entendre(cle, h, ctx, busFx, { ton: (cle === V.id && partagee(V.id) ? Math.min(1.25, Math.max(0.82, (V.f / 230) ** 0.3)) : 1) * (0.95 + R() * 0.1), v: CRI, attendre: true });
+}
+const CRI = 1;
+// Trois cordes de guitare pincées : un petit bruit qui tourne en rond et s'éteint, comme une vraie corde
+function corde(f, t, d, v) {
+  const sr = ctx.sampleRate, n = Math.floor(sr * d), p = Math.round(sr / f), b = ctx.createBuffer(1, n, sr), x = b.getChannelData(0); for (let i = 0; i < n; i++) x[i] = i < p ? (R() * 2 - 1) * 0.8 : (x[i - p] * 0.5 + x[i - p + (i - p > 0 ? -1 : 0)] * 0.5) * 0.996;
+  const s = ctx.createBufferSource(), g = ctx.createGain(), l = ctx.createBiquadFilter(), T = ctx.currentTime + t; l.type = 'lowpass'; l.frequency.value = 2600; s.buffer = b; g.gain.setValueAtTime(v, T); g.gain.setTargetAtTime(0, T + d * 0.75, d * 0.08); s.connect(l).connect(g).connect(busFx); s.start(T); s.stop(T + d);
+}
+function riff() { const b = alea([82.4, 98, 110]); [[1, 0, 0.3], [1.5, 0, 0.3], [1.189, 0.17, 0.24], [1.335, 0.34, 0.24], [1, 0.52, 1], [1.5, 0.52, 1], [2, 0.54, 1]].forEach(([k, t, d]) => corde(b * 2 * k, t, d, 0.34)); }
+
+// ================= le lieu =================
+// Les bruits des supports, de l'entrée et des décors, à partir des vrais sons ci-dessus : [son, hauteur, niveau, retard]
+const LIEU = {
+  entree: [['#arrive', 0.85, 0.5]], support: [['#boing', 0.8, 0.5]], changement: [['clochette', 1, 0.8]], trappe: [['#trappe', 1, 1]], fanfare: [['#hourra', 1, 0.8]], ressort: [['#boing', 1.15, 1]], grelots: [['clochette', 1.5, 1], ['clochette', 1.7, 0.7, 0.25]],
+  coquille: [['=croque', 1, 1], ['poule', 1.3, 0.7, 0.35]], poussins: [['perroquet', 1.35, 0.8], ['merle', 1.3, 0.7, 0.4]], pouf: [['=pouf', 1, 1]], chauvesouris: [['chauvesouris', 1, 0.8], ['#hourra', 1, 0.6]], splatch: [['=splotch', 1, 1]], bougies: [['sifflet_fete', 1, 0.9], ['petard_confettis', 1, 0.6, 0.5]],
+  roulettes: [['#blague', 1, 1]], rires: [['foule_rit', 1, 1]], bobine: [['=badaboum', 1, 0.8], ['flash_photo', 1, 1, 0.2]], popcorn: [['#pop', 1, 1], ['#pop', 1.3, 1, 0.12], ['#pop', 0.9, 1, 0.21], ['#pop', 1.5, 1, 0.36]], crochet: [['#part', 0.8, 1]], bravos: [['applaudissements', 1, 1]],
+  gloups: [['rot', 1, 0.9, 0.5]], chat: [['#ronron', 1, 1]], tonneau: [['=badaboum', 1, 1]], tchin: [['#repondu', 1, 1], ['#repondu', 1.35, 1, 0.12]], rembobine: [['#trappe', 1.8, 0.8]], synthe: [['=serie', 1, 1]],
+  vague: [['eclaboussure', 0.9, 1]], mouettes: [['oie', 1.5, 0.6]], mouette: [['oie', 1.6, 0.25]], geyser: [['#plouf', 1.1, 1], ['bulles', 1, 0.7]], volcan: [['feu', 1, 1], ['#hourra', 1, 0.6, 0.3]], dino: [['dinosaure', 0.8, 0.3]], trounoir: [['#trappe', 0.7, 1]], soucoupe: [['=teleporte', 1, 1]], bip: [['=clic', 1, 0.5]], rot: [['rot', 1, 0.8]],
+};
+export function effet(nom) {
+  if (!pret()) return; for (const [cle, ton, v, t = 0] of LIEU[nom] || []) try { if (cle[0] === '=') { if (t) setTimeout(() => pret() && bruiter(cle.slice(1)), t * 1000); else bruiter(cle.slice(1)); } else entendre(cle, 'appel', ctx, busFx, { ton: ton * (0.96 + R() * 0.08), v, t }); } catch { /* audio indisponible */ }
 }
 
+
 // ================= chef d'orchestre =================
-let voulue = false, piste = null, tendu = 0, derniere = null;
-export const pisteEnCours = () => piste?.id || null;
-const choisir = () => { if (son.piste !== 'melange') return PISTES[son.piste] ? son.piste : ORDRE[0]; let id; do id = alea(ORDRE); while (id === derniere); return id; };
-function demarrerPiste(id = choisir(), fondu = 1.2) {
-  if (!ctx || piste || son.piste === 'aucune') return; derniere = id;
-  const P = PISTES[id], g = ctx.createGain(), m = ctx.createGain(), T = ctx.currentTime; for (const x of [g, m]) { x.gain.setValueAtTime(0.0001, T); x.gain.exponentialRampToValueAtTime(P.gain, T + fondu); }
-  g.connect(busMus); m.connect(reverb); const I = orchestre(ctx, g, m), e = {}; let n = 0, t = T + 0.08;
-  const avancer = () => {
-    if (ctx.state !== 'running') { t = ctx.currentTime + 0.1; return; } if (t < ctx.currentTime - 0.3) t = ctx.currentTime + 0.05; // onglet endormi : on ne rattrape pas
-    const loin = globalThis.document?.hidden ? 1.6 : 0.45;
-    while (t < ctx.currentTime + loin) { if (!son.muet && son.musique) { P.jouer(n, t + (n % 2 ? P.pas * P.swing : 0), I, e); tendre(P, n, t, I, tendu); } n++; t += P.pas / TEMPO(tendu); }
+// Chaque morceau a sa platine : un lecteur et son bouton de volume. Un morceau interrompu reprend plus tard là où il s'était arrêté.
+let voulue = false, piste = null, tendu = 0, derniere = null, prochaine = null, rates = 0, enPanne = false;
+const platines = new Map(), positions = new Map(), rangs = {}; // rangs : le morceau en cours de chaque ambiance
+const prevenir = () => abonnes.forEach((f) => f(son));
+const audible = () => !son.muet && son.musique > 0 && !muette;
+const listeDe = (id) => (id[0] === '@' ? AMBIANCES[id.slice(1)].musiques.morceaux : PISTES[id].morceaux), rang = (id, d = 0) => ((rangs[id] || 0) + d) % listeDe(id).length;
+export const pisteEnCours = () => (piste?.id[0] === '@' ? 'lieu' : piste?.id || null);
+export const musiqueEnPanne = () => enPanne;
+export const morceauEnCours = () => { if (!piste) return null; const P = PISTES[piste.id], m = piste.p.m; return { titre: m[1], qui: P?.qui || m[4], oeuvre: P?.oeuvre }; };
+
+function platine(m) {
+  let p = platines.get(m[0]); if (p) { platines.delete(m[0]); platines.set(m[0], p); return p; } // la plus récente en dernier
+  const a = new Audio(), g = ctx.createGain(), A = adresses(m[0]); p = { a, g, m, essai: 0, fin: 0, veille: 0 }; g.gain.value = 0;
+  a.crossOrigin = 'anonymous'; a.preload = 'auto'; a.preservesPitch = false; a.src = A[0]; ctx.createMediaElementSource(a).connect(g).connect(busMus);
+  const enCours = () => piste?.p === p;
+  p.rate = () => {
+    clearTimeout(p.veille); if (++p.essai < A.length) { a.src = A[p.essai]; if (enCours() && audible()) lire(p); return; }
+    const mien = enCours(); ranger(p); if (!mien) return; if (++rates >= 3) { piste = null; enPanne = true; rates = 0; prevenir(); } else morceauSuivant(0.2);
   };
-  avancer(); piste = { id, g, m, minuteur: setInterval(avancer, 110) }; abonnes.forEach((f) => f(son));
+  a.addEventListener('error', () => { if (platines.get(m[0]) === p) p.rate(); });
+  a.addEventListener('playing', () => { clearTimeout(p.veille); rates = 0; if (enPanne) { enPanne = false; prevenir(); } });
+  a.addEventListener('ended', () => { positions.delete(m[0]); if (enCours()) enchainer(0.1); });
+  a.addEventListener('timeupdate', () => {
+    if (!enCours() || !a.duration) return; const reste = a.duration - a.currentTime, L = listeDe(piste.id); if (L.length < 2) return;
+    if (reste < 25) platine(L[rang(piste.id, 1)]); if (reste < 3) { p.finie = true; enchainer(3); }
+  });
+  platines.set(m[0], p); for (const v of platines.values()) { if (platines.size <= 6) break; if (v !== p && piste?.p !== v && v.a.paused) ranger(v); }
+  return p;
 }
-function arreterPiste(fondu = 0.5) {
-  if (!piste) return; const { g, m, minuteur } = piste; piste = null; clearInterval(minuteur); const t = ctx.currentTime;
-  for (const x of [g, m]) { x.gain.cancelScheduledValues(t); x.gain.setTargetAtTime(0, t, fondu / 3); } setTimeout(() => { g.disconnect(); m.disconnect(); }, fondu * 1000 + 2500);
+function ranger(p) { noter(p); platines.delete(p.m[0]); clearTimeout(p.fin); clearTimeout(p.veille); p.a.pause(); p.a.removeAttribute('src'); p.a.load(); p.g.disconnect(); }
+function noter(p) { const t = p.a.currentTime, d = p.a.duration; if (p.finie || (d && t > d - 20)) positions.delete(p.m[0]); else if (t > 1) positions.set(p.m[0], t); }
+function lire(p) {
+  const t = positions.get(p.m[0]) ?? p.m[3]; if (Math.abs(p.a.currentTime - t) > 0.5) p.a.currentTime = t; p.finie = false; p.a.playbackRate = TEMPO(tendu);
+  p.a.play()?.catch(() => { /* interrompu, ou page pas encore touchée */ }); clearTimeout(p.veille); p.veille = setTimeout(() => { if (piste?.p === p && !p.a.paused && p.a.readyState < 3) p.rate(); }, 9000);
 }
-export function lancerMusique(id) { voulue = true; tendu = 0; reveiller(); if (piste && id && piste.id !== id && son.piste === 'melange') arreterPiste(0.4); demarrerPiste(son.piste === 'melange' && id ? id : undefined); }
+function monterSon(p, fondu) { clearTimeout(p.fin); const T = ctx.currentTime; p.g.gain.cancelScheduledValues(T); p.g.gain.setTargetAtTime(gainDe(p.m), T, fondu / 3); if (audible()) lire(p); }
+function baisserSon(p, fondu) {
+  const T = ctx.currentTime; p.g.gain.cancelScheduledValues(T); p.g.gain.setTargetAtTime(0, T, fondu / 4); clearTimeout(p.fin); clearTimeout(p.veille);
+  p.fin = setTimeout(() => { noter(p); p.a.pause(); }, fondu * 1000 + 150);
+}
+const choisir = () => {
+  if (son.piste === 'lieu') return AMBIANCES[decor] ? `@${decor}` : ORDRE[0];
+  if (son.piste !== 'melange') return PISTES[son.piste] ? son.piste : ORDRE[0];
+  let id = prochaine; prochaine = null; while (!id || id === derniere) id = alea(ORDRE); return id;
+};
+function demarrerPiste(id = choisir(), fondu = 1.2) {
+  if (!ctx || piste || son.piste === 'aucune') return; derniere = id; if (prochaine === id) prochaine = null;
+  piste = { id, joues: 0, p: platine(listeDe(id)[rang(id)]) }; monterSon(piste.p, fondu); battre(); prevenir();
+  if (son.piste === 'melange' && audible()) setTimeout(() => { if (!piste || prochaine || son.piste !== 'melange') return; do prochaine = alea(ORDRE); while (prochaine === derniere); platine(listeDe(prochaine)[rang(prochaine)]); }, 3500); // la suivante se prépare en coulisse
+}
+function arreterPiste(fondu = 0.5) { if (!piste) return; const { p } = piste; piste = null; baisserSon(p, fondu); }
+export function morceauSuivant(fondu = 0.6) {
+  if (!piste) return; const { id, p } = piste; rangs[id] = rang(id, 1); const q = platine(listeDe(id)[rang(id)]);
+  if (q !== p) { if (platines.get(p.m[0]) === p) baisserSon(p, fondu); } else positions.delete(p.m[0]);
+  piste.p = q; monterSon(q, Math.max(0.6, fondu)); prevenir();
+}
+// À la fin d'un morceau : le suivant de la même ambiance, ou une autre ambiance quand le jeu choisit et que tout a été joué
+function enchainer(fondu) { if (son.piste === 'melange' && ++piste.joues >= listeDe(piste.id).length) { rangs[piste.id] = rang(piste.id, 1); arreterPiste(fondu); demarrerPiste(undefined, fondu); } else morceauSuivant(fondu); }
+export function lancerMusique(id) { voulue = true; tendu = 0; reveiller(); if (piste && id && piste.id !== id && son.piste === 'melange') arreterPiste(0.8); if (piste) piste.p.a.playbackRate = 1; demarrerPiste(son.piste === 'melange' && id ? id : undefined); }
 export function arreterMusique(fondu) { voulue = false; tendu = 0; arreterPiste(fondu); }
-export function musiqueSuivante() { if (!voulue || son.piste !== 'melange') return; arreterPiste(0.8); demarrerPiste(); }
-export function tendreMusique(k) { tendu = k; }
-export const tensionActuelle = () => tendu;
+export function tendreMusique(k) { tendu = k; if (!piste) return; const { a } = piste.p, v = TEMPO(k); if (Math.abs(a.playbackRate - v) > 0.002) a.playbackRate = v; }
 export function attenuer(k = 1) { if (ctx) sourdine.gain.setTargetAtTime(k, ctx.currentTime, 0.2); }
+// Pendant un extrait vidéo, musique et bruitages s'effacent vite, puis reviennent en douceur là où ils s'étaient arrêtés.
+let relache = 0;
+export function silence(oui, d = oui ? 0.5 : 1.6) {
+  if (muette === oui) return; muette = oui; clearTimeout(relache); if (!ctx) return; const t = ctx.currentTime, g = rideau.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(oui ? 0 : 1, t + d);
+  if (oui) relache = setTimeout(() => { if (muette && piste && !piste.p.a.paused) { noter(piste.p); piste.p.a.pause(); } }, d * 1000 + 60); else suivreReglage();
+}
+// Couper le son met aussi le lecteur en pause : rien ne se télécharge pour rien
+function suivreReglage() { if (!son.fond && fond) { const d = decor; decor = null; poserFond(); decor = d; } else poserFond(); if (!piste) return; const { p } = piste; if (!audible()) { if (!p.a.paused) { noter(p); p.a.pause(); } } else if (p.a.paused) lire(p); }
+
+// ---- le fond sonore du lieu : une rumeur, un feu, des vagues… Deux lecteurs se relaient en fondu pour qu'on n'entende pas la boucle ----
+let decor = null, fond = null; const RELAIS = 2;
+function lecteur(F) {
+  const a = new Audio(), g = ctx.createGain(), A = adresses(F.f); let n = 0; g.gain.value = 0; a.crossOrigin = 'anonymous'; a.preload = 'auto'; a.addEventListener('error', () => { if (++n < A.length && !x.fini) { a.src = A[n]; if (x.joue) x.lancer(); } });
+  const x = { a, F, joue: false, lancer(d = RELAIS) { x.joue = true; if (Math.abs(a.currentTime - F.debut) > 0.3) a.currentTime = F.debut; x.vers(10 ** (F.db / 20), d); a.play()?.catch(() => {}); }, vers(v, d) { const T = ctx.currentTime; g.gain.cancelScheduledValues(T); g.gain.setTargetAtTime(v, T, d / 3); }, arreter(d = RELAIS) { x.joue = false; x.vers(0, d); setTimeout(() => { if (!x.joue) a.pause(); }, d * 1300); }, fermer() { x.fini = true; x.arreter(1); setTimeout(() => { a.removeAttribute('src'); a.load(); g.disconnect(); }, 1600); } };
+  a.src = A[0]; ctx.createMediaElementSource(a).connect(g).connect(busMus); return x;
+}
+function poserFond() {
+  if (fond && fond.id !== decor) { clearInterval(fond.minuteur); [...fond.L, fond.touche].forEach((x) => x?.fermer()); fond = null; } const A = AMBIANCES[decor]; if (!ctx || !A || !son.fond || fond) return;
+  fond = { id: decor, L: [lecteur(A.fond)], i: 0, touche: null, dans: 12 + R() * 15, arret: true, muet: 0 }; const f = fond;
+  f.minuteur = setInterval(() => {
+    const oui = audible() && son.fond && ctx.state === 'running'; let x = f.L[f.i]; if (!oui) { if (!f.arret && ++f.muet > 3) { f.arret = true; [...f.L, f.touche].forEach((y) => y?.a.pause()); } return; }
+    f.muet = 0; if (f.arret) { f.arret = false; if (x.joue) x.a.play()?.catch(() => {}); else x.lancer(3); }
+    if (x.a.currentTime > x.F.fin - RELAIS || x.a.ended) { x.arreter(); f.i = 1 - f.i; f.L[f.i] ||= lecteur(A.fond); f.L[f.i].lancer(); }
+    if (!A.fond2) return; const y = f.touche; if (y?.joue) { if (y.a.currentTime > y.F.fin - 1 || y.a.ended) { y.arreter(1); f.dans = 30 + R() * 30; } } else if ((f.dans -= 0.25) < 0) (f.touche ||= lecteur(A.fond2)).lancer(0.8);
+  }, 250);
+}
+// Le décor change : son fond sonore et, si on les a choisies, ses musiques
+export function ambiance(id) { if (id === decor) return; decor = id; poserFond(); if (son.piste === 'lieu' && piste) { arreterPiste(0.9); demarrerPiste(); } }
+
+// ---- la couche de tension : une horloge, puis un cœur, enregistrés pour de vrai ----
+const echantillons = {}; let demandes = false, minuteur = 0, tTic = 0, tCoeur = 0;
+function charger() {
+  if (demandes) return; demandes = true;
+  for (const [nom, B] of Object.entries(BRUITS)) (async () => { for (const u of adresses(B.fichier)) try { const r = await fetch(u); if (!r.ok) continue; echantillons[nom] = await ctx.decodeAudioData(await r.arrayBuffer()); return; } catch { /* adresse suivante */ } demandes = false; })();
+}
+function coup(nom, t, v, vitesse = 1) {
+  const b = echantillons[nom], B = BRUITS[nom]; if (!b) return; const s = ctx.createBufferSource(), g = ctx.createGain(), d = B.duree / vitesse; s.buffer = b; s.playbackRate.value = vitesse * (0.985 + R() * 0.03);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * (0.9 + R() * 0.2), t + 0.006); g.gain.setValueAtTime(v, t + d * 0.7); g.gain.linearRampToValueAtTime(0, t + d); s.connect(g).connect(busMus); s.start(t, alea(B.departs), B.duree + 0.05); s.stop(t + d + 0.02);
+}
+export const battement = (k) => 60 / (62 + 50 * k); // le cœur va de 62 à 112 battements par minute
+function battre() {
+  charger(); if (minuteur) return;
+  minuteur = setInterval(() => {
+    if (!piste) { clearInterval(minuteur); minuteur = 0; return; } const T = ctx.currentTime; if (tendu <= 0.01 || !audible() || ctx.state !== 'running') { tTic = tCoeur = 0; return; }
+    const loin = T + (globalThis.document?.hidden ? 1.6 : 0.4); if (tTic < T) tTic = T + 0.05; if (tCoeur < T) tCoeur = T + 0.55;
+    while (tTic < loin) { coup('tic', tTic, 0.16 + 0.42 * tendu); tTic += tendu > 0.75 ? 0.5 : 1; }
+    while (tCoeur < loin) { if (tendu > 0.3) coup('coeur', tCoeur, 0.42 * tendu, 1 + 0.25 * tendu); tCoeur += battement(tendu); }
+  }, 110);
+}
 export { PISTES, ORDRE };
 
 // ================= mesures (développement) =================
-// Rend un extrait hors ligne et en donne le niveau moyen et la crête : c'est ainsi qu'on équilibre les volumes.
-export async function mesurer(quoi, { duree = 20, k = 0, args = [], V = {} } = {}) {
-  const garde = [ctx, sortie, busFx, busMus, sourdine, reverb, blanc], sr = 32000, c = new OfflineAudioContext(2, sr * duree, sr); monter(c); busFx.gain.value = douceur(0.75) * 0.9; busMus.gain.value = douceur(0.5) * 3;
-  if (PISTES[quoi]) { const P = PISTES[quoi], g = c.createGain(), m = c.createGain(); g.gain.value = m.gain.value = P.gain; g.connect(busMus); m.connect(reverb); const I = orchestre(c, g, m), e = {}; let n = 0; for (let t = 0.05; t < duree; t += P.pas / TEMPO(k)) { P.jouer(n, t + (n % 2 ? P.pas * P.swing : 0), I, e); tendre(P, n, t, I, k); n++; } } else { regle(quoi, VOCAL[quoi] ? V.g || 1 : 1); if (VOCAL[quoi]) VOCAL[quoi](V, ...args); else sons[quoi](...args); versFx = null; }
-  const b = await c.startRendering(); [ctx, sortie, busFx, busMus, sourdine, reverb, blanc] = garde; const x = b.getChannelData(0); let s = 0, max = 0, nf = 0; for (let i = 0; i < x.length; i++) { s += x[i] * x[i]; const a = Math.abs(x[i]); if (a > max) max = a; if (!Number.isFinite(x[i])) nf++; }
-  return { quoi, k, rms: +(10 * Math.log10(s / x.length + 1e-12)).toFixed(1), crete: +(20 * Math.log10(max + 1e-9)).toFixed(1), nf, tampon: b };
+// Rend un bruitage hors ligne et en donne le niveau moyen et la crête : c'est ainsi qu'on équilibre les volumes.
+export async function mesurer(quoi, { duree = 20, args = [], V = {} } = {}) {
+  const garde = [ctx, sortie, busFx, busMus, sourdine, blanc, rideau], sr = 32000, c = new OfflineAudioContext(2, sr * duree, sr); monter(c); busFx.gain.value = douceur(0.75) * 0.9;
+  regle(quoi, VOCAL[quoi] ? V.g || 1 : 1); if (VOCAL[quoi]) VOCAL[quoi](V, ...args); else sons[quoi](...args); versFx = null;
+  const b = await c.startRendering(); [ctx, sortie, busFx, busMus, sourdine, blanc, rideau] = garde; const x = b.getChannelData(0); let s = 0, max = 0, nf = 0; for (let i = 0; i < x.length; i++) { s += x[i] * x[i]; const a = Math.abs(x[i]); if (a > max) max = a; if (!Number.isFinite(x[i])) nf++; }
+  return { quoi, rms: +(10 * Math.log10(s / x.length + 1e-12)).toFixed(1), crete: +(20 * Math.log10(max + 1e-9)).toFixed(1), nf, tampon: b };
 }

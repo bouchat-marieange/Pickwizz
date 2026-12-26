@@ -1,4 +1,4 @@
-// Trente caractères, trente manières de bouger.
+// Trente caractères, trente manières de bouger. (Les suivants sont dans caractere2.js.)
 // repos     : posture et respiration, en continu
 // pense     : pendant la question
 // repondu   : une fois la réponse envoyée
@@ -7,6 +7,7 @@
 //
 // Un bras = [angle, pli, avant, étirement]. Angle 0 : il pend ; positif : vers l'extérieur ;
 // avant 1.5 : à l'horizontale devant soi. x.une(clé, condition, action) : une seule fois.
+import { CARACTERES2 } from './caractere2.js';
 const { sin: S, cos: C, abs, max, min, floor, PI } = Math, TAU = PI * 2;
 const doux = (k) => { const t = max(0, min(1, k)); return t * t * (3 - 2 * t); };
 const cloche = (k, a = 0.18, b = 0.8) => doux(k / a) * (1 - doux((k - b) / (1 - b)));   // monte, tient, redescend
@@ -441,5 +442,6 @@ const F = {
 };
 // Volume de chaque voix, mesuré pour que personne ne couvre les autres (les timides restent plus discrets)
 const VOLUME = { renard: 1.86, hibou: 1.70, chat: 1.74, robot: 3.35, grenouille: 3.13, fantome: 0.16, dragon: 1.12, pieuvre: 1.12, pingouin: 1.78, axolotl: 0.38, monstre: 1.06, ours: 0.56, lapin: 1.58, licorne: 1.00, alien: 0.43, frites: 3.16, nuage: 0.25, requin: 1.22, paresseux: 0.24, champignon: 0.21, abeille: 4.42, yeti: 0.18, cactus: 2.07, gaufre: 1.06, tortue: 2.51, koala: 1.11, cochon: 1.01, chou: 1.82, moule: 2.75, praline: 2.82 };
-for (const id in F) F[id].voix.g = VOLUME[id] ?? 1;
+Object.assign(F, CARACTERES2);
+for (const id in F) Object.assign(F[id].voix, { g: VOLUME[id] ?? 1, id });
 export const CARACTERES = F;

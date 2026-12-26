@@ -1,12 +1,20 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><title>Mesures</title><style>body{font:14px system-ui;margin:20px}pre{font:12px/1.5 Consolas,monospace}</style>
-<h1>Niveaux des musiques et des bruitages</h1><p>Contrôle de développement : chaque son est rendu hors ligne puis mesuré.</p><pre id="o"></pre>
+<h1>Niveaux des musiques et des bruitages</h1><p>Contrôle de développement. Musiques : réglage à recopier dans <code>js/musique.js</code>, qui vise un niveau moyen de -22 dB sans dépasser -3 dB en pointe, et silence du début. Bruitages : rendus hors ligne puis mesurés. <code>?quoi=mus</code> ou <code>?quoi=fx</code> pour une seule partie, <code>?p=malines,canal</code> pour quelques ambiances.</p><pre id="o"></pre>
 <script type="module">
-import { ORDRE, mesurer, sons, VOCAL } from '../js/son.js';
+import { mesurer, sons, VOCAL } from '../js/son.js';
+import { PISTES, ORDRE, adresses } from '../js/musique.js';
 import { CARACTERES } from '../js/avatar/caractere.js';
 const q = new URLSearchParams(location.search), o = document.getElementById('o'), dire = (t) => { o.textContent += t + '\n'; };
-const V = CARACTERES?.renard?.voix || {};
+const V = CARACTERES?.renard?.voix || {}, dB = (x) => +(10 * Math.log10(x + 1e-12)).toFixed(1);
+// Niveau moyen d'un enregistrement, sans compter les silences
+async function morceau(id, m) {
+  const r = await fetch(adresses(m[0])[0]); if (!r.ok) return dire(`${id} ${m[1]} : ERREUR ${r.status}`);
+  const b = await new OfflineAudioContext(1, 1, 22050).decodeAudioData(await r.arrayBuffer()), x = b.getChannelData(0), F = 1102, e = []; let max = 0;
+  for (let i = 0; i + F < x.length; i += F) { let s = 0; for (let j = i; j < i + F; j++) { s += x[j] * x[j]; max = Math.max(max, Math.abs(x[j])); } e.push(s / F); }
+  const g = e.filter((v) => v > 1e-5), n = dB(g.reduce((a, c) => a + c, 0) / g.length); dire(`${id.padEnd(10)}${m[1].padEnd(22)} niveau ${n}   réglage ${Math.min(-22 - n, -3 - dB(max ** 2)).toFixed(1)} (noté ${m[2]})   début ${(Math.max(0, e.findIndex((v) => v > 2.5e-5)) * 0.05).toFixed(1)} s (noté ${m[3]})   durée ${Math.round(b.duration)} s`);
+}
 try {
-  if (q.get('quoi') !== 'fx') for (const id of (q.get('p')?.split(',') || ORDRE)) { const l = []; for (const k of (q.get('k')?.split(',').map(Number) || [0, 1])) { const m = await mesurer(id, { k, duree: +(q.get('d') || (k ? 10 : 24)) }); l.push(`k=${k} ${m.rms} / ${m.crete}${m.nf ? ' NF ' + m.nf : ''}`); } dire(id.padEnd(12) + l.join('   |   ')); }
+  if (q.get('quoi') !== 'fx') { const L = (q.get('p')?.split(',') || ORDRE).flatMap((id) => PISTES[id].morceaux.map((m) => [id, m])); await Promise.all([0, 1, 2].map(async () => { while (L.length) await morceau(...L.shift()); })); }
   if (q.get('quoi') !== 'mus') for (const [t, L] of [['bruitages', sons], ['voix', VOCAL]]) { dire('--- ' + t); for (const n of Object.keys(L)) { const m = await mesurer(n, { duree: 2.2, V }); dire(n.padEnd(12) + `${m.rms} / ${m.crete}${m.nf ? ' NF' : ''}`); } }
   if (q.get('voix')) for (const [id, c] of Object.entries(CARACTERES)) { const m = await mesurer('parle', { duree: 1.6, V: c.voix, args: [4] }); dire(id.padEnd(12) + `${m.rms} / ${m.crete}`); }
 } catch (e) { dire('ERREUR ' + e.stack); }

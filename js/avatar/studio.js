@@ -67,18 +67,18 @@ function appareil() {
   return (photo = { canvas, rendu, scene, cam: new THREE.PerspectiveCamera(24, 1, 0.1, 50) });
 }
 // cadre : buste (par défaut), tete, pied, ou le nom d'un emplacement d'accessoire à montrer de près
-const CADRES = { buste: [0.68, 0.56], tete: [0.86, 0.5], pied: [0.52, 0.72], yeux: [0.62, 0.36], visage: [0.52, 0.38], cou: [0.42, 0.42], main: [0.52, 0.62], aura: [0.55, 0.86] };
-export function portrait(fiche, { taille = 256, cadre = 'buste', mode = 'repos', angle = -0.24 } = {}) {
-  const cle = JSON.stringify([fiche, taille, cadre, mode, angle]);
+const CADRES = { buste: [0.68, 0.56], tete: [0.86, 0.5], pied: [0.52, 0.72], yeux: [0.62, 0.36], visage: [0.52, 0.38], cou: [0.42, 0.42], main: [0.52, 0.62], aura: [0.55, 0.86], habit: [0.4, 0.52], pieds: [0.13, 0.34] };
+export function portrait(fiche, { taille = 256, cadre = 'buste', mode = 'repos', angle = -0.24, mood = '', hd = true, format = 'image/png' } = {}) {
+  const cle = JSON.stringify([fiche, taille, cadre, mode, angle, mood, hd, format]);
   if (cache.has(cle)) return cache.get(cle);
-  const a = appareil(), p = new Perso(fiche); p.calme = true; p.mode = mode; p.faitsMode = new Set();
+  const a = appareil(), p = new Perso(fiche, { hd }); p.calme = true; p.mode = mode; p.faitsMode = new Set();
   p.objet.rotation.y = cadre === 'main' ? 0 : angle; a.scene.add(p.objet);
-  p.t = 0; for (let i = 0; i < 40; i++) p.tic(0.03); p.clin = 2; p.tic(0.001);
+  p.t = 0; if (mood) p.mood(mood); for (let i = 0; i < 40; i++) p.tic(0.03); p.clin = 2; p.tic(0.001);
   const [ky, kd] = (fiche.p === 'champignon' && { buste: [0.6, 0.64], tete: [0.56, 0.62] }[cadre]) || CADRES[cadre] || CADRES.buste, H = p.hauteur, cy = H * ky, demi = H * kd, x = cadre === 'main' ? 0.34 : 0;
   a.rendu.setSize(taille, taille, false);
   a.cam.position.set(x, cy + demi * 0.35, demi / Math.tan((12 * Math.PI) / 180)); a.cam.lookAt(x, cy, 0); a.cam.updateProjectionMatrix();
   a.rendu.render(a.scene, a.cam);
-  const url = a.canvas.toDataURL('image/png'); p.detruire();
+  const url = a.canvas.toDataURL(format, 0.9); p.detruire();
   if (cache.size > 320) cache.delete(cache.keys().next().value);
   cache.set(cle, url); return url;
 }

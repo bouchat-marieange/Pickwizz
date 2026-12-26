@@ -1,8 +1,10 @@
 // Qui est qui : l'identité des personnages et la liste des accessoires.
 // Ce fichier ne contient que des données (pas de 3D), pour que les règles et les tests puissent le lire partout.
+import { ROBES } from './robes.js';
+export { ROBES };
 export const EMPLACEMENTS = [
-  { id: 'tete', nom: 'Chapeau' }, { id: 'yeux', nom: 'Lunettes' }, { id: 'visage', nom: 'Visage' },
-  { id: 'cou', nom: 'Cou' }, { id: 'main', nom: 'Dans la main' }, { id: 'aura', nom: 'Autour' },
+  { id: 'habit', nom: 'Vêtement' }, { id: 'pieds', nom: 'Chaussures' }, { id: 'tete', nom: 'Chapeau' }, { id: 'yeux', nom: 'Lunettes' },
+  { id: 'visage', nom: 'Visage' }, { id: 'cou', nom: 'Cou' }, { id: 'main', nom: 'Dans la main' }, { id: 'aura', nom: 'Autour' },
 ];
 
 // trait : son caractère en deux mots ; mot : ce qu'il dirait
@@ -34,32 +36,77 @@ export const PERSONNAGES = {
   tortue: { nom: 'Turbo', espece: 'tortue', trait: 'se croit très rapide', mot: 'Trop tard, j’ai déjà fini. Presque.', c: '#66D1A1' },
   koala: { nom: 'Kali', espece: 'koala', trait: 'pot de colle affectueux', mot: 'Je peux m’accrocher à toi ?', c: '#9BA3B8' },
   cochon: { nom: 'Truffe', espece: 'cochon', trait: 'rit trop fort, toujours', mot: 'Groin ! Pardon. Groin groin !', c: '#FF9EC4' },
-  // ---- nouveaux, dans le même style ----
-  chou: { nom: 'Choupette', espece: 'chou de Bruxelles', trait: 'minuscule et très fière', mot: 'Petite ? Non. Concentrée.', c: '#8FD062', neuf: true },
-  moule: { nom: 'Moulette', espece: 'moule', trait: 'commère qui claque du bec', mot: 'Tu connais pas la dernière ?', c: '#4450A0', neuf: true },
-  praline: { nom: 'Baron Praliné', espece: 'praline', trait: 'raffinement fondant', mot: 'Je fonds, mais avec élégance.', c: '#A2603A', neuf: true },
+  chou: { nom: 'Choupette', espece: 'chou de Bruxelles', trait: 'minuscule et très fière', mot: 'Petite ? Non. Concentrée.', c: '#8FD062' },
+  moule: { nom: 'Moulette', espece: 'moule', trait: 'commère qui claque du bec', mot: 'Tu connais pas la dernière ?', c: '#4450A0' },
+  praline: { nom: 'Baron Praliné', espece: 'praline', trait: 'raffinement fondant', mot: 'Je fonds, mais avec élégance.', c: '#A2603A' },
+  // ---- la grande fournée : bêtes, dinosaures, bande de la nuit, légendes ----
+  capibara: { nom: 'Zénon', espece: 'capibara', trait: 'calme olympien', mot: 'Tout va bien. Tout va toujours bien.', c: '#A9743F' },
+  perroquet: { nom: 'Coco', espece: 'perroquet', trait: 'répète tout, surtout les bêtises', mot: 'Bonne réponse ! Bonne réponse ! Crrr.', c: '#D8262E' },
+  chameau: { nom: 'Bosco', espece: 'chameau', trait: 'hautain, mâche en permanence', mot: 'J’ai deux bosses et zéro patience.', c: '#C99A5B' },
+  bichon: { nom: 'Biscotte', espece: 'bichon havanais', trait: 'boule de poils survoltée', mot: 'Tu joues ? Tu joues ? Dis, tu joues ?', c: '#26242E' },
+  gecko: { nom: 'Zigzag', espece: 'gecko', trait: 'curieux, colle à tout', mot: 'Attends, je regarde ça du plafond.', c: '#7BC043' },
+  cerf: { nom: 'Sylvain', espece: 'cerf', trait: 'noble et sur le qui-vive', mot: 'Chut. Une question approche.', c: '#9A623A' },
+  loup: { nom: 'Hurlu', espece: 'loup', trait: 'chanteur solitaire, cœur de meute', mot: 'Aouuuh ! Pardon, c’est la lune.', c: '#7F8896' },
+  orque: { nom: 'Tempête', espece: 'orque', trait: 'puissance tranquille', mot: 'Je ne plonge que dans les bonnes réponses.', c: '#20232F' },
+  dauphin: { nom: 'Écume', espece: 'dauphin', trait: 'joueur et trop doué', mot: 'Trop facile ! Regarde, sans les nageoires !', c: '#6E90BC' },
+  baleine: { nom: 'Berthe', espece: 'baleine', trait: 'douce géante qui chantonne', mot: 'Prends ton souffle. Un grand.', c: '#3E6C9E' },
+  poisson: { nom: 'Bubulle', espece: 'poisson', trait: 'trois secondes de mémoire', mot: 'C’était quoi, la question ?', c: '#F2742B' },
+  trex: { nom: 'Rex', espece: 'tyrannosaure', trait: 'terrible, sauf les bras', mot: 'Je lèverais bien la main…', c: '#6F8C3C' },
+  tricera: { nom: 'Trixie', espece: 'tricératops', trait: 'fonceuse au grand cœur', mot: 'Je réponds d’abord, je freine après.', c: '#8E8A72' },
+  diplo: { nom: 'Gratte-Ciel', espece: 'diplodocus', trait: 'rêveur, la tête dans les nuages', mot: 'D’ici, je vois déjà la réponse.', c: '#7C93A6' },
+  stego: { nom: 'Plaquette', espece: 'stégosaure', trait: 'lente à la détente, très gentille', mot: 'Ah oui ! La question d’avant !', c: '#B07D3E' },
+  ptero: { nom: 'Rase-Mottes', espece: 'ptérosaure', trait: 'casse-cou en rase-mottes', mot: 'Atterrir ? Pour quoi faire ?', c: '#B5654A' },
+  punk: { nom: 'Rata', espece: 'rat punk', trait: 'rebelle au grand cœur', mot: 'Pas de chrono ! Bon, d’accord.', c: '#F0257E' },
+  gothique: { nom: 'Nocturne', espece: 'chauve-souris gothique', trait: 'élégance sombre et soupirs', mot: 'La réponse est… le néant. Ou la B.', c: '#3A3247' },
+  grunge: { nom: 'Larsen', espece: 'raton laveur grunge', trait: 'blasé, guitare désaccordée', mot: 'Ouais. Bof. La C, je crois.', c: '#A8322E' },
+  zombie: { nom: 'Gérard', espece: 'zombie', trait: 'affamé, un peu décousu', mot: 'Des cerveaux… et des points bonus.', c: '#93B67E' },
+  momie: { nom: 'Bandelette', espece: 'momie', trait: 'réveillée après 3 000 ans', mot: 'On est encore mardi ?', c: '#E8DCBE' },
+  squelette: { nom: 'Osso', espece: 'squelette', trait: 'la vie de la fête', mot: 'Je suis mort de rire.', c: '#F3ECDC' },
+  diable: { nom: 'Pimentin', espece: 'diablotin', trait: 'tentateur de pacotille', mot: 'Copie sur moi. Allez, juste une fois.', c: '#C5281F' },
+  cyclope: { nom: 'Monocle', espece: 'cyclope', trait: 'costaud qui louche sur tout', mot: 'J’ai l’œil. Un seul, mais bon.', c: '#5C93A3' },
+  minotaure: { nom: 'Dédale', espece: 'minotaure', trait: 'fort comme un bœuf, perdu partout', mot: 'C’est par où, la sortie ?', c: '#6C4028' },
+  phenix: { nom: 'Flambard', espece: 'phénix', trait: 'renaît à chaque erreur', mot: 'Raté ? Je brûle et je recommence.', c: '#E3421B' },
+  gorgone: { nom: 'Sérénisse', espece: 'gorgone', trait: 'regard pétrifiant, brushing vivant', mot: 'Regarde-moi bien. Ou plutôt, non.', c: '#2F7D4A' },
 };
 
 export const LISTES = {
-  tete: ['couronne', 'casquette', 'bonnet', 'sorcier', 'beret', 'chantier', 'pirate', 'viking', 'hautdeforme', 'melon', 'cornet'],
-  yeux: ['rondes', 'soleil', 'monocle', 'heros', 'troisd', 'coeurs', 'plongee', 'scotch', 'etoiles', 'hypnose'],
-  visage: ['moustache', 'barbe', 'clown', 'vampire', 'sucette', 'bulle', 'pipe', 'bandana', 'joues', 'pomme'],
-  cou: ['noeud', 'cravate', 'echarpe', 'perles', 'medaille', 'fleurs', 'eclair', 'pointes', 'marin', 'gaufrettes'],
-  main: ['trophee', 'micro', 'baguette', 'livre', 'tasse', 'ballon', 'drapeau', 'parapluie', 'glace', 'casserole', 'poulet'],
-  aura: ['etoiles', 'eclairs', 'coeurs', 'confettis', 'flammes', 'flocons', 'arcenciel', 'lauriers', 'cape', 'drache'],
+  habit: ['mariniere', 'capuche', 'noel', 'cuir', 'jean', 'smoking', 'hawai', 'carreaux', 'pois', 'dentelle', 'tutu', 'peignoir', 'foot', 'cire', 'doudoune', 'heros', 'astro', 'armure', 'labo', 'gilet', 'pyjama', 'os', 'bagnard'],
+  pieds: ['baskets', 'lumineuses', 'bottes', 'rangers', 'santiags', 'chaussons', 'chaussettes', 'sabots', 'escarpins', 'tongs', 'palmes', 'clown', 'roulettes', 'glace', 'lunaires', 'ressorts'],
+  tete: ['couronne', 'casquette', 'bonnet', 'sorcier', 'beret', 'chantier', 'pirate', 'viking', 'hautdeforme', 'melon', 'cornet',
+    'casque', 'iroquois', 'cornes', 'noel', 'renne', 'lapin', 'cowboy', 'paille', 'toque', 'fete', 'diplome', 'helice', 'hache', 'fleurs', 'scaphandre'],
+  yeux: ['rondes', 'soleil', 'monocle', 'heros', 'troisd', 'coeurs', 'plongee', 'scotch', 'etoiles', 'hypnose',
+    'vr', 'cacheoeil', 'ski', 'pixels', 'venitien', 'steampunk', 'loupes'],
+  visage: ['moustache', 'barbe', 'clown', 'vampire', 'sucette', 'bulle', 'pipe', 'bandana', 'joues', 'pomme',
+    'piercing', 'corbeau', 'guerrier', 'rose', 'langue', 'groin', 'perenoel'],
+  cou: ['noeud', 'cravate', 'echarpe', 'perles', 'medaille', 'fleurs', 'eclair', 'pointes', 'marin', 'gaufrettes',
+    'chaine', 'croix', 'fraise', 'guirlande', 'boa', 'bouee', 'cloche', 'photo'],
+  main: ['trophee', 'micro', 'baguette', 'livre', 'tasse', 'ballon', 'drapeau', 'parapluie', 'glace', 'casserole', 'poulet',
+    'surf', 'bouquins', 'burger', 'guitare', 'cadeau', 'gsm', 'skate', 'ballons', 'popcorn', 'clap', 'manette', 'pizza', 'sabre', 'marteau', 'trident', 'citrouille', 'sucredorge', 'oeuf', 'vhs', 'radio', 'epee', 'loupe', 'canard', 'bouquet', 'bombe'],
+  aura: ['etoiles', 'eclairs', 'coeurs', 'confettis', 'flammes', 'flocons', 'arcenciel', 'lauriers', 'cape', 'drache',
+    'anges', 'demons', 'bulles', 'notes', 'chauvesouris', 'cranes', 'feuilles', 'papillons', 'planetes', 'neige', 'fantomes', 'points', 'idee', 'colere', 'sueur', 'haha', 'bravo', 'trefles', 'engrenages', 'tournis', 'brise', 'dodo', 'peur', 'beurk', 'dollars', 'soleil'],
 };
-export const NOUVEAUX = { tete: ['melon', 'cornet'], yeux: ['hypnose'], visage: ['pomme'], cou: ['gaufrettes'], main: ['casserole', 'poulet'], aura: ['drache'] };
+// Comment les personnages sont rangés dans l'éditeur
+export const FAMILLES = [
+  { nom: 'Poils et pattes', ids: ['renard', 'chat', 'bichon', 'ours', 'lapin', 'koala', 'loup', 'cerf', 'capibara', 'chameau', 'cochon', 'paresseux'] },
+  { nom: 'Plumes, écailles et petites bêtes', ids: ['hibou', 'perroquet', 'pingouin', 'grenouille', 'gecko', 'tortue', 'abeille', 'axolotl'] },
+  { nom: 'Sous l’eau', ids: ['orque', 'dauphin', 'baleine', 'requin', 'poisson', 'pieuvre', 'moule'] },
+  { nom: 'Dinosaures', ids: ['trex', 'tricera', 'diplo', 'stego', 'ptero'] },
+  { nom: 'Rebelles et monstres', ids: ['punk', 'gothique', 'grunge', 'zombie', 'squelette', 'momie', 'diable', 'fantome', 'monstre'] },
+  { nom: 'Légendes', ids: ['dragon', 'licorne', 'phenix', 'yeti', 'minotaure', 'cyclope', 'gorgone', 'alien', 'robot'] },
+  { nom: 'Drôles de choses', ids: ['frites', 'gaufre', 'praline', 'chou', 'champignon', 'cactus', 'nuage'] },
+];
 
 // Une fiche venue du réseau n'est jamais crue sur parole : on ne garde que ce qui existe.
 export function valider(f) {
   const r = { p: Object.hasOwn(PERSONNAGES, f?.p) ? f.p : 'renard' };
   for (const { id } of EMPLACEMENTS) r[id] = LISTES[id].includes(f?.[id]) ? f[id] : '';
+  const robes = ROBES[r.p] || []; r.robe = (robes.find((x) => x.id === f?.robe) || robes[0])?.id || '';
   return r;
 }
 const un = (l) => l[Math.floor(Math.random() * l.length)];
 // Au hasard, mais portable : deux à quatre accessoires, pas une avalanche.
 export function hasard(p = un(Object.keys(PERSONNAGES))) {
-  const r = { p }, melange = EMPLACEMENTS.map((e) => e.id).sort(() => Math.random() - 0.5), n = 2 + Math.floor(Math.random() * 3);
+  const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }, melange = EMPLACEMENTS.map((e) => e.id).sort(() => Math.random() - 0.5), n = 2 + Math.floor(Math.random() * 3);
   for (const id of melange) r[id] = '';
   for (const id of melange.slice(0, n)) r[id] = un(LISTES[id]);
   return valider(r);

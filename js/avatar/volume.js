@@ -91,7 +91,7 @@ export class Volume {
   }
 
   // Peint une texture directement en coordonnées du personnage : les motifs tombent pile au bon endroit.
-  toile(fond, peindre, res = 1024) {
+  toile(fond, peindre, res = 1024, teinte = (c) => c) {
     const V = this, W = res, Q = res / 2;
     return toileTexture(W, Q, (c) => {
       c.fillStyle = fond; c.fillRect(0, 0, W, Q); c.lineCap = c.lineJoin = 'round';
@@ -104,12 +104,12 @@ export class Volume {
       const tracer = (pts, M) => { c.beginPath(); pts.forEach((p, i) => { const q = M(p); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }); };
       const t = {
         c, W, Q, v,
-        forme(pts, k, { tour = false, rond = true, miroir = false } = {}) { for (const s of miroir ? [1, -1] : [1]) { const l = pts.map(([x, y]) => [x * s, y]); tracer(rond ? lisser(l) : l, tour ? U : F); c.closePath(); c.fillStyle = k; c.fill(); } return t; },
-        trait(pts, w, k, { tour = false, rond = true, miroir = false } = {}) { for (const s of miroir ? [1, -1] : [1]) { const l = pts.map(([x, y]) => [x * s, y]); tracer(rond ? lisser(l, false) : l, tour ? U : F); c.lineWidth = w * W * 0.2; c.strokeStyle = k; c.stroke(); } return t; },
+        forme(pts, k, { tour = false, rond = true, miroir = false } = {}) { for (const s of miroir ? [1, -1] : [1]) { const l = pts.map(([x, y]) => [x * s, y]); tracer(rond ? lisser(l) : l, tour ? U : F); c.closePath(); c.fillStyle = teinte(k); c.fill(); } return t; },
+        trait(pts, w, k, { tour = false, rond = true, miroir = false } = {}) { for (const s of miroir ? [1, -1] : [1]) { const l = pts.map(([x, y]) => [x * s, y]); tracer(rond ? lisser(l, false) : l, tour ? U : F); c.lineWidth = w * W * 0.2; c.strokeStyle = teinte(k); c.stroke(); } return t; },
         ovale(x, y, rx, ry, k, o = {}) { return t.forme(Array.from({ length: 28 }, (_, i) => [x + Math.cos((i / 28) * 6.2832) * rx, y + Math.sin((i / 28) * 6.2832) * ry]), k, { rond: false, ...o }); },
-        bande(y0, y1, k) { c.fillStyle = k; c.fillRect(0, v(y1), W, v(y0) - v(y1)); return t; },
-        rayures(n, k, l = 0.5) { c.fillStyle = k; for (let i = 0; i < n; i++) c.fillRect(((i + 0.5 - l / 2) * W) / n, 0, (W * l) / n, Q); return t; },
-        fondu(y0, y1, k) { const g = c.createLinearGradient(0, v(y1), 0, v(y0)); g.addColorStop(0, k + '00'); g.addColorStop(1, k); c.fillStyle = g; c.fillRect(0, v(y1), W, Q - v(y1)); return t; },
+        bande(y0, y1, k) { c.fillStyle = teinte(k); c.fillRect(0, v(y1), W, v(y0) - v(y1)); return t; },
+        rayures(n, k, l = 0.5) { c.fillStyle = teinte(k); for (let i = 0; i < n; i++) c.fillRect(((i + 0.5 - l / 2) * W) / n, 0, (W * l) / n, Q); return t; },
+        fondu(y0, y1, k) { const g = c.createLinearGradient(0, v(y1), 0, v(y0)); g.addColorStop(0, teinte(k) + '00'); g.addColorStop(1, teinte(k)); c.fillStyle = g; c.fillRect(0, v(y1), W, Q - v(y1)); return t; },
       };
       peindre?.(t, V);
     });

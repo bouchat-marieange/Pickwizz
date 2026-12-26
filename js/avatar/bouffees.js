@@ -33,6 +33,8 @@ const T = {
   bulle: { g: () => geo.boule(14), c: ['#CFE9FF', '#E9D9FF', '#D3F7E4'], s: 0.055, v: [0.25, 0.55, 0.2], pes: -0.25, d: 2.2, op: 0.7 },
   pluie: { g: () => geo.boule(8), c: ['#5EA8E8'], s: [0.016, 0.05, 0.016], v: [0.05, -0.6, 0.05], pes: 3, d: 0.6 },
   mouche: { g: () => geo.boule(8), c: ['#22223B'], s: 0.04, v: [0.2, 0.2, 0.2], pes: 0, d: 0.8 },
+  petale: { g: () => geo.boule(8), c: ['#8E1A2A', '#C2304A', '#4A1020'], s: [0.045, 0.06, 0.012], v: [0.6, 0.35, 0.5], pes: 0.7, d: 2 },
+  sable: { g: () => geo.boule(6), c: ['#D9C08A', '#C4A468', '#EFE0B4'], s: 0.022, v: [0.7, 0.5, 0.6], pes: 2.2, d: 1.1 },
   confetti: { g: () => geo.boite(0.1), c: ['#E8384F', '#2D6CDF', '#FFC233', '#2EBD6B', '#F06AB5'], s: [0.05, 0.03, 0.012], v: [1.4, 2.2, 1], pes: 3.2, d: 1.6 },
 };
 export const TYPES = Object.keys(T);

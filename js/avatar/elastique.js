@@ -24,10 +24,12 @@ vec3 deformer(vec3 p){
   // volume constant : plus c'est écrasé, plus c'est large
   float sy = uForme.y;
   float large = inversesqrt(max(sy, 0.12));
-  float ventre = 1.0 + (large - 1.0) * (0.65 + 0.7 * sin(3.14159 * clamp(h, 0.0, 1.0)));
-  ventre *= 1.0 + uGelee.x * sin(k * 9.0 - uGelee.y);
+  // les jambes gardent leur longueur et leur place : seul ce qui est au-dessus s'écrase (uForme.z = hauteur des jambes)
+  float libre = smoothstep(0.0, max(uForme.z * 1.7, 0.001), p.y);
+  float ventre = 1.0 + (large - 1.0) * (0.65 + 0.7 * sin(3.14159 * clamp(h, 0.0, 1.0))) * libre;
+  ventre *= 1.0 + uGelee.x * sin(k * 9.0 - uGelee.y) * libre;
   p.xz *= max(ventre, 0.3);
-  p.y *= sy;
+  p.y -= (1.0 - sy) * max(0.0, p.y - uForme.z * 0.7);
   // torsion
   float a = uPli.w * k; float c = cos(a), s = sin(a);
   p.xz = mat2(c, -s, s, c) * p.xz;
@@ -50,11 +52,11 @@ vec3 deformer(vec3 p){
 const matiereOmbre = new WeakMap();
 
 export class Deformeur {
-  constructor(racine, hauteur) {
+  constructor(racine, hauteur, jambe = 0) {
     this.racine = racine;
     this.u = {
       uRacine: { value: new THREE.Matrix4() }, uRacineInv: { value: new THREE.Matrix4() },
-      uForme: { value: new THREE.Vector4(hauteur, 1, 0, 0) }, uPli: { value: new THREE.Vector4() }, uGelee: { value: new THREE.Vector2() },
+      uForme: { value: new THREE.Vector4(hauteur, 1, jambe, 0) }, uPli: { value: new THREE.Vector4() }, uGelee: { value: new THREE.Vector2() },
     };
     this.etire = new Ressort(1, 230, 9);
     this.pliX = new Ressort(0, 120, 7);
@@ -73,8 +75,11 @@ export class Deformeur {
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\n' + GLSL)
         .replace('#include <defaultnormal_vertex>', /* glsl */ `#include <defaultnormal_vertex>
-          { mat4 versR = uRacineInv * modelMatrix;
-            vec3 pR = (versR * vec4(position, 1.0)).xyz;
+          { mat4 versR = uRacineInv * modelMatrix; vec3 pB = position;
+            #ifdef USE_SKINNING
+              { vec4 sv = bindMatrix * vec4(pB, 1.0); pB = (bindMatrixInverse * (boneMatX * sv * skinWeight.x + boneMatY * sv * skinWeight.y + boneMatZ * sv * skinWeight.z + boneMatW * sv * skinWeight.w)).xyz; }
+            #endif
+            vec3 pR = (versR * vec4(pB, 1.0)).xyz;
             vec3 nR = normalize((versR * vec4(objectNormal / max(vec3(dot(modelMatrix[0].xyz, modelMatrix[0].xyz), dot(modelMatrix[1].xyz, modelMatrix[1].xyz), dot(modelMatrix[2].xyz, modelMatrix[2].xyz)), vec3(1e-6)), 0.0)).xyz);
             vec3 t1 = normalize(abs(nR.y) > 0.9 ? cross(nR, vec3(1.0, 0.0, 0.0)) : cross(nR, vec3(0.0, 1.0, 0.0)));
             vec3 t2 = cross(nR, t1);
@@ -89,12 +94,13 @@ export class Deformeur {
           vec4 mvPosition = viewMatrix * uRacine * vec4(deformer((uRacineInv * modelMatrix * vec4(transformed, 1.0)).xyz), 1.0);
           gl_Position = projectionMatrix * mvPosition;`);
       // Liseré clair sur les bords : c'est lui qui donne l'aspect « jouet en vinyle » moulé.
+      m.userData.surface?.(sh);
       if (m.userData.vinyle) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', /* glsl */ `
           { float bord = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 2.6);
             outgoingLight += diffuseColor.rgb * bord * 0.42 + vec3(0.10, 0.11, 0.14) * bord; }
           #include <opaque_fragment>`);
     };
-    m.customProgramCacheKey = () => (m.userData.vinyle ? 'elastique-vinyle' : 'elastique');
+    m.customProgramCacheKey = () => (m.userData.vinyle ? 'elastique-vinyle' : 'elastique' + (m.userData.cle || ''));
     return m;
   }
   habiller(objet) {
@@ -125,24 +131,13 @@ export class Deformeur {
 }
 const limite = (x, m) => Math.max(-m, Math.min(m, x));
 
-// Membre en caoutchouc, façon dessins animés des années 30 : un tuyau souple sans coude.
+// Membre en caoutchouc, façon dessins animés des années 30 : une chaîne d'os souple, sans coude.
 // Part de l'origine vers -Y, se courbe d'un angle total « pli » dans le plan XY local, longueur « long ».
+// La peau suit ces os ; ce fichier ne dessine rien lui-même.
 export class Boudin {
-  constructor(matiere, { long = 0.55, r0 = 0.1, r1 = 0.09, seg = 10, cotes = 12, plat = 1, couleur = () => '#fff' } = {}) {
-    Object.assign(this, { long, r0, r1, seg, cotes, plat });
-    const n = (seg + 1) * (cotes + 1);
-    this.pos = new Float32Array(n * 3); this.nor = new Float32Array(n * 3);
-    const uv = new Float32Array(n * 2), col = new Float32Array(n * 3), c = new THREE.Color(), idx = [];
-    for (let i = 0; i <= seg; i++) for (let j = 0; j <= cotes; j++) {
-      const q = i * (cotes + 1) + j; c.set(couleur(i / seg)).toArray(col, q * 3); uv[q * 2] = j / cotes; uv[q * 2 + 1] = i / seg;
-      if (i < seg && j < cotes) idx.push(q, q + 1, q + cotes + 1, q + 1, q + cotes + 2, q + cotes + 1);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('normal', new THREE.BufferAttribute(this.nor, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx);
-    this.maille = new THREE.Mesh(g, matiere); this.maille.castShadow = true; this.maille.userData.libre = true;
-    this.groupe = new THREE.Group(); this.groupe.add(this.maille);
+  constructor({ long = 0.55, nb = 4 } = {}) {
+    this.long = long; this.groupe = new THREE.Group(); this.os = [];
+    for (let i = 0; i <= nb; i++) { const o = new THREE.Group(); this.groupe.add(o); this.os.push(o); }
     this.bout = new THREE.Group(); this.groupe.add(this.bout);
     this.angle = new Ressort(0, 130, 7.5);   // orientation à l'attache
     this.avant = new Ressort(0, 130, 9);     // vers l'avant / l'arrière
@@ -151,27 +146,12 @@ export class Boudin {
     this.former();
   }
   former() {
-    const { seg, cotes, pos, nor, plat } = this;
-    const L = this.long * Math.max(0.4, this.etire.v), pli = this.pli.v || 1e-4;
-    const fin = 1 / Math.sqrt(Math.max(0.4, this.etire.v));
-    let q = 0, x = 0, y = 0;
-    for (let i = 0; i <= seg; i++) {
-      const s = i / seg, a = pli * s;
-      const R = L / pli;
-      x = R * (1 - Math.cos(a)); y = -R * Math.sin(a);
-      const r = (typeof this.r1 === 'function' ? this.r1(s) : this.r0 + (this.r1 - this.r0) * s) * fin;
-      const cx = Math.cos(a), sx = Math.sin(a); // normale dans le plan de courbure
-      for (let j = 0; j <= cotes; j++, q += 3) {
-        const b = (j / cotes) * Math.PI * 2, u = Math.cos(b), w = Math.sin(b);
-        nor[q] = cx * u; nor[q + 1] = sx * u; nor[q + 2] = w;
-        pos[q] = x + nor[q] * r; pos[q + 1] = y + nor[q + 1] * r; pos[q + 2] = w * r * plat;
-      }
-    }
-    this.maille.geometry.attributes.position.needsUpdate = true;
-    this.maille.geometry.attributes.normal.needsUpdate = true;
-    this.bout.position.set(x, y, 0);
-    this.bout.rotation.z = pli;
+    const n = this.os.length - 1, e = Math.max(0.4, this.etire.v), L = this.long * e, pli = this.pli.v || 1e-4, R = L / pli, fin = 1 / Math.sqrt(e);
+    for (let i = 0; i <= n; i++) { const a = (pli * i) / n, o = this.os[i]; o.position.set(R * (1 - Math.cos(a)), -R * Math.sin(a), 0); o.rotation.z = a; o.scale.set(fin, e, fin); }
+    this.bout.position.copy(this.os[n].position); this.bout.rotation.z = pli;
   }
+  // Pose de départ, bras écarté : c'est dans cette position que la peau est taillée
+  figer(angle) { this.groupe.rotation.set(0, 0, angle); this.pli.poser(0.0001); this.etire.poser(1); this.former(); }
   tic(dt) {
     this.angle.tic(dt); this.avant.tic(dt); this.pli.tic(dt); this.etire.tic(dt);
     this.groupe.rotation.set(this.avant.v, 0, this.angle.v);
