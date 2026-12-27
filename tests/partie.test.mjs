@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube, choixPacks, packsDuLieu, DU_LIEU, PACKS_DEPART } from '../js/partie.js';
 import { pack, TOUS, membres, detaillable, DE_BASE } from '../js/packs/charger.js';
+import { son, rajeunir, PISTE_DEPART } from '../js/son.js';
 import { fenetre, tension, TEMPO, PISTES, BRUITS, LICENCES, adresses, fiche, gainDe } from '../js/musique.js';
 
 const Q = { titre: 'T', questions: [
@@ -59,6 +60,13 @@ test('le CSV ne laisse passer aucune formule', () => { const { p } = monter(); p
 test('la tension : cinq dernières minutes d’un long chrono, dernier tiers d’une question', () => {
   assert.equal(fenetre(3600), 300); assert.equal(fenetre(20), 7); assert.equal(fenetre(60), 21); assert.equal(tension(301, 3600), 0); assert.ok(tension(299, 3600) > 0); assert.ok(tension(10, 3600) > tension(200, 3600)); assert.ok(TEMPO(1) <= 1.25);
 });
+test('au départ, une musique paisible et des personnages discrets ; les anciens réglages suivent, les vrais choix restent', () => {
+  assert.equal(son.piste, 'serres'); assert.ok(PISTES[PISTE_DEPART].morceaux.length >= 4, 'assez de morceaux pour ne pas lasser'); assert.equal(son.joueurs, 0.2); assert.equal(son.decor, 0.2); assert.ok(son.musique <= 0.4 && son.jeu > 0.5);
+  const vieux = rajeunir({ musique: 0.5, joueurs: 0.75, decor: 0.75, jeu: 0.75, piste: 'lieu', fond: true, muet: false }); assert.deepEqual({ ...son, ...vieux }, { ...son });
+  assert.deepEqual(rajeunir({ musique: 0.3, joueurs: 0, decor: 0.1, piste: 'canal', muet: true }), { v: 2, musique: 0.3, joueurs: 0, decor: 0.1, piste: 'canal', muet: true });
+  const remis = { v: 2, joueurs: 0.8, piste: 'lieu' }; assert.equal(rajeunir(remis), remis, 'un choix fait depuis ne bouge plus');
+});
+
 test('chaque musique a son musicien, sa licence, une adresse sûre et un volume raisonnable', () => {
   const vus = new Set();
   for (const [id, P] of Object.entries(PISTES)) {

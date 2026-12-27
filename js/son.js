@@ -7,11 +7,16 @@ const CLE = 'kwizz-son';
 // Quatre volumes indépendants. musique ; joueurs : cris, gestes, moods, arrivées ; decor : fond sonore du lieu et ses bruitages ; jeu : gong, roulement, boutons.
 // piste : « lieu » = les musiques du décor ; « melange » = le jeu varie ; sinon une ambiance de PISTES, ou « aucune »
 const FAMILLES = ['joueurs', 'decor', 'jeu'];
-export const son = { musique: 0.5, joueurs: 0.75, decor: 0.75, jeu: 0.75, piste: 'lieu', fond: true, muet: false };
-try { const x = JSON.parse(localStorage.getItem(CLE) || '{}'); if (!('fond' in x) && x.piste === 'melange') delete x.piste; if ('bruitages' in x) { for (const k of FAMILLES) x[k] ??= x.bruitages; delete x.bruitages; } /* l'ancien volume unique vaut pour les trois */ Object.assign(son, x); } catch { /* navigation privée */ }
-if (!['aucune', 'melange', 'lieu'].includes(son.piste) && !PISTES[son.piste]) son.piste = 'lieu'; // un ancien choix qui n'existe plus
+// Au départ : une guitare paisible, et des personnages qu'on devine sans qu'ils couvrent la musique. v : la version de ces choix de départ
+export const PISTE_DEPART = 'serres'; const VERSION = 2;
+export const son = { v: VERSION, musique: 0.4, joueurs: 0.2, decor: 0.2, jeu: 0.75, piste: PISTE_DEPART, fond: true, muet: false };
+// Des réglages gardés d'une ancienne version : les anciens choix de départ cèdent la place aux nouveaux, une seule fois. Une ambiance choisie, un volume plus bas ou coupé restent
+export function rajeunir(x) { if (x.v === VERSION) return x; const y = { ...x, v: VERSION }; if (y.piste === 'lieu') delete y.piste; if (y.musique === 0.5) delete y.musique; for (const k of ['joueurs', 'decor']) if (y[k] > 0.2) delete y[k]; return y; }
+try { const x = JSON.parse(localStorage.getItem(CLE) || '{}'); if (!('fond' in x) && x.piste === 'melange') delete x.piste; if ('bruitages' in x) { for (const k of FAMILLES) x[k] ??= x.bruitages; delete x.bruitages; } /* l'ancien volume unique vaut pour les trois */ Object.assign(son, rajeunir(x)); } catch { /* navigation privée */ }
+if (!['aucune', 'melange', 'lieu'].includes(son.piste) && !PISTES[son.piste]) son.piste = PISTE_DEPART; // un ancien choix qui n'existe plus
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(son)); } catch { /* idem */ } };
 const douceur = (v) => v * v; // l'oreille n'entend pas le volume de façon linéaire
+const force = (k) => (k === 'jeu' ? douceur(son[k]) : son[k]) * 0.9; // les joueurs et le décor descendent moins vite : à 20 %, on les entend encore, loin derrière la musique
 const alea = (l) => l[Math.floor(Math.random() * l.length)], R = Math.random;
 
 let ctx, sortie, bus = {}, busFx, busMus, busFond, sourdine, blanc, versFx, rideau, muette = false, coupe = false; // busFx : la famille du bruitage en train de partir
@@ -34,7 +39,7 @@ export function reveiller() {
 export const eveille = () => ctx?.state === 'running';
 function appliquer() {
   if (!ctx) return; const t = ctx.currentTime;
-  const v = (k) => (son.muet || coupe ? 0 : douceur(son[k]) * 0.9); for (const k of FAMILLES) bus[k].gain.setTargetAtTime(v(k), t, 0.04); busFond.gain.setTargetAtTime(v('decor') * 1.23, t, coupe ? 0.12 : 0.4); busMus.gain.setTargetAtTime(son.muet ? 0 : douceur(son.musique) * 2.5, t, 0.08);
+  const v = (k) => (son.muet || coupe ? 0 : force(k)); for (const k of FAMILLES) bus[k].gain.setTargetAtTime(v(k), t, 0.04); busFond.gain.setTargetAtTime(v('decor') * 1.23, t, coupe ? 0.12 : 0.4); busMus.gain.setTargetAtTime(son.muet ? 0 : douceur(son.musique) * 2.5, t, 0.08);
 }
 const abonnes = new Set(); export const surReglage = (f) => { abonnes.add(f); return () => abonnes.delete(f); };
 export function regler(modif) {
@@ -709,7 +714,7 @@ export function morceauSuivant(fondu = 0.6) {
 }
 // À la fin d'un morceau : le suivant de la même ambiance, ou une autre ambiance quand le jeu choisit et que tout a été joué
 function enchainer(fondu) { if (son.piste === 'melange' && ++piste.joues >= listeDe(piste.id).length) { rangs[piste.id] = rang(piste.id, 1); arreterPiste(fondu); demarrerPiste(undefined, fondu); } else morceauSuivant(fondu); }
-export function lancerMusique(id) { voulue = true; tendu = 0; reveiller(); if (piste && id && piste.id !== id && son.piste === 'melange') arreterPiste(0.8); if (piste) piste.p.a.playbackRate = 1; demarrerPiste(son.piste === 'melange' && id ? id : undefined); }
+export function lancerMusique(id, fondu) { voulue = true; tendu = 0; reveiller(); if (piste && id && piste.id !== id && son.piste === 'melange') arreterPiste(0.8); if (piste) piste.p.a.playbackRate = 1; demarrerPiste(son.piste === 'melange' && id ? id : undefined, fondu); }
 export function arreterMusique(fondu) { voulue = false; tendu = 0; arreterPiste(fondu); }
 export function tendreMusique(k) { tendu = k; if (!piste) return; const { a } = piste.p, v = TEMPO(k); if (Math.abs(a.playbackRate - v) > 0.002) a.playbackRate = v; }
 export function attenuer(k = 1) { if (ctx) sourdine.gain.setTargetAtTime(k, ctx.currentTime, 0.2); }

@@ -1,23 +1,23 @@
 // L'intro du logo, avant la page d'accueil. Une balle rebondit : à chaque bond une lettre sort de terre, elle laisse un point sur le premier i,
-// repart se poser sur le second, et l'équilibriste arrive en roulant. Un clic ou une touche, et on passe. Le décor se prépare pendant ce temps.
+// repart se poser sur le second, et l'équilibriste arrive en roulant. Un clic ou une touche, et on passe. Avant elle, un petit chargeur attend la signature sonore ; le décor se prépare après le départ.
 //
 // Ce qui la garde fluide : chaque mouvement est calculé d'avance avec de vraies lois (gravité, ressorts, roulement), puis confié en une fois à la
 // carte graphique. Elle le joue seule, même quand la page est occupée à fabriquer le décor. À deux conditions : on anime une boîte, jamais un <svg>
 // (d'où l'emballage de chaque morceau), et une seule animation à la fois par boîte et par propriété.
 import { VUE, MORCEAUX } from './logo-morceaux.js';
-import { RETARD, permise, signature, armer } from './signature.js';
+import { RETARD, attendre, ouvrir, latence, signature, depart, annoncerDepart } from './signature.js';
 
 const boite = document.getElementById('intro'), q = new URLSearchParams(location.search), [VX, VY, VL, VH] = VUE, { PI, min, max, exp, sin, cos, sqrt, hypot } = Math;
 // Pas d'intro quand on arrive droit sur un quiz, ni dans un cadre ; en mouvement réduit, le logo se montre simplement
 const directe = q.has('quiz') || q.has('sansintro') || self !== top, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pretAccueil = document.body.dataset.etape === 'accueil';
-const pret = new Promise((ok) => { if (pretAccueil) ok(); addEventListener('accueil-pret', () => { pretAccueil = true; ok(); }, { once: true }); setTimeout(ok, 15000); });
+const pret = new Promise((ok) => { if (pretAccueil) ok(); addEventListener('accueil-pret', () => { pretAccueil = true; ok(); }, { once: true }); depart.then(() => setTimeout(ok, 15000)); });
 const visible = new Promise((ok) => { addEventListener('accueil-visible', ok, { once: true }); pret.then(ok); }); let presser; const presse = new Promise((ok) => { presser = ok; }); // « Passer » n'attend que les questionnaires, pas le décor
 
 // ---------- la partition (en millisecondes) : quand la balle touche chaque lettre, quand elle se pose, quand le chapeau tombe, quand tout éclate ----------
 export const PARTITION = { lettres: [260, 430, 600, 770, 1110, 1280, 1450, 1620], point: 1960, roule: 1310, chapeau: 2300, eclat: 2470, fin: 3450 };
 
-if (boite && !directe) jouer(); else boite?.remove();
+if (boite && !directe) jouer().catch((e) => { console.error(e); annoncerDepart(); document.documentElement.classList.remove('intro-cache'); boite.remove(); dispatchEvent(new Event('intro-finie')); }); else { boite?.remove(); annoncerDepart(); }
 
 async function jouer() {
   document.documentElement.classList.add('intro-cache');
@@ -29,20 +29,23 @@ async function jouer() {
   const blanc = svg(de('blanc')[0], 'fond'), marine = svg(de('marine')[0], 'fond'), lettres = MORCEAUX.filter((m) => m.l !== undefined).map((m) => ({ ...m, e: svg(m, 'lettre') })), [bas, haut] = de('point'), pointHaut = svg(haut, 'point');
   const traine = [0, 1, 2].map(() => placer(E('traine', coeur), [bas.b[0] + 58, bas.b[1] + 58, bas.b[2] - 116, bas.b[3] - 116])), balle = svg(bas, 'point');
   const AX = 2921, AY = -250, troupe = E('etage', coeur), ballon = svg(de('ballon')[0], 'ballon', troupe), berce = pivot(E('etage', troupe), AX, AY), buste = pivot(E('etage', berce), AX, AY); svg(de('corps')[0], 'corps', buste); const chapeau = svg(de('chapeau')[0], 'chapeau', buste);
-  const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'intro-passer'; passer.textContent = 'Passer'; boite.append(passer);
+  logo.style.visibility = 'hidden'; // il attend le départ : d'ici là, on ne voit que le chargeur
 
   let fini = false; const anim = [], va = (e, k, o) => { const a = e.animate(k, { fill: 'both', ...o }); anim.push(a); return a; }, dodo = (ms) => new Promise((r) => setTimeout(r, ms));
-  const L = logo.getBoundingClientRect(), u = L.width / VL, P = PARTITION, n2 = (v) => +v.toFixed(2), n4 = (v) => +v.toFixed(4);
+  const P = PARTITION, n2 = (v) => +v.toFixed(2), n4 = (v) => +v.toFixed(4);
   // Un film : l'état du mouvement tous les soixantièmes de seconde, joué tel quel par la carte graphique
   const film = (e, debut, fin, f) => { const n = max(1, Math.round((fin - debut) * 0.06)), K = []; for (let i = 0; i <= n; i++) K.push(f(debut + i / 0.06)); return va(e, K, { delay: debut, duration: n / 0.06, easing: 'linear' }); };
   // Un ressort : il rejoint sa cible, dépasse un peu, revient. hz : sa vitesse, z : son amortissement. chocs : [instant, élan]
   const ressort = (hz, z, { x = 0, v = 0, cible = 0, debut = 0, chocs = [] } = {}) => { const w = 2 * PI * hz; let t = debut, i = 0; chocs = [...chocs].sort((a, b) => a[0] - b[0]); return (T, force = 0) => { while (t < T) { const d = min(4, T - t) / 1000; while (i < chocs.length && chocs[i][0] <= t) v += chocs[i++][1]; v += (-w * w * (x - cible) - 2 * z * w * v + force) * d; x += v * d; t += d * 1000; } return x; }; };
   const doux = (x) => { x = min(1, max(0, x)); return x * x * (3 - 2 * x); };
 
+  // Le chargeur est déjà dans la page. lance : l'instant du départ ; avant lui, un geste lance l'intro, après lui, il la passe
+  const attente = boite.querySelector('.intro-attente'), balleAttente = attente?.querySelector('button'); let lance = 0, partir; const geste = new Promise((ok) => { partir = ok; });
+
   // En attendant le décor, l'équilibriste se balance ; le balancement s'installe peu à peu et s'arrête en douceur
   const bercer = () => va(berce, Array.from({ length: 481 }, (_, i) => ({ transform: `rotate(${n2(2.6 * doux(i / 50) * sin((2 * PI * i) / 51))}deg)` })), { duration: 16000 });
   const sortir = async (vite) => {
-    if (vite) { boite.classList.add('fini'); visible.then(presser); } if (fini) return; fini = true; if (vite) anim.forEach((a) => { try { a.finish(); } catch { a.cancel(); } });
+    if (vite) { boite.classList.add('fini'); visible.then(presser); } if (fini) return; fini = true; annoncerDepart(); attente?.remove(); logo.style.visibility = ''; if (vite) anim.forEach((a) => { try { a.finish(); } catch { a.cancel(); } });
     if (!pretAccueil) { if (!calme) bercer(); await Promise.race([pret, presse]); }
     boite.classList.add('fini'); removeEventListener('keydown', touche, true);
     const but = document.querySelector('.panneau-accueil .logo')?.getBoundingClientRect(), r = logo.getBoundingClientRect(), d = calme ? 250 : 780;
@@ -51,10 +54,22 @@ async function jouer() {
     if (but?.width && !calme) await va(logo, [{ transform: 'none' }, { transform: `translate(${n2(but.left - r.left)}px, ${n2(but.top - r.top)}px) scale(${n4(but.width / r.width)}, ${n4(but.height / r.height)})` }], { duration: d, easing: 'cubic-bezier(.6,0,.16,1)' }).finished.catch(() => {}); else await va(logo, [{ opacity: 1 }, { opacity: 0 }], { duration: d }).finished.catch(() => {});
     document.documentElement.classList.remove('intro-cache'); boite.remove(); dispatchEvent(new Event('intro-finie'));
   };
-  const touche = (e) => { if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; e.preventDefault(); e.stopPropagation(); sortir(true); }; addEventListener('keydown', touche, true); boite.addEventListener('click', () => sortir(true));
-  if (calme) { traine.forEach((e) => e.remove()); va(logo, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 }); await dodo(1500); return sortir(); }
+  const touche = (e) => { if (['Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; if (!lance && e.key !== 'Escape') return partir(); e.preventDefault(); e.stopPropagation(); sortir(true); }; addEventListener('keydown', touche, true); addEventListener('click', () => lance || partir(), true); boite.addEventListener('click', () => lance && performance.now() - lance > 600 && sortir(true)); // un double clic sur « Commencer » ne passe pas l'intro
+  if (calme) { lance = 1; annoncerDepart(); attente?.remove(); logo.style.visibility = ''; traine.forEach((e) => e.remove()); va(logo, [{ opacity: 0 }, { opacity: 1 }], { duration: 400 }); await dodo(1500); return sortir(); }
 
-  const sonore = await Promise.race([permise(), dodo(450)]); if (!sonore) armer(); if (fini) return; // sans autorisation du navigateur, la signature attend le premier geste
+  // ---------- le départ : la signature d'abord. Si le navigateur exige un geste, la balle du chargeur devient le bouton qui lance l'image et le son ensemble ----------
+  let sonore = await attendre(); if (fini) return;
+  if (sonore === 'geste' && attente) {
+    await Promise.race([new Promise((ok) => balleAttente.addEventListener('animationiteration', ok, { once: true })), dodo(800)]); if (fini) return; // elle se pose avant de grandir
+    attente.classList.add('pret'); balleAttente.disabled = false; balleAttente.setAttribute('aria-label', 'Commencer'); attente.querySelector('.intro-mot').textContent = 'Commencer'; balleAttente.focus({ preventScroll: true });
+    await geste; await dodo(0); sonore = (await ouvrir()) ? 'oui' : 'non';
+    // Le même geste rend parfois le plein écran : on attend que la page ait sa vraie taille pour mesurer le logo
+    if (globalThis.pleinEnCours) { await Promise.race([globalThis.pleinEnCours, dodo(1500)]); for (let a = 0; a !== innerWidth * innerHeight;) { a = innerWidth * innerHeight; await dodo(80); } }
+    if (fini) return;
+  }
+  lance = performance.now(); logo.style.visibility = ''; const L = logo.getBoundingClientRect(), u = L.width / VL;
+  if (attente) va(attente, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.6)' }], { duration: 180, easing: 'ease-in' }).finished.then(() => attente.remove(), () => attente.remove()); anim.length = 0;
+  const passer = document.createElement('button'); passer.type = 'button'; passer.className = 'intro-passer'; passer.textContent = 'Passer'; boite.append(passer);
 
   // ---------- la balle : une vraie parabole par bond, une course sans à-coup, elle s'étire en vol et s'écrase au sol ----------
   const cx = bas.b[0] + bas.b[2] / 2, cy = bas.b[1] + bas.b[3] / 2, R = bas.b[2] / 2 - 58, sol = (l) => (l ? -R : -806 - R);
@@ -91,6 +106,7 @@ async function jouer() {
     const e = document.createElement('i'), a = (i / 26) * PI * 2 + (i % 2) * 0.12, f = 0.95 + (i % 3) * 0.24, VX0 = cos(a) * f * L.width, VY0 = sin(a) * f * L.height * 1.05 - L.height * 0.25, tour = (i % 2 ? 1 : -1) * (260 + i * 9), ge = L.height * 1.5; e.className = 'etincelle'; e.style.background = COULEURS[i % 5]; coeur.prepend(e);
     film(e, P.eclat - 20, P.eclat + 1080, (t) => { const s = (t - P.eclat + 20) / 1000, k = (1 - exp(-3.1 * s)) / 3.1 * 1.75; return { transform: `translate(${n2(cos(a) * L.width * 0.2 + VX0 * k)}px, ${n2(sin(a) * L.height * 0.2 + VY0 * k + ge * 0.5 * s * s)}px) rotate(${n2(tour * s)}deg) scale(${n4(1.5 * doux(s / 0.16) * (1 - doux((s - 0.55) / 0.55)))})` }; });
   }
-  // L'image part vraiment quand la première animation est prête : la signature se cale sur cet instant-là, à l'horloge audio
-  await anim[0]?.ready.catch(() => {}); const passe = () => document.timeline.currentTime - anim[0].startTime; if (sonore && !fini) signature((RETARD - passe()) / 1000); await dodo(P.fin - passe()); sortir();
+  // Un seul top départ, un peu dans le futur, pour toutes les animations et pour le son. Le décor ne commence qu'une fois l'image confiée à la carte graphique
+  const top = performance.now() + 120 + (sonore === 'oui' ? latence() : 0); anim.forEach((a) => { a.startTime = top; }); if (sonore === 'oui') signature(top + RETARD);
+  Promise.race([new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r)))), dodo(600)]).then(annoncerDepart); await dodo(top + P.fin - performance.now()); sortir();
 }

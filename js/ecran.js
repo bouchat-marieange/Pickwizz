@@ -11,7 +11,7 @@ import { Robot } from './robots.js';
 import { jouer, effet, bruitages, manieres, ambiance, preparer, prechauffer, voix, reveiller, eveille, son, regler, lancerMusique, arreterMusique, tendreMusique, attenuer, silence, pisteEnCours, surReglage, PISTES } from './son.js';
 import { tension, fenetre } from './musique.js';
 import { panneauSon, boutonSon } from './reglages.js';
-import { resteSignature, reglerSignature } from './signature.js';
+import { resteSignature, reglerSignature, depart } from './signature.js';
 import { lit, dire, taire, duree as dureeVoix, marge as margeVoix, reponse as direReponse, avancerVoix, preparerQuiz, panneauVoix } from './voix.js';
 import { image, video, dessin, prevoir, illustrer, emporter, panneauIllustrations } from './medias.js';
 import { LIEUX, NOMS_DECORS } from './decors-liste.js';
@@ -35,10 +35,11 @@ let tirage = null; const lieu = (quiz = jeu.partie?.quiz) => { const c = params.
 const jeu = (window.jeu = { partie: null, central: null, robots: [], piste: null, ajouterRobots: (n) => ajouterRobots(n) });
 let etape = 'accueil', liste = [], reglages = { melange: true, vitesse: true, temps: 1, auto: params.has('auto') }, tacDit = 0, atelier = null;
 try { Object.assign(reglages, JSON.parse(localStorage.getItem('kwizz-reglages') || '{}'), params.has('auto') ? { auto: true } : {}); } catch { /* navigation privée */ }
-// Le logo s'anime : on lui laisse le temps de partir, puis le décor se prépare en coulisse, par petits bouts, sans rien dessiner
-let intro3D = !!document.getElementById('intro')?.childElementCount; const souffler = (f = (r) => setTimeout(r)) => new Promise(f); if (intro3D) await Promise.race([souffler((r) => requestAnimationFrame(() => requestAnimationFrame(r))), souffler((r) => setTimeout(r, 400))]);
-await chargerDecor(lieu(null)) || await chargerDecor('chapiteau');
-const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: voix, surBruit: effet, decor: lieu(null) })); piste.coulisse = intro3D;
+// Le logo s'anime : on attend qu'il soit parti avec sa signature sonore, puis le décor se prépare en coulisse, par petits bouts, sans rien dessiner
+let intro3D = !!document.getElementById('intro')?.childElementCount; const souffler = (f = (r) => setTimeout(r)) => new Promise(f); await chargerDecor(lieu(null)) || await chargerDecor('chapiteau'); if (intro3D) await depart;
+// Hors partie, la petite troupe se fait entendre de temps en temps, un personnage à la fois : on sait qu'ils ont une voix, sans bavardage continu
+let parleur = null, repit = 0; const bavarder = (V, ...a) => { const t = performance.now(); if (!jeu.partie && !atelier) { if (t < repit && !(V === parleur && t < repit - 5000)) return; if (t >= repit) { parleur = V; repit = t + 6500 + Math.random() * 4000; } } voix(V, ...a); };
+const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: bavarder, surBruit: effet, decor: lieu(null) })); piste.coulisse = intro3D;
 // La piste s'éveille quand le logo est posé et que le décor est prêt. Qui passe l'intro a l'accueil tout de suite : le décor le rejoint en fondu
 const quand = (nom) => souffler((r) => addEventListener(nom, r, { once: true })), eveil = intro3D ? Promise.all([quand('intro-finie'), quand('accueil-pret')]).then(() => { intro3D = false; piste.coulisse = !!$('.chez-joueur'); }) : null; document.documentElement.classList.toggle('decor-attend', intro3D); addEventListener('accueil-pret', () => document.documentElement.classList.remove('decor-attend'));
 const garder = () => { try { localStorage.setItem('kwizz-reglages', JSON.stringify({ ...reglages, auto: false })); } catch { /* idem */ } };
@@ -452,8 +453,12 @@ addEventListener('keydown', (e) => {
   if (k === 'm') { regler({ muet: !son.muet }); avis(son.muet ? 'Son coupé' : 'Son rétabli', { icone: son.muet ? 'muet' : 'son', duree: 1.6 }); } if (k === 'f') plein(); if (k === 'g') partager(!racine.classList.contains('partage')); if (k === 'd') partager(false); if ((k === 'q' && jeu.partie) || (k === 'escape' && !carton.hidden)) montrerCarton(k === 'q' && carton.hidden); if (k === 'i' || (k === 'escape' && $('.media.grand, .fi-media.grand'))) agrandir(); if (k === 'p') { if (jeu.partie) jeu.partie.pauser(); else pauseAtelier(); }
 });
 // Les navigateurs exigent un geste avant de laisser sortir le moindre son
-const premier = () => { reveiller(); prechauffer(); setTimeout(() => ['accueil', 'biblio', 'salon'].includes(etape) && !pisteEnCours() && lancerMusique('cuistax'), Math.max(120, resteSignature())); }; // la musique attend la fin de la signature
-addEventListener('pointerdown', premier, { once: true }); addEventListener('keydown', premier, { once: true });
+// La musique et la rumeur du lieu attendent la fin de l'intro et de sa signature, puis montent en douceur
+const premier = () => {
+  reveiller(); prechauffer(); const ouvre = !!$('#intro'), musique = () => setTimeout(() => { if (ouvre) attenuer(1); if (['accueil', 'biblio', 'salon'].includes(etape) && !pisteEnCours()) lancerMusique('cuistax', 5); }, Math.max(120, resteSignature()));
+  if (ouvre) { attenuer(0); addEventListener('intro-finie', musique, { once: true }); } else if (!pisteEnCours()) musique();
+};
+addEventListener('pointerdown', premier, { once: true }); addEventListener('keydown', premier, { once: true }); if (navigator.userActivation?.hasBeenActive) premier(); // le clic qui a lancé l'intro est arrivé avant ce script
 addEventListener('beforeunload', (e) => { if ((jeu.partie?.joueurs.size && jeu.partie.phase !== 'podium' && !params.has('auto')) || atelier?.lance) e.preventDefault(); });
 let taille; addEventListener('resize', () => { clearTimeout(taille); taille = setTimeout(() => { ajusterTextes(); }, 120); });
 document.fonts?.ready.then(() => dispatchEvent(new Event('resize')));

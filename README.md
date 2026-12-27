@@ -10,7 +10,7 @@ Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/
 
 Les GSM des joueurs passent par la page publiée du jeu, même quand le grand écran tourne sur ton ordinateur. Ils ont donc la dernière version **publiée**, pas forcément celle de ton dossier.
 
-Une courte animation du logo joue à l'ouverture, avec la signature sonore du jeu (« Les huit rebonds »). Un clic ou une touche la passe ; `index.html?sansintro` l'évite.
+Une courte animation du logo joue à l'ouverture, calée sur la signature sonore du jeu (« Les huit rebonds »). Une balle qui rebondit patiente pendant le chargement. Les navigateurs interdisent le son avant un premier geste : quand c'est le cas, la balle devient un bouton « Commencer », qui lance l'image et le son ensemble. Un clic ou une touche passe l'animation ; `index.html?sansintro` l'évite.
 
 L'icône **plein écran**, en haut à droite, est là dès la première image. Un navigateur n'accepte le plein écran qu'après un geste : si tu l'as choisi une fois, il revient au premier clic des ouvertures suivantes.
 
@@ -210,11 +210,11 @@ Au-delà de 22 joueurs (ou de 12 si l'ordinateur peine), la piste passe en **mod
 
 ## Sons, musique et tension
 
-« Son et musique » règle séparément quatre volumes : la musique, les joueurs (moods et bruitages des personnages), le décor et le jeu (gong, roulement, boutons). Pendant une question, tous les bruitages se taisent et la musique continue ; ils reviennent avec la réponse.
+« Son et musique » règle séparément quatre volumes : la musique, les joueurs (moods et bruitages des personnages), le décor et le jeu (gong, roulement, boutons). Pendant une question, tous les bruitages se taisent et la musique continue ; ils reviennent avec la réponse. Au départ, les joueurs et le décor sont à 20 % : on les remarque sans qu'ils dérangent.
 
 Les cris des personnages, les bruitages et les fonds sonores sont de vrais enregistrements, réglés au même volume. Seul le robot garde une voix fabriquée. Un fond ou un cri déplaît ? Coupe « Fond sonore du lieu » dans « Son et musique », ou retire la ligne dans `js/cris.js` ou `js/ambiances.js`.
 
-Par défaut, la musique suit le décor. Dix autres ambiances de réflexion, faites de vrais enregistrements : piano, guitare classique et acoustique, lo-fi, Bach, bossa, jazz, folk, orchestre. On en choisit une avec le bouton haut-parleur, ou on laisse le jeu varier. Un morceau interrompu reprend plus tard là où il s'était arrêté.
+Par défaut, le jeu s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique. On peut aussi suivre les musiques du décor, ou choisir parmi neuf autres ambiances de réflexion, faites de vrais enregistrements : piano, guitare classique et acoustique, lo-fi, Bach, bossa, jazz, folk, orchestre. On en choisit une avec le bouton haut-parleur, ou on laisse le jeu varier. Un morceau interrompu reprend plus tard là où il s'était arrêté.
 
 Les morceaux sont lus en direct depuis [Wikimedia Commons](https://commons.wikimedia.org/), donc il faut une connexion sur le grand écran (les GSM ne jouent que les bruitages). Tous sont dans le domaine public ou sous licence Creative Commons sans restriction commerciale. Les auteurs, les titres et les licences s'affichent dans « Son et musique » : garde ces listes si tu réutilises le projet, les licences CC BY le demandent.
 

@@ -38,14 +38,14 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous" defer></script>
 </head>
 <body class="ecran sombre">
-<div id="intro" class="intro"></div>
+<div id="intro" class="intro"><div class="intro-attente"><button class="intro-balle" type="button" disabled aria-label="Chargement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="#141B4D" stroke="#141B4D" stroke-width="2.4" stroke-linejoin="round"/></svg></button><i class="intro-ombre"></i><span class="intro-mot" role="status">Chargement…</span></div></div>
 <button id="plein" class="pastille" type="button" aria-label="Plein écran" title="Plein écran (touche F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ouvre" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="ferme" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 <script>
   // Le plein écran, prêt dès la première image. Aucun navigateur ne l'ouvre sans un geste : une fois choisi, il revient tout seul au premier clic des ouvertures suivantes.
   (function () {
     var b = document.getElementById('plein'), page = document.documentElement, CLE = 'kwizz-plein', choisi = ''; try { choisi = localStorage.getItem(CLE) || ''; } catch (e) { /* navigation privée */ }
     if (!page.requestFullscreen) { b.hidden = true; return; }
-    var entrer = function () { return page.requestFullscreen({ navigationUI: 'hide' }).catch(function () { dispatchEvent(new Event('plein-refuse')); }); };
+    var entrer = function () { return (window.pleinEnCours = page.requestFullscreen({ navigationUI: 'hide' }).catch(function () { dispatchEvent(new Event('plein-refuse')); })); };
     window.pleinEcran = function () { revenir(); return document.fullscreenElement ? document.exitFullscreen() : entrer(); };
     var geste = function (e) { if (e.key === 'Escape' || (e.target.closest && e.target.closest('#plein'))) return; revenir(); if (!document.fullscreenElement) entrer(); }, revenir = function () { removeEventListener('click', geste, true); removeEventListener('keydown', geste, true); };
     if (choisi) { addEventListener('click', geste, true); addEventListener('keydown', geste, true); }
@@ -70,7 +70,7 @@
     document.querySelector('main').innerHTML = '<div class="vide-titre"><h1>La connexion a flanché</h1><p>Une partie du jeu n’est pas arrivée. Vérifie le Wi-Fi, puis recharge la page.</p><button class="btn" type="button" onclick="location.reload()">Recharger</button></div>';
   }
 </script>
-<script type="module" src="js/intro.js"></script>
+<script type="module" src="js/intro.js" onerror="document.getElementById('intro')?.remove()"></script>
 <script type="module" src="js/ecran.js" onerror="pasArrive()" onload="try { sessionStorage.removeItem('kwizz-essais') } catch (e) {}"></script>
 </body>
 </html>

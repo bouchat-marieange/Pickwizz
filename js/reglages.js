@@ -1,6 +1,6 @@
 // Le panneau « Son et musique », commun au grand écran et au GSM.
 import { h, feuillet, curseur, interrupteur, ico, pastille } from './ui.js';
-import { son, regler, essayer, jouer, PISTES, lancerMusique, surReglage, pisteEnCours, morceauEnCours, morceauSuivant, musiqueEnPanne } from './son.js';
+import { son, PISTE_DEPART, regler, essayer, jouer, PISTES, lancerMusique, surReglage, pisteEnCours, morceauEnCours, morceauSuivant, musiqueEnPanne } from './son.js';
 import { BRUITS, LICENCES, fiche } from './musique.js';
 import { AMBIANCES } from './ambiances.js';
 import { CRIS, BRUITAGES } from './cris.js';
@@ -26,7 +26,7 @@ export function panneauSon({ musique = true, exemple } = {}) {
     const pistes = h('div.pistes', { role: 'radiogroup', 'aria-label': 'Musique de réflexion' }), ajout = (id, nom, style, ambiance) => pistes.append(h('button.piste', { type: 'button', role: 'radio', 'data-p': id, onclick: () => { regler({ piste: id }); if (id !== 'aucune') lancerMusique(); maj(); } }, h('span.disque', {}, h('i')), h('span', {}, h('b', {}, nom), h('small', {}, style, ambiance && `, ${ambiance}`))));
     const titre = h('span', { 'aria-live': 'polite' }), suivant = h('button.btn.discret', { type: 'button', onclick: () => { jouer('clic'); morceauSuivant(); } }, 'Morceau suivant'), cours = h('div.en-cours', {}, titre, suivant);
     const maj = () => { const c = pisteEnCours(); [...pistes.children].forEach((b) => { b.setAttribute('aria-checked', String(b.dataset.p === son.piste)); b.classList.toggle('joue', b.dataset.p === c); }); const m = morceauEnCours(); cours.hidden = !m && !musiqueEnPanne(); suivant.hidden = !m; titre.textContent = m ? `En ce moment : ${m.titre}, ${m.oeuvre ? `${m.oeuvre.split(',')[0]}, joué par ` : 'par '}${m.qui}` : 'Musique injoignable : vérifie la connexion, puis choisis une ambiance.'; };
-    ajout('lieu', 'Les musiques du décor', 'Selon le lieu', 'Noël, plage, vidéo-club…'); ajout('melange', 'Une ambiance différente à chaque fois', 'Le jeu choisit', 'jamais deux fois la même à la suite'); for (const [id, p] of Object.entries(PISTES)) ajout(id, p.nom, p.style, p.ambiance); ajout('aucune', 'Pas de musique', 'Silence', 'les bruitages restent');
+    const ambiance = (id) => ajout(id, PISTES[id].nom, PISTES[id].style, PISTES[id].ambiance); ambiance(PISTE_DEPART); ajout('lieu', 'Les musiques du décor', 'Selon le lieu', 'Noël, plage, vidéo-club…'); ajout('melange', 'Une ambiance différente à chaque fois', 'Le jeu choisit', 'jamais deux fois la même à la suite'); Object.keys(PISTES).filter((id) => id !== PISTE_DEPART).forEach(ambiance); ajout('aucune', 'Pas de musique', 'Silence', 'les bruitages restent');
     maj(); fin = surReglage(maj); ligne('note', 'Musique de réflexion', cours, pistes, interrupteur('Fond sonore du lieu', son.fond, (v) => regler({ fond: v }), 'Le feu qui crépite, les vagues, la rumeur du bar… tout bas'), credits(), autres());
   }
   lignes.push(interrupteur('Tout couper', son.muet, (v) => regler({ muet: v }), 'Raccourci : la touche M'));
