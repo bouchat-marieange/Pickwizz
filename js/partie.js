@@ -236,13 +236,15 @@ export class Partie {
     const j = this.joueurs.get(pid); if (!j) return { phase: this.exclus.has(pid) ? 'exclu' : 'dehors', titre: this.quiz.titre };
     const v = { phase: this.phase, nom: j.nom, avatar: j.tenue || j.avatar, score: j.score, ...(j.gagne.length && { gagne: j.gagne }), titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length, moods: this.moodsOuverts, gel: !!this.gel, supers: this.reglages.supers !== false, fort: this.fort(pid) };
     if (this.phase === 'salon') return v; const q = this.q;
-    if (this.phase === 'intro') return { ...v, texte: q.texte, type: q.type, x: q.x };
-    if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!(this.pause || this.gel), extrait: this.extrait, son: !!q.video?.son, lu: !!this.lu, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null, envoi: j.envoi || 0 };
+    const ill = q.image ? 'image' : q.video ? (q.video.son ? 'son' : 'video') : ''; if (this.phase === 'intro') return { ...v, texte: q.texte, type: q.type, x: q.x, ill };
+    if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!(this.pause || this.gel), extrait: this.extrait, son: !!q.video?.son, ill, lu: !!this.lu, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null, envoi: j.envoi || 0 };
     if (this.phase === 'resultat') return { ...v, type: q.type, part: j.part, gain: j.gain, bonus: j.bonus, serie: j.serie, rang: j.rang, sur: this.joueurs.size, repondu: !!j.rep, bonnes: q.type === 'ordre' ? q.choix : q.bonnes.map((k) => q.choix[k]), devant: this.devant(j) };
     if (this.phase === 'fiche') return v; // la fiche se lit sur le grand écran
-    if (this.phase === 'classement') return { ...v, rang: j.rang, avant: j.avant, sur: this.joueurs.size, devant: this.devant(j) };
-    return { ...v, rang: j.rang, sur: this.joueurs.size, bonnesN: j.bonnes, notees: this.quiz.questions.filter((x) => x.type !== 'sondage').length, meilleure: j.meilleure };
+    if (this.phase === 'classement') return { ...v, rang: j.rang, avant: j.avant, sur: this.joueurs.size, devant: this.devant(j), table: this.table(j, 5) };
+    return { ...v, rang: j.rang, sur: this.joueurs.size, table: this.table(j, 3), bonnesN: j.bonnes, notees: this.quiz.questions.filter((x) => x.type !== 'sondage').length, meilleure: j.meilleure };
   }
+  // Les premiers, et soi-même : le classement de qui joue sans voir le grand écran
+  table(j, n) { const l = this.classement(), x = (k) => ({ rang: k.rang, nom: k.nom, score: k.score, ...(k === j && { moi: true }) }); return [...l.slice(0, n), ...(l.indexOf(j) >= n ? [j] : [])].map(x); }
   devant(j) { const l = this.classement(), k = l.indexOf(j); return k > 0 ? { nom: l[k - 1].nom, ecart: l[k - 1].score - j.score } : null; }
 
   // ---------- après la partie, pour l'enseignant·e ----------

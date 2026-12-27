@@ -23,6 +23,8 @@ export function discipline() {
   };
 }
 
+// Le jabot de dentelle : trois étages de plis, blanc par-dessus tout le reste
+export const dentelle = (p, c = '#FFFFFF', k = 1) => { const y = p.C.H * 0.9, g = p.groupe(p.gC, 0, y, p.C.z(0, y - 0.04) + 0.05), b = (x, Y, sx, sy, z = 0, r = 0) => g.add(p.piece(geo.boule(12), c, { p: [x * k, Y, z], r: [0, 0, r], s: [sx * k, sy, 0.034] }, 'soyeux')); p.ballant(g, { raideur: 60, amorti: 4, force: 0.3 }); b(0, 0, 0.08, 0.055, 0.01); for (const s of [-1, 1]) b(s * 0.085, 0.005, 0.08, 0.05, 0, s * 0.35); for (let i = 0; i < 3; i++) for (const s of [-1, 0, 1]) b(s * (0.05 + i * 0.012), -0.075 - i * 0.055 - (s ? 0 : 0.012), 0.044, 0.044, s ? -0.004 : 0.008); };
 // ================= la gestuelle des mascottes (elles n'ont pas de tronc : les bras se posent à la main) =================
 export const PEND = [0.32, 0.2, 0.05, 1], HANCHES = [1.55, -2.5, 0.05, 1.4], HAUT = [2.35, 0.3, 0.1, 1.15], SOMMET = [2.2, -1.9, 0.35, 1.2], DEVANT = [0.4, -0.7, 1.1, 1.05];
 export const deux = (p, a, b = a) => { p.g = [...a]; p.d = [...b]; };

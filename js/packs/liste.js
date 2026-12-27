@@ -4,15 +4,18 @@
 // trait : son caractère en deux mots ; mot : ce qu'il dirait ; c : sa couleur.
 const P = (nom, espece, trait, mot, c) => ({ nom, espece, trait, mot, c });
 const L = (...a) => ({ ...P(...a), libre: true }); // déjà costumé, mais tout se change encore (packs par discipline)
+// Les rayons du panneau de choix, dans l’ordre ; les familles de base vont dans le premier
+export const GROUPES = ['Toujours prêts', 'Fêtes et vacances', 'Drôles et étranges', 'Histoires et légendes', 'Grandes figures', 'Par discipline'];
+const SPORTS_LIEUX = 'football volley basket natation athletisme gymnastique tennis pingpong judo escrime boxe equitation aviron tiralarc hockey rugby cyclisme escalade ski patinage bowling billard snooker flechettes petanque kitesurf planche voile courseauto golf skatepark'.split(' ');
 export const PACKS = {
-  annees80: { nom: 'Années 80', phrase: 'Fluo, laque et cassettes', c: '#FF3D9A', decors: ['lunapark', 'arcade', 'videoclub', 'skatepark'], persos: {
+  annees80: { groupe: 'Drôles et étranges', nom: 'Années 80', phrase: 'Fluo, laque et cassettes', c: '#FF3D9A', decors: ['lunapark', 'arcade', 'videoclub', 'skatepark'], persos: {
     patineuse: P('Dolly Roule', 'reine du roller', 'ne marche jamais, glisse', 'Freiner ? Jamais appris.', '#FF4FA3'),
     laque: P('Jean-Laque', 'chanteur de rock à crinière', 'trois heures de coiffure', 'Pas touche aux cheveux.', '#F2C230'),
     breakeur: P('Tourniquet', 'danseur de break', 'répond sur la tête', 'Attends, je me remets à l’endroit.', '#2D6CDF'),
     synthe: P('Clavier Froid', 'chanteur new wave', 'mélancolique en épaulettes', 'Je danse, mais triste.', '#6A5ACD'),
     radiocassette: P('Boum-Boum', 'radiocassette', 'plus fort que tout le monde', 'Face A ou face B ?', '#C9CED8'),
   } },
-  horreur: { nom: 'Les affreux du vieux manoir', phrase: 'Terrifiants, mais très à l’écoute', c: '#7A1420', decors: ['cabane', 'halloween'], persos: {
+  horreur: { groupe: 'Drôles et étranges', nom: 'Les affreux du vieux manoir', phrase: 'Terrifiants, mais très à l’écoute', c: '#7A1420', decors: ['cabane', 'halloween'], persos: {
     comte: P('Comte Canino', 'vampire', 'mord à l’hameçon', 'Je ne réponds qu’après le coucher du soleil.', '#8E1027'),
     cousue: P('Patchwork', 'créature cousue', 'cœur tendre, points solides', 'Moi… savoir… réponse. Moi… oublier.', '#7FA06A'),
     poupee: P('Porcelaine', 'poupée possédée', 'te suit du regard', 'On joue ? Pour toujours ?', '#E9D9CF'),
@@ -20,7 +23,7 @@ export const PACKS = {
     epouvantail: P('Paille-Noire', 'épouvantail', 'n’effraie que lui-même', 'Les corbeaux se moquent de moi.', '#C79A4B'),
     loupgarou: P('Pleine-Lune', 'loup-garou', 'doux 29 jours sur 30', 'C’est quel jour, aujourd’hui ?', '#6B4A34'),
   } },
-  noel: { nom: 'Noël', phrase: 'Grelots, biscuits et chaussettes', c: '#C9252F', decors: ['noel'], persos: {
+  noel: { groupe: 'Fêtes et vacances', nom: 'Noël', phrase: 'Grelots, biscuits et chaussettes', c: '#C9252F', decors: ['noel'], persos: {
     perenoel: P('Père Noël', 'livreur de cadeaux', 'jovial, un peu coincé dans la cheminée', 'Ho ho… oh, zut.', '#D3212D'),
     merenoel: P('Mère Noël', 'patronne de l’atelier', 'c’est elle qui dirige', 'La tournée ? C’est moi qui l’ai faite.', '#B3202B'),
     saintnicolas: P('Saint Nicolas', 'saint aux spéculoos', 'connaît ton carnet', 'As-tu été sage ? Je vérifie.', '#8E1B4A'),
@@ -30,7 +33,7 @@ export const PACKS = {
     epice: P('Croquant', 'bonhomme de pain d’épices', 'court très vite', 'Tu ne m’auras pas !', '#B5713A'),
     cassenoix: P('Capitaine Noisette', 'casse-noisette', 'garde-à-vous permanent', 'Crac ! Question suivante !', '#2B4FA0'),
   } },
-  halloween: { nom: 'Halloween', phrase: 'Des bonbons ou un mauvais score', c: '#F2762E', decors: ['halloween', 'cabane'], persos: {
+  halloween: { groupe: 'Fêtes et vacances', nom: 'Halloween', phrase: 'Des bonbons ou un mauvais score', c: '#F2762E', decors: ['halloween', 'cabane'], persos: {
     citrouille: P('Potiron', 'citrouille', 'sourit toujours, faute de mieux', 'J’ai la tête creuse, mais illuminée.', '#F28A22'),
     sorciere: P('Verrue', 'sorcière', 'rate toutes ses potions', 'Un œil de crapaud ou deux ?', '#6BB04A'),
     chauvesouris: P('Radar', 'chauve-souris', 'vit à l’envers', 'De mon point de vue, tu as raison.', '#5B3E86'),
@@ -39,7 +42,7 @@ export const PACKS = {
     chatnoir: P('Pas-de-Bol', 'chat noir', 'porte malheur, sauf à lui', 'Je passe devant toi. Désolé.', '#26242E'),
     momiebonbon: P('Des Bonbons', 'enfant fantôme sous un drap', 'fait trois fois le tour du quartier', 'Des bonbons, ou j’en redemande.', '#F4F1EA'),
   } },
-  wtf: { nom: 'WTF', phrase: 'Personne ne sait pourquoi. C’est bien', c: '#E84BD0', decors: ['absurdie'], persos: {
+  wtf: { groupe: 'Drôles et étranges', nom: 'WTF', phrase: 'Personne ne sait pourquoi. C’est bien', c: '#E84BD0', decors: ['absurdie'], persos: {
     grillepain: P('Tartinator', 'grille-pain très nerveux', 'saute à chaque question', 'DING ! Pardon. DING !', '#D9DEE6'),
     chaussette: P('Orpheline', 'chaussette seule au monde', 'cherche sa moitié', 'Vous avez regardé derrière le radiateur ?', '#E85A7A'),
     patate: P('Farineux', 'patate à moustache', 'galant et farineux', 'Épluchez-moi du regard.', '#D9A05B'),
@@ -49,7 +52,7 @@ export const PACKS = {
     pigeon: P('Jean-Michel Roucoule', 'pigeon de bureau', 'cravate et réunion permanente', 'On se fait un point miettes ?', '#8E99AB'),
     oeilpattes: P('Regard-Fixe', 'œil sur pattes', 'n’a jamais cligné', 'Je t’ai vu copier.', '#F7F4EE'),
   } },
-  aquatique: { nom: 'Aquatique', phrase: 'Sous l’eau, tout le monde fait des bulles', c: '#148FC7', decors: ['recif', 'piscine', 'aquaparc'], persos: {
+  aquatique: { groupe: 'Drôles et étranges', nom: 'Aquatique', phrase: 'Sous l’eau, tout le monde fait des bulles', c: '#148FC7', decors: ['recif', 'piscine', 'aquaparc'], persos: {
     meduse: P('Voilette', 'méduse', 'flotte, pique un peu', 'Un câlin ? Mauvaise idée.', '#C79BEF'),
     hippocampe: P('Hop-Hop', 'hippocampe', 'galope sur place', 'Au trot ! Enfin, à la nage.', '#F9A13C'),
     crabe: P('Pince-sans-Rire', 'crabe', 'contourne les questions', 'Je réponds de côté.', '#E5472F'),
@@ -58,7 +61,7 @@ export const PACKS = {
     loutre: P('Galet', 'loutre', 'garde son caillou préféré', 'Regarde mon caillou. Non, regarde.', '#8A5F3E'),
     etoilemer: P('Cinq-sur-Cinq', 'étoile de mer', 'applaudit de partout', 'Tope là ! Et là ! Et là !', '#FF7F6B'),
   } },
-  ete: { nom: 'Vacances d’été', phrase: 'Crème solaire et sable dans le sandwich', c: '#FFB02E', decors: ['plage', 'piscine', 'aquaparc', 'campagne'], persos: {
+  ete: { groupe: 'Fêtes et vacances', nom: 'Vacances d’été', phrase: 'Crème solaire et sable dans le sandwich', c: '#FFB02E', decors: ['plage', 'piscine', 'aquaparc', 'campagne'], persos: {
     cornet: P('Deux-Boules', 'cornet de glace', 'coule sous la pression', 'Vite, je fonds !', '#F7B7C8'),
     pasteque: P('Pépin', 'pastèque', 'rafraîchissante et bavarde', 'J’ai un petit pépin. Cent, en fait.', '#E5475A'),
     ananas: P('Tropico', 'ananas', 'coiffure impeccable', 'Sur la pizza ? N’en parlons plus.', '#F2B632'),
@@ -67,7 +70,7 @@ export const PACKS = {
     vacancier: P('Claquettes', 'vacancier en sandales et chaussettes', 'a prévu huit litres de crème', 'On est bien, là, hein ?', '#F0B08A'),
     sauveteuse: P('Coup de Sifflet', 'sauveteuse', 'surveille même la piste', 'On ne court pas au bord !', '#E8382E'),
   } },
-  plantes: { nom: 'Plantes', phrase: 'Arrose-les, elles te le rendront', c: '#3FA35F', decors: ['serre', 'campagne'], persos: {
+  plantes: { groupe: 'Drôles et étranges', nom: 'Plantes', phrase: 'Arrose-les, elles te le rendront', c: '#3FA35F', decors: ['serre', 'campagne'], persos: {
     tournesol: P('Hélio', 'tournesol', 'suit le soleil, et les compliments', 'Tourne-moi vers la lumière.', '#FFC52E'),
     carnivore: P('Gobe-Tout', 'plante carnivore', 'polie avant de croquer', 'Approche, petite mouche. Pardon, petit·e élève.', '#D8325A'),
     monstera: P('Trou-Trou', 'monstera', 'star des salons', 'Mes trous, c’est naturel.', '#2F8F55'),
@@ -75,7 +78,7 @@ export const PACKS = {
     succulente: P('Dodue', 'succulente', 'boit une fois par mois', 'Doucement sur l’eau.', '#8FC7A6'),
     pissenlit: P('Souffle', 'pissenlit', 'perd ses idées au moindre vent', 'J’avais une idée… elle s’est envolée.', '#EDEFF2'),
   } },
-  bonbons: { nom: 'Bonbons et sucreries', phrase: 'Zéro vitamine, beaucoup d’énergie', c: '#FF7DB8', decors: ['bonbons'], persos: {
+  bonbons: { groupe: 'Drôles et étranges', nom: 'Bonbons et sucreries', phrase: 'Zéro vitamine, beaucoup d’énergie', c: '#FF7DB8', decors: ['bonbons'], persos: {
     ourson: P('Gélatin', 'ourson en gélatine', 'rebondit sur l’échec', 'Boing ! Même pas mal.', '#E8323E'),
     donut: P('Glaçage', 'beignet', 'un trou de mémoire au milieu', 'J’ai un trou. Là, au centre.', '#FF8FC0'),
     cupcake: P('Cerise', 'petit gâteau', 'soigne sa couche de crème', 'Pas de doigts dans la crème !', '#F9C6DA'),
@@ -84,7 +87,7 @@ export const PACKS = {
     reglisse: P('Zan-Zig', 'rouleau de réglisse', 'on adore ou on déteste', 'Tu vas dérouler ta réponse ?', '#2A2530'),
     guimauve: P('Mollo', 'guimauve', 'molle, même au garde-à-vous', 'Pas trop près du feu.', '#FBEFF4'),
   } },
-  mythologie: { nom: 'Mythologie', phrase: 'Des dieux, des monstres et des ego', c: '#E3B34A', decors: ['olympe'], persos: {
+  mythologie: { groupe: 'Histoires et légendes', nom: 'Mythologie', phrase: 'Des dieux, des monstres et des ego', c: '#E3B34A', decors: ['olympe'], persos: {
     zeus: P('Zeus', 'roi des dieux grecs', 'règle tout à coups d’éclair', 'Qui a dit « faux » ?', '#F0E6C8'),
     athena: P('Athéna', 'déesse de la sagesse', 'a déjà la stratégie', 'Réfléchis. Puis frappe.', '#C9A24A'),
     poseidon: P('Poséidon', 'dieu de la mer', 'humeur changeante, marée aussi', 'Je sens venir une vague.', '#2FA6A0'),
@@ -93,7 +96,7 @@ export const PACKS = {
     pegase: P('Pégase', 'cheval ailé', 'snobe les escaliers', 'Je ne marche pas. Je survole.', '#F7F8FC'),
     quetzal: P('Quetzalcóatl', 'serpent à plumes aztèque', 'majestueux et chatouilleux', 'Mes plumes ! Attention à mes plumes.', '#1FA37A'),
   } },
-  genies: { nom: 'Les génies', phrase: 'Ils et elles ont tout compris avant nous', c: '#2FA6A0', decors: ['labo', 'physique', 'maths', 'bibliotheque'], persos: {
+  genies: { groupe: 'Grandes figures', nom: 'Les génies', phrase: 'Ils et elles ont tout compris avant nous', c: '#2FA6A0', decors: ['labo', 'physique', 'maths', 'bibliotheque'], persos: {
     curie: P('Marie Curie', 'physicienne et chimiste', 'brille dans le noir', 'Deux Nobel, et toi ?', '#3A3F4F'),
     vinci: P('Léonard de Vinci', 'peintre et inventeur', 'commence tout, finit parfois', 'J’avais dessiné cette question.', '#A8472E'),
     lovelace: P('Ada Lovelace', 'mathématicienne', 'programme avant les ordinateurs', 'Étape 1 : avoir raison.', '#6B3F8E'),
@@ -102,7 +105,7 @@ export const PACKS = {
     tesla: P('Nikola Tesla', 'inventeur', 'électrise la conversation', 'J’ai eu une étincelle.', '#2E3346'),
     lemaitre: P('Georges Lemaître', 'chanoine et père du big bang', 'Louvain, puis l’Univers', 'Au début, il y avait une question.', '#1F1F27'),
   } },
-  belges: { nom: 'Belges', phrase: 'Une fois, deux fois, trois fois', c: '#F2C230', decors: ['friterie', 'salon', 'plage'], persos: {
+  belges: { groupe: 'Drôles et étranges', nom: 'Belges', phrase: 'Une fois, deux fois, trois fois', c: '#F2C230', decors: ['friterie', 'salon', 'plage'], persos: {
     gille: P('Gille de Binche', 'gille du carnaval', 'lance des oranges, pas des vannes', 'Attrape !', '#F2762E'),
     manneken: P('Petit Julien', 'célèbre gamin de Bruxelles', 'plus de mille costumes', 'Pas de question sur la fontaine.', '#6E5A3A'),
     ketje: P('Le Ketje', 'gamin de Bruxelles', 'casquette et grande bouche', 'Allez, non, peut-être !', '#7A6A55'),
@@ -111,7 +114,7 @@ export const PACKS = {
     sanglier: P('Groin d’Ardenne', 'sanglier', 'fonce, puis réfléchit', 'La réponse est derrière cet arbre ?', '#5A4636'),
     supporter: P('Allez-Allez', 'supporter tricolore', 'crie même pendant l’hymne', 'On est les champions ! De quoi, déjà ?', '#D8262E'),
   } },
-  plats: { nom: 'Mon plat préféré', phrase: 'À déconseiller le ventre vide', c: '#E5532D', decors: ['marche', 'friterie'], persos: {
+  plats: { groupe: 'Drôles et étranges', nom: 'Mon plat préféré', phrase: 'À déconseiller le ventre vide', c: '#E5532D', decors: ['marche', 'friterie'], persos: {
     ramen: P('Slurp', 'bol de ramen', 'bouillonne d’idées', 'Aspire bien fort.', '#D8323A'),
     sushi: P('Wasabi', 'sushi au saumon', 'cru, mais honnête', 'Je le dis sans cuisson.', '#FF8A5C'),
     spaghetti: P('Al Dente', 'assiette de spaghettis', 's’emmêle dans ses réponses', 'Je perds le fil. Les fils.', '#F2C46A'),
@@ -121,7 +124,7 @@ export const PACKS = {
     couscous: P('Grand Bol', 'couscous royal', 'accueille toute la famille', 'Reste manger. J’insiste.', '#E8B04A'),
     croissant: P('Beurre-Doux', 'croissant', 'feuilleté et susceptible', 'Pas dans le café, malheureux !', '#E0A050'),
   } },
-  alice: { nom: 'Alice au pays des merveilles', phrase: 'Ici, tout le monde est fou', c: '#5AA7D6', decors: ['merveilles'], persos: {
+  alice: { groupe: 'Histoires et légendes', nom: 'Alice au pays des merveilles', phrase: 'Ici, tout le monde est fou', c: '#5AA7D6', decors: ['merveilles'], persos: {
     alice: P('Alice', 'fillette curieuse', 'change de taille, jamais d’avis', 'De plus en plus curieux !', '#7FB8E8'),
     chapelier: P('Le Chapelier', 'chapelier de l’heure du thé', 'pose des devinettes sans réponse', 'Changement de place ! Une tasse propre !', '#4E8A5A'),
     lapinblanc: P('Le Lapin blanc', 'lapin à montre', 'en retard depuis 1865', 'En retard ! En retard !', '#F4F0EA'),
@@ -131,7 +134,7 @@ export const PACKS = {
     chenille: P('La Chenille', 'chenille philosophe', 'répond par une question', 'Qui… es… tu ?', '#4FA7A0'),
     loir: P('Le Loir', 'loir endormi', 'dort dans la théière', 'Zzz… mélasse… zzz.', '#A8835C'),
   } },
-  ecrivains: { nom: 'Écrivains et écrivaines', phrase: 'Plume à la main, réponse au bout', c: '#8A5A2E', decors: ['bibliotheque', 'theatre'], persos: {
+  ecrivains: { groupe: 'Grandes figures', nom: 'Écrivains et écrivaines', phrase: 'Plume à la main, réponse au bout', c: '#8A5A2E', decors: ['bibliotheque', 'theatre'], persos: {
     shakespeare: P('William Shakespeare', 'dramaturge', 'dramatise même le lundi', 'Répondre ou ne pas répondre ?', '#2F3A55'),
     austen: P('Jane Austen', 'romancière', 'ironie sous le bonnet', 'Quelle réponse… intéressante.', '#B9CBB0'),
     shelley: P('Mary Shelley', 'romancière', 'invente des créatures la nuit', 'J’ai rêvé d’une question vivante.', '#3E2F4A'),
@@ -139,7 +142,7 @@ export const PACKS = {
     colette: P('Colette', 'romancière', 'croque la vie et les chats', 'Observe. Puis savoure.', '#B0402E'),
     yourcenar: P('Marguerite Yourcenar', 'romancière née à Bruxelles', 'pense en siècles', 'J’ai cherché ta réponse chez les Romains.', '#5C6B7A'),
   } },
-  lettres: { nom: 'Plumes du monde', phrase: 'De Prague à Moscou, tout le monde a une histoire', c: '#3F6B8E', decors: ['bibliotheque', 'francais', 'coffeeshop'], persos: {
+  lettres: { groupe: 'Grandes figures', nom: 'Plumes du monde', phrase: 'De Prague à Moscou, tout le monde a une histoire', c: '#3F6B8E', decors: ['bibliotheque', 'francais', 'coffeeshop'], persos: {
     lovecraft: P('H. P. Lovecraft', 'maître de l’étrange', 'se méfie de son propre livre', 'C’est indicible. Donc je passe.', '#3E9A7A'),
     zweig: P('Stefan Zweig', 'romancier viennois', 'pense trois coups d’avance', 'Échec… et réponse.', '#6A7488'),
     kafka: P('Franz Kafka', 'romancier pragois', 'remplit des formulaires en rêve', 'Un matin, je me réveillai bonne réponse.', '#4A4654'),
@@ -154,7 +157,7 @@ export const PACKS = {
     proust: P('Marcel Proust', 'romancier de la mémoire', 'retrouve tout dans une madeleine', 'Longtemps, j’ai répondu de bonne heure.', '#7A4A86'),
     doyle: P('Arthur Conan Doyle', 'médecin et père de Sherlock', 'croit aux preuves, et aux fées', 'Élémentaire. Enfin, j’espère.', '#8A7250'),
   } },
-  contes: { nom: 'Contes d’enfance', phrase: 'Il était une fois, et ça finit bien', c: '#C8506E', decors: ['foret', 'chateau', 'geants'], persos: {
+  contes: { groupe: 'Histoires et légendes', nom: 'Contes d’enfance', phrase: 'Il était une fois, et ça finit bien', c: '#C8506E', decors: ['foret', 'chateau', 'geants'], persos: {
     chaperon: P('Le Petit Chaperon rouge', 'fillette au panier', 'pose toujours une question de trop', 'Comme vous avez de grandes réponses !', '#D3263A'),
     mechantloup: P('Le Grand Méchant Loup', 'loup en chemise de nuit', 'un air de famille douteux', 'C’est pour mieux répondre, mon enfant.', '#8E93A6'),
     meregrand: P('Mère-Grand', 'aïeule au tricot', 'n’ouvre plus à n’importe qui', 'Tire la chevillette, la bonne réponse cherra.', '#A9A0D9'),
@@ -183,7 +186,7 @@ export const PACKS = {
     ogre: P('L’Ogre', 'gros mangeur repenti', 'passé aux carottes', 'Ça sent la bonne réponse fraîche !', '#6E8A4A'),
     genielampe: P('Le Génie de la lampe', 'génie des Mille et Une Nuits', 'trois souhaits, pas un de plus', 'Souhait un : la bonne réponse. Accordé !', '#9A7AD0'),
   } },
-  ia: { nom: 'Les visages de l’IA', phrase: 'Des neurones de papier aux assistants', c: '#5A6EE0', decors: ['ia', 'informatique', 'labo'], persos: {
+  ia: { groupe: 'Grandes figures', nom: 'Les visages de l’IA', phrase: 'Des neurones de papier aux assistants', c: '#5A6EE0', decors: ['ia', 'informatique', 'labo'], persos: {
     turing: P('Alan Turing', 'mathématicien, 1912-1954', 'court plus vite que ses machines', 'Humain ou machine ? À toi de deviner.', '#7A6550'),
     ada: P('Ada Lovelace', 'première programmeuse, 1815-1852', 'rêve en chiffres', 'Mon programme attend juste sa machine.', '#8E5AB0'),
     mcculloch: P('Warren McCulloch', 'neurophysiologiste, 1898-1969', 'voit des neurones partout', 'S’allumer ou s’éteindre, il faut choisir.', '#6A6E7C'),
@@ -194,7 +197,7 @@ export const PACKS = {
     simon: P('Herbert Simon', 'prix Nobel d’économie, 1916-2001', 'choisit ce qui est « assez bon »', 'Pas parfait, mais suffisant. Validé.', '#6E7486'),
     masterman: P('Margaret Masterman', 'pionnière du langage et des machines, 1910-1986', 'range les mots par sens', 'Un mot, ça dépend de ses voisins.', '#8A6A9A'),
   } },
-  informatique: { nom: 'Les géants de l’informatique', phrase: 'Des engrenages au Web', c: '#2F6EC8', decors: ['informatique', 'arcade', 'labo'], persos: {
+  informatique: { groupe: 'Grandes figures', nom: 'Les géants de l’informatique', phrase: 'Des engrenages au Web', c: '#2F6EC8', decors: ['informatique', 'arcade', 'labo'], persos: {
     babbage: P('Charles Babbage', 'inventeur de machines, 1791-1871', 'a toujours une version suivante', 'Elle est presque finie. Presque.', '#33313E'),
     boole: P('George Boole', 'logicien, 1815-1864', 'oui ou non, rien entre les deux', 'Vrai ET faux ? Alors, faux.', '#6A4E3E'),
     pascal: P('Blaise Pascal', 'inventeur de la Pascaline, 1623-1662', 'calcule pour aider son père', 'Je parie sur la réponse B.', '#33303A'),
@@ -209,91 +212,147 @@ export const PACKS = {
     dijkstra: P('Edsger Dijkstra', 'informaticien, 1930-2002', 'trouve toujours le plus court chemin', 'Par ici. C’est prouvé.', '#7A5A46'),
     keller: P('Mary Kenneth Keller', 'religieuse et docteure en informatique, vers 1913-1985', 'le BASIC pour tout le monde', 'Ligne 10 : on commence. Ligne 20 : on recommence.', '#2C2A36'),
   } },
-  d_francais: { nom: 'Pack français', phrase: 'Des mots, des rimes et zéro faute, ou presque', c: '#B8323E', decors: ['francais', 'sec_francais'], persos: {
+  d_francais: { groupe: 'Par discipline', nom: 'Pack français', phrase: 'Des mots, des rimes et zéro faute, ou presque', c: '#B8323E', decors: ['francais', 'sec_francais'], persos: {
     fr_virgule: L('Madame Virgule', 'prof de français', 'respire à chaque virgule', 'Inspire, virgule, expire, point.', '#B06A7A'),
     fr_slimane: L('Slimane Rimes', 'élève et slameur', 'fait rimer jusqu’au menu de la cantine', 'Je réponds en rimes, c’est ma routine.', '#33364E'),
     fr_zoe: L('Zoé Zérofote', 'élève, reine de la dictée', 'voit les accents dans le noir', 'Circonflexe sur le A. Merci.', '#E8804A'),
     fr_moliere: P('Molière', 'auteur et acteur, 1622-1673', 'joue la comédie, même enrhumé', 'Le ridicule ne tue pas. Une mauvaise réponse non plus.', '#7A3558'),
     fr_dico: P('Gros Dico', 'dictionnaire', 'a réponse à tout, de A à Z', 'Quiz : nom masculin. Synonyme : fête.', '#B8323E'),
   } },
-  d_anglais: { nom: 'Pack anglais', phrase: 'Thé, pluie et verbes irréguliers', c: '#C8506E', decors: ['anglais', 'sec_anglais'], persos: {
+  d_anglais: { groupe: 'Par discipline', nom: 'Pack anglais', phrase: 'Thé, pluie et verbes irréguliers', c: '#C8506E', decors: ['anglais', 'sec_anglais'], persos: {
     en_lovely: L('Miss Lovely', 'prof d’anglais', 'trouve tout « lovely », même la drache', 'It’s raining? Lovely!', '#C9A06A'),
     en_jordan: L('Jordan Refrain', 'élève et guitariste', 'a appris l’anglais dans les chansons', 'La, la, la… The answer is B, yeah.', '#8E2F3A'),
     en_wendy: L('Wendy Weather', 'élève et météorologue en herbe', 'parle toujours du temps qu’il fait', 'Cloudy, with a chance of quiz.', '#F2C230'),
     en_johnson: P('Samuel Johnson', 'auteur d’un dictionnaire, 1709-1784', 'définit tout ce qui bouge', 'Quiz, noun: a noisy way to learn.', '#6A4A38'),
     en_theiere: P('Lady Théodora', 'théière', 'déborde toujours à cinq heures', 'Un nuage de lait ? Un nuage de points ?', '#EE7E9C'),
   } },
-  d_neerlandais: { nom: 'Pack néerlandais', phrase: 'À vélo, sous la pluie, avec le sourire', c: '#F28A3A', decors: ['neerlandais', 'sec_neerlandais'], persos: {
+  d_neerlandais: { groupe: 'Par discipline', nom: 'Pack néerlandais', phrase: 'À vélo, sous la pluie, avec le sourire', c: '#F28A3A', decors: ['neerlandais', 'sec_neerlandais'], persos: {
     nl_fiets: L('Meneer Fiets', 'prof de néerlandais', 'arrive toujours à vélo', 'Goed zo! On pédale, on avance.', '#F28A3A'),
     nl_fleur: L('Fleur Tulp', 'élève et jardinière de mots', 'cultive son vocabulaire', 'Elke dag een woord. Un mot par jour.', '#E8384F'),
     nl_sander: L('Sander Regen', 'élève imperméable', 'n’a jamais vu une drache qui l’arrête', 'Een beetje regen? Geen probleem.', '#2F7F8E'),
     nl_conscience: P('Hendrik Conscience', 'romancier d’Anvers, 1812-1883', 'donne envie de lire à tout le monde', 'Encore un chapitre, et je réponds.', '#33323E'),
     nl_moulin: P('Wiekje', 'petit moulin', 'tourne sept fois ses ailes avant de parler', 'Ça tourne, ça tourne… Ja! La C.', '#C9654A'),
   } },
-  d_espagnol: { nom: 'Pack espagnol', phrase: 'Des points d’exclamation dans les deux sens', c: '#D9302E', decors: ['espagnol', 'sec_espagnol'], persos: {
+  d_espagnol: { groupe: 'Par discipline', nom: 'Pack espagnol', phrase: 'Des points d’exclamation dans les deux sens', c: '#D9302E', decors: ['espagnol', 'sec_espagnol'], persos: {
     es_ramona: L('Profe Ramona', 'prof d’espagnol', 'ponctue aussi à l’envers', '¿La respuesta? ¡La B, claro!', '#D9302E'),
     es_diego: L('Diego Subjuntivo', 'élève très détendu', 'maîtrise le subjonctif, pas son réveil', 'Ojalá… que ce soit la bonne.', '#5E8AC0'),
     es_lola: L('Lola Vamos', 'élève et capitaine', 'dit « vamos » avant de savoir où', '¡Vamos! Euh… c’est où ?', '#F28A3A'),
     es_cervantes: P('Miguel de Cervantès', 'romancier, 1547-1616', 'prend les questions pour des géants', 'Des géants ! Ah non. Des questions.', '#3A3540'),
     es_churro: P('Don Churro', 'tasse de chocolat', 'trempe dans toutes les affaires', 'Je fonds, mais je réponds.', '#8A4E2A'),
   } },
-  d_allemand: { nom: 'Pack allemand', phrase: 'Trois articles, deux points sur le u, un bretzel', c: '#3F5F96', decors: ['allemand', 'sec_allemand'], persos: {
+  d_allemand: { groupe: 'Par discipline', nom: 'Pack allemand', phrase: 'Trois articles, deux points sur le u, un bretzel', c: '#3F5F96', decors: ['allemand', 'sec_allemand'], persos: {
     de_umlaut: L('Herr Umlaut', 'prof d’allemand', 'met deux points sur tout ce qui dépasse', 'Über-bonne question.', '#D9A24A'),
     de_greta: L('Greta Dativ', 'élève très organisée', 'tire les articles au sort', 'Der, die, das… je dis das.', '#8E3A42'),
     de_jonas: L('Jonas Brezel', 'élève gourmand', 'traduit mieux avec un bretzel', 'Lecker ! Ça, je sais.', '#B9793E'),
     de_goethe: P('Goethe', 'écrivain, 1749-1832', 'voyage avec une plante dans la poche', 'Encore un peu de lumière, et je trouve.', '#8A7A5E'),
     de_coucou: P('Kuckuck', 'horloge à coucou', 'annonce l’heure, même fausse', 'Coucou ! Coucou ! Plus que dix secondes !', '#C98F56'),
   } },
-  d_latin: { nom: 'Pack latin', phrase: 'Une langue morte, des personnages bien vivants', c: '#8E2F5A', decors: ['latin', 'sec_latin'], persos: {
+  d_latin: { groupe: 'Par discipline', nom: 'Pack latin', phrase: 'Une langue morte, des personnages bien vivants', c: '#8E2F5A', decors: ['latin', 'sec_latin'], persos: {
     la_rosa: L('Magistra Rosa', 'prof de latin', 'décline même les invitations', 'Rosa, rosa, rosam… et la bonne réponse ?', '#C25A7A'),
     la_marius: L('Marius Ablatif', 'élève en sandales', 'dit « Ave » en entrant au réfectoire', 'Veni, vidi… j’ai pas compris.', '#7A2E3E'),
     la_flavia: L('Flavia Tabula', 'élève et scribe', 'grave ses réponses, jamais de rature', 'Un instant, je grave.', '#4F6FB0'),
     la_ciceron: P('Cicéron', 'orateur, 106-43 avant notre ère', 'répond à un quiz par un discours', 'Citoyens ! La réponse… en trois parties.', '#9A8A6E'),
     la_colonne: P('Columna', 'colonne de marbre', 'se tient droite depuis deux mille ans', 'Je soutiens la réponse B.', '#D9CDB8'),
   } },
-  d_maths: { nom: 'Pack maths', phrase: 'Des angles droits et des idées courbes', c: '#6C3FC5', decors: ['maths', 'sec_maths'], persos: {
+  d_maths: { groupe: 'Par discipline', nom: 'Pack maths', phrase: 'Des angles droits et des idées courbes', c: '#6C3FC5', decors: ['maths', 'sec_maths'], persos: {
     ma_racine: L('Madame Racine-Carrée', 'prof de maths', 'range ses crayons par ordre croissant', 'C’est carré. Enfin, presque.', '#C8323E'),
     ma_theo: L('Théo Rème', 'élève et démonstrateur', 'dit « donc » avant d’avoir commencé', 'Donc… c’est démontré.', '#6C3FC5'),
     ma_addie: L('Addie Sion', 'élève qui compte sur tout le monde', 'additionne les pommes et les poires', 'Deux plus deux ? Quatre ! Euh… cinq ?', '#F06AB5'),
     ma_germain: P('Sophie Germain', 'mathématicienne, 1776-1831', 'fait dessiner le sable en musique', 'Écoutez : cette réponse sonne juste.', '#7FA0CC'),
     ma_de: P('Dédé', 'dé à six faces', 'n’est jamais tombé d’accord avec le hasard', 'Pas le un, pas le un, pas le un…', '#22223B'),
   } },
-  d_physique: { nom: 'Pack physique', phrase: 'Tout tombe, sauf l’ambiance', c: '#2F6EC8', decors: ['physique', 'sec_physique'], persos: {
+  d_physique: { groupe: 'Par discipline', nom: 'Pack physique', phrase: 'Tout tombe, sauf l’ambiance', c: '#2F6EC8', decors: ['physique', 'sec_physique'], persos: {
     ph_anna: L('Anna Pesanteur', 'prof de physique', 'a rarement les pieds sur terre', 'Lâchez tout ! On observe.', '#5E8AC0'),
     ph_luc: L('Luc Vitesse', 'élève pressé', 'répond avant la fin de la question', 'Trop lent ! C’était laquelle ?', '#D9C21E'),
     ph_lou: L('Lou Pendule', 'élève qui oscille', 'hésite avec une régularité parfaite', 'La A… la B… la A… la B…', '#A07AD0'),
     ph_newton: P('Isaac Newton', 'physicien, 1643-1727', 'attire les pommes et les bonnes idées', 'Aïe ! Ah… j’ai trouvé.', '#7A5440'),
     ph_ampoule: P('Filou l’Ampoule', 'ampoule', 's’allume à chaque idée, même mauvaise', 'Ça clignote… Ça vient… Idée !', '#F2C14A'),
   } },
-  d_chimie: { nom: 'Pack chimie', phrase: 'Ça mousse, ça change de couleur, ça rate parfois', c: '#2EBD6B', decors: ['chimie', 'sec_chimie'], persos: {
+  d_chimie: { groupe: 'Par discipline', nom: 'Pack chimie', phrase: 'Ça mousse, ça change de couleur, ça rate parfois', c: '#2EBD6B', decors: ['chimie', 'sec_chimie'], persos: {
     ch_iode: L('Clara Iode', 'prof de chimie', 'secoue toujours un peu trop', 'Reculez d’un pas. Deux, même.', '#8E5FD0'),
-    ch_nitro: L('Théo Nitro', 'élève aux sourcils neufs', 'mélange d’abord, lit la consigne ensuite', 'C’était censé faire pouf ?', '#3E8FE0'),
+    ch_nitro: L('Tom Nitro', 'élève aux sourcils neufs', 'mélange d’abord, lit la consigne ensuite', 'C’était censé faire pouf ?', '#3E8FE0'),
     ch_mina: L('Mina Molécule', 'élève et goûteuse de bulles', 'relie tout avec des petits bâtons', 'H, deux O… de l’eau !', '#F2A23A'),
     ch_mendeleiev: P('Dmitri Mendeleïev', 'chimiste, 1834-1907', 'laisse des cases vides, exprès', 'Cette case est vide ? Patience.', '#4A3C38'),
     ch_erlen: P('Erlen', 'erlenmeyer', 'déborde d’enthousiasme', 'Je monte… je monte… pschit !', '#2EBD6B'),
   } },
-  d_biologie: { nom: 'Pack biologie', phrase: 'Du vivant, du remuant et un squelette', c: '#5FB04A', decors: ['biologie', 'sec_biologie'], persos: {
+  d_biologie: { groupe: 'Par discipline', nom: 'Pack biologie', phrase: 'Du vivant, du remuant et un squelette', c: '#5FB04A', decors: ['biologie', 'sec_biologie'], persos: {
     bi_helice: L('Félix Hélice', 'prof de biologie', 'danse en double hélice', 'C’est dans les gènes, je vous dis.', '#3F8F6A'),
     bi_chloe: L('Chloé Phylle', 'élève et amie des cloportes', 'parle aux plantes, qui répondent', 'Chut… elle fait sa photosynthèse.', '#5FB04A'),
     bi_oscar: L('Oscar Tilage', 'élève en noir et os', 'fait parler son squelette de poche', 'Lui pense B. Moi, j’hésite.', '#3A3646'),
     bi_mendel: P('Gregor Mendel', 'moine et botaniste, 1822-1884', 'compte ses pois avant de dormir', 'Trois lisses, un ridé. C’est clair.', '#6A4A38'),
     bi_cellule: P('Cellula', 'cellule', 'chatouilleuse du noyau', 'Je me divise pour être partout.', '#F06AB5'),
   } },
-  d_geographie: { nom: 'Pack géographie', phrase: 'Le nord est par là. Ou par là.', c: '#4FA3E0', decors: ['geographie', 'sec_geographie'], persos: {
+  d_geographie: { groupe: 'Par discipline', nom: 'Pack géographie', phrase: 'Le nord est par là. Ou par là.', c: '#4FA3E0', decors: ['geographie', 'sec_geographie'], persos: {
     ge_marco: L('Marco Paulo', 'prof de géographie', 'se perd avec une grande assurance', 'Le nord ? Suivez-moi. Euh…', '#A8763E'),
     ge_capucine: L('Capucine Capitale', 'élève et globe-trotteuse', 'connaît les capitales les yeux fermés', 'Je pointe au hasard… Ouagadougou !', '#3E5FC0'),
     ge_etna: L('Etna Lava', 'élève volcanique', 'gronde avant de répondre', 'Ça chauffe… ça vient… boum !', '#E8603A'),
     ge_mercator: P('Gérard Mercator', 'cartographe de Rupelmonde, 1512-1594', 'aplatit le monde sans l’abîmer', 'Un quiz tout rond ? Je l’aplatis.', '#7A2E3E'),
     ge_globe: P('Globi', 'globe terrestre', 'a vite le tournis', 'Doucement… j’ai un hémisphère de travers.', '#4FA3E0'),
   } },
-  d_histoire: { nom: 'Pack histoire', phrase: 'Des dates, des couronnes et des oubliettes', c: '#A8763E', decors: ['histoire', 'sec_histoire'], persos: {
+  d_histoire: { groupe: 'Par discipline', nom: 'Pack histoire', phrase: 'Des dates, des couronnes et des oubliettes', c: '#A8763E', decors: ['histoire', 'sec_histoire'], persos: {
     hi_date: L('Monsieur Datte', 'prof d’histoire', 's’endort en 800, se réveille en 1830', 'C’était un mardi. Il pleuvait.', '#B9763E'),
     hi_jeanne: L('Jeanne Créneau', 'élève en armure', 'charge avant de lire la question', 'À l’assaut ! C’est quoi, la question ?', '#8E97AA'),
     hi_kheops: L('Petit Khéops', 'élève et bâtisseur', 'empile tout en pyramide', 'Une pierre de plus, et j’ai fini.', '#D9A83E'),
     hi_charlemagne: P('Charlemagne', 'empereur, 742-814', 'n’a pas inventé l’école, mais en est fier', 'L’école ? On me la reproche encore.', '#2F4FA0'),
     hi_tour: P('Donjon', 'tour de château', 'monte la garde depuis mille ans', 'Halte ! Qui répond ?', '#9A9DAA'),
   } },
-  humain: { nom: 'Humains sur mesure', phrase: 'Coiffure, maquillage, silhouette : tout se choisit', c: '#C98A5E', decors: ['classe', 'coffeeshop', 'galerie', 'skatepark'], mesure: true, persos: {
+  d_eco: { groupe: 'Par discipline', nom: 'Pack économie', phrase: 'Des comptes qui tombent juste, ou presque', c: '#E0A22E', decors: ['economie', 'scienceseco', 'sec_economie', 'sec_scienceseco'], persos: {
+    ec_bilan: L('Madame Bilan', 'prof d’économie', 'pèse le pour, le contre et la TVA', 'Actif, passif… et vous, plutôt actif ?', '#3E5078'),
+    ec_enzo: L('Enzo Épargne', 'élève prévoyant', 'met même ses points de côté', 'Je garde ma réponse pour plus tard.', '#F06AB5'),
+    ec_ines: L('Inès Intérêt', 'élève et vendeuse de limonade', 'négocie chaque point', 'Deux réponses pour le prix d’une ?', '#FFC233'),
+    ec_smith: P('Adam Smith', 'philosophe et économiste, 1723-1790', 'se fait chatouiller par une main invisible', 'Qui m’a touché l’épaule ? Personne ?', '#3F5A8E'),
+    ec_piece: P('Centime', 'petite pièce', 'roule toujours du bon côté', 'Pile, je gagne. Face, aussi.', '#F2B93A'),
+  } },
+  d_humaines: { groupe: 'Par discipline', nom: 'Pack sciences humaines', phrase: 'Psychologie, sociologie et un divan', c: '#D9708E', decors: ['psychologie', 'sociologie', 'sec_psychologie', 'sec_sociologie'], persos: {
+    hu_sylvie: L('Sylvie Cologie', 'prof de psychologie', 'dit « hum hum » à tout, même au grille-pain', 'Et ce quiz… il vous rappelle quoi ?', '#A8323E'),
+    hu_emile: L('Émile Enquête', 'élève et sociologue de couloir', 'interroge tout le monde, même les plantes', 'D’accord, pas d’accord, sans avis ?', '#3E6FA8'),
+    hu_lila: L('Lila Émotion', 'élève à fleur de peau', 'passe du rire aux larmes en quatre secondes', 'Je suis joyeuse. Non, triste. Non, joyeuse !', '#9A6AD8'),
+    hu_freud: P('Sigmund Freud', 'fondateur de la psychanalyse, 1856-1939', 'voit des rêves partout', 'Hum… cette réponse, c’était un lapsus ?', '#4A4C5A'),
+    hu_cerveau: P('Cervelin', 'cerveau', 'discute avec ses deux moitiés', 'La gauche dit A. La droite dit… licorne.', '#FF9FB4'),
+  } },
+  d_philo: { groupe: 'Par discipline', nom: 'Pack philo et morale', phrase: 'Des questions, de l’écoute, plusieurs réponses', c: '#8A6AC0', decors: ['philosophie', 'morale', 'religion', 'sec_philosophie', 'sec_morale', 'sec_religion'], persos: {
+    pi_pourquoi: L('Monsieur Pourquoi', 'prof de philo', 'répond à une question par trois autres', 'Et si la question était la réponse ?', '#8A7A5E'),
+    pi_paul: L('Paul Émique', 'élève et avocat du contraire', 'n’est jamais d’accord, même avec Paul', 'Oui, mais non.', '#3A3646'),
+    pi_salma: L('Salma Sagesse', 'élève et grande lectrice', 'écoute d’abord, répond ensuite', 'Et toi, qu’en penses-tu ?', '#3E6FC0'),
+    pi_socrate: P('Socrate', 'philosophe d’Athènes, vers 470-399 avant notre ère', 'pose des questions jusqu’au dessert', 'Tu en es certain ? Vraiment certain ?', '#A8835A'),
+    pi_bougie: P('Lueur', 'bougie', 'éclaire sans donner de leçon', 'Doucement… un courant d’air et je bégaie.', '#F2B84A'),
+  } },
+  d_musique: { groupe: 'Par discipline', nom: 'Pack musique', phrase: 'En mesure, en rythme et parfois à côté', c: '#C8323E', decors: ['musique', 'sec_musique'], persos: {
+    mu_maestra: L('Maestra Crescendo', 'prof de musique', 'commence tout bas et finit très fort', 'Piano… mezzo… RÉPONDEZ !', '#3A3646'),
+    mu_remi: L('Rémi Fasol', 'élève et violoniste', 'joue juste, sauf quand on l’écoute', 'Do, ré, mi, fa… couic.', '#A8523A'),
+    mu_tina: L('Tina Ting', 'élève au triangle', 'attend sa note depuis la page une', 'Attends… attends… ting !', '#F2B84A'),
+    mu_mozart: P('Mozart', 'compositeur, 1756-1791', 'compose plus vite que son ombre', 'Trop de notes ? Trop de questions, oui !', '#C8323E'),
+    mu_metronome: P('Tic-Tac', 'métronome', 'bat la mesure, même à table', 'Tic. Tac. Tu es en retard. Tac.', '#8E4A34'),
+  } },
+  d_arts: { groupe: 'Par discipline', nom: 'Pack arts', phrase: 'Des taches partout, des idées aussi', c: '#F2784A', decors: ['arts', 'sec_arts'], persos: {
+    ar_aqua: L('Aqua Relle', 'prof d’arts plastiques', 'recule de trois pas, puis de quatre', 'Laisse couler, c’est voulu.', '#5AA8D8'),
+    ar_paul: L('Pol Ychrome', 'élève haut en couleur', 'ne choisit jamais une seule teinte', 'La réponse est bleue. Presque verte.', '#E8384F'),
+    ar_gloria: L('Gloria Gouache', 'élève et lanceuse de peinture', 'vise la feuille, touche le plafond', 'Et splotch ! C’est fini.', '#F06AB5'),
+    ar_vangogh: P('Vincent van Gogh', 'peintre, 1853-1890', 'dit bonjour aux tournesols', 'Cette réponse manque de jaune.', '#3F6AA8'),
+    ar_tube: P('Tubi', 'tube de peinture', 'se retient, puis ne se retient plus', 'Serre-moi fort. Splotch !', '#2F56D0'),
+  } },
+  d_medias: { groupe: 'Par discipline', nom: 'Pack médias', phrase: 'Vidéo, audio, et silence sur le plateau', c: '#2A2A38', decors: ['medias', 'video', 'audio', 'sec_medias', 'sec_video', 'sec_audio'], persos: {
+    me_scoop: L('Chantal Scoop', 'prof de médias', 'est en direct du matin au soir', 'En direct du quiz : votre réaction ?', '#C9A23E'),
+    me_zack: L('Zack Travelling', 'élève et cadreur', 'filme en marchant, marche en filmant', 'Ne bouge plus. Enfin si, bouge.', '#3A3646'),
+    me_paula: L('Paula Podcast', 'élève et voix du préau', 'en est déjà à l’épisode douze', 'Un, deux… un, deux… réponse B.', '#6C3FC5'),
+    me_melies: P('Georges Méliès', 'cinéaste et magicien, 1861-1938', 'fait disparaître les mauvaises réponses', 'Abracadabra… la réponse était dans la lune !', '#7A2A3E'),
+    me_clap: P('Clapette', 'clap de cinéma', 'a toujours le premier mot', 'Quiz, prise douze… clac !', '#22222E'),
+  } },
+  d_numerique: { groupe: 'Par discipline', nom: 'Pack numérique', phrase: 'Un octet, deux octets, un bug', c: '#3E8FE0', decors: ['informatique', 'ia', 'sec_informatique', 'sec_ia'], persos: {
+    nu_octet: L('Professeur Octet', 'prof d’informatique', 'éteint et rallume tout, même la lumière', 'Avez-vous essayé de redémarrer ?', '#5E8AC0'),
+    nu_wil: L('Wil Fi', 'élève en quête de réseau', 'capte mieux sur un pied', 'Attends… une barre… deux barres…', '#2F7FE0'),
+    nu_vera: L('Véra Pixel', 'élève en réalité virtuelle', 'se cogne dans les vraies chaises', 'C’est magnifique ! Aïe. C’est quoi ?', '#7AB85A'),
+    nu_jacquard: P('Joseph-Marie Jacquard', 'inventeur, 1752-1834', 'programme des fleurs avec des trous', 'Un trou, pas de trou… voilà une rose.', '#3A5F96'),
+    nu_ordi: P('Bipbip', 'vieil ordinateur', 'charge à 99 % depuis 1987', 'Chargement… chargement… presque.', '#B9A98A'),
+  } },
+  d_sport: { groupe: 'Par discipline', nom: 'Pack sport', phrase: 'Échauffement, fair-play et chaussettes sales', c: '#2EBD6B', decors: SPORTS_LIEUX, persos: {
+    sp_coach: L('Coach Sifflet', 'prof d’éducation physique', 'siffle même pour dire bonjour', 'Encore un tour ! De quiz.', '#2F7A5A'),
+    sp_kenza: L('Kenza Dribble', 'élève et numéro dix', 'jongle avec tout ce qui est rond', 'Je la garde, je la garde… et but !', '#F2784A'),
+    sp_gus: L('Gus Tonus', 'élève très échauffé', 'soulève beaucoup, surtout les sourcils', 'Et un… et un et demi…', '#6C3FC5'),
+    sp_dutrieu: P('Hélène Dutrieu', 'cycliste et aviatrice belge, 1877-1961', 'a échangé son vélo contre des ailes', 'Plus haut ! La réponse est là-haut.', '#C9A878'),
+    sp_chrono: P('Chrono', 'chronomètre', 'part avant le signal', 'Prêts ? Partez ! Fini !', '#E8384F'),
+  } },
+  humain: { groupe: 'Toujours prêts', nom: 'Humains sur mesure', phrase: 'Coiffure, maquillage, silhouette : tout se choisit', c: '#C98A5E', decors: ['classe', 'coffeeshop', 'galerie', 'skatepark'], mesure: true, persos: {
     humain: P('Toi', 'humain sur mesure', 'exactement comme tu veux', 'On me dit que je te ressemble.', '#C98A5E'),
   } },
 };
@@ -301,6 +360,7 @@ export const PACKS = {
 export const TRESORS = ['tete:couronne', 'tete:diplome', 'tete:scaphandre', 'main:trophee', 'main:trident', 'main:sabre', 'habit:armure', 'habit:astro', 'pieds:ressorts', 'pieds:lumineuses', 'yeux:hypnose', 'yeux:vr', 'aura:lauriers', 'aura:arcenciel', 'aura:dollars', 'aura:flammes', 'cou:medaille', 'tete:helice'];
 // Les personnes d'aujourd'hui, les logos et les mèmes sont dans un fichier à part (prives.js) : si on le retire, tout le reste marche sans lui
 const { AJOUTS = {} } = await import('./prives.js').catch(() => ({}));
+if (AJOUTS.robots) AJOUTS.robots.groupe ||= 'Grandes figures'; if (AJOUTS.memes) AJOUTS.memes.groupe ||= 'Drôles et étranges';
 for (const [id, x] of Object.entries(AJOUTS)) if (PACKS[id]) Object.assign(PACKS[id].persos, x.persos); else { const { humain } = PACKS; delete PACKS.humain; PACKS[id] = x; if (humain) PACKS.humain = humain; }
 export const NOMS_PACKS = Object.keys(PACKS);
 export const packDe = (p) => NOMS_PACKS.find((k) => Object.hasOwn(PACKS[k].persos, p)) || '';

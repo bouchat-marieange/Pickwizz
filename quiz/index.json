@@ -19,10 +19,7 @@
   "n": 10,
   "duree": 217,
   "vedette": {
-   "p": "humain",
-   "main": "camera",
-   "habit": "",
-   "tete": "beret"
+   "p": "me_clap"
   },
   "couleur": "#E32636"
  },
@@ -33,9 +30,7 @@
   "n": 10,
   "duree": 225,
   "vedette": {
-   "p": "humain",
-   "main": "statuette",
-   "habit": "robesoir"
+   "p": "me_melies"
   },
   "couleur": "#D9A400"
  },

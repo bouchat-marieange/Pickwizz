@@ -1,5 +1,5 @@
 // Pack « Français » : la virgule, la rime, la dictée, Molière et le gros dictionnaire.
-import { THREE, geo, fuseau, relief, forme, eclat, doux, cloche, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, vise, devant, enLair, chaque, souliers, MR, MP, MA, MJ, MT, MS, manie, deux, suivre, libre, mot, jailli, image, TON } from './disciplines.js';
+import { THREE, geo, fuseau, relief, forme, eclat, doux, cloche, va, bat, tour, discipline, dentelle, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, vise, devant, enLair, chaque, souliers, MR, MP, MA, MJ, MT, MS, manie, deux, suivre, libre, mot, jailli, image, TON } from './disciplines.js';
 const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
 
 D.gens('fr_virgule', 'robe=p2 taille=t3 corpulence=menue coupe=chignon cheveux=gris regard=amande iris=vert sourcils=fins fard=nude cils=naturels habit=cardigan bas=longue pieds=babies yeux=demilunes cou=foulard main=livre', {
@@ -16,8 +16,8 @@ D.gens('fr_zoe', 'robe=p1 taille=t0 corpulence=moyenne coupe=couettes cheveux=ro
 // ================= Molière : la grande perruque brune, les deux masques, une toux entre deux scènes =================
 D.fiche('fr_moliere', (v) => ({
   peau: '#F1CBB0', corpulence: 'moyenne', taille: 2.7, coupe: 'boucleslongues', cheveux: v.poil || '#3A241A', pilosite: 'moustache', regard: 'amande', iris: 'brun', sourcils: 'arques', nez: 'long', bouche: { l: 0.32, style: 'sourire' }, joues: '#E79A86', jambes: '#F4ECDF',
-  vetements: [['culotte', { c: v.bas || eclat(v.c, 0.72) }], ['chemise', { c: '#FFFFFF' }], ['redingote', { c: v.c, c2: v.or || '#E8B23A' }]], porte: { main: 'masques', cou: 'jabot' },
-  plus(p) { souliers(p, { c: '#2A1E24', sem: '#8E2336', lacet: v.or || '#E8B23A' }); },
+  vetements: [['culotte', { c: v.bas || eclat(v.c, 0.72) }], ['chemise', { c: '#FFFFFF' }], ['redingote', { c: v.c, c2: v.or || '#E8B23A' }]], porte: { main: 'masques' },
+  plus(p) { dentelle(p); souliers(p, { c: '#2A1E24', sem: '#8E2336', lacet: v.or || '#E8B23A' }); },
 }), 'Velours prune #7A3558 | Vert de scène #3F6E58 or=#F2D06B | Bleu du roi #34509A or=#F4D27A poil=#5A3A24', {
   f: 170, w: 'sawtooth', v: 'aeoi', vit: 1.15, repos: REPOS.curieux(0.9), pense: PENSE.marche(1.2), repondu: ATTEND.siffle('g'), joie: JOIE.brandit('petale', 'bravo'), peine: PEINE.larmes(), bis: TIC.doigt('g'), salut: SALUT.reverence('g'),
   tic: geste(2.8, (e, p, x, k, s) => { const a = k < 0.5; p.g = va(p.g, a ? [2.3, 0.2, 0.3, 1.15] : vise(x, 0.05, x.c.pivot + x.yb - 0.1, 0.6, -1.2), e); p.tx = a ? -0.2 * e : 0.18 * e * bat(s * 7); p.yeux = a ? 'joie' : 'ferme'; p.bouche = a ? 'parle' : 'oh'; p.ry = a ? 0.4 * e : 0; x.une('p', k > 0.12, () => x.dire('parle', 5)); x.une('t', k > 0.54, () => x.dire('couac')); x.une('u', k > 0.7, () => x.dire('couac')); }), // la tirade… et la toux
@@ -37,7 +37,7 @@ D.chose('fr_dico', (v) => ({
     let tr = 0; suivre(p, 'ai', (k, t, dt) => { tr += dt * (0.5 + 4 * max(0, k)); L.forEach((g, i) => { const a = tr + (i * TAU) / 3; g.position.set(0.46 * S(a), H + 0.24 + 0.06 * S(t * 2 + i * 2) + 0.18 * max(0, k), 0.3 * C(a)); g.rotation.set(0.1 * S(t + i), 0.35 * S(t * 1.3 + i), 0.12 * S(t * 1.7 + i)); }); });
   },
 }), 'Rouge cuir #B8323E | Bleu nuit #2E4A8E | Vert bouteille #2F7058', {
-  f: 130, w: 'sawtooth', v: 'oeao', vit: 0.85, chute: 0.1, repos: MR.poings(1.3), pense: MP.menton(), repondu: MA.croise(), joie: MJ.bondit('pouf', 'etoile', 0.62), peine: MT.tombe('badaboum'), salut: MS.courbette(),
+  f: 130, w: 'sawtooth', v: 'oeao', vit: 0.85, chute: 0.1, repos: MR.poings(1.3), pense: MP.gratte(6), repondu: MA.sifflote(), joie: MJ.bondit('pouf', 'etoile', 0.62), peine: MT.tombe('badaboum'), salut: MS.courbette(),
   tic: manie(3, (e, p, x, k, s) => { p.d = va(p.d, vise(x, 0.5, x.T.H * (0.4 + 0.12 * S(s * 9)), 0.34, -0.9), e); p.pz = 0.12 * e; p.gx = 0.9 * S(s * 5); p.gy = -0.5; p.yeux = k > 0.7 ? 'joie' : 'mi'; p.ai = e * 1.2; chaque(x, s, 0.42, () => x.dire('froufrou')); x.une('t', k > 0.72, () => { x.dire('eclat'); jailli(x, 'hop', 1); }); }), // il se feuillette… trouvé !
   bis: manie(2.2, (e, p, x, k, s) => { p.e = 1 + 0.05 * e; p.g = va(p.g, [2.2, -0.4, 0.5, 1.15], e); p.tz = 0.1 * e; p.bouche = S(s * 11) > 0 ? 'parle' : 'repos'; p.yeux = 'malin'; p.ai = 0.4 * e; x.une('p', k > 0.12, () => x.dire('parle', 5)); }),
 });

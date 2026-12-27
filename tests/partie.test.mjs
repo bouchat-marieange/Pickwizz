@@ -117,8 +117,9 @@ test('illustrations : images, fichiers vidéo et liens YouTube reconnus', () => 
   for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQ?t=3', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ', 'youtube.com/shorts/dQw4w9WgXcQ']) assert.equal(youtube(u), 'dQw4w9WgXcQ', u); assert.equal(youtube('https://exemple.be/watch?v=dQw4w9WgXcQ'), null); assert.equal(youtube('https://exemple.be/?u=youtube.com/embed/dQw4w9WgXcQ'), null);
 });
 
-test('décors : trente-sept lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
-  const { LIEUX, NOMS_DECORS } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 37);
+test('décors : cent trente-quatre lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
+  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 134);
+  const ranges = new Set(CATEGORIES.flatMap((c) => c.lieux)); assert.deepEqual(LIEUX.filter((id) => !ranges.has(id)), [], 'sans catégorie'); assert.deepEqual([...ranges].filter((id) => !LIEUX.includes(id)), [], 'catégorie sans lieu');
   for (const id of LIEUX) {
     assert.ok(NOMS_DECORS[id].nom && NOMS_DECORS[id].phrase, id); assert.ok(existsSync(new URL(`../js/decors/${id}.js`, import.meta.url)), `fichier ${id}`); assert.ok(existsSync(new URL(`../img/decors/${id}.webp`, import.meta.url)), `vignette ${id}`); const A = AMBIANCES[id]; assert.ok(A.musiques.morceaux.length >= 3, id);
     for (const f of [A.fond, A.fond2].filter(Boolean)) { assert.ok(f.fin - f.debut >= 4 && LICENCES[f.l] && f.qui && f.titre, `${id} ${f.titre}`); } for (const m of A.musiques.morceaux) assert.ok(m.length === 6 && LICENCES[m[5]] && m[4], `${id} ${m[1]}`);
@@ -167,7 +168,11 @@ test('bruits : chaque bruit appelé par un lieu existe, et chaque enregistrement
   const { BRUITAGES, CRIS } = await import('../js/cris.js'), s = readFileSync('js/son.js', 'utf8'), i = s.indexOf('const LIEU = {'), b = s.slice(i + 13, s.indexOf('\n};', i) + 2);
   const LIEU = new Function(`return (${b})`)();
   for (const [nom, L] of Object.entries(LIEU)) for (const [cle] of L) assert.ok(cle[0] === '=' || (cle[0] === '#' ? cle.slice(1) in BRUITAGES : cle in CRIS), `${nom} : ${cle}`);
-  for (const f of readdirSync('js/decors')) for (const m of readFileSync(`js/decors/${f}`, 'utf8').matchAll(/(?:parfois\(L, |surBruit\?*\.?\()'([a-z_]+)'/g)) assert.ok(m[1] in LIEU, `${f} : ${m[1]}`);
+  for (const f of readdirSync('js/decors')) for (const m of readFileSync(`js/decors/${f}`, 'utf8').matchAll(/(?:parfois\(L, |gag\(L, |surBruit\?*\.?\()'([a-z_]+)'/g)) assert.ok(m[1] in LIEU, `${f} : ${m[1]}`);
+});
+test('décors : la recherche ne craint ni les accents ni les majuscules', async () => {
+  const { chercher } = await import('../js/decors-choix.js'), trouve = (t) => chercher(t);
+  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 134);
 });
 test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
   const lire = (x) => verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0], ...x }] }).quiz.questions[0];

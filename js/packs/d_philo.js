@@ -33,7 +33,7 @@ D.chose('pi_bougie', (v) => ({
     suivre(p, 'ai', (k, t) => { const u = max(-0.85, min(1.4, k)), n = 1 + 0.09 * S(t * 13) + 0.06 * S(t * 21); F.forEach((m, i) => { const [r, h] = m.userData.q, g = max(0.12, 1 + 0.55 * u) * (n + 0.03 * S(t * 17 + i)); m.scale.set(r * (0.9 + 0.2 * u), h * g, r * 0.7); m.position.y = h * 0.62 * g; }); f.rotation.z = 0.12 * S(t * 2.3) + (p.vent || 0); const r = 0.26 * max(0.2, 1 + 0.5 * u) * (0.95 + 0.05 * S(t * 9)); ha.scale.set(r, r, 0.02); });
   },
 }), 'Cire d’abeille #F7D98A | Ivoire #FFF3DC | Prune #A98AE0', {
-  f: 280, v: 'oueo', vit: 0.95, repos: MR.respire(1.1), pense: MP.menton(), repondu: MA.sifflote(), joie: MJ.applaudit('eclat'), peine: MT.fond(), salut: MS.courbette(),
+  f: 280, v: 'oueo', vit: 0.95, repos: MR.respire(1.1), pense: MP.gratte(6), repondu: MA.sifflote(), joie: MJ.applaudit('eclat'), peine: MT.fond(), salut: MS.courbette(),
   tic: manie(3, (e, p, x, k, s) => { const c = k < 0.45; p.ai = c ? -0.8 * e : 1.1 * e; deux(p, c ? surSoi(x, 0.12, 0.28, 0.12, -1) : HAUT); p.gy = 0.9; p.yeux = c ? 'triste' : 'joie'; p.bouche = c ? 'oh' : 'rire'; p.dx = c ? 0.012 * S(s * 30) * e : 0; x.une('v', k > 0.08, () => x.dire('souffle')); x.une('f', !c, () => { x.dire('flamme'); jailli(x, 'eclat', 4); }); }), // un courant d'air… ouf, elle tient
   bis: manie(2.6, (e, p, x, k, s) => { p.ry = 0.5 * S(s * 1.8) * e; p.ai = 0.5 * e; p.g = va(p.g, HAUT, e * 0.8); p.yeux = 'mi'; p.gy = 0.5; x.une('h', k > 0.2, () => x.dire('hum')); }), // elle éclaire un peu partout
 });

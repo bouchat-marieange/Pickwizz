@@ -1,14 +1,16 @@
 # Pickwizz
 
-Un quiz de classe en 3D. Le grand écran affiche les questions, chaque joueur répond sur son GSM et incarne un personnage qu'il habille lui-même. La piste change de décor : chapiteau, Noël, Halloween, cinéma, plage, salle de concert…
+Un quiz de classe en 3D. Le grand écran affiche les questions, chaque joueur répond sur son GSM et incarne un personnage qu'il habille lui-même. La piste change de décor : classe de chimie, terrain de foot, château de conte, studio de radio, plage…
 
 ## Lancer le jeu
 
-Double-clique sur l'icône **Pickwizz** (un renard sous un chapiteau), sur le Bureau ou dans ce dossier. Le jeu s'ouvre dans sa propre fenêtre, avec tes questionnaires du dossier `Mes questionnaires`. Il s'arrête tout seul une dizaine de minutes après sa fermeture.
+Double-clique sur l'icône **Pickwizz**, sur le Bureau ou dans ce dossier. Le jeu s'ouvre dans sa propre fenêtre, avec tes questionnaires du dossier `Mes questionnaires`. Il s'arrête tout seul une dizaine de minutes après sa fermeture.
 
 Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/raccourcis.ps1`, puis « Exécuter avec PowerShell ». Aucun droit administrateur n'est nécessaire. Il faut Python, et Chrome ou Edge.
 
 Les GSM des joueurs passent par la page publiée du jeu, même quand le grand écran tourne sur ton ordinateur. Ils ont donc la dernière version **publiée**, pas forcément celle de ton dossier.
+
+Une courte animation du logo joue à l'ouverture. Un clic ou une touche la passe ; `index.html?sansintro` l'évite.
 
 ## Répéter sans classe
 
@@ -44,6 +46,20 @@ Après une mise à jour, compte une dizaine de minutes avant que tous les GSM re
 
 Un GSM qui se déconnecte ou se recharge retrouve sa place et ses points. Garde la page du grand écran ouverte : c'est elle qui tient la partie.
 
+## Jouer à distance
+
+Des amis ou des élèves peuvent jouer sans être dans la pièce.
+
+1. Au salon, clique sur « Inviter des amis ». Le panneau donne un message prêt à envoyer, avec le lien et le code : par WhatsApp, par e-mail, ou à copier.
+2. Chaque personne ouvre le lien sur son GSM ou son ordinateur. L'image, l'extrait, la fiche et le classement s'affichent alors chez elle, en plus des réponses.
+3. Garde la page du grand écran ouverte : c'est toujours elle qui tient la partie.
+
+Quelqu'un a seulement le code ? « J'ai un code », à l'accueil, mène à la page des joueurs. Le bouton « Je joue à distance », dans la salle d'attente du GSM, active le même affichage.
+
+Un fichier vidéo ou son posé depuis ton ordinateur ne voyage pas : à distance, choisis plutôt un lien. Une image de l'ordinateur, elle, est envoyée en plus petit.
+
+## Écarter quelqu'un
+
 Pour écarter quelqu'un : « Joueurs », puis la croix à côté du surnom. Le jeu propose alors de fermer la piste, car une personne retirée pourrait revenir sous un autre surnom.
 
 ## Les huit quiz fournis
@@ -52,38 +68,46 @@ Dix questions chacun, avec un décor, des personnages et des surprises à gagner
 
 | Quiz | Thème | Décor | À voir ou à écouter |
 |---|---|---|---|
-| Silence, ça tourne ! | cinéma | cinéma | 7 extraits de films |
-| Sous les projecteurs | actrices et acteurs | gala | 1 extrait, 1 photo, 1 silhouette |
-| Oreilles grandes ouvertes | musique | salle de concert | 4 extraits à écouter, 1 photo, 1 silhouette |
-| Entre les lignes | littérature | bibliothèque | 1 dessin, 1 silhouette |
-| Le club des génies | sciences | labo | 1 film tourné sur la Lune, 2 images |
-| Le quiz qui colle aux dents | bonbons | pays des bonbons | 6 photos |
+| Silence, ça tourne ! | cinéma | cinéma | 4 extraits de films |
+| Sous les projecteurs | actrices et acteurs | gala | questions sans illustration |
+| Oreilles grandes ouvertes | musique | salle de concert | 4 extraits à écouter, 1 photo |
+| Entre les lignes | littérature | bibliothèque | 1 dessin |
+| Le club des génies | sciences | labo | 1 film tourné sur la Lune, 2 images, 3 fiches |
+| Le quiz qui colle aux dents | bonbons | pays des bonbons | 4 photos, 3 fiches |
 | Plongée en eaux bizarres | animaux marins | récif | 1 film, 1 chant de baleine, 6 photos |
 | Drôles de bêtes | animaux | jungle | 1 cri mystère, 7 photos |
 
-Les extraits et les photos viennent de Wikimedia Commons, en direct : il faut une connexion sur le grand écran. Ils sont dans le domaine public ou sous licence Creative Commons, et leur auteur s'affiche avec la réponse. Quatre films sont dans le domaine public **aux États-Unis** : *Steamboat Willie*, *La Ruée vers l'or*, *Charade* et *La Nuit des morts-vivants*. La règle européenne est différente (70 ans après la mort des auteurs) : à vérifier avant un usage public hors de la classe.
+Les extraits et les photos viennent de Wikimedia Commons, en direct : il faut une connexion sur le grand écran. Ils sont dans le domaine public ou sous licence Creative Commons, et leur auteur s'affiche avec la réponse. Les quatre films datent de 1895 à 1923. Pour un usage hors de la classe, vérifie la durée des droits dans ton pays.
 
-Pour un film récent, ajoute toi-même un extrait avec « Illustrations » ou dans l'éditeur.
+Pour un film récent, ajoute toi-même un extrait avec « Illustrations » ou dans l'éditeur, sur ton ordinateur. En Belgique, l'exception d'enseignement vaut pour une classe et un accès protégé, pas pour un site ouvert à tous.
 
 ## Personnages et moods
 
-Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent : palette, vêtements, chaussures et accessoires. Au départ, ils n'ont ni accessoire ni décor autour d'eux ; le dé en propose un déjà habillé. Deux joueurs peuvent prendre le même et se distinguer.
+Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent : palette, vêtements, pantalons, shorts et jupes, 34 paires de chaussures et accessoires. Au départ, ils n'ont ni accessoire ni décor autour d'eux ; le dé en propose un déjà habillé. Deux joueurs peuvent prendre le même et se distinguer.
 
-**Humains sur mesure** : coiffure, maquillage, faux cils, yeux, peau, silhouette et taille, vêtements, chaussures et objets à tenir.
+**Humains sur mesure** : coiffure, maquillage, faux cils, yeux, peau, silhouette et taille, vêtements, chaussures et objets à tenir. Dans un décor de sport ou de cours, le groupe « Pour ce lieu » met en tête les tenues qui vont avec : maillots, kimonos, crampons, raquettes, blouses.
 
-**Vingt-trois packs à thème**, 225 personnages déjà habillés, avec trois variantes de couleur chacun : Années 80, La bande du café, Les colocs scientifiques, Les affreux du cinéma d'horreur, Noël, Halloween, WTF, Aquatique, Vacances d'été, L'école de sorcellerie, Les survivants, Plantes, Bonbons et sucreries, Mythologie, Les génies, Belges, Mon plat préféré, Alice au pays des merveilles, Écrivains et écrivaines, Plumes du monde, Acteurs et actrices, Stars du grand écran, Chanteurs et chanteuses. Les packs inspirés de séries ou de films montrent des personnages originaux, sans nom, logo ni visage protégés.
+**Quarante et un packs à thème**, 365 personnages déjà habillés, avec des variantes de couleur :
 
-Les packs d'écrivains, d'acteurs et de chanteurs montrent des personnes réelles, sous forme de figurines affectueuses. Pour les personnes vivantes, le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique) : à vérifier avant une diffusion publique.
+- fêtes et vacances, objets drôles, contes, mythologie, plats, bonbons, génies, écrivaines et écrivains ;
+- les visages de l'IA, les géants de l'informatique, les robots des IA et des mèmes d'Internet ;
+- vingt packs par discipline, de cinq personnages chacun : français, langues, latin, maths, sciences, géographie, histoire, économie, sciences humaines, philo et morale, musique, arts, médias, numérique, sport.
 
-« Personnages », au salon, choisit les packs du quiz. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence. « Ouvrir le pack » montre tous les personnages d'un pack à thème : on les prend tous, ou on touche seulement ceux qu'on veut garder. Les familles de base et les humains sur mesure s'ajoutent toujours en entier. Dans chaque pack, un cadenas réserve un personnage à qui le gagnera, à chaque question ou au podium. On peut aussi verrouiller des accessoires. Le personnage gagné reste acquis sur le GSM pour les parties suivantes.
+Le jeu ne reprend aucun personnage de série ou de film protégé.
 
-Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son numéro et son salut. Par défaut, les moods s'ouvrent entre les questions, et chaque mood envoyé met les suivants en pause pendant 6 secondes. « Réglages » permet de les laisser aussi pendant les questions, une fois la réponse envoyée, ou de les couper.
+Les packs « Les visages de l'IA » et « Les géants de l'informatique » montrent aussi des personnes vivantes, sous forme de figurines affectueuses. Le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique, jusqu'à vingt ans après le décès). Les robots des IA portent des logos déposés, et certains mèmes ont un auteur. Pour s'en passer, supprime `js/packs/prives.js` : le jeu marche sans ces packs.
 
-Les **super moods** (35 : lévitation, sabre de lumière, ninja, téléportation, moonwalk…) se gagnent en jouant, un par question au plus. Ils n'apparaissent que sur le GSM de la personne qui les a gagnés, et y restent.
+« Personnages », au salon, choisit les packs du quiz, rangés par groupe, avec une recherche par nom. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence. « Ouvrir le pack » montre tous les personnages d'un pack à thème : on les prend tous, ou on touche seulement ceux qu'on veut garder. Les familles de base et les humains sur mesure s'ajoutent toujours en entier. Dans chaque pack, un cadenas réserve un personnage à qui le gagnera, à chaque question ou au podium. On peut aussi verrouiller des accessoires. Un personnage gagné s'affiche cinq secondes : on le choisit, ou on garde le sien. Il reste acquis sur le GSM pour les parties suivantes.
+
+Sur le GSM, la **loupe** ouvre le personnage en plein écran : on le tourne, et on essaie ses moods sans attendre. Le **cœur** en fait un favori ; les favoris passent en tête de liste, s'ils font partie des packs du quiz.
+
+Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son numéro et son salut. Par défaut, les moods s'ouvrent entre les questions, et chaque mood envoyé met les suivants en pause pendant 6 secondes : un liquide à bulles remplit chaque bouton, et une jauge à l'éclair indique quand c'est prêt. « Réglages » permet de les laisser aussi pendant les questions, une fois la réponse envoyée, ou de les couper.
+
+Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moonwalk…) se gagnent en jouant, un par question au plus. Ils n'apparaissent que sur le GSM de la personne qui les a gagnés, et y restent.
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, propose 37 lieux et fêtes, une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec 134 lieux, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
 
 Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
 
@@ -92,6 +116,16 @@ Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les per
 « Nouveau quiz », à l'accueil, ouvre l'éditeur. Le crayon sur une affiche crée une copie modifiable, et « Modifier les questions », au salon, corrige le questionnaire ouvert.
 
 Quatre sortes de questions : une seule bonne réponse, plusieurs bonnes réponses, réponses à remettre dans l'ordre, sondage. Les questionnaires restent dans ce navigateur : « Enregistrer le fichier » les met à l'abri ou les emmène sur un autre ordinateur.
+
+## Fiches de matière
+
+Chaque question peut avoir une fiche. La **fiche courte** s'affiche pendant le jeu, après la bonne réponse, et tient toujours sur un écran. La **fiche longue** ne sort que dans le PDF. Des fiches libres accueillent la matière sans question.
+
+Dans l'éditeur, « Fiche de matière » ouvre l'atelier : texte, sous-titre, « À retenir », formule, tableau, image, vidéo et son, avec un aperçu en direct et une palette de symboles (maths, chimie, phonétique de cinq langues, lettres accentuées, physique, musique). Les formules s'écrivent simplement (`x^2`, `H_2O`, `racine(x)`, `a/b`) ou comme en LaTeX (`\frac{a}{b}`).
+
+« Fiches en PDF » exporte les fiches courtes, longues ou les deux, en A4 portrait ou paysage, avec le logo du jeu. Dans la fenêtre d'impression, choisis « Enregistrer au format PDF ». Une vidéo ou un son en ligne y devient une vignette avec un lien et un code QR.
+
+Le réglage « Fiches de matière » choisit quand elles passent : après chaque question, si quelqu'un s'est trompé, ou jamais.
 
 ## Lecture à voix haute
 
@@ -105,7 +139,7 @@ Dès le salon, les questions et les réponses s'enregistrent avec la voix choisi
 
 ## Images, vidéos et sons
 
-« Illustrations », au salon, ajoute une image, une courte vidéo ou un son à chaque question : fichier de l'ordinateur, lien direct ou lien YouTube, avec un début et une fin au choix. Un son se joue derrière un disque qui tourne, sans rien dévoiler. L'image s'affiche en grand, réponses juste en dessous. Pour une vidéo, la musique et les bruitages s'effacent, le chrono attend, puis le son revient. L'extrait de la question suivante se charge à l'avance. Les ajouts restent dans ce navigateur ; « Enregistrer le questionnaire complet » en fait un fichier à garder.
+« Illustrations », au salon, ajoute une image, une courte vidéo ou un son à chaque question : fichier de l'ordinateur, lien direct ou lien YouTube, avec un début et une fin au choix. Un son se joue sur un tourne-disque : le bras se pose, le vinyle tourne, sans rien dévoiler. L'image s'affiche en grand, réponses juste en dessous. Pour une vidéo, la musique et les bruitages s'effacent, le chrono attend, puis le son revient. L'extrait de la question suivante se charge à l'avance. Les ajouts restent dans ce navigateur ; « Enregistrer le questionnaire complet » en fait un fichier à garder.
 
 N'utilise que des images et des extraits que tu peux montrer en classe. YouTube reçoit une demande du grand écran quand un extrait YouTube s'affiche.
 
@@ -176,7 +210,7 @@ Le plus simple : le bouton d'ouverture de fichier, sur l'accueil, avec un fichie
 - `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo.
 - `info` : l'anecdote affichée avec la réponse, 300 signes au plus (facultatif).
 - `credit` : l'auteur et la licence de l'illustration (facultatif).
-- `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `parmi` : pour un pack à thème pris en partie, les personnages gardés (`{"stars": ["dicaprio", "jolie"]}`). `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).
+- `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `parmi` : pour un pack à thème pris en partie, les personnages gardés (`{"genies": ["curie", "darwin"]}`). `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).
 - `decor`, au même niveau que `titre` : le lieu conseillé, parmi ceux de `js/decors-liste.js` (facultatif).
 
 Pour le publier avec le site, place le fichier dans `quiz/`, ajoute son entrée dans `quiz/index.json` et une ligne dans `.gitignore`.
@@ -193,8 +227,11 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/moods.js` : les émotions et leurs objets
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
-- `js/decors/` : les 37 lieux, un fichier chacun ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
+- `js/decors/` : les 134 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
 - `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
 - `js/medias.js` : images, vidéos et sons d'illustration
+- `js/fiches/` : fiches de matière, formules, symboles et PDF
+- `js/invitation.js` et `js/loin.js` : l'invitation et l'écran des joueurs à distance
+- `js/intro.js` : l'animation du logo à l'ouverture
 - `js/partie.js` : règles et points, testés par `npm test`
 - `outils/planche.html`, `outils/scene.html` et `outils/sons.html` : voir les avatars, voir les décors, mesurer le volume des sons

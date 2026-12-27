@@ -1,6 +1,6 @@
 // À PART : les personnes vivantes (ou disparues depuis moins de vingt ans), les robots aux logos des IA et les mèmes.
-// Le site est public : ce fichier et les cinq autres du même lot (memes.js, robots.js, ia-vivants.js, informatique-vivants.js, plus leurs vignettes dans img/persos/)
-// peuvent rester hors ligne. Il suffit de ne pas les publier : liste.js, charger.js et cris.js s'en passent sans rien casser.
+// En ligne depuis le 27/12/2026. Ce fichier et les autres du même lot (memes.js, robots.js, ia-vivants.js, informatique-vivants.js, plus leurs vignettes dans img/persos/)
+// peuvent être retirés à tout moment, si quelqu'un s'y oppose par exemple. Il suffit de les supprimer du site : liste.js, charger.js et cris.js s'en passent sans rien casser.
 // Ce sont des figurines affectueuses, dessinées par nos soins ; les répliques sont des clins d'œil, jamais des citations. Les marques citées appartiennent à leurs titulaires.
 const P = (nom, espece, trait, mot, c) => ({ nom, espece, trait, mot, c });
 export const AJOUTS = {

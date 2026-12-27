@@ -1,4 +1,4 @@
-// Pack « Plumes du monde » : dix-huit écrivaines et écrivains en figurines affectueuses, du XIXe siècle à aujourd'hui.
+// Pack « Plumes du monde » : treize écrivaines et écrivains en figurines affectueuses, du XIXe siècle à aujourd'hui.
 // Chaque fiche réunit le corps (coiffure, habit, objet fétiche), trois palettes et la gestuelle. Le visage reste un visage de jouet.
 import { THREE, geo, fuseau, relief, forme, eclat, vetir, coiffe, ourlet, bord, doux, cloche, va, bat, saut, tour, vise, H, A, ventre, hanche, menton, joue, bouche, coeurMain, devant, enLair, croiser, auChapeau, luit, surHabit, coupe, surCrane, tenir, chapeau, melon, plastron, souliers, escarpins, sourcils, poli, caractere, chaque, pas, PENSE, ATTEND, PEINE, SALUT, PENDANT, feutre, livreOuvert, chat } from './atelier.js';
 import { image, droit, mainG, figurine, evaser, tourne, noeud, R } from './alice.js';

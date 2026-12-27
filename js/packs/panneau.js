@@ -4,7 +4,7 @@ import { jouer } from '../son.js';
 import { choixPacks, packsDuLieu, PACKS_DEPART, QUAND, GAGNANTS } from '../partie.js';
 import { TOUS, DE_BASE, pack, nomDe, famille, membres, detaillable } from './charger.js';
 import { trouver } from './connus.js';
-import { TRESORS, PACKS } from './liste.js';
+import { TRESORS, PACKS, GROUPES } from './liste.js';
 import { NOMS_DECORS } from '../decors-liste.js';
 import { emporter } from '../medias.js';
 
@@ -18,6 +18,7 @@ export function retrouver(quiz, lieu = null) {
 const retenir = (quiz, lieu) => { const { packs, parmi, verrous, deblocage, gagnants } = quiz; quiz.choisi = { packs, parmi, verrous, deblocage, gagnants, lieu }; try { localStorage.setItem(CLE, JSON.stringify({ ...lire(), [quiz.id]: quiz.choisi })); } catch { /* navigation privée */ } };
 export const photo = (p, attrs = {}) => h('img', { src: `img/persos/${p}.webp`, alt: '', loading: 'lazy', decoding: 'async', onerror: (e) => { e.target.replaceWith(h('span.sans-photo', { 'aria-hidden': 'true' }, nomDe(p)[0])); }, ...attrs });
 
+const AIDES = { 'Toujours prêts': 'Ceux-là s’habillent de la tête aux pieds sur le GSM.', 'Par discipline': 'Dans chaque pack : une personne qui enseigne, des élèves, une figure d’autrefois et une mascotte. Les tenues des trois premiers se changent encore sur le GSM.' };
 export function panneauPacks(quiz, surChange, lieu = null) {
   const depart = JSON.stringify(choixPacks(quiz)), etat = choixPacks(quiz), P = new Set(etat.packs), V = new Set(etat.verrous), bilan = h('p.bilan', { 'aria-live': 'polite' }), zone = h('div.zone-packs'); let hauteur = 0;
   const M = new Map(TOUS.filter(detaillable).map((id) => [id, new Set(membres(etat, id))])), gardes = (id) => (M.has(id) ? pack(id).ids.filter((p) => M.get(id).has(p)) : pack(id).ids); // M : les personnages gardés dans chaque pack à thème, même quand le pack est décoché
@@ -30,12 +31,13 @@ export function panneauPacks(quiz, surChange, lieu = null) {
   };
   // Vue d'ensemble : tous les packs, puis la façon de gagner
   const ensemble = () => {
-    const base = DE_BASE.map(carte), themes = Object.keys(PACKS).filter((k) => !PACKS[k].mesure).map(carte), mesure = Object.keys(PACKS).filter((k) => PACKS[k].mesure).map(carte), toutes = [...base, ...mesure, ...themes], tout = () => { toutes.forEach((c) => c.maj()); compter(); majGain(); };
+    const rayon = (k) => (GROUPES.includes(PACKS[k]?.groupe) ? PACKS[k].groupe : DE_BASE.includes(k) ? GROUPES[0] : GROUPES[2]), ids = [...Object.keys(PACKS).filter((k) => PACKS[k].mesure), ...TOUS.filter((k) => !PACKS[k]?.mesure)], rayons = GROUPES.map((g) => ({ g, l: ids.filter((k) => rayon(k) === g).map(carte) })).filter((r) => r.l.length).map((r) => ({ ...r, titre: h('h3', { tabindex: '-1', style: { 'scroll-margin-top': '3.6rem', outline: 'none' } }, r.g) })), toutes = rayons.flatMap((r) => r.l), tout = () => { toutes.forEach((c) => c.maj()); compter(); majGain(); };
     const prendre = (l) => () => { P.clear(); l.forEach((k) => P.add(k)); tout(); };
     const fermerMoitie = () => { V.forEach((x) => !x.includes(':') && V.delete(x)); for (const id of P) if (!pack(id).mesure) gardes(id).toSorted(() => Math.random() - 0.5).slice(0, Math.floor(gardes(id).length / 2)).forEach((x) => V.add(x)); tout(); };
     const qui = h('div.ligne', {}, h('h3', {}, 'Qui gagne à chaque question ?'), choix(Object.entries(GAGNANTS).map(([v, t]) => ({ v, t })), etat.gagnants, (v) => { etat.gagnants = v; }, { nom: 'Qui gagne à chaque question' })), majGain = () => { qui.hidden = etat.deblocage === 'manche'; };
     zone.replaceChildren(h('div.rang.debut', {}, bouton('L’essentiel', prendre(PACKS_DEPART), { classe: 'papier' }), bouton('Tous les packs', () => { M.forEach((s, id) => pack(id).ids.forEach((p) => s.add(p))); prendre(TOUS)(); }, { classe: 'papier' })),
-      h('h3', {}, 'Sur mesure'), h('div.packs', {}, mesure), h('h3', {}, 'Packs à thème, déjà habillés'), h('p.aide', {}, 'Coche un pack entier, ou ouvre-le pour n’y prendre que certains personnages.'), h('div.packs', {}, themes), h('h3', {}, 'Personnages de base, à habiller'), h('div.packs', {}, base),
+      h('p.aide', {}, 'Coche un pack entier, ou ouvre-le pour n’y prendre que certains personnages.'), h('div.rang.debut', { role: 'group', 'aria-label': 'Aller à un rayon de packs' }, rayons.map((r) => bouton(r.g, () => { r.titre.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); r.titre.focus({ preventScroll: true }); }, { classe: 'papier' }))),
+      ...rayons.flatMap((r) => [r.titre, AIDES[r.g] && h('p.aide', {}, AIDES[r.g]), h('div.packs', {}, r.l)]).filter(Boolean),
       h('section.gagner', {}, h('h2', {}, 'À gagner en jouant'), h('p', {}, 'Un personnage verrouillé apparaît en ombre sur les GSM. Il s’ouvre pour la personne qui le gagne, qui le retrouvera aux prochaines parties.'),
         h('div.rang.debut', {}, bouton('Verrouiller la moitié, au hasard', fermerMoitie, { icone: 'cadenas', classe: 'papier' }), bouton('Tout ouvrir', () => { V.forEach((x) => !x.includes(':') && V.delete(x)); tout(); }, { icone: 'ouvert', classe: 'papier' })),
         h('div.ligne', {}, h('h3', {}, 'Quand gagne-t-on ?'), choix(Object.entries(QUAND).map(([v, t]) => ({ v, t })), etat.deblocage, (v) => { etat.deblocage = v; majGain(); }, { nom: 'Quand gagne-t-on' }), h('p.aide', {}, 'Au podium, la première place gagne une famille entière, les deux suivantes un personnage.')), qui,

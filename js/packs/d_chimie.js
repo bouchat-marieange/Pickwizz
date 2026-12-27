@@ -1,5 +1,5 @@
 // Pack « Chimie » : la blouse, les lunettes de protection, ce qui mousse, le tableau de Mendeleïev et un erlenmeyer qui déborde.
-import { geo, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, vise, devant, enLair, chaque, prise, panneau, basques, COSTUME, cuir, coupe, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, vapeur, HAUT } from './disciplines.js';
+import { geo, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, vise, devant, enLair, chaque, prise, panneau, basques, COSTUME, cuir, coupe, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, vapeur, HAUT, SOMMET } from './disciplines.js';
 const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
 
 D.gens('ch_iode', 'robe=p1 taille=t3 corpulence=moyenne coupe=chignon cheveux=mauve regard=grands iris=vert sourcils=arques fard=violet cils=longs habit=labo bas=noir pieds=derby yeux=protection cou=noeud main=fiole', {
@@ -36,8 +36,8 @@ D.chose('ch_erlen', (v) => ({
     vapeur(p, p.groupe(p.tete, 0, H + 0.34, 0), '#FFFFFF', { n: 4, r: 0.06, h: 0.42, large: 0.12 });
   },
 }), 'Vert réactif #4FD08A | Bleu cobalt #4F8FF0 | Rose fuchsia #F26ABF', {
-  f: 275, v: 'ouio', vit: 1.15, chute: -0.2, repos: MR.balance(1.4), pense: MP.menton(), repondu: MA.danse(4.8), joie: MJ.bondit('pschit', 'bulle'), peine: MT.fond(), salut: MS.main(),
+  f: 275, v: 'ouio', vit: 1.15, chute: -0.2, repos: MR.balance(1.4), pense: MP.gratte(), repondu: MA.danse(4.8), joie: MJ.bondit('pschit', 'bulle'), peine: MT.fond(), salut: MS.main(),
   tic: manie(3, (e, p, x, k, s) => { const b = k > 0.55; p.dx = b ? 0 : 0.03 * S(s * 30) * e; p.e = b ? 1.06 : 1 - 0.06 * e; p.ai = (b ? 1.6 : 0.4) * e; deux(p, b ? HAUT : surSoi(x, 0.16, 0.12, 0.1, -1)); p.yeux = b ? 'joie' : 'ferme'; p.bouche = b ? 'rire' : 'grimace'; x.une('g', k > 0.1, () => x.dire('gargouille')); x.une('p', b, () => { x.dire('pschit'); jailli(x, 'bulle', 9); }); }), // ça monte, ça monte… ça déborde
-  bis: manie(1.8, (e, p, x, k) => { p.d = va(p.d, surSoi(x, 0.08, 0.34, 0.1, -1), e); p.dy = 0.05 * bat(k * PI * 3); p.yeux = k > 0.4 ? 'joie' : 'ouvert'; p.bouche = k > 0.35 && k < 0.6 ? 'oh' : 'sourire'; p.ai = 0.3; x.une('h', k > 0.35, () => { x.dire('glou'); x.emettre('bulle', 2, { y: x.hauteur }); }); }), // hic ! une bulle
+  bis: manie(1.8, (e, p, x, k) => { p.d = va(p.d, SOMMET, e); p.dy = 0.05 * bat(k * PI * 3); p.yeux = k > 0.4 ? 'joie' : 'ouvert'; p.bouche = k > 0.35 && k < 0.6 ? 'oh' : 'sourire'; p.ai = 0.3; x.une('h', k > 0.35, () => { x.dire('glou'); x.emettre('bulle', 2, { y: x.hauteur }); }); }), // hic ! une bulle
 });
 void vise; void basques;

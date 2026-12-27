@@ -1,5 +1,5 @@
 // Pack « Histoire » : les dates, l'armure, la pyramide en carton, Charlemagne et une tour qui a tout vu.
-import { geo, relief, forme, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, prise, bouleA, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, HAUT, HANCHES, TON } from './disciplines.js';
+import { geo, relief, forme, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, prise, bouleA, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, HAUT, HANCHES, TON } from './disciplines.js';
 const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
 
 D.gens('hi_date', 'robe=p1 taille=t3 corpulence=ronde coupe=degarni cheveux=roux regard=tombants iris=brun pilosite=favoris sourcils=broussailleux habit=troispieces pieds=richelieu yeux=monocle main=sablier', {
@@ -16,7 +16,7 @@ D.gens('hi_kheops', 'robe=p5 taille=t0 corpulence=ronde coupe=frange cheveux=noi
 });
 // ================= Charlemagne : la couronne fermée, la barbe (pas si fleurie), la cape bleue et le globe =================
 D.fiche('hi_charlemagne', (v) => ({
-  peau: '#F0C4A2', corpulence: 'ronde', taille: 3.1, coupe: 'carre', cheveux: v.poil || '#E0D4B8', pilosite: 'fournie', poil: v.poil || '#EADFC6', regard: 'ronds', iris: 'bleu', sourcils: 'epais', nez: 'long', bouche: { l: 0.3 },
+  peau: '#F0C4A2', corpulence: 'ronde', taille: 3.1, coupe: 'raie', cheveux: v.poil || '#E0D4B8', pilosite: 'fournie', poil: v.poil || '#EADFC6', regard: 'ronds', iris: 'bleu', sourcils: 'epais', nez: 'long', bouche: { l: 0.3 },
   vetements: [['tunique', { c: v.c, c2: '#E8B94A', manche: 0.94, long: 0.5 }], ['legging', { c: '#8E2F3A' }]], chaussures: 'cavalieres', porte: { tete: 'couronne', aura: 'cape' },
   plus(p) { const g = prise(p, 0, 0.12, 0.06); bouleA(p, g, '#E8B94A', [0, 0, 0], [0.12, 0.12, 0.12], {}, 'metal'); g.add(p.piece(geo.tore(0.09), '#C8323E', { r: [PI / 2, 0, 0], s: 0.121 }, 'vernis'), p.piece(geo.tore(0.09, PI), '#C8323E', { s: 0.121 }, 'vernis'), p.piece(geo.boite(0.2), '#E8B94A', { p: [0, 0.17, 0], s: [0.024, 0.11, 0.02] }, 'metal'), p.piece(geo.boite(0.2), '#E8B94A', { p: [0, 0.175, 0], s: [0.08, 0.024, 0.02] }, 'metal')); },
 }), 'Bleu impérial #2F4FA0 | Rouge de cour #A8323E | Vert d’Aix #3F7A5A poil=#B98A56', {
@@ -31,7 +31,7 @@ D.chose('hi_tour', (v) => ({
     const H = p.T.H, m = eclat(v.c, 0.94), M = 'cuir'; p.tete.add(p.piece(geo.cyl(1, 0.94, 40), m, { p: [0, H + 0.02, 0], s: [0.62, 0.15, 0.62] }, M), p.piece(geo.cyl(1, 1, 36), eclat(v.c, 0.55), { p: [0, H + 0.1, 0], s: [0.52, 0.02, 0.52] })); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; p.tete.add(p.piece(geo.boite(0.14), m, { p: [0.555 * S(a), H + 0.17, 0.555 * C(a)], r: [0, a, 0], s: [0.21, 0.17, 0.14] }, M)); }
     const z = p.T.z(0, 0.14); const pt = p.groupe(p.tete, 0, 0.02, z + 0.02); pt.add(p.piece(relief(forme([[-0.13, 0], [0.13, 0], [0.13, 0.18], [0.09, 0.26], [0, 0.3], [-0.09, 0.26], [-0.13, 0.18]]), 0.03, 0.008), '#8A5A34', {}, 'cuir')); for (const y of [0.07, 0.18]) pt.add(p.piece(geo.boite(0.2), '#4A4654', { p: [0, y, 0.025], s: [0.25, 0.022, 0.012] }, 'metal')); pt.add(p.piece(geo.tore(0.22), '#E0B04A', { p: [0.06, 0.125, 0.04], s: 0.026 }, 'metal'));
     p.paire((s) => { const q = p.piece(geo.boite(0.3), '#3A3646', { p: [s * 0.515, 0.86, 0.17], r: [0, s * 1.2, 0], s: [0.045, 0.19, 0.03], ombre: false }); p.tete.add(q); return q; });
-    const f = p.groupe(p.tete, 0.1, H + 0.12, -0.1); f.add(p.piece(geo.cyl(1, 1, 10), '#8A5A34', { p: [0, 0.27, 0], s: [0.018, 0.56, 0.018] }, 'cuir'), p.piece(geo.boule(12), '#E0B04A', { p: [0, 0.56, 0], s: 0.034 }, 'metal')); const d = p.groupe(f, 0.015, 0.44, 0), pan = p.piece(relief(forme([[0, 0.09], [0.34, 0.06], [0.24, 0], [0.34, -0.06], [0, -0.09]]), 0.012, 0.004), v.fanion, {}, 'soyeux'); d.add(pan);
+    const f = p.groupe(p.tete, 0.1, H + 0.12, -0.1); f.add(p.piece(geo.cyl(1, 1, 10), '#8A5A34', { p: [0, 0.27, 0], s: [0.018, 0.56, 0.018] }, 'cuir'), p.piece(geo.boule(12), '#E0B04A', { p: [0, 0.56, 0], s: 0.034 }, 'metal')); const d = p.groupe(f, 0.015, 0.44, 0), pan = libre(p.piece(relief(forme([[0, 0.09], [0.34, 0.06], [0.24, 0], [0.34, -0.06], [0, -0.09]]), 0.012, 0.004), v.fanion, {}, 'soyeux')); d.add(pan);
     suivre(p, 'ai', (k, t) => { const u = max(0, k); d.rotation.y = 0.35 * S(t * (2.2 + 4 * u)) - 0.2; pan.scale.x = 1 + 0.06 * S(t * 6); f.position.y = H + 0.12 + 0.03 * u; pt.rotation.x = 0.9 * max(0, u - 0.8); });
   },
 }), 'Pierre grise #B9BCC8 fanion=#E8384F | Pierre dorée #E0C08A fanion=#2446B8 | Tour rose #DDA79A fanion=#2EBD6B', {

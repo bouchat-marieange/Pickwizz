@@ -1,5 +1,5 @@
 // Pack « Physique » : l'apesanteur, la vitesse, le pendule, Newton (et sa pomme) et une ampoule pleine d'idées.
-import { geo, fuseau, eclat, va, bat, tour, doux, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, souliers, basques, luit, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, HAUT } from './disciplines.js';
+import { geo, fuseau, eclat, va, bat, tour, doux, discipline, dentelle, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, souliers, basques, luit, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, HAUT } from './disciplines.js';
 const { sin: S, cos: C, PI, max, min, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
 
 D.gens('ph_anna', 'robe=p3 taille=t3 corpulence=menue coupe=pixie cheveux=gris regard=ronds iris=bleu sourcils=fins habit=labo bas=pinces pieds=baskets cou=atome main=aimant aura=planetes', {
@@ -17,8 +17,8 @@ D.gens('ph_lou', 'robe=p1 taille=t0 corpulence=ronde coupe=pixie cheveux=mauve r
 // ================= Isaac Newton : la grande crinière grise… et la pomme qui n'arrête pas de tomber =================
 D.fiche('ph_newton', (v) => ({
   peau: '#F0CBB2', corpulence: 'menue', taille: 2.9, coupe: 'boucleslongues', cheveux: v.poil || '#B9B4AE', regard: 'amande', iris: 'gris', sourcils: 'fins', nez: 'long', bouche: { l: 0.26 }, jambes: '#EFE6D6',
-  vetements: [['culotte', { c: eclat(v.c, 0.78) }], ['chemise', { c: '#FFFFFF' }], ['redingote', { c: v.c, c2: v.or || '#D9A84A' }]], porte: { cou: 'jabot', main: 'livre' },
-  plus(p) {
+  vetements: [['culotte', { c: eclat(v.c, 0.78) }], ['chemise', { c: '#FFFFFF' }], ['redingote', { c: v.c, c2: v.or || '#D9A84A' }]], porte: { main: 'livre' },
+  plus(p) { dentelle(p);
     souliers(p, { c: '#2A2024', sem: '#8E2336', lacet: '#E8C46A' }); const H = p.T.H, g = p.groupe(p.tete), m = p.piece(geo.boule(22), (x, y) => (y > 0.75 ? '#C8323E' : x > 0.3 ? '#F2784A' : '#E0384A'), { s: [0.1, 0.092, 0.1] }, 'vernis'); g.add(m, p.piece(fuseau([[0, 0.07, 0], [0.012, 0.13, 0]], 0.009, 0.007, { seg: 6, cotes: 6 }), '#6A4428'), p.piece(geo.boule(10), '#6FBF5A', { p: [0.05, 0.125, 0], r: [0, 0, -0.9], s: [0.02, 0.045, 0.012] }, 'feuille')); let T = 0, vu = 0;
     p.anime((t, dt, q) => { const a = q.ai || 0; if (a > 0.5 && !vu) { vu = 1; T = 0; } if (a < 0.1) vu = 0; T += dt; const h = 1.05, y0 = H + 0.13, chute = Math.sqrt((2 * h) / 5.2); let y = y0 + h - 2.6 * T * T, x = 0; if (T > chute) { const u = T - chute; y = y0 + 1.5 * u - 2.6 * u * u; x = 0.55 * u; } const fini = T > chute + 0.95; g.visible = T < chute + 0.95 || !fini; if (fini) { y = y0; x = 0; g.visible = false; } g.position.set(0.05 + x, y, 0.12); g.rotation.z = -x * 6; }); // elle tombe, rebondit sur la tête, et s'en va
   },

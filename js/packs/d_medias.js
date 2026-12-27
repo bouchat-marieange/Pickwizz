@@ -1,0 +1,42 @@
+// Pack « Médias » : le scoop, le travelling, le podcast, Georges Méliès et un clap très autoritaire.
+import { geo, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, prise, basques, chapeau, COSTUME, cuir, texte, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, HAUT, TON } from './disciplines.js';
+const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
+
+D.gens('me_scoop', 'robe=p5 taille=t3 corpulence=moyenne coupe=undercut cheveux=blond regard=etires iris=brun fard=dore sourcils=arques habit=reporter bas=cargo pieds=baskets cou=presse main=micro', {
+  f: 232, v: 'eaio', vit: 1.45, repos: REPOS.presse(3.6), pense: PENSE.marche(1.7), repondu: ATTEND.bras(), joie: JOIE.poing('g', 'eclair'), peine: PEINE.front('g', 'grommelle'), bis: TIC.montre('g'), salut: SALUT.main('g', 1.5),
+  tic: geste(3.2, (e, p, x, k, s) => { const q = floor(s * 1.3) % 2; p.d = va(p.d, q ? devant(x, 0.5, 0.95, 0.75, -0.2) : devant(x, 0.12, 0.95, 0.62, -1), e); p.ry = q ? 0.3 * e : 0; p.g = va(p.g, [0.9, -1.1, 0.7, 1], e); p.bouche = q ? 'repos' : S(s * 13) > 0 ? 'parle' : 'oh'; p.yeux = q ? 'ouvert' : 'joie'; p.tz = q ? 0.12 * e : 0; chaque(x, s, 0.77, () => x.dire('parle', 4), 0.2); void k; }), // une réaction ? En direct !
+});
+D.gens('me_zack', 'robe=p1 taille=t2 corpulence=ronde coupe=milieu cheveux=brunfonce regard=endormis iris=vert pilosite=bouc habit=tshirtnoir bas=short pieds=skateshoes tete=casquette main=cameraepaule', {
+  f: 160, v: 'aeao', vit: 1.05, repos: REPOS.calme(1.1, 1.4), pense: PENSE.menton('g'), repondu: ATTEND.siffle('g'), joie: JOIE.tourne('eclat'), peine: PEINE.dos(), bis: TIC.pouce('g'), salut: SALUT.doigts('g'),
+  tic: geste(3.4, (e, p, x, k, s) => { const q = C(k * TAU); p.dx = 0.3 * q * e; p.ry = -0.5 * q * e; p.jg = [0.05, 0, 0.35 * max(0, S(s * 8)) * e, 1]; p.jd = [0.05, 0, 0.35 * max(0, -S(s * 8)) * e, 1]; p.pz = 0.1 * e; p.g = va(p.g, devant(x, 0.35, 0.8, 0.6, -0.6), e); p.yeux = 'mi'; p.gx = 0.4; p.bouche = 'plat'; x.une('r', k > 0.1, () => x.dire('roulement')); x.une('f', k > 0.85, () => x.dire('clic')); }), // un travelling, à pied, sans trembler
+});
+D.gens('me_paula', 'robe=p8 taille=t0 corpulence=moyenne coupe=nattes cheveux=noir regard=grands iris=brun habit=capuche bas=legging pieds=lumineuses tete=casquestudio main=micropied aura=notes', {
+  f: 340, v: 'oaoe', vit: 1.25, repos: REPOS.calme(1.5, 1.2), pense: PENSE.tempe('g'), repondu: ATTEND.danse(4.6), joie: JOIE.saute('note', 5.4), peine: PEINE.larmes(), bis: TIC.ecoute(), salut: SALUT.main('g', 1.6),
+  tic: geste(3.2, (e, p, x, k, s) => { const c = k < 0.3; p.g = va(p.g, c ? devant(x, 0.05, 1, 0.6, -1.1) : [1.3, -0.7, 0.8 + 0.2 * S(s * 7), 1.05], e); p.tx = c ? 0.06 * e : 0.04 * S(s * 7) * e; p.yeux = c ? 'mi' : 'joie'; p.bouche = c ? 'oh' : S(s * 12) > 0 ? 'parle' : 'rire'; x.une('c', k > 0.08, () => x.dire('chuchote')); x.une('b', k > 0.32, () => x.dire('parle', 5)); x.une('d', k > 0.65, () => x.dire('rire')); }), // un, deux… un, deux… bienvenue dans l'épisode douze !
+});
+// ================= Georges Méliès : la barbe en pointe, le haut-de-forme, et une lune qui fait des grimaces =================
+D.fiche('me_melies', (v) => ({
+  peau: '#F2CDB2', corpulence: 'moyenne', taille: 2.8, coupe: 'degarni', cheveux: v.poil || '#3A2E2A', pilosite: 'bouc', poil: v.poil || '#4A3A32', regard: 'grands', iris: 'brun', sourcils: 'arques', nez: 'long', bouche: { l: 0.32, style: 'sourire' }, vetements: COSTUME(v.c, { gilet: v.gilet || '#B8323E', noeud: '#FBF7EC', long: true }), porte: { tete: 'hautdeforme' },
+  plus(p) {
+    cuir(p); basques(p, v.c, { long: 0.4 }); const g = prise(p, 0.02, 0.26, 0.06); g.add(p.piece(geo.cyl(1, 1, 10), '#8A5A34', { p: [0, -0.16, 0], s: [0.016, 0.24, 0.016] }, 'cuir')); const l = p.groupe(g, 0, 0.1, 0); l.add(p.piece(geo.boule(28), (x, y) => (S(x * 31) * S(y * 27 + 2) > 0.7 ? '#E9D9A6' : '#FBF0C8'), { s: [0.17, 0.17, 0.14] }, 'pate')); for (const s of [-1, 1]) l.add(p.piece(geo.boule(12), '#3A2E3A', { p: [s * 0.058, 0.03, 0.127], s: [0.02, 0.03, 0.014] }, 'vernis'), p.piece(geo.boule(12), '#F2A08E', { p: [s * 0.095, -0.03, 0.108], s: [0.03, 0.02, 0.012] })); l.add(p.piece(geo.boule(12), '#F2E2AE', { p: [0, -0.005, 0.142], s: [0.022, 0.028, 0.026] }, 'pate')); const b = libre(p.piece(geo.tore(0.22, PI), '#A8323E', { p: [0, -0.04, 0.128], r: [0.1, 0, PI], s: [0.05, 0.035, 0.05] })); l.add(b);
+    const E = tour(4, (u, i) => { const m = libre(p.piece(geo.boule(8), '#FFFFFF', { ombre: false }, 'lueur')); g.add(m); return m; }); suivre(p, 'ai', (k, t) => { const u = max(0, k); l.rotation.set(0, 0.35 * S(t * 1.1) + 3 * u * S(t * 2), 0.1 * S(t * 1.7)); b.scale.y = 0.035 + 0.03 * u; l.scale.setScalar(1 + 0.18 * u); E.forEach((m, i) => { const a = t * 0.9 + i * 1.57; m.position.set(0.27 * S(a), 0.12 + 0.2 * C(a * 1.3 + i), 0.1 * C(a)); m.scale.setScalar(0.012 + 0.01 * u + 0.004 * S(t * 7 + i * 2)); }); });
+  },
+}), 'Noir de scène #2E2C3A | Bleu de minuit #2A3E78 gilet=#E8B94A | Bordeaux de théâtre #7A2A3E gilet=#3F5A7E poil=#C9C2B8', {
+  f: 165, v: 'eieo', vit: 1.2, repos: REPOS.curieux(1), pense: PENSE.menton('g'), repondu: ATTEND.fier(), joie: JOIE.brandit('etoile', 'teleporte'), peine: PEINE.epaules(), bis: TIC.barbe('g'), salut: SALUT.reverence('g'),
+  tic: geste(3.2, (e, p, x, k, s) => { const c = k > 0.5; p.ai = c ? 1.2 * e : 0; p.g = va(p.g, c ? [2.2, 0.5, 0.2, 1.15] : devant(x, 0.1 + 0.1 * S(s * 7), 0.95 + 0.06 * C(s * 7), 0.7, -0.8), e); p.gx = 0.5; p.yeux = c ? 'etoile' : 'malin'; p.bouche = c ? 'rire' : 'repos'; p.dy = c ? 0.05 * bat(s * 7) * e : 0; x.une('m', k > 0.12, () => x.dire('chuchote')); x.une('t', c, () => { x.dire('teleporte'); x.emettre('fumee', 4, { x: 0.35, y: x.hauteur * 0.9 }); x.emettre('etoile', 4, { x: 0.35, y: x.hauteur }); }); }), // et la lune… se met à rire !
+});
+// ================= Clapette : une ardoise, deux barres rayées, et un « clac » qui fait taire tout le plateau =================
+D.chose('me_clap', (v) => ({
+  fond: v.c, matiere: 'vernis', tete: { A: 0.64, H: 0.84, D: 0.3, m: 9, n: 8 }, yeux: [[0.23, 0.45, 0.1, 0.14]], paupiere: '#E8D8C4', bouche: { y: 0.27, l: 0.44 }, joues: { x: 0.4, y: 0.3, l: 0.16, c: '#FF7A6A' }, bras: { y: 0.36, c: v.c, main: '#FFFFFF' }, pattes: { c: v.c, x: 0.26 }, jambe: 0.3,
+  peindreT(t) { t.ovale(0, 0.41, 0.46, 0.29, '#FFF4E0'); t.trait([[-0.56, 0.74], [0.56, 0.74]], 0.012, '#FFFFFF', { rond: false }); t.trait([[-0.56, 0.1], [0.56, 0.1]], 0.012, '#FFFFFF', { rond: false }); },
+  batir(p) {
+    const H = p.T.H, z = p.T.z(0, 0.05) + 0.004; const barre = (g, y0, s = 1) => { g.add(p.piece(geo.boite(0.1), '#FFFFFF', { p: [0.64, y0, 0], s: [1.3, 0.16, 0.26] }, 'vernis')); for (let i = 0; i < 5; i++) g.add(p.piece(geo.boite(0.04), v.bande, { p: [0.17 + i * 0.25, y0, 0], r: [0, 0, 0], s: [0.12, 0.166, 0.266], ombre: false }, 'vernis')); void s; };
+    const bas = p.groupe(p.tete, -0.64, H + 0.07, 0); barre(bas, 0); const h = p.groupe(p.tete, -0.62, H + 0.16, 0); barre(h, 0.08); p.tete.add(p.piece(geo.cyl(1, 1, 18), '#C9D0DE', { p: [-0.58, H + 0.14, 0], r: [PI / 2, 0, 0], s: [0.055, 0.3, 0.055] }, 'metal'));
+    p.decal(-0.36, 0.05 * H + 0.03, 0.3, 0.09, (q, W, Q) => texte(q, 'PRISE 12', W / 2, Q / 2, Q * 0.8), 192, 0.012); void z; suivre(p, 'ai', (k, t) => { h.rotation.z = max(0, 0.16 + 0.5 * k) * (k > 0.5 ? 0.35 + 0.65 * Math.abs(C(t * 5.5)) : 1); }, 20, -0.4);
+  },
+}), 'Noir #2A2A38 bande=#22222E | Rouge #D8323E bande=#D8323E | Bleu #2F56C0 bande=#2F56C0', {
+  f: 215, v: 'aaea', vit: 1.3, repos: MR.poings(1.8), pense: MP.marche(1.4), repondu: MA.sifflote(), joie: MJ.bondit('clac', 'etoile'), peine: MT.boude(), salut: MS.saut('clac'),
+  tic: manie(3, (e, p, x, k, s) => { const c = k > 0.5; p.ai = c ? -0.4 : 1.1 * e; p.g = va(p.g, c ? [1.55, 0, 0.5, 1.15] : surSoi(x, 0.3, 0.3, 0.2, -0.8), e); p.yeux = c ? 'fache' : 'ouvert'; p.bouche = c ? 'rire' : 'oh'; p.e = c ? 1 + 0.05 * bat(s * 8) : 1.03; x.une('p', k > 0.12, () => x.dire('parle', 3)); x.une('c', c, () => { x.dire('clac'); jailli(x, 'eclat', 4); }); x.une('a', k > 0.66, () => x.dire('cri', 'appel')); }), // silence… moteur… CLAC !
+  bis: manie(2, (e, p, x, k, s) => { p.ai = 0.9 * e; p.yeux = 'joie'; p.bouche = 'rire'; p.dy = 0.05 * bat(s * 9) * e; chaque(x, s, 0.29, () => x.dire('clac')); }), // clac, clac, clac : il rit avec le haut
+});
+void TON; void enLair; void chapeau; void deux; void HAUT;

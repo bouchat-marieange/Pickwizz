@@ -1,5 +1,5 @@
 // Pack « Anglais » : le parapluie, les chansons, la météo, le premier grand dictionnaire et une théière très polie.
-import { geo, fuseau, eclat, cloche, va, bat, saut, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, vise, devant, enLair, chaque, souliers, basques, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, vapeur, jailli, HAUT, TON } from './disciplines.js';
+import { geo, fuseau, eclat, cloche, va, bat, saut, tour, discipline, dentelle, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, vise, devant, enLair, chaque, souliers, basques, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, vapeur, jailli, HAUT, TON } from './disciplines.js';
 const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
 
 D.gens('en_lovely', 'robe=p1 taille=t3 corpulence=moyenne coupe=carre cheveux=roux regard=amande iris=vert signe=rousseur fard=levres cils=naturels habit=trench bas=ecossais pieds=bottesjaunes tete=melon main=parapluie', {
@@ -16,8 +16,8 @@ D.gens('en_wendy', 'robe=p3 taille=t0 corpulence=ronde coupe=tresses cheveux=blo
 // ================= Samuel Johnson : la perruque de travers, le gilet qui tire et un dictionnaire en deux volumes (1755) =================
 D.fiche('en_johnson', (v) => ({
   peau: '#EFC2A6', corpulence: 'tresronde', taille: 2.7, coupe: 'court', cheveux: '#8E8478', regard: 'tombants', iris: 'gris', sourcils: 'broussailleux', nez: 'large', bouche: { l: 0.28 }, joues: '#E4846E', jambes: '#EFE7DA', rides: true,
-  vetements: [['culotte', { c: eclat(v.c, 0.8) }], ['chemise', { c: '#FBF8EF' }], ['gilet', { c: v.gilet || '#B98A4E', gousset: true }], ['veste', { c: v.c, c2: eclat(v.c, 0.78) }]], porte: { tete: 'perruque', main: 'plumeencrier', cou: 'jabot' },
-  plus(p) { souliers(p, { c: '#2A2024', sem: '#17121A', bout: '#D9B04A' }); basques(p, v.c, { long: 0.4 }); },
+  vetements: [['culotte', { c: eclat(v.c, 0.8) }], ['chemise', { c: '#FBF8EF' }], ['gilet', { c: v.gilet || '#B98A4E', gousset: true }], ['veste', { c: v.c, c2: eclat(v.c, 0.78) }]], porte: { tete: 'perruque', main: 'plumeencrier' },
+  plus(p) { dentelle(p); souliers(p, { c: '#2A2024', sem: '#17121A', bout: '#D9B04A' }); basques(p, v.c, { long: 0.4 }); },
 }), 'Brun de Lichfield #6A4A38 | Vert de Fleet Street #4A6650 gilet=#D9B46A | Bleu de Londres #3E5078 gilet=#C9785A', {
   f: 105, w: 'sawtooth', v: 'oaou', vit: 0.85, grave: true, repos: REPOS.digne(), pense: PENSE.tempe('g'), repondu: ATTEND.fier(), joie: JOIE.brandit('encre', 'eclat'), peine: PEINE.colere(), tic: TIC.ecrit('g', 3), bis: TIC.hoche(), salut: SALUT.reverence('g'),
 });

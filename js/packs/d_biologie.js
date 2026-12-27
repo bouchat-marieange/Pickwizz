@@ -21,7 +21,7 @@ D.fiche('bi_mendel', (v) => ({
   plus(p) {
     souliers(p, { c: '#2A2430', sem: '#171219' }); besicles(p, '#B9A46A', { metal: true, ep: 0.1, k: 1.15 }); const y = p.C.H; p.corps.add(p.piece(geo.boule(20), v.c, { p: [0, y * 0.86, -p.C.z(0, y * 0.86) - 0.02], s: [0.3, 0.17, 0.14] }, 'tissu')); const cx = p.groupe(p.corps, 0, y * 0.6, p.C.z(0, y * 0.6) + 0.055); cx.add(p.piece(geo.boite(0.2), '#E0B04A', { s: [0.022, 0.13, 0.016] }, 'metal'), p.piece(geo.boite(0.2), '#E0B04A', { p: [0, 0.02, 0], s: [0.08, 0.022, 0.016] }, 'metal'));
     const g = prise(p, 0.02, 0.24, 0.07); g.rotation.z = -0.35; const M = '#5FB04A'; g.add(p.piece(geo.boule(24), M, { p: [0, 0, -0.012], s: [0.075, 0.24, 0.05] }, 'feuille'), p.piece(geo.boule(24), eclat(M, 1.25), { p: [0, 0, 0.012], s: [0.055, 0.21, 0.04] }, 'feuille'), p.piece(fuseau([[0, 0.23, 0], [0.02, 0.29, 0], [0.06, 0.31, 0]], 0.012, 0.008, { seg: 8, cotes: 6 }), M)); // la gousse
-    const pois = tour(5, (u, i) => { const m = p.piece(i % 4 === 3 ? new THREE.IcosahedronGeometry(1, 1) : geo.boule(16), i % 4 === 3 ? '#F2CE4A' : '#8FD05A', { p: [0, -0.15 + i * 0.075, 0.045], s: 0.043 }, 'vernis'); g.add(m); return m; }); // trois pour un : trois verts, un jaune
+    const pois = tour(5, (u, i) => { const m = libre(p.piece(i % 4 === 3 ? new THREE.IcosahedronGeometry(1, 1) : geo.boule(16), i % 4 === 3 ? '#F2CE4A' : '#8FD05A', { p: [0, -0.15 + i * 0.075, 0.045], s: 0.043 }, 'vernis')); g.add(m); return m; }); // trois pour un : trois verts, un jaune
     suivre(p, 'ai', (k, t) => pois.forEach((m, i) => { m.position.z = 0.045 + 0.09 * max(0, k) * bat(t * 6 + i * 0.7); }));
   },
 }), 'Bure noire #35323E | Bure brune #6A4A38 | Bure grise #7E828E', {
@@ -45,4 +45,4 @@ D.chose('bi_cellule', (v) => ({
   tic: manie(2.6, (e, p, x, k, s) => { p.e = 1 + 0.07 * S(s * 9) * e; p.rz = 0.07 * S(s * 7) * e; p.ai = 1.3 * e; deux(p, [0.9 + 0.3 * S(s * 9), 0.2, 0.1, 1.05]); p.yeux = 'joie'; p.bouche = 'rire'; x.une('g', k > 0.12, () => x.dire('rire')); chaque(x, s, 0.5, () => { x.dire('glou'); x.emettre('bulle', 1, { y: x.hauteur }); }); }), // ça chatouille, les mitochondries
   bis: manie(2.2, (e, p, x, k) => { p.d = va(p.d, [2.25, -1.6, 0.5, 1.2], e); p.gy = 0.9; p.tx = -0.08 * e; p.yeux = 'mi'; p.ai = 0.3; x.une('n', k > 0.3, () => x.dire('bisou')); x.une('c', k > 0.55, () => x.emettre('coeur', 2, { y: x.hauteur })); }), // elle recoiffe son noyau
 });
-void besicles; void enMainG; void libre;
+void besicles; void enMainG;

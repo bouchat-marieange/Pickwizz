@@ -31,12 +31,16 @@ html.partage { --volet: clamp(270px, 27vw, 420px); --vw: calc((100vw - var(--vol
 .panneau-accueil footer { display: flex; white-space: nowrap; gap: .9rem; align-items: center; } .clair { color: var(--creme); } .petites .affiche { grid-template-columns: 1fr; border-left: .7rem solid var(--c); background: #FBEFD8; min-height: 4rem; }
 
 /* ---------- salon ---------- */
-.invitation { left: 2.2rem; top: 2.2rem; width: 29rem; padding: 1.6rem 1.8rem; display: grid; gap: 1.1rem; justify-items: center; --r: 1.1rem; }
+.invitation { left: 2.2rem; top: 2.2rem; width: 29rem; padding: 1.3rem 1.8rem; display: grid; gap: .7rem; justify-items: center; --r: 1.1rem; } .invitation .qr { width: 14.6rem; }
 .qr { width: 15.5rem; aspect-ratio: 1; display: grid; place-items: center; text-align: center; } .qr svg { width: 100%; height: 100%; display: block; }
 .invitation-t { text-align: center; font-size: 1.15rem; line-height: 1.3; width: 100%; } .adresse { font-weight: 800; font-size: 1.32rem; } .adresse span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; } .code { font-family: var(--titre); font-size: 5.6rem; line-height: 1.02; letter-spacing: .05em; margin-right: -.05em; color: var(--framboise-f); user-select: all; }
 .reseau { font-size: .95rem; color: #5B5670; } .reseau::before { content: ''; display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .45em; background: #C98605; } .reseau.ok::before { background: var(--menthe); }
 .salon-bas { left: 2.2rem; right: 1.6rem; bottom: 1.6rem; display: flex; justify-content: space-between; align-items: end; gap: 2rem; color: var(--creme); } .salon-quiz h2 { font-size: 2.1rem; } .compte { font-size: 1.25rem; font-weight: 650; margin-top: .3rem; } .salon-boutons { display: grid; grid-template-columns: repeat(4, auto); gap: .7rem; flex: none; } .salon-boutons .btn { justify-content: center; } .salon-boutons .lancer { grid-column: span 2; } .partage .salon-bas { flex-wrap: wrap; justify-content: flex-end; } .partage .salon-quiz { flex: 1 1 100%; }
 .joueurs { display: grid; gap: .4rem; } .joueur { display: grid; grid-template-columns: 3.2rem auto 1fr auto; align-items: center; gap: .7rem; padding: .25rem .4rem; border-radius: .8rem; background: #FBEFD8; } .joueur img { width: 3.2rem; height: 3.2rem; } .joueur small, .aide { color: #5B5670; font-size: .95rem; }
+
+/* inviter des amis : le code et le message à coller, puis les autres chemins */
+.invitation .inviter { margin-top: .4rem; font-size: 1.05rem; } .invite-code { display: grid; justify-items: center; gap: .1rem; text-align: center; font-weight: 650; } .invite-code .code { margin-bottom: .7rem; } .invite-envois { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.1rem; } .invite-envois .btn { font-size: 1.02rem; text-decoration: none; } .btn.copie { background: var(--menthe); color: var(--marine); }
+.invite-aide { margin: 1.3rem 0 0; padding: 0 0 0 1.2rem; display: grid; gap: .5rem; line-height: 1.35; color: #3E3A55; } .invite-aide li::marker { color: var(--framboise); }
 
 /* ---------- code de connexion et pause ---------- */
 /* Le carton ne s'affiche qu'à la demande, sous les boutons, par-dessus la question ; les réponses restent visibles. */
@@ -94,6 +98,8 @@ html.partage { --volet: clamp(270px, 27vw, 420px); --vw: calc((100vw - var(--vol
 .atelier-temps { left: 0; right: 0; top: 4.6rem; text-align: center; font-family: var(--titre); font-size: 13rem; line-height: 1; color: var(--creme); text-shadow: 0 .035em 0 #101648; font-variant-numeric: tabular-nums; } .tendu .atelier-temps { color: #FFD9A0; } .atelier.en-pause .atelier-temps { opacity: .5; } .atelier.fini .atelier-temps { font-size: 8.5rem; } .atelier-but { left: 50%; translate: -50% 0; top: 1.3rem; max-width: 60rem; text-align: center; font-size: 1.7rem; font-weight: 700; background: var(--blanc); color: var(--marine); padding: .25em 1.1em .32em; border-radius: 1.3em; }
 .vide-titre { inset: 0; display: grid; place-content: center; gap: 1rem; text-align: center; color: var(--creme); font-size: 1.4rem; padding: 2rem; } .vide-titre h1 { font-size: 3.6rem; }
 @media (max-aspect-ratio: 5/4) { .panneau-accueil { width: auto; right: 2.4rem; top: auto; bottom: 1.4rem; } }
+/* L'accueil ouvert sur un GSM : une colonne, et « J'ai un code » en tête des boutons, puisque c'est sans doute pour cela qu'on est là */
+@media (max-width: 40rem) { .panneau-accueil { left: 1.5rem; right: 1.5rem; top: 1.2rem; bottom: 1.5rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; } .panneau-accueil .logo { width: 13rem; } .panneau-accueil h1 { font-size: 2.7rem; white-space: normal; } .panneau-accueil header p { font-size: 1.4rem; white-space: normal; } .affiches { grid-template-columns: minmax(0, 1fr); } .panneau-accueil footer { flex-wrap: wrap; gap: .7rem; font-size: 1.25rem; } .panneau-accueil .code-ami { order: -1; flex: 1 1 100%; justify-content: center; font-size: 1.6rem; } }
 /* Le texte clair posé sur le décor garde un contour marine : confettis et fanions passent derrière */
 .panneau-accueil h1, .panneau-accueil header p, .salon-quiz, .clair { text-shadow: 0 0 .3em #14236E, 0 0 .3em #14236E, 0 .06em .12em #14236E; }
 

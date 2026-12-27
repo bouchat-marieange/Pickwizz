@@ -34,7 +34,7 @@ D.chose('la_colonne', (v) => ({
     suivre(p, 'ai', (k, t) => { const u = max(0, k); oiseau.position.y = H + 0.21 + 0.3 * u * bat(t * 7); oiseau.rotation.y = 0.8 * S(t * 0.7) + 2 * u * S(t * 5); });
   },
 }), 'Marbre blanc #F6F1E8 | Marbre rose #F2CFC6 | Marbre vert #CFE0CF or=#D98A4A', {
-  f: 190, v: 'oeua', vit: 0.85, chute: 0.08, repos: MR.digne(), pense: MP.menton(0.7), repondu: MA.croise(), joie: MJ.danse('petale', 4.8), peine: MT.tombe('boum'), salut: MS.courbette(),
+  f: 190, v: 'oeua', vit: 0.85, chute: 0.08, repos: MR.digne(), pense: MP.gratte(5), repondu: MA.sifflote(), joie: MJ.danse('petale', 4.8), peine: MT.tombe('boum'), salut: MS.courbette(),
   tic: manie(2.8, (e, p, x, k, s) => { p.e = 1 + 0.09 * e; deux(p, va([0.3, 0, 0, 1], HANCHES, e)); p.yeux = 'mi'; p.ty = 0.5 * S(s * 1.6) * e; p.gy = 0.6; x.une('i', k > 0.12, () => x.dire('inspire')); x.une('c', k > 0.7, () => { x.dire('fanfare'); jailli(x, 'eclat', 4); }); }), // deux mille ans, et toujours droite
   bis: manie(2.4, (e, p, x, k, s) => { p.gy = 1; p.gx = -0.6; p.g = va(p.g, HAUT, e * bat(s * 2)); p.d = va(p.d, surSoi(x, 0.06, 0.24, 0.1, -1), e); p.ai = 0.9 * e; p.yeux = 'joie'; p.bouche = 'rire'; x.une('r', k > 0.15, () => x.dire('sifflote')); }), // un oiseau s'est posé dessus
 });

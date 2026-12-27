@@ -1,4 +1,4 @@
-// Pack « Les génies » : huit petites figurines affectueuses de personnes bien réelles, reconnaissables à leur coiffure, leur habit et leur objet.
+// Pack « Les génies » : sept petites figurines affectueuses de personnes bien réelles, reconnaissables à leur coiffure, leur habit et leur objet.
 import { paire, semelle, tige, bourrelet, lacets } from '../avatar/chaussures.js';
 import { S, C, PI, TAU, abs, max, min, floor, doux, cloche, va, bat, tour, vise, hanche, menton, coeurMain, PEND, parts, boudin, THREE, geo, fuseau, relief, forme, etoile, plaque, pan, image, luit, verre, ruban, surHabit, boutonne, coupe, barbe, personne, enMain, PILOSITES } from './etabli.js';
 
