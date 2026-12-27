@@ -212,7 +212,7 @@ function collection() {
 function moods(classe = '') {
   const e = h('div.moods', { role: 'group', 'aria-label': 'Montre ton mood', class: classe }, vue?.supers !== false && [h('button.mood.or.tous', { type: 'button', onclick: collection }, ico('cadeau'), h('span', {}, 'Super moods'), h('small', {}, `${mesSupers().length} sur ${Object.keys(SUPERS).length}`)), [...neufs].reverse().map((id) => boutonMood(id, SUPERS[id].nom, 'or neuf'))], Object.entries(MOODS).map(([id, m]) => boutonMood(id, m.nom))); setTimeout(reposer); return [jauge(), e];
 }
-const TIC = ['tic', 'Mon tic'], BIS = ['bis', 'Mon numéro'], SALUT = ['salut', 'Saluer'];
+const TIC = ['tic', 'Mon tic'], BIS = ['bis', 'Mon show'], SALUT = ['salut', 'Saluer'];
 function salon() {
   fini = false; montrer('salon', entete(), h('h1', {}, 'Tu es en piste !'), h('p.si-mood', {}, 'Choisis un mood : ton personnage le joue sur le grand écran.'), h('div.scene3d', {}, scene3d('salut')), gestes(''), moods('deux'), h('div.deux-liens', {}, bouton('Changer d’avatar', () => atelier(), { icone: 'corps', classe: 'discret clair' }), h('button.btn.discret.clair.loin', { type: 'button', 'aria-pressed': String(loin), title: 'Pour jouer sans voir le grand écran', onclick: () => { jouer('clic'); allerLoin(!loin); } }, ico(loin ? 'coche' : 'image'), h('span', {}, 'Je joue à distance'))));
 }

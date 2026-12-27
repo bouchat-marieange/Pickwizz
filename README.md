@@ -101,7 +101,7 @@ Les packs « Les visages de l'IA » et « Les géants de l'informatique » montr
 
 Sur le GSM, la **loupe** ouvre le personnage en plein écran : on le tourne, et on essaie ses moods sans attendre. Le **cœur** en fait un favori ; les favoris passent en tête de liste, s'ils font partie des packs du quiz.
 
-Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son numéro et son salut. Par défaut, les moods s'ouvrent entre les questions, et chaque mood envoyé met les suivants en pause pendant 6 secondes : un liquide à bulles remplit chaque bouton, et une jauge à l'éclair indique quand c'est prêt. « Réglages » permet de les laisser aussi pendant les questions, une fois la réponse envoyée, ou de les couper.
+Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son show et son salut. Par défaut, les moods s'ouvrent entre les questions, et chaque mood envoyé met les suivants en pause pendant 6 secondes : un liquide à bulles remplit chaque bouton, et une jauge à l'éclair indique quand c'est prêt. « Réglages » permet de les laisser aussi pendant les questions, une fois la réponse envoyée, ou de les couper.
 
 Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moonwalk…) se gagnent en jouant, un par question au plus. Ils n'apparaissent que sur le GSM de la personne qui les a gagnés, et y restent.
 
