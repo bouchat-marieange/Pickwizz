@@ -40,7 +40,7 @@ let intro3D = !!document.getElementById('intro')?.childElementCount; const souff
 await chargerDecor(lieu(null)) || await chargerDecor('chapiteau');
 const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: voix, surBruit: effet, decor: lieu(null) })); piste.coulisse = intro3D;
 // La piste s'éveille quand le logo est posé et que le décor est prêt. Qui passe l'intro a l'accueil tout de suite : le décor le rejoint en fondu
-const quand = (nom) => souffler((r) => addEventListener(nom, r, { once: true })), eveil = intro3D ? Promise.all([quand('intro-finie'), quand('accueil-pret')]).then(() => { intro3D = piste.coulisse = false; }) : null; document.documentElement.classList.toggle('decor-attend', intro3D); addEventListener('accueil-pret', () => document.documentElement.classList.remove('decor-attend'));
+const quand = (nom) => souffler((r) => addEventListener(nom, r, { once: true })), eveil = intro3D ? Promise.all([quand('intro-finie'), quand('accueil-pret')]).then(() => { intro3D = false; piste.coulisse = !!$('.chez-joueur'); }) : null; document.documentElement.classList.toggle('decor-attend', intro3D); addEventListener('accueil-pret', () => document.documentElement.classList.remove('decor-attend'));
 const garder = () => { try { localStorage.setItem('kwizz-reglages', JSON.stringify({ ...reglages, auto: false })); } catch { /* idem */ } };
 
 const SOUS_VOILE = ['intro', 'question', 'fiche', 'editeur', 'biblio', 'identite'];
@@ -72,7 +72,7 @@ const entree = (id, i, nom, aide, touche, f) => h('button', { type: 'button', 'd
 const menuVue = h('div.menu-vue', { popover: 'auto', 'aria-label': 'Affichage' }, entree('partage', 'affichage', 'Piste et GSM', 'Les deux vues côte à côte', 'G', () => partager(true)), entree('seule', 'decor', 'Piste seule', 'Le décor prend toute la fenêtre', 'D', () => partager(false))); document.body.append(menuVue);
 const majMenu = () => { const etat = { partage: racine.classList.contains('partage'), seule: !racine.classList.contains('partage') }; [...menuVue.children].forEach((b) => b.setAttribute('aria-pressed', String(etat[b.dataset.v]))); }; majMenu();
 // En plein écran, le curseur et les boutons du haut s'effacent quand la souris se repose
-let immobile; addEventListener('pointermove', () => { document.body.classList.remove('immobile'); clearTimeout(immobile); immobile = setTimeout(() => document.fullscreenElement && !menuVue.matches(':popover-open') && document.body.classList.add('immobile'), 3200); });
+let immobile; addEventListener('pointermove', () => { document.body.classList.remove('immobile'); clearTimeout(immobile); immobile = setTimeout(() => document.fullscreenElement && !menuVue.matches(':popover-open') && !$('.chez-joueur') && document.body.classList.add('immobile'), 3200); });
 
 async function quitter() {
   if (atelier) { if (atelier.lance && !(await confirmer('Arrêter le chrono ?', 'Le temps restant sera perdu.', 'Arrêter'))) return; fermerAtelier(); return accueil(); }
@@ -90,11 +90,20 @@ async function figurants() {
 }
 // Le premier écran : le logo et trois portes. Le reste se découvre derrière chacune.
 const porte = (nom, aide, i, c, f, classe = '') => h('button.porte.ticket', { type: 'button', class: classe, style: { '--c': c }, onclick: () => { jouer('choix'); f(); } }, ico(i), h('span', {}, h('b', {}, nom), h('small', {}, aide)));
+// Changer de page ferait sauter le plein écran. Dans ce cas, l'écran du joueur s'ouvre par-dessus l'accueil ; la piste et la musique se reposent en attendant.
+function rejoindre() {
+  const src = `joueur.html${LOCAL ? '?reseau=local' : ''}`; if (!document.fullscreenElement) { location.href = src; return; }
+  const dormir = (oui) => { scene.inert = barre.inert = piste.coulisse = oui; silence(oui); };
+  const f = h('iframe', { src, title: 'Rejoindre une partie', allow: 'autoplay; fullscreen; encrypted-media; clipboard-write; screen-wake-lock', onload: () => {
+    const w = f.contentWindow; w.document.documentElement.classList.add('chez'); w.addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'f' && !e.target.closest?.('input, textarea, dialog') && !e.ctrlKey && !e.metaKey && !e.altKey) plein(); }); w.focus();
+  } });
+  const chez = h('div.chez-joueur', {}, f, pastille('maison', 'Retour à l’accueil', () => { chez.remove(); dormir(false); $('.porte.ami')?.focus({ preventScroll: true }); })); document.body.append(chez); dormir(true);
+}
 async function accueil() {
   if (!lieuActuel) allerAu(lieu(null)); // dès l'accueil, le décor retenu a son fond sonore, ses musiques et ses manières
   piste.oublier(); piste.vider(); piste.annoncer('Pickwizz !'); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.noms(false); piste.vue('accueil'); bMaison.hidden = true;
   montrer('accueil', h('div.panneau-accueil', {}, h('h1', {}, h('img.logo', { src: 'img/logo.svg', alt: 'Pickwizz !' })), h('div.portes', {}, porte('Jouer', 'Choisis un quiz et lance la partie', 'lecture', 'var(--framboise)', () => biblio(), 'grande'), porte('Créer un quiz', 'Tes questions, tes images, ton décor', 'ecrire', 'var(--roi)', () => creer(accueil)),
-    porte('Rejoindre une partie', 'Avec le code affiché à l’écran', 'gsm', 'var(--menthe-f)', () => { location.href = `joueur.html${LOCAL ? '?reseau=local' : ''}`; }, 'ami'))));
+    porte('Rejoindre une partie', 'Avec le code affiché à l’écran', 'gsm', 'var(--menthe-f)', rejoindre, 'ami'))));
   const ouverture = intro3D; if (ouverture) dispatchEvent(new Event('accueil-visible')); const pretes = figurants(); if (ouverture) pretes.then(() => piste.preparer()).catch(() => {}).then(() => dispatchEvent(new Event('accueil-pret'))); // à l'ouverture, les portes d'abord, les personnages ensuite
 }
 
