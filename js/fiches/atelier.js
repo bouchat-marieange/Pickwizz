@@ -1,12 +1,15 @@
 // L'atelier des fiches : à gauche les questions, au milieu les blocs qu'on écrit, à droite la fiche telle que la classe la verra et la palette de symboles.
 // Il prend la place de l'éditeur le temps d'écrire, puis la lui rend. Tout s'enregistre au fur et à mesure par « toucher », comme le reste du questionnaire.
-import { h, ico, bouton, confirmer, choix, typo } from '../ui.js';
+import { h, ico, bouton, confirmer, choix, typo, avis } from '../ui.js';
 import { jouer } from '../son.js';
 import { tiroir, blocIllustration, retenir, recevoir } from '../medias.js';
-import { BLOCS, COULEURS, LIMITES, media, plein, blocNu, nouvelleCle, couperTexte, dureeLecture } from './modele.js';
+import { BLOCS, COULEURS, LIMITES, media, plein, blocNu, nouvelleCle, couperTexte, dureeLecture, vide, porteeVierge } from './modele.js';
 import { rendreFiche, titreDe } from './rendu.js';
 import { formule, lireFormule } from './formules.js';
 import { PALETTE, chercher } from './symboles.js';
+import { editeurSchema } from './schema-atelier.js';
+import { editeurPortee } from './portee-atelier.js';
+import { taire } from './portee.js';
 
 const T = (texte, indice) => ({ t: 'texte', texte, indice }), R = (indice, texte = '') => ({ t: 'retenir', texte, indice }), S = (texte) => ({ t: 'titre', texte }), G = (...lignes) => ({ t: 'tableau', entete: true, lignes });
 // Des points de départ : des blocs vides avec une consigne dedans. Ce qui reste vide ne s'affiche jamais.
@@ -55,14 +58,21 @@ export function ouvrirFiches(z, { i = 0, hote, toucher, surFin }) {
 
   // ---------- à gauche : les fiches ----------
   const etats = (f) => h('span.at-etats', {}, plein(f?.courte).length > 0 && h('i.courte', {}, 'courte'), plein(f?.longue).length > 0 && h('i.longue', {}, 'longue')), nomDe = (g, n) => (g === 'q' ? z.questions[n].texte.trim() || 'Question à écrire' : z.fiches[n].titre?.trim() || 'Sans titre');
-  const vignette = (g, n) => h('li', {}, h('button.ed-v.at-v', { type: 'button', 'aria-current': String(ou.g === g && ou.i === n), 'aria-label': `${g === 'q' ? `Question ${n + 1}` : 'Fiche libre'} : ${nomDe(g, n)}`, onclick: () => { jouer('clic'); ouvrir(g, n); } }, g === 'q' ? h('b', {}, n + 1) : h('b', {}, ico('fiche')), h('span.ed-v-t', {}, typo(nomDe(g, n))), etats(g === 'q' ? z.questions[n].fiche : z.fiches[n])));
+  // Une corbeille sur chaque fiche écrite. La question, elle, reste toujours dans le quiz.
+  const laFiche = (g, n) => (g === 'q' ? z.questions[n].fiche : z.fiches[n]), ecrite = (g, n) => { const f = laFiche(g, n); return !!f && !!(f.titre?.trim() || f.courte?.length || f.longue?.length); }, jetable = (g, n) => g === 'l' || ecrite(g, n);
+  async function jeterFiche(g, n) {
+    const f = laFiche(g, n), nom = g === 'q' ? `la question ${n + 1}` : `« ${typo(f.titre?.trim() || 'Sans titre')} »`;
+    if (ecrite(g, n) && !(await confirmer(g === 'q' ? `Supprimer la fiche de ${nom} ?` : 'Supprimer cette fiche ?', g === 'q' ? 'La fiche courte et la fiche longue seront effacées, avec leurs images. La question reste dans le quiz.' : `${nom} sera effacée, avec ses images.`, 'Supprimer'))) return;
+    jouer('pschit'); jetes.push(...(f.courte || []), ...(f.longue || [])); const ici = ou.g === g && ou.i === n; if (g === 'q') delete z.questions[n].fiche; else { z.fiches.splice(n, 1); if (ou.g === 'l' && n < ou.i) ou.i--; } toucher(); avis('Fiche supprimée.', { icone: 'poubelle' });
+    if (!ici) return majRail(); if (g === 'q') ouvrir('q', n); else if (z.fiches.length) ouvrir('l', Math.min(n, z.fiches.length - 1)); else ouvrir('q', Math.min(i, z.questions.length - 1));
+  }
+  const vignette = (g, n) => h('li', { class: jetable(g, n) ? 'jetable' : '' }, jetable(g, n) && h('button.at-jeter', { type: 'button', title: 'Supprimer cette fiche', 'aria-label': `Supprimer la fiche : ${nomDe(g, n)}`, onclick: () => { jouer('clic'); jeterFiche(g, n); } }, ico('poubelle')), h('button.ed-v.at-v', { type: 'button', 'aria-current': String(ou.g === g && ou.i === n), 'aria-label': `${g === 'q' ? `Question ${n + 1}` : 'Fiche libre'} : ${nomDe(g, n)}`, onclick: () => { jouer('clic'); ouvrir(g, n); } }, g === 'q' ? h('b', {}, n + 1) : h('b', {}, ico('fiche')), h('span.ed-v-t', {}, typo(nomDe(g, n))), etats(g === 'q' ? z.questions[n].fiche : z.fiches[n])));
   const majRail = () => { rail.replaceChildren(...z.questions.map((_, n) => vignette('q', n)), ...z.fiches.map((_, n) => vignette('l', n))); }, monEntree = () => rail.children[ou.g === 'q' ? ou.i : z.questions.length + ou.i], majEntree = () => monEntree()?.replaceWith(vignette(ou.g, ou.i));
   const ouvrir = (g, n) => { ou = { g, i: n }; sens = g === 'l' ? 'longue' : plein(q().fiche?.courte).length || !plein(q().fiche?.longue).length ? 'courte' : 'longue'; jete = null; majRail(); monEntree()?.scrollIntoView({ block: 'nearest' }); dessiner(); };
   const libre = () => { z.fiches.push({ k: nouvelleCle(), titre: '', longue: [] }); ouvrir('l', z.fiches.length - 1); toucher(); titre.focus(); };
-  async function jeterLibre() { const f = fiche(); if ((plein(f.longue).length || f.titre?.trim()) && !(await confirmer('Supprimer cette fiche ?', `« ${typo(f.titre?.trim() || 'Sans titre')} » sera effacée, avec ses images.`, 'Supprimer'))) return; jetes.push(...f.longue); z.fiches.splice(ou.i, 1); toucher(); if (z.fiches.length) ouvrir('l', Math.min(ou.i, z.fiches.length - 1)); else ouvrir('q', 0); }
 
   // ---------- au milieu : les blocs ----------
-  const change = (sansApercu) => { toucher(); majEntree(); if (!sansApercu) bientot(); else if (sens === 'longue') bientot(); };
+  const change = (sansApercu) => { toucher(); majEntree(); oter.hidden = !jetable(ou.g, ou.i); if (!sansApercu) bientot(); else if (sens === 'longue') bientot(); };
   // Un champ relié à une donnée. « type » dit à la palette et à la barre ce qu'il accepte : texte riche, ligne ou formule
   const champ = (o, k, b, { lignes = 1, type = 'ligne', max, nom, indice, apres, classe = '' } = {}) => {
     const e = h('textarea.at-champ', { rows: lignes, maxlength: max, 'aria-label': nom, placeholder: indice, 'data-type': type, class: classe, spellcheck: type !== 'formule', oninput: () => { o[k] = type === 'texte' ? e.value : e.value.replace(/\n/g, ' '); haut(); apres?.(); if (F && !media(b)) F.maj(b); change(!media(b)); } }), haut = () => { e.style.height = 'auto'; e.style.height = `${e.scrollHeight + 4}px`; };
@@ -71,7 +81,10 @@ export function ouvrirFiches(z, { i = 0, hote, toucher, surFin }) {
   function corps(b) {
     if (b.t === 'titre') return champ(b, 'texte', b, { max: 160, nom: 'Sous-titre', indice: b.indice || 'Un sous-titre' });
     if (b.t === 'formule') { const vu = h('div.at-formule', { 'aria-live': 'polite' }), voir = () => { const s = b.texte?.trim(), f = s && lireFormule(s); vu.replaceChildren(...(s ? [formule(s, { bloc: true }), f.souci && h('p', {}, f.souci)].filter(Boolean) : [h('span', {}, 'x^2, H_2O, racine(x), a/b, (a+b)/(c+d), pi, >=, ->. L’écriture LaTeX marche aussi : \\frac{a}{b}')])); vu.classList.toggle('vide', !s); }; voir(); return [champ(b, 'texte', b, { type: 'formule', max: 600, nom: 'Formule', indice: b.indice || 'x = (-b +- racine(b^2 - 4ac))/(2a)', apres: voir, classe: 'code' }), vu, champ(b, 'legende', b, { max: 200, nom: 'Légende de la formule', indice: 'Légende, facultative', classe: 'fin' })]; }
-    if (b.t === 'tableau') return tableau(b); if (media(b)) { const e = blocIllustration(z, b, { change: () => { b.t = b.video ? (b.video.son ? 'son' : 'video') : b.image ? 'image' : b.t; change(); const c = cartes.get(b); c?.querySelector('header b').replaceChildren(BLOCS[b.t].nom); } }); return [e, champ(b, 'legende', b, { max: 200, nom: 'Légende', indice: 'Légende, affichée sous le média', classe: 'fin' }), champ(b, 'alt', b, { max: 250, nom: 'Description pour qui ne voit pas l’image', indice: 'Ce qu’on y voit, pour qui ne voit pas l’image', classe: 'fin' })]; }
+    if (b.t === 'portee') return [...editeurPortee(b, { change: () => { F?.maj(b); change(true); } }), champ(b, 'legende', b, { max: 200, nom: 'Légende de la portée', indice: 'Légende : le titre du morceau, ce qu’il faut entendre…', classe: 'fin' })];
+    const dessous = () => [champ(b, 'legende', b, { max: 200, nom: 'Légende', indice: b.t === 'schema' ? 'Titre du schéma, affiché dessous' : 'Légende, affichée sous le média', classe: 'fin' }), champ(b, 'alt', b, { max: 250, nom: 'Description pour qui ne voit pas l’image', indice: 'Ce qu’on y voit, pour qui ne voit pas l’image', classe: 'fin' })];
+    if (b.t === 'schema') return [...editeurSchema(z, b, { champ, change: () => change() }), ...dessous()];
+    if (b.t === 'tableau') return tableau(b); if (media(b)) { const e = blocIllustration(z, b, { change: () => { b.t = b.video ? (b.video.son ? 'son' : 'video') : b.image ? 'image' : b.t; change(); const c = cartes.get(b); c?.querySelector('header b').replaceChildren(BLOCS[b.t].nom); } }); return [e, ...dessous()]; }
     return champ(b, 'texte', b, { type: 'texte', lignes: 2, max: LIMITES[sens].texte, nom: BLOCS[b.t].nom, indice: b.indice || (b.t === 'retenir' ? 'La phrase à garder' : 'Écris ici. Une ligne qui commence par « - » devient une liste.') });
   }
   function tableau(b) {
@@ -89,7 +102,7 @@ export function ouvrirFiches(z, { i = 0, hote, toucher, surFin }) {
   }
   async function dupliquer(b, n) { const c = blocNu(b); if (media(b)) { c.k = nouvelleCle(); if (b.reserve) await retenir(z, c, b.reserve); } blocs().splice(n + 1, 0, c); majBlocs(); change(); viser(c); }
   const viser = (b) => { const c = cartes.get(b), e = c?.querySelector('textarea'); c?.scrollIntoView({ block: 'nearest' }); (e || c?.querySelector('button'))?.focus({ preventScroll: true }); if (e) { cible = e; majBarre(); } };
-  const neuf = (t) => (t === 'tableau' ? G(['', ''], ['', ''], ['', '']) : MODELE_MEDIA.includes(t) ? { t, k: nouvelleCle(), image: null, video: null, legende: '', alt: '' } : { t, texte: '' }), MODELE_MEDIA = ['image', 'video', 'son'];
+  const neuf = (t) => (t === 'tableau' ? G(['', ''], ['', ''], ['', '']) : t === 'portee' ? porteeVierge() : MODELE_MEDIA.includes(t) ? { t, k: nouvelleCle(), image: null, video: null, legende: '', alt: '', ...(t === 'schema' && { reperes: [] }) } : { t, texte: '' }), MODELE_MEDIA = ['image', 'schema', 'video', 'son'];
   const poser = (l, ici) => { const L = blocs(), place = LIMITES[sens].blocs - L.length, x = l.slice(0, place); L.splice(ici ?? L.length, 0, ...x); jete = null; majBlocs(); change(); if (x[0]) viser(x[0]); return x; };
   function majBlocs() {
     cartes.clear(); const L = blocs(); liste.replaceChildren(...L.map(carte)); if (jete) { const { b, n, L: d, texte } = jete; liste.insertBefore(h('li.at-remettre', { role: 'status' }, texte, b && bouton('Remettre', () => { d.splice(n, 0, b); jetes.splice(jetes.indexOf(b), 1); jete = null; majBlocs(); change(); viser(b); }, { icone: 'annuler', classe: 'discret' })), b ? liste.children[n] || null : null); }
@@ -108,7 +121,7 @@ export function ouvrirFiches(z, { i = 0, hote, toucher, surFin }) {
   // ---------- la palette ----------
   // Un signe s'écrit dans le dernier champ touché. Dans une formule, une structure perd ses dollars.
   function inserer(x) {
-    if (!cible?.isConnected) { const b = blocs().findLast((y) => !media(y) && y.t !== 'tableau') || poser([neuf('texte')])[0]; cible = cartes.get(b)?.querySelector('textarea'); if (!cible) return; cible.setSelectionRange(cible.value.length, cible.value.length); }
+    if (!cible?.isConnected) { const b = blocs().findLast((y) => !media(y) && y.t !== 'tableau' && y.t !== 'portee') || poser([neuf('texte')])[0]; cible = cartes.get(b)?.querySelector('textarea'); if (!cible) return; cible.setSelectionRange(cible.value.length, cible.value.length); }
     const e = cible, s = e.value, a = e.selectionStart, ligne = s.slice(s.lastIndexOf('\n', a - 1) + 1, a), dedans = e.dataset.type === 'formule' || (ligne.match(/(?<!\\)\$/g) || []).length % 2 === 1; let t = dedans ? x.replace(/^\$|\$$/g, '') : x; const p = t.indexOf('¦'), choisi = s.slice(a, e.selectionEnd); if (p < 0) return ecrire(e, t); t = t.replace('¦', () => choisi); ecrire(e, t); e.setSelectionRange(a + p + choisi.length, a + p + choisi.length);
   }
   let onglet = 'maths'; try { onglet = localStorage.getItem('kwizz-symboles') || onglet; } catch { /* navigation privée */ }
@@ -137,16 +150,16 @@ export function ouvrirFiches(z, { i = 0, hote, toucher, surFin }) {
   // Ce qui ne tient pas passe en tête de la fiche longue : la fin du dernier texte d'abord, puis des blocs entiers. « À retenir » reste le plus longtemps possible.
   function basculer() {
     const f = fiche(), sortis = []; let n = 0; const mesureMaintenant = () => { F.fermer(); F = rendreFiche(f, { titre: f.titre || nomAuto(), numero: ' ', apercu: true }); vue.replaceChildren(F.el); return F.regler().deborde; };
-    while (n++ < 80 && mesureMaintenant()) { const L = f.courte.filter((b) => !media(b) && (b.t === 'tableau' || b.texte?.trim())), b = L.filter((x) => x.t !== 'retenir').at(-1) || L.at(-1); if (!b) break; const x = (b.t === 'texte' || b.t === 'retenir') && couperTexte(b.texte); if (x) { b.texte = x[0]; const p = sortis[0]; if (p?.de === b) p.texte = `${x[1]}${PUCE.test(p.texte) || PUCE.test(x[1]) || b.texte.includes('\n') ? '\n' : ' '}${p.texte}`; else sortis.unshift({ t: b.t, texte: x[1], de: b }); } else { f.courte.splice(f.courte.indexOf(b), 1); const p = sortis[0]; if (p?.de === b) { b.texte = `${b.texte}${PUCE.test(p.texte) ? '\n' : ' '}${p.texte}`; sortis.shift(); } sortis.unshift(b); } }
+    while (n++ < 80 && mesureMaintenant()) { const L = f.courte.filter((b) => !media(b) && !vide(b)), b = L.filter((x) => x.t !== 'retenir').at(-1) || L.at(-1); if (!b) break; const x = (b.t === 'texte' || b.t === 'retenir') && couperTexte(b.texte); if (x) { b.texte = x[0]; const p = sortis[0]; if (p?.de === b) p.texte = `${x[1]}${PUCE.test(p.texte) || PUCE.test(x[1]) || b.texte.includes('\n') ? '\n' : ' '}${p.texte}`; else sortis.unshift({ t: b.t, texte: x[1], de: b }); } else { f.courte.splice(f.courte.indexOf(b), 1); const p = sortis[0]; if (p?.de === b) { b.texte = `${b.texte}${PUCE.test(p.texte) ? '\n' : ' '}${p.texte}`; sortis.shift(); } sortis.unshift(b); } }
     for (let t = f.courte.at(-1); t?.t === 'titre'; t = f.courte.at(-1)) sortis.unshift(f.courte.pop()); // un sous-titre ne reste pas seul en bas
     f.longue.unshift(...sortis.map(({ de, ...b }) => b)); jete = { texte: 'Le surplus est passé au début de la fiche longue.' }; majBlocs(); majSens(); change(); apercu();
   }
 
   // ---------- tout dessiner ----------
   const majSens = () => { onglets.replaceChildren(ou.g === 'l' ? h('p', {}, h('b', {}, 'Fiche libre'), ' pour la matière sans question, dans le PDF seulement.') : choix(Object.entries(SENS).map(([v, s]) => ({ v, t: `${s.nom}, ${s.ou}` })), sens, (v) => { sens = v; jete = null; depart.classList.remove('ouvert'); majBlocs(); apercu(); }, { nom: 'Sorte de fiche' })); };
-  const dessiner = () => { const f = fiche(); cible = null; depart.classList.remove('ouvert'); titre.value = f.titre || ''; titre.placeholder = ou.g === 'l' ? 'Titre de la fiche' : `${nomAuto()} (titre automatique)`; oter.hidden = ou.g !== 'l'; majSens(); majBlocs(); majBarre(); apercu(); };
-  const oter = bouton('Supprimer', jeterLibre, { icone: 'poubelle', classe: 'discret' });
-  async function terminer() { F?.fermer(); F = null; clearTimeout(attente); tour++; const gardes = new Set(); for (const x of [...z.questions.flatMap((y) => [...(y.fiche?.courte || []), ...(y.fiche?.longue || [])]), ...z.fiches.flatMap((y) => y.longue)]) gardes.add(x.k); for (const b of jetes) if (media(b) && !gardes.has(b.k)) tiroir.oter(`${z.id}|#${b.k}`).catch(() => {}); removeEventListener('resize', bientot); toile.remove(); surFin(ou.g === 'q' ? ou.i : i); }
+  const dessiner = () => { const f = fiche(); cible = null; depart.classList.remove('ouvert'); titre.value = f.titre || ''; titre.placeholder = ou.g === 'l' ? 'Titre de la fiche' : `${nomAuto()} (titre automatique)`; oter.hidden = !jetable(ou.g, ou.i); majSens(); majBlocs(); majBarre(); apercu(); };
+  const oter = bouton('Supprimer', () => jeterFiche(ou.g, ou.i), { icone: 'poubelle', classe: 'discret' });
+  async function terminer() { taire(); F?.fermer(); F = null; clearTimeout(attente); tour++; const gardes = new Set(); for (const x of [...z.questions.flatMap((y) => [...(y.fiche?.courte || []), ...(y.fiche?.longue || [])]), ...z.fiches.flatMap((y) => y.longue)]) gardes.add(x.k); for (const b of jetes) if (media(b) && !gardes.has(b.k)) tiroir.oter(`${z.id}|#${b.k}`).catch(() => {}); removeEventListener('resize', bientot); toile.remove(); surFin(ou.g === 'q' ? ou.i : i); }
   const pdf = async () => (await import('./pdf.js')).panneauFiches(z), toile = h('div.at', {}, h('header', {}, bouton('Revenir aux questions', terminer, { icone: 'retour', classe: 'papier' }), h('h1', {}, 'Fiches de matière'), bouton('Fiches en PDF', pdf, { icone: 'pdf' })), h('nav.ed-rail', { 'aria-label': 'Fiches' }, rail, bouton('Fiche libre', libre, { icone: 'plus', titre: 'Ajouter une fiche sans question' })),
     h('main.at-bureau', {}, h('div.at-tete', {}, titre, oter), onglets, barre, h('div.at-defile', {}, liste, depart), ajouts), h('aside.at-cote', {}, vue, jauge, palette));
   // Une image copiée se colle directement dans la fiche

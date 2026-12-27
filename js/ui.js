@@ -33,6 +33,18 @@ export function choix(options, valeur, change, { nom = '' } = {}) {
   for (const o of options) e.append(h('button', { type: 'button', role: 'radio', 'data-v': o.v, onclick: () => { valeur = o.v; maj(); jouer('clic'); change(o.v); } }, h('span', {}, o.t)));
   maj(); e.definir = (v) => { valeur = v; maj(); }; return e;
 }
+// Une durée à la seconde près : on tape les minutes et les secondes, ou on les pousse avec les flèches (du bouton ou du clavier). Une flèche maintenue avance de plus en plus vite.
+export function reglerDuree({ valeur, min = 5, max = 900, change, nom = 'Durée' }) {
+  let v = valeur, rythme = 0; const borner = (x) => Math.min(max, Math.max(min, Math.round(x))), dit = () => { const m = Math.floor(v / 60), s = v % 60; return [m && pluriel(m, 'minute'), (s || !m) && pluriel(s, 'seconde')].filter(Boolean).join(' et '); };
+  const ecrire = (sauf) => { if (M !== sauf) M.value = Math.floor(v / 60); if (S !== sauf) S.value = String(v % 60).padStart(2, '0'); for (const e of [M, S]) e.setAttribute('aria-valuetext', dit()); }, poser = (x, sauf) => { const a = v; v = borner(x); ecrire(sauf); if (v !== a) change(v); return v !== a; };
+  const champ = (quoi) => h('input', { type: 'text', inputmode: 'numeric', maxlength: 3, role: 'spinbutton', autocomplete: 'off', 'aria-label': `${nom} : ${quoi}`, onfocus: (e) => e.target.select(), onblur: () => ecrire(),
+    oninput: (e) => { e.target.value = e.target.value.replace(/\D/g, ''); const x = (+M.value || 0) * 60 + (+S.value || 0); if (x >= min && x <= max) poser(x, e.target); else { v = borner(x); change(v); } },
+    onkeydown: (e) => { const d = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); if (poser(v + d * (e.target === M ? 60 : 1))) jouer('clic'); e.target.select(); } else if (e.key === 'Enter') { e.preventDefault(); ecrire(); e.target.select(); } } });
+  const M = champ('minutes'), S = champ('secondes'), lacher = () => { clearTimeout(rythme); rythme = 0; };
+  const fleche = (pas, i, t) => { let n = 0; const aller = () => { if (!poser(v + pas)) return lacher(); if (!n) jouer('clic'); rythme = setTimeout(aller, n++ ? Math.max(35, 170 - n * 9) : 420); }; return h('button', { type: 'button', tabindex: -1, 'aria-label': t, title: t, onpointerdown: (e) => { if (e.button) return; e.preventDefault(); n = 0; lacher(); aller(); }, onpointerup: lacher, onpointerleave: lacher, onpointercancel: lacher }, ico(i)); };
+  const bloc = (e, pas, mot, court) => h('div.du-bloc', {}, fleche(pas, 'haut', `${mot} de plus`), e, fleche(-pas, 'bas', `${mot} de moins`), h('span', { 'aria-hidden': 'true' }, court));
+  ecrire(); const e = h('div.duree', { role: 'group', 'aria-label': nom }, bloc(M, 60, 'Une minute', 'min'), bloc(S, 1, 'Une seconde', 's')); e.definir = (x) => { v = borner(x); ecrire(); }; return e;
+}
 export function curseur({ min, max, pas = 1, valeur, nom, format = (v) => v, change, fini }) {
   const s = h('output.cur-v', {}, format(valeur)), peindre = () => i.style.setProperty('--k', `${((i.value - min) / (max - min)) * 100}%`);
   const i = h('input', { type: 'range', min, max, step: pas, value: valeur, 'aria-label': nom, oninput: () => { s.textContent = format(+i.value); i.setAttribute('aria-valuetext', format(+i.value)); peindre(); change?.(+i.value); }, onchange: () => fini?.(+i.value) });

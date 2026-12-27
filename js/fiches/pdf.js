@@ -35,9 +35,9 @@ async function extrait(b) {
 
 // ---------- des blocs aux morceaux ----------
 // Un morceau ne se coupe pas : un paragraphe, une ligne de liste, une image. « tenir » : il ne reste jamais seul en bas de page.
-async function morceaux(b) {
+async function morceaux(b, paysage) {
   if (media(b)) { if (b.video) return [{ el: await extrait(b) }]; const e = rendreBloc(b, { lecteurs: false, F: { lecteurs: [] } }); return [{ el: e }]; }
-  const e = rendreBloc(b, { lecteurs: false, F: { lecteurs: [] } }); if (b.t === 'titre') return [{ el: e, tenir: true }]; if (b.t === 'formule') return [{ el: e }]; if (b.t === 'tableau') return [{ el: e, tableau: true }];
+  const e = rendreBloc(b, { lecteurs: false, F: { lecteurs: [] }, large: paysage ? 62 : 86 }); if (b.t === 'titre') return [{ el: e, tenir: true }]; if (b.t === 'formule' || b.t === 'portee') return [{ el: e }]; if (b.t === 'tableau') return [{ el: e, tableau: true }];
   const L = []; for (const x of [...e.children]) { const boite = (c, premier) => { const d = h(`div.fi-b.${b.t === 'retenir' ? 'fi-retenir' : 'fi-texte'}`, { class: premier ? '' : 'suite' }); d.append(c); return d; }; if (x.matches('.fi-etiquette')) L.push({ el: boite(x, true), tenir: true }); else if (x.matches('ul, ol')) { let n = +(x.getAttribute('start') || 1); [...x.children].forEach((li, i) => { const l = h(x.tagName.toLowerCase(), x.tagName === 'OL' ? { start: n++ } : {}); l.append(li); L.push({ el: boite(l, !L.length), tenir: i === 0 && x.children.length > 1 }); }); } else L.push({ el: boite(x, !L.length), long: true }); } return L;
 }
 async function composer(quiz, fiches, r) {
@@ -45,7 +45,7 @@ async function composer(quiz, fiches, r) {
   if (fiches.length > 5) L.push({ el: h('nav.p-sommaire', {}, h('h2', {}, 'Sommaire')), tenir: true }, ...fiches.map((f, i) => ({ el: h('p.p-entree', {}, h('a', { href: `#fiche-${i}` }, h('span', {}, texteCourt(f.titre)), h('i'), h('b', { 'data-page': i }))) })));
   for (const [i, f] of fiches.entries()) {
     const g = [{ el: h('header.p-fiche', { id: `fiche-${i}`, 'data-fiche': i }, h('h2', {}, texteCourt(f.titre)), f.n && h('span', {}, f.n)), tenir: true }]; if (r.question && f.question) g.push({ el: h('div.p-question', {}, h('p', {}, h('b', {}, 'Question'), typo(f.question)), f.reponse && h('p', {}, h('b', {}, 'Réponse'), typo(f.reponse))), tenir: true });
-    for (const [nom, blocs] of [['L’essentiel', f.courte], ['Pour aller plus loin', f.longue]]) { if (!blocs.length) continue; if (deux && f.courte.length && f.longue.length) g.push({ el: h('h3.p-partie', {}, nom), tenir: true }); for (const b of blocs) g.push(...await morceaux(b)); }
+    for (const [nom, blocs] of [['L’essentiel', f.courte], ['Pour aller plus loin', f.longue]]) { if (!blocs.length) continue; if (deux && f.courte.length && f.longue.length) g.push({ el: h('h3.p-partie', {}, nom), tenir: true }); for (const b of blocs) g.push(...await morceaux(b, r.sens === 'paysage')); }
     g[0].saut = r.pages === 'une' && (i > 0 || fiches.length > 5); g.forEach((x) => { x.f = i; }); L.push(...g);
   } return L;
 }

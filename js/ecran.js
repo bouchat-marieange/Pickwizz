@@ -5,15 +5,16 @@ import { Partie, REPONSES, MAX_JOUEURS, EMOTES, DU_LIEU, verifierQuiz, nouveauCo
 import { Central, LOCAL } from './reseau.js';
 import { Piste, chargerDecor } from './scene.js';
 import { portrait } from './avatar/studio.js';
-import { PERSONNAGES, hasard, valider } from './avatar/catalogue.js';
+import { PERSONNAGES, EMPLACEMENTS, hasard, vedetteSure } from './avatar/catalogue.js';
 import { chargerSupers } from './avatar/perso.js';
 import { Robot } from './robots.js';
 import { jouer, effet, bruitages, manieres, ambiance, preparer, prechauffer, voix, reveiller, eveille, son, regler, lancerMusique, arreterMusique, tendreMusique, attenuer, silence, pisteEnCours, surReglage, PISTES } from './son.js';
 import { tension, fenetre } from './musique.js';
 import { panneauSon, boutonSon } from './reglages.js';
+import { resteSignature, reglerSignature } from './signature.js';
 import { lit, dire, taire, duree as dureeVoix, marge as margeVoix, reponse as direReponse, avancerVoix, preparerQuiz, panneauVoix } from './voix.js';
-import { image, video, prevoir, illustrer, panneauIllustrations } from './medias.js';
-import { LIEUX } from './decors-liste.js';
+import { image, video, dessin, prevoir, illustrer, emporter, panneauIllustrations } from './medias.js';
+import { LIEUX, NOMS_DECORS } from './decors-liste.js';
 import { panneauDecors } from './decors-choix.js';
 import { chargerPacks, charge, pack, famille, nomDe } from './packs/charger.js';
 import { panneauPacks, retrouver, photo as photoPerso } from './packs/panneau.js';
@@ -22,7 +23,10 @@ import { TENUES_LIEU } from './packs/tenues-lieu.js';
 import { rendreFiche, titreDe } from './fiches/rendu.js';
 import { avecFiches, plein as remplis, dit, media as estMedia } from './fiches/modele.js';
 import { panneauInvitation, repondre } from './invitation.js';
-import { atelier as ecrire, neuf, copier, ouvrirMien, jeterMien, mesQuestionnaires } from './editeur.js';
+import { atelier as ecrire, neuf, vierge, manque, copier, ouvrirMien, jeterMien, garderMien, mesQuestionnaires } from './editeur.js';
+import { identite } from './identite.js';
+import { ficheQuiz } from './affiche.js';
+import { bibliotheque, apercu } from './bibliotheque.js';
 
 const ICI = ['localhost', '127.0.0.1'].includes(location.hostname); // sur l'ordinateur même, sans publication
 const params = new URLSearchParams(location.search), scene = $('#scene'), barre = $('#barre');
@@ -31,23 +35,28 @@ let tirage = null; const lieu = (quiz = jeu.partie?.quiz) => { const c = params.
 const jeu = (window.jeu = { partie: null, central: null, robots: [], piste: null, ajouterRobots: (n) => ajouterRobots(n) });
 let etape = 'accueil', liste = [], reglages = { melange: true, vitesse: true, temps: 1, auto: params.has('auto') }, tacDit = 0, atelier = null;
 try { Object.assign(reglages, JSON.parse(localStorage.getItem('kwizz-reglages') || '{}'), params.has('auto') ? { auto: true } : {}); } catch { /* navigation privée */ }
+// Le logo s'anime : on lui laisse le temps de partir, puis le décor se prépare en coulisse, par petits bouts, sans rien dessiner
+let intro3D = !!document.getElementById('intro')?.childElementCount; const souffler = (f = (r) => setTimeout(r)) => new Promise(f); if (intro3D) await Promise.race([souffler((r) => requestAnimationFrame(() => requestAnimationFrame(r))), souffler((r) => setTimeout(r, 400))]);
 await chargerDecor(lieu(null)) || await chargerDecor('chapiteau');
-const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: voix, surBruit: effet, decor: lieu(null) }));
+const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: voix, surBruit: effet, decor: lieu(null) })); piste.coulisse = intro3D;
+// La piste s'éveille quand le logo est posé et que le décor est prêt. Qui passe l'intro a l'accueil tout de suite : le décor le rejoint en fondu
+const quand = (nom) => souffler((r) => addEventListener(nom, r, { once: true })), eveil = intro3D ? Promise.all([quand('intro-finie'), quand('accueil-pret')]).then(() => { intro3D = piste.coulisse = false; }) : null; document.documentElement.classList.toggle('decor-attend', intro3D); addEventListener('accueil-pret', () => document.documentElement.classList.remove('decor-attend'));
 const garder = () => { try { localStorage.setItem('kwizz-reglages', JSON.stringify({ ...reglages, auto: false })); } catch { /* idem */ } };
 
-const SOUS_VOILE = ['intro', 'question', 'fiche', 'editeur'];
-function montrer(nom, ...contenu) { etape = nom.split(' ')[0]; piste.voiler(SOUS_VOILE.includes(etape)); document.body.dataset.etape = etape; scene.className = nom; scene.replaceChildren(...contenu.flat().filter(Boolean)); scene.scrollTop = 0; }
+const SOUS_VOILE = ['intro', 'question', 'fiche', 'editeur', 'biblio', 'identite'];
+function montrer(nom, ...contenu) { etape = nom.split(' ')[0]; bDecor.hidden = bChrono.hidden = etape !== 'accueil'; piste.voiler(SOUS_VOILE.includes(etape)); document.body.dataset.etape = etape; scene.className = nom; scene.replaceChildren(...contenu.flat().filter(Boolean)); scene.scrollTop = 0; }
 const plusTard = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 900 }) : (f) => setTimeout(f, 60);
-// Un portrait se fabrique quand la machine respire, pour ne jamais bloquer l'écran
-const photo = (fiche, o = {}) => { o.hd ??= !jeu.partie || jeu.partie.joueurs.size <= 10; const i = h('img', { alt: '' }); plusTard(() => { i.src = portrait(fiche, o); }); return i; };
+// Un portrait se fabrique quand la machine respire, pour ne jamais bloquer l'écran, et jamais pendant que le logo s'anime
+const logoPose = eveil?.then(() => souffler((r) => setTimeout(r, 600)));
+const photo = (fiche, o = {}) => { o.hd ??= !jeu.partie || jeu.partie.joueurs.size <= 10; const i = h('img', { alt: '' }), faire = () => plusTard(() => { i.src = portrait(fiche, o); }); if (intro3D) { i.src = `img/persos/${fiche.p}.webp`; logoPose.then(faire); } else faire(); return i; };
 
 // ================= barre d'outils =================
 const bSon = boutonSon({ exemple: () => piste.lieu?.D.bruits.juste }), bVue = pastille('affichage', 'Affichage', () => menuVue.togglePopover?.()), bMaison = pastille('maison', 'Retour à l’accueil', quitter), bPause = pastille('pause', 'Mettre en pause (touche P)', () => jeu.partie?.pauser()), bQR = pastille('qr', 'Afficher le code QR (touche Q)', () => montrerCarton(carton.hidden));
-bPause.hidden = bQR.hidden = true; barre.append(bPause, bQR, bMaison, bSon, bVue);
+const bDecor = pastille('decor', 'Choisir le décor', () => panneauDecor()), bChrono = pastille('sablier', 'Chrono d’atelier : un compte à rebours pour la classe', () => ouvrirAtelier()); bPause.hidden = bQR.hidden = bDecor.hidden = bChrono.hidden = true; barre.append(bPause, bQR, bMaison, bChrono, bDecor, bSon, bVue);
 
 // ================= affichage =================
-// Trois façons de voir le jeu : plein écran, piste et GSM côte à côte, piste seule. Le GSM du volet est un vrai GSM : il joue avec les autres.
-const racine = document.documentElement, rem = () => parseFloat(getComputedStyle(racine).fontSize), plein = () => (document.fullscreenElement ? document.exitFullscreen() : racine.requestFullscreen?.().catch(() => avis('Ce navigateur refuse le plein écran. Essaie la touche F11.', { icone: 'plein' })));
+// Deux façons de voir le jeu, en plus du plein écran : piste et GSM côte à côte, ou piste seule. Le GSM du volet est un vrai GSM : il joue avec les autres.
+const racine = document.documentElement, rem = () => parseFloat(getComputedStyle(racine).fontSize), plein = () => globalThis.pleinEcran?.(); addEventListener('plein-refuse', () => avis('Ce navigateur refuse le plein écran. Essaie la touche F11.', { icone: 'plein' }));
 const onglets = h('div.volet-onglets'), pile = h('div.volet-pile'), volet = h('aside.volet', { 'aria-label': 'GSM', hidden: true }, onglets, pile); document.body.append(volet); let nGsm = 0;
 const montrerGsm = (i) => [...pile.children, ...onglets.children].forEach((x) => { if (x.dataset.i) x.classList.toggle('la', x.dataset.i === String(i)); });
 function ajouterGsm() {
@@ -55,13 +64,13 @@ function ajouterGsm() {
   pile.append(h('iframe', { 'data-i': i, title: `GSM ${i}`, src: u.href, allow: 'autoplay' })); onglets.lastChild.before(h('button', { type: 'button', 'data-i': i, onclick: () => montrerGsm(i) }, `GSM ${i}`)); montrerGsm(i);
 }
 function majVolet() {
-  const oui = racine.classList.contains('partage'); volet.hidden = !oui; if (!oui || !jeu.partie) { nGsm = 0; pile.replaceChildren(h('p', {}, 'Choisis un questionnaire : un GSM apparaîtra ici, prêt à rejoindre la piste.')); onglets.replaceChildren(); return; }
+  const oui = racine.classList.contains('partage'); volet.hidden = !oui; if (!oui || !jeu.partie) { nGsm = 0; pile.replaceChildren(h('p', {}, 'Lance un quiz : un GSM apparaîtra ici, prêt à rejoindre la piste.')); onglets.replaceChildren(); return; }
   if (nGsm) return; pile.replaceChildren(); onglets.replaceChildren(h('button', { type: 'button', title: 'Ajouter un GSM', 'aria-label': 'Ajouter un GSM', onclick: ajouterGsm }, ico('plus'))); ajouterGsm();
 }
 function partager(oui) { racine.classList.toggle('partage', oui); majVolet(); majMenu(); dispatchEvent(new Event('resize')); }
 const entree = (id, i, nom, aide, touche, f) => h('button', { type: 'button', 'data-v': id, onclick: () => { jouer('clic'); f(); } }, ico(i), h('span', {}, h('b', {}, nom), h('small', {}, aide)), h('kbd', {}, touche));
-const menuVue = h('div.menu-vue', { popover: 'auto', 'aria-label': 'Affichage' }, entree('plein', 'plein', 'Plein écran', 'Les menus du navigateur disparaissent', 'F', plein), entree('partage', 'affichage', 'Piste et GSM', 'Les deux vues côte à côte', 'G', () => partager(true)), entree('seule', 'decor', 'Piste seule', 'Le décor prend toute la fenêtre', 'D', () => partager(false))); document.body.append(menuVue);
-const majMenu = () => { const etat = { plein: !!document.fullscreenElement, partage: racine.classList.contains('partage'), seule: !racine.classList.contains('partage') }; [...menuVue.children].forEach((b) => b.setAttribute('aria-pressed', String(etat[b.dataset.v]))); }; document.addEventListener('fullscreenchange', majMenu); majMenu();
+const menuVue = h('div.menu-vue', { popover: 'auto', 'aria-label': 'Affichage' }, entree('partage', 'affichage', 'Piste et GSM', 'Les deux vues côte à côte', 'G', () => partager(true)), entree('seule', 'decor', 'Piste seule', 'Le décor prend toute la fenêtre', 'D', () => partager(false))); document.body.append(menuVue);
+const majMenu = () => { const etat = { partage: racine.classList.contains('partage'), seule: !racine.classList.contains('partage') }; [...menuVue.children].forEach((b) => b.setAttribute('aria-pressed', String(etat[b.dataset.v]))); }; majMenu();
 // En plein écran, le curseur et les boutons du haut s'effacent quand la souris se repose
 let immobile; addEventListener('pointermove', () => { document.body.classList.remove('immobile'); clearTimeout(immobile); immobile = setTimeout(() => document.fullscreenElement && !menuVue.matches(':popover-open') && document.body.classList.add('immobile'), 3200); });
 
@@ -77,27 +86,63 @@ function fermerPartie() { bruitages(true); fermerFiche(); rangerMedia(); prevoir
 let casting = 0;
 async function figurants() {
   const moi = ++casting, K = DU_LIEU[lieuActuel || lieu(null)]; if (K) await chargerPacks(K); if (moi !== casting || jeu.partie || etape !== 'accueil') return;
-  piste.vider(); (K ? K.flatMap((k) => pack(k).ids) : Object.keys(PERSONNAGES)).sort(() => Math.random() - 0.5).slice(0, 7).forEach((p, i) => { piste.ajouter(`v${i}`, hasard(p, undefined, TENUES_LIEU[lieuActuel])); }); piste.ronde(undefined, { r: 4.9, max: 1.35 });
+  piste.vider(); let i = 0; for (const p of (K ? K.flatMap((k) => pack(k).ids) : Object.keys(PERSONNAGES)).sort(() => Math.random() - 0.5).slice(0, 7)) { if (intro3D) { await souffler(); if (moi !== casting) return; } piste.ajouter(`v${i++}`, hasard(p, undefined, TENUES_LIEU[lieuActuel])); } piste.ronde(undefined, { r: 4.9, max: 1.35 });
 }
+// Le premier écran : le logo et trois portes. Le reste se découvre derrière chacune.
+const porte = (nom, aide, i, c, f, classe = '') => h('button.porte.ticket', { type: 'button', class: classe, style: { '--c': c }, onclick: () => { jouer('choix'); f(); } }, ico(i), h('span', {}, h('b', {}, nom), h('small', {}, aide)));
 async function accueil() {
   if (!lieuActuel) allerAu(lieu(null)); // dès l'accueil, le décor retenu a son fond sonore, ses musiques et ses manières
   piste.oublier(); piste.vider(); piste.annoncer('Pickwizz !'); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.noms(false); piste.vue('accueil'); bMaison.hidden = true;
-  const vedette = (f) => (charge(famille(f.p)) ? photo(f, { taille: 200, cadre: 'buste', mode: 'repondu' }) : h('img', { src: `img/persos/${f.p}.webp`, alt: '' })); // un pack n'est chargé qu'une fois le quiz choisi : d'ici là, son portrait tout prêt suffit
-  const L = h('div.affiches'), affiche = (q) => h('div.affiche-boite', {}, h('button.affiche', { type: 'button', class: q.mien ? 'mienne' : '', style: { '--c': q.couleur }, onclick: () => choisir(q) }, h('span.affiche-p', {}, vedette(q.vedette || hasard())), h('span.affiche-t', {}, h('b', {}, typo(q.titre)), h('small', {}, typo(q.sujet || (q.mien ? 'Créé sur cet ordinateur' : 'Questionnaire ouvert depuis un fichier'))), h('small.affiche-n', {}, q.manque ? 'À compléter' : `${pluriel(q.n, 'question')}, ${Math.max(1, Math.round((q.duree + q.n * 17) / 60))} min`))),
-    h('div.affiche-outils', {}, pastille('ecrire', q.mien ? `Modifier « ${q.titre} »` : `Faire ma version de « ${q.titre} »`, () => modifier(q)), q.mien && pastille('poubelle', `Supprimer « ${q.titre} »`, async () => { if (await confirmer('Supprimer ce questionnaire ?', `« ${q.titre} » sera effacé de cet ordinateur, avec ses illustrations. C’est définitif, sauf si tu en as gardé le fichier.`, 'Supprimer')) { await jeterMien(q.id); accueil(); } })));
-  let miens = []; const dessiner = () => L.replaceChildren(...[...miens, ...liste].map(affiche));
-  montrer('accueil', h('div.panneau-accueil', {}, h('header', {}, h('img.logo', { src: 'img/logo.svg', alt: 'Pickwizz !' }), h('h1', {}, 'Choisis un questionnaire'), h('p', {}, 'Les joueurs rejoignent la piste avec leur GSM, sans compte ni application.')), L, h('footer', {}, bouton('Nouveau quiz', () => editer(neuf()), { icone: 'plus' }), bouton('Chrono d’atelier', ouvrirAtelier, { icone: 'sablier', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Ouvrir un fichier', () => fichier.click(), { icone: 'dossier', classe: 'discret clair' }), bouton('J’ai un code', () => { location.href = `joueur.html${LOCAL ? '?reseau=local' : ''}`; }, { icone: 'gsm', classe: 'discret clair code-ami', titre: 'Rejoindre la partie d’un ami' }))));
-  figurants(); dispatchEvent(new Event('accueil-pret')); miens = await mesQuestionnaires();
-  if (!liste.length) { try { const r = await fetch('quiz/index.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); liste = await r.json(); if (ICI) try { const m = await fetch('quiz/perso.json', { cache: 'no-cache' }); if (m.ok) liste.push(...await m.json()); } catch { /* pas de questionnaires personnels */ } } catch { L.replaceChildren(h('p.vide', {}, 'La liste des questionnaires est introuvable. Vérifie que le dossier « quiz » accompagne bien cette page, ou ouvre un fichier.')); return; } } dessiner();
+  montrer('accueil', h('div.panneau-accueil', {}, h('h1', {}, h('img.logo', { src: 'img/logo.svg', alt: 'Pickwizz !' })), h('div.portes', {}, porte('Jouer', 'Choisis un quiz et lance la partie', 'lecture', 'var(--framboise)', () => biblio(), 'grande'), porte('Créer un quiz', 'Tes questions, tes images, ton décor', 'ecrire', 'var(--roi)', () => creer(accueil)),
+    porte('Rejoindre une partie', 'Avec le code affiché à l’écran', 'gsm', 'var(--menthe-f)', () => { location.href = `joueur.html${LOCAL ? '?reseau=local' : ''}`; }, 'ami'))));
+  const ouverture = intro3D; if (ouverture) dispatchEvent(new Event('accueil-visible')); const pretes = figurants(); if (ouverture) pretes.then(() => piste.preparer()).catch(() => {}).then(() => dispatchEvent(new Event('accueil-pret'))); // à l'ouverture, les portes d'abord, les personnages ensuite
+}
+
+// ================= la bibliothèque =================
+// « Communauté » : les quiz publiés avec le jeu. « Mes quiz » : ceux de ce navigateur et, sur l'ordinateur même, ceux du dossier « Mes questionnaires ».
+// Sans accessoire ni pose, le portrait tout prêt suffit ; sinon on va chercher son pack, puis on le photographie
+const CADRE_VEDETTE = { visage: 'visage_vedette', pied: 'pied_vedette' }, arrange = (f) => !!f.pose || EMPLACEMENTS.some((e) => f[e.id]) || Object.keys(f).some((k) => !['p', 'robe'].includes(k) && f[k] && !EMPLACEMENTS.some((e) => e.id === k));
+const portraitDe = (f) => {
+  const i = h('img', { src: `img/persos/${f.p}.webp`, alt: '' }), k = famille(f.p), faire = () => { const v = vedetteSure(f), p = v.pose || {}; delete v.pose; try { i.src = portrait(v, { taille: 320, tout: true, cadre: CADRE_VEDETTE[p.cadre] || 'vedette', mood: p.mood || '', mode: p.mood ? 'repos' : 'repondu', ...(p.angle !== undefined && { angle: p.angle * Math.PI / 180 }) }); } catch { /* le portrait tout prêt reste */ } };
+  if (arrange(f) || (f.robe && charge(k))) (charge(k) ? Promise.resolve(true) : chargerPacks([k]).then(([ok]) => ok)).then((ok) => ok && PERSONNAGES[f.p] && (intro3D ? logoPose.then(() => plusTard(faire)) : plusTard(faire))); return i;
+};
+let dossier = []; const lireListe = async (f) => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
+async function charger(encore) { if (!liste.length || encore) try { liste = await lireListe('quiz/index.json'); } catch { liste = []; } if (ICI && !dossier.length) try { dossier = await lireListe('quiz/perso.json'); } catch { /* pas de questionnaires personnels */ } }
+// La fiche d'un quiz du dossier se complète ici, sans toucher au fichier
+const FICHES = 'kwizz-identites', notees = () => { try { return JSON.parse(localStorage.getItem(FICHES) || '{}'); } catch { return {}; } };
+async function biblio(onglet) {
+  const [ici] = await Promise.all([mesQuestionnaires(), charger()]), F = notees(); bMaison.hidden = true;
+  bibliotheque({ montrer, portraitDe, onglet, miens: [...ici, ...dossier.map((q) => ({ ...q, ...F[q.id] }))], communaute: liste, retour: accueil, creer: () => creer(() => biblio('miens')), importer: () => fichier.click(), convertir: () => convertir(), voir });
+}
+function voir(q) {
+  apercu(q, { portraitDe, lancer: () => choisir(q), questions: async () => (await lireQuiz(q)).questions, actions: q.mien ? [{ t: 'Modifier', i: 'ecrire', f: () => modifier(q) }, { t: 'Proposer à la communauté', i: 'envoyer', f: () => proposer(q) }, { t: 'Enregistrer le fichier', i: 'telecharger', f: async () => emporter(await illustrer(await ouvrirMien(q.id))) }, { t: 'Supprimer', i: 'poubelle', f: () => supprimer(q) }]
+    : [{ t: 'Faire ma version', i: 'dupliquer', f: () => modifier(q) }, q.fichier && { t: 'Modifier la fiche', i: 'fiche', f: () => noter(q) }] });
+}
+async function supprimer(q) { if (await confirmer('Supprimer ce quiz ?', `« ${q.titre} » sera effacé de cet ordinateur, avec ses illustrations. C’est définitif, sauf si tu en as gardé le fichier.`, 'Supprimer')) { await jeterMien(q.id); biblio('miens'); } }
+async function noter(q) { const z = { ...q }; if (await ficheQuiz(z, { montrer, portraitDe, fin: 'Garder la fiche' })) { try { localStorage.setItem(FICHES, JSON.stringify({ ...notees(), [q.id]: { titre: z.titre, sujet: z.sujet, vedette: z.vedette, ...identite(z) } })); } catch { avis('Ce navigateur ne garde rien en navigation privée.', { icone: 'fiche' }); } } biblio('miens'); }
+async function creer(retour) { const z = neuf(); bMaison.hidden = true; if (await ficheQuiz(z, { montrer, portraitDe, nouveau: true })) { await garderMien(z); editer(z); } else retour(); }
+// Avant de rejoindre la communauté, un quiz est contrôlé, puis relu par une IA
+async function proposer(q) { const { panneauProposer } = await import('./proposer.js'); const z = await illustrer(await ouvrirMien(q.id)); panneauProposer(z, { ici: ICI, corriger: (i) => editer(z, i), completer: async () => { if (await ficheQuiz(z, { montrer, portraitDe, fin: 'Garder la fiche' })) await garderMien(z); await biblio('miens'); proposer(q); }, ajoute: async () => { await charger(true); biblio('communaute'); } }); }
+// Un document devient un quiz : ses questions, la fiche, puis l'atelier, ouvert sur la première question à compléter
+async function convertir(f) {
+  const { panneauConvertir } = await import('./importer.js'); panneauConvertir({ f, pickwizz: ouvrirQuiz, suite: async (r) => {
+    const z = { ...neuf(), titre: r.titre, questions: r.questions.map(({ coupee, ...q }) => ({ ...vierge(q.type), ...q, choix: [0, 1, 2, 3].map((k) => q.choix[k] || '') })) }; bMaison.hidden = true;
+    if (await ficheQuiz(z, { montrer, portraitDe, nouveau: true, fin: 'Voir les questions' })) { await garderMien(z); editer(z, Math.max(0, z.questions.findIndex(manque))); } else biblio('miens');
+  } });
 }
 const fichier = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
-  const f = fichier.files[0]; fichier.value = ''; if (!f) return; let q; try { q = JSON.parse(await f.text()); } catch { return avis('Ce fichier n’est pas un questionnaire lisible (format JSON attendu).', { icone: 'dossier' }); }
-  const { erreurs, quiz } = verifierQuiz(q); if (!quiz) return feuillet('Ce questionnaire a besoin d’un coup de main', [h('ul', {}, erreurs.slice(0, 12).map((e) => h('li', {}, e)))]); demarrer(await preparerPacks(await illustrer(quiz)));
+  const f = fichier.files[0]; fichier.value = ''; if (!f) return; if (!/\.json$/i.test(f.name)) return convertir(f); let q; try { q = JSON.parse(await f.text()); } catch { return avis('Ce fichier est abîmé : je ne peux pas lire ce quiz.', { icone: 'dossier' }); }
+  if (q?.questions?.some?.((x) => Array.isArray(x?.choices)) || Array.isArray(q)) return convertir(f); ouvrirQuiz(q);
 } }); document.body.append(fichier);
+async function ouvrirQuiz(q) {
+  const { erreurs, quiz } = verifierQuiz(q); if (!quiz) return feuillet('Ce quiz a besoin d’un coup de main', [h('ul', {}, erreurs.slice(0, 12).map((e) => h('li', {}, e)))]); await illustrer(quiz);
+  if (q.vedette?.p) await chargerPacks([famille(q.vedette.p)]); const vu = { ...quiz, vedette: q.vedette?.p && PERSONNAGES[q.vedette.p] ? vedetteSure(q.vedette) : hasard(), n: quiz.questions.length, duree: quiz.questions.reduce((s, x) => s + x.duree, 0) };
+  apercu(vu, { portraitDe, lancer: async () => demarrer(await preparerPacks(quiz)), questions: async () => quiz.questions, actions: [{ t: 'Garder dans « Mes quiz »', i: 'plus', f: async () => { const z = await copier({ ...quiz, vedette: vu.vedette }); z.titre = quiz.titre; await garderMien(z); biblio('miens'); avis('Ce quiz est rangé dans « Mes quiz ».', { icone: 'coche' }); } }] });
+}
 const lireQuiz = async (q) => { if (q.mien) return ouvrirMien(q.id); const r = await fetch(q.fichier ? encodeURI(q.fichier) : `quiz/${q.id}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
 const entrer = async (quiz) => { await preparerPacks(quiz); if (jeu.partie) { jeu.partie.recommencer(quiz); allerAu(lieu()); offrir(); salon(); } else demarrer(quiz); };
 // Écrire ou modifier un questionnaire. Depuis le salon, les GSM restent en ligne et retrouvent la version à jour.
-async function editer(z) { bMaison.hidden = true; piste.oublier(); piste.ranger(); piste.noms(false); await ecrire(z, { montrer, surFin: async (quiz, lancer) => { if (jeu.partie && !lancer) { if (quiz) return entrer(quiz); avis('Il reste des questions à compléter : la partie garde la version d’avant.', { icone: 'questions', duree: 6 }); return salon(); } if (lancer) return entrer(quiz); accueil(); } }); }
+async function editer(z, i = 0) { bMaison.hidden = true; piste.oublier(); piste.ranger(); piste.noms(false); await ecrire(z, { montrer, i, fiche: () => ficheQuiz(z, { montrer, portraitDe, fin: 'Garder la fiche' }), surFin: async (quiz, lancer) => { if (jeu.partie && !lancer) { if (quiz) return entrer(quiz); avis('Il reste des questions à compléter : la partie garde la version d’avant.', { icone: 'questions', duree: 6 }); return salon(); } if (lancer) return entrer(quiz); biblio('miens'); } }); }
 async function modifier(q) {
   try { const lu = await lireQuiz(q); if (q.mien) return editer(lu); const { quiz, erreurs } = verifierQuiz(lu); if (!quiz) throw new Error(erreurs[0]); retrouver(await illustrer(quiz)); editer(await copier({ ...quiz, vedette: q.vedette, couleur: q.couleur })); avis('Tu travailles sur une copie : l’original ne change pas.', { icone: 'dupliquer', duree: 6 }); } catch (e) { avis(`Impossible d’ouvrir « ${q.titre} » : ${e.message}`, { icone: 'dossier' }); }
 }
@@ -179,8 +224,14 @@ async function salon() {
   const p = jeu.partie; bMaison.hidden = false; piste.oublier(); piste.ranger(); piste.annoncer(p.code); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.tendre(0); piste.vue('salon'); piste.noms(true); piste.ronde([...p.joueurs.keys()], { max: 1.35 });
   gains.length = 0;
   montrer('salon', h('div.invitation.ticket', {}, codeQR(), h('div.invitation-t', {}, h('p', {}, 'Scanne le code, ou va sur'), adresseCourte(), h('p', {}, 'et tape'), epele(p.code), h('p.reseau', {}), bInviter())),
-    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' }), h('div.salon-liens', {}, bouton('Modifier les questions', modifierCelui, { icone: 'ecrire', classe: 'discret clair' }), avecFiches(p.quiz) && bouton('Fiches en PDF', fichesPDF, { icone: 'fiche', classe: 'discret clair' }))), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Personnages', () => panneauPacks(p.quiz, changerPacks, lieuActuel), { icone: 'corps', classe: 'papier' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }), bouton('Illustrations', () => panneauIllustrations(p.quiz), { icone: 'image', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Lecture', () => panneauVoix({ question: p.quiz.questions[0], questions: p.quiz.questions, surFermer: enregistrerVoix }), { icone: 'voix', classe: 'papier', titre: 'Lecture à voix haute' }), bouton('Réglages', panneauReglages, { icone: 'reglages', classe: 'papier' }))));
+    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' })), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Préparer', panneauPreparer, { icone: 'reglages', classe: 'papier', titre: 'Personnages, décor, lecture, réglages…' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }))));
   majCompteurs(); majReseau(); enregistrerVoix(); attenuer(0.8); if (eveille()) lancerMusique('cuistax');
+}
+// Tout ce qui se règle avant de jouer, à un seul endroit. Rien n'est obligatoire : le quiz arrive prêt.
+function panneauPreparer() {
+  const q = jeu.partie.quiz, n = q.questions.filter((x) => x.image || x.video).length, L = [['corps', 'Personnages', pluriel(q.packs.length, 'pack au choix', 'packs au choix'), () => panneauPacks(q, changerPacks, lieuActuel)], ['decor', 'Décor', NOMS_DECORS[lieuActuel].nom, panneauDecor], ['voix', 'Lecture à voix haute', 'Qui lit les questions, et avec quelle voix', () => panneauVoix({ question: q.questions[0], questions: q.questions, surFermer: enregistrerVoix })], ['reglages', 'Règles du jeu', 'Points, temps, ordre des réponses', panneauReglages],
+    ['image', 'Illustrations', n ? pluriel(n, 'image ou vidéo', 'images et vidéos') : 'Aucune pour l’instant', () => panneauIllustrations(q)], ['ecrire', 'Questions', `Relire ou modifier les ${q.questions.length}`, modifierCelui], avecFiches(q) && ['fiche', 'Fiches en PDF', 'À imprimer ou à distribuer', fichesPDF]].filter(Boolean);
+  const d = feuillet('Préparer la partie', h('div.prep-l', {}, L.map(([i, nom, aide, f]) => h('button', { type: 'button', onclick: () => { jouer('clic'); d.fermer(); setTimeout(f, 170); } }, ico(i), h('span', {}, h('b', {}, nom), h('small', {}, aide))))), { classe: 'prep' });
 }
 // Dès le salon, les questions et les réponses s'enregistrent avec la voix choisie : en jeu, elles partent sans attendre
 const enregistrerVoix = () => { const p = jeu.partie; if (p?.phase === 'salon') preparerQuiz(p.quiz.questions, (t) => { const e = $('.voix-etat'); if (e && jeu.partie === p) e.textContent = t; }); };
@@ -236,7 +287,7 @@ function affiche(nom, ...suite) {
   const p = jeu.partie, q = p.q, M = media, v = M && (M.l || M.creer()).el;
   montrer(`${nom} ${M ? 'avec-media' : 'sans-media'}`, h('div.entete-q', {}, h('p.chrono', { role: 'timer' }, h('b', {}, p.duree)), h('p.num', {}, `Question ${p.i + 1} sur ${p.quiz.questions.length}`), h('div.commandes')),
     h('div.lumiere.ticket', {}, h('div.cadre-texte', {}, h('h1', {}, typo(q.texte))), h('p.consigne', {}, genre(q), q.x === 2 && h('span.double', {}, 'Points doublés')), h('div.guirlande', { 'aria-hidden': 'true', style: { '--pas': `${p.lecture / N_AMPOULES}s` } }, Array.from({ length: N_AMPOULES }, (_, i) => h('i', { style: { '--i': i } })))),
-    M && h('figure.media', {}, h('div.media-cadre', { onclick: () => (p.gel ? 0 : p.extrait ? M.l.pause() : agrandir()) }, v, h('div.media-outils', {}, q.video && pastille('rejouer', 'Revoir l’extrait', (e) => { e.stopPropagation(); if (p.extrait) M.l.rejouer(); else p.revoir(); }), pastille('loupe', 'Agrandir ou réduire (touche I)', (e) => { e.stopPropagation(); agrandir(); })), q.video && h('button.btn.grand.media-lancer', { type: 'button', onclick: (e) => { e.stopPropagation(); e.target.closest('.media').classList.remove('a-lancer'); M.l.lire(); } }, ico('lecture'), h('span', {}, q.video.son ? 'Écouter l’extrait' : 'Lire l’extrait')))), ...suite);
+    M && h('figure.media', {}, h('div.media-cadre', { class: q.image ? `a-image ${dessin(q.image) ? 'dessin' : ''}` : '', onclick: () => (p.gel ? 0 : p.extrait ? M.l.pause() : agrandir()) }, v, h('div.media-outils', {}, q.video && pastille('rejouer', 'Revoir l’extrait', (e) => { e.stopPropagation(); if (p.extrait) M.l.rejouer(); else p.revoir(); }), pastille('loupe', 'Agrandir ou réduire (touche I)', (e) => { e.stopPropagation(); agrandir(); })), q.video && h('button.btn.grand.media-lancer', { type: 'button', onclick: (e) => { e.stopPropagation(); e.target.closest('.media').classList.remove('a-lancer'); M.l.lire(); } }, ico('lecture'), h('span', {}, q.video.son ? 'Écouter l’extrait' : 'Lire l’extrait')))), ...suite);
   // En bas, il n'y a que les dalles : sur une seule rangée quand les réponses sont courtes, pour laisser toute la hauteur à l'image
   scene.style.setProperty('--dalles', `${enFile(q) ? (long(q) > 45 ? 10 : 7.2) + (M ? 0 : 1.6) : M ? 11.4 : 13.4}rem`);
   scene.style.setProperty('--part', Math.max(44, Math.min(66, 72 - q.texte.length / 7))); placerMedia(); // une longue question prend un peu de place à l'image
@@ -272,7 +323,7 @@ let media = null;
 function preparerMedia(q) {
   rangerMedia(); if (!q.video && !q.image) return; const M = (media = { q, ratio: q.video ? 16 / 9 : 1.6 }), rate = (t) => { if (media !== M) return; avis(t, { icone: q.video ? 'film' : 'image', duree: 5 }); rangerMedia(); if (!SOUS_VOILE.includes(etape)) return; $('.media')?.remove(); scene.classList.replace('avec-media', 'sans-media'); ajusterTextes(); jeu.partie?.finExtrait(); };
   const o = { surRatio: (r) => { if (media !== M) return; M.ratio = Math.min(3.2, Math.max(0.6, r)); placerMedia(); }, surRate: rate, surFin: () => media === M && jeu.partie?.finExtrait(), surGeste: () => media === M && $('.media')?.classList.add('a-lancer') };
-  if (q.image) M.l = image(q.image, o); else M.creer = () => { M.l ||= video(q.video, o); M.ratio = M.l.ratio; return M.l; };
+  if (q.image) M.l = image(q.image, { ...o, caches: q.reserve ? [] : q.caches }); else M.creer = () => { M.l ||= video(q.video, o); M.ratio = M.l.ratio; return M.l; };
 }
 function rangerMedia(phase) { if (['extrait', 'pause', 'temps', 'gel', 'reprise'].includes(phase) || (phase === 'intro' && media?.q === jeu.partie?.q)) return; media?.l?.fermer(); media = null; silence(false); }
 // L'illustration prend la forme de l'image, la question toute la place qui reste à côté
@@ -311,7 +362,7 @@ function resultat() {
   if (['quiz', 'sondage'].includes(q.type)) groupes = p.ordre.map((k, i) => ({ ids: J.filter((j) => j.rep?.[0] === k).map((j) => j.pid), bon: q.type === 'sondage' ? null : q.bonnes.includes(k), c: REPONSES[i].c, marque: REPONSES[i].l }));
   else { titres = ['Tout juste', 'En partie', 'Raté']; groupes = [[1, 1.01, '#2EBD6B', '!'], [0.001, 1, '#FFC233', '~'], [0, 0.001, '#6C3FC5', '?']].map(([a, b, c, m], i) => ({ ids: J.filter((j) => j.rep && j.part >= a && j.part < b).map((j) => j.pid), bon: i === 0 ? true : i === 1 ? null : false, c, marque: m })); }
   const absents = J.filter((j) => !j.rep).map((j) => j.pid), n = groupes.length;
-  montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.info && h('p.savais', {}, h('b', {}, 'Le savais-tu ?'), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(bSuite(p.fiche ? 'Voir la fiche' : p.derniere ? 'Voir le podium' : 'Suite')));
+  montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.caches?.length > 0 && !q.reserve && h('div.devoile', {}, image(q.image, { surRatio: () => {}, surRate: () => $('.devoile')?.remove(), caches: q.caches }).el), q.info && h('p.savais', {}, h('b', {}, 'Le savais-tu ?'), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(bSuite(p.fiche ? 'Voir la fiche' : p.derniere ? 'Voir le podium' : 'Suite')));
   scene.classList.remove('attend'); ajuster(t, { max: haut() * (q.info ? 0.042 : 0.05) }); egaliser(0.044); const rem = haut() / 45, plafond = Math.min(0.16, Math.max(0, ($('.question-haut').offsetTop + $('.question-haut').offsetHeight) / rem - 7.4) / 45); scene.classList.add('attend'); // le ticket est mesuré déplié : l'anecdote n'arrive qu'avec la réponse
   if (q.type !== 'sondage') jouer('roulement', 2.4); const juste = J.filter((j) => j.part === 1).length;
   piste.verdict(groupes, absents, {
@@ -392,10 +443,10 @@ addEventListener('keydown', (e) => {
   if (k === 'm') { regler({ muet: !son.muet }); avis(son.muet ? 'Son coupé' : 'Son rétabli', { icone: son.muet ? 'muet' : 'son', duree: 1.6 }); } if (k === 'f') plein(); if (k === 'g') partager(!racine.classList.contains('partage')); if (k === 'd') partager(false); if ((k === 'q' && jeu.partie) || (k === 'escape' && !carton.hidden)) montrerCarton(k === 'q' && carton.hidden); if (k === 'i' || (k === 'escape' && $('.media.grand, .fi-media.grand'))) agrandir(); if (k === 'p') { if (jeu.partie) jeu.partie.pauser(); else pauseAtelier(); }
 });
 // Les navigateurs exigent un geste avant de laisser sortir le moindre son
-const premier = () => { reveiller(); prechauffer(); if (!eveille()) setTimeout(() => (etape === 'accueil' || etape === 'salon') && !pisteEnCours() && lancerMusique('cuistax'), 120); else if (['accueil', 'salon'].includes(etape) && !pisteEnCours()) lancerMusique('cuistax'); };
+const premier = () => { reveiller(); prechauffer(); setTimeout(() => ['accueil', 'biblio', 'salon'].includes(etape) && !pisteEnCours() && lancerMusique('cuistax'), Math.max(120, resteSignature())); }; // la musique attend la fin de la signature
 addEventListener('pointerdown', premier, { once: true }); addEventListener('keydown', premier, { once: true });
 addEventListener('beforeunload', (e) => { if ((jeu.partie?.joueurs.size && jeu.partie.phase !== 'podium' && !params.has('auto')) || atelier?.lance) e.preventDefault(); });
 let taille; addEventListener('resize', () => { clearTimeout(taille); taille = setTimeout(() => { ajusterTextes(); }, 120); });
 document.fonts?.ready.then(() => dispatchEvent(new Event('resize')));
 
-const direct = params.get('quiz'); await accueil(); if (direct) { const q = liste.find((x) => x.id === direct); if (q) choisir(q); } if (params.has('atelier')) ouvrirAtelier();
+const direct = params.get('quiz'); await accueil(); if (direct) { await charger(); const q = [...liste, ...dossier].find((x) => x.id === direct); if (q) choisir(q); } if (params.has('atelier')) ouvrirAtelier();

@@ -3,26 +3,31 @@
 //   question.fiche = { titre, courte: [blocs], longue: [blocs] }     quiz.fiches = [{ k, titre, longue: [blocs] }] pour la matière sans question
 // La fiche courte passe à l'écran après la réponse. La fiche longue ne passe jamais pendant le jeu : elle ne sert qu'au PDF.
 import { direFormule } from './formules.js';
+import { nettoyerPortee, porteeVierge, dureePortee } from './portee.js';
 
 export const BLOCS = {
   texte: { nom: 'Texte', icone: 'texte' }, titre: { nom: 'Sous-titre', icone: 'titre' }, retenir: { nom: 'À retenir', icone: 'retenir' }, formule: { nom: 'Formule', icone: 'formule' }, tableau: { nom: 'Tableau', icone: 'tableau' },
-  image: { nom: 'Image', icone: 'image' }, video: { nom: 'Vidéo', icone: 'film' }, son: { nom: 'Son', icone: 'note' },
+  image: { nom: 'Image', icone: 'image' }, schema: { nom: 'Schéma', icone: 'schema' }, portee: { nom: 'Portée', icone: 'portee' }, video: { nom: 'Vidéo', icone: 'film' }, son: { nom: 'Son', icone: 'note' },
 };
-export const MEDIAS = ['image', 'video', 'son'], COULEURS = { rouge: 'rouge', bleu: 'bleu', vert: 'vert', violet: 'violet', orange: 'orange' };
+export const MEDIAS = ['image', 'schema', 'video', 'son'], REPERES = 20, COULEURS = { rouge: 'rouge', bleu: 'bleu', vert: 'vert', violet: 'violet', orange: 'orange' };
 export const LIMITES = { courte: { blocs: 12, texte: 1500 }, longue: { blocs: 80, texte: 8000 }, fiches: 60, titre: 90, colonnes: 8, lignes: 60, cellule: 300 };
 export const nouvelleCle = () => `f${Math.random().toString(36).slice(2, 10).padEnd(8, '0')}`;
 
 // ---------- ouvrir un questionnaire ----------
 const propre = (t, max) => (typeof t === 'string' ? t.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max) : ''), uneLigne = (t, max) => propre(t, max * 2).replace(/\s+/g, ' ').slice(0, max);
 const cleSure = (k) => (typeof k === 'string' && /^[a-z0-9]{4,12}$/.test(k) ? k : nouvelleCle());
+// Un schéma est une image avec des repères numérotés, posés en pourcentage de l'image. Un repère sans nom reste : c'est un schéma muet, à compléter.
+const place = (x) => Math.round(Math.min(100, Math.max(0, +x || 0)) * 10) / 10;
+export const nettoyerReperes = (l) => (Array.isArray(l) ? l : []).filter((r) => r && Number.isFinite(+r.x) && Number.isFinite(+r.y)).slice(0, REPERES).map((r) => ({ x: place(r.x), y: place(r.y), t: uneLigne(r.t, 120) }));
 // « illustration » vient de partie.js : une image ou un extrait se décrit comme pour une question
 export function nettoyerBloc(b, illustration, max) {
   if (typeof b === 'string') b = { t: 'texte', texte: b }; if (!b || typeof b !== 'object') return null; const t = Object.hasOwn(BLOCS, b.t) ? b.t : 'texte';
   if (MEDIAS.includes(t)) {
-    const x = illustration({ image: b.image ?? (t === 'image' ? b.src : null), video: b.video ?? (t === 'image' || !b.src ? null : { src: b.src, debut: b.debut, fin: b.fin, son: t === 'son' }) }); if (!x.image && !x.video && !b.k) return null; // un fichier choisi sur cet ordinateur n'a que sa clé
-    return { t: x.video ? (x.video.son ? 'son' : 'video') : x.image ? 'image' : t, k: cleSure(b.k), ...x, legende: uneLigne(b.legende, 200), alt: uneLigne(b.alt, 250) };
+    const x = illustration({ image: b.image ?? (t === 'image' || t === 'schema' ? b.src : null), video: t === 'schema' ? null : b.video ?? (t === 'image' || !b.src ? null : { src: b.src, debut: b.debut, fin: b.fin, son: t === 'son' }) }); if (!x.image && !x.video && !b.k) return null; // un fichier choisi sur cet ordinateur n'a que sa clé
+    const schema = t === 'schema' && !x.video; return { t: schema ? t : x.video ? (x.video.son ? 'son' : 'video') : x.image ? 'image' : t, k: cleSure(b.k), ...x, legende: uneLigne(b.legende, 200), alt: uneLigne(b.alt, 250), ...(schema && { reperes: nettoyerReperes(b.reperes) }) };
   }
   if (t === 'tableau') { const L = (Array.isArray(b.lignes) ? b.lignes : []).filter(Array.isArray).slice(0, LIMITES.lignes).map((l) => l.slice(0, LIMITES.colonnes).map((c) => uneLigne(String(c ?? ''), LIMITES.cellule))), n = Math.max(0, ...L.map((l) => l.length)); return !n || L.every((l) => l.every((c) => !c)) ? null : { t, lignes: L.map((l) => [...l, ...Array(n - l.length).fill('')]), entete: b.entete !== false }; }
+  if (t === 'portee') { const p = nettoyerPortee(b), legende = uneLigne(b.legende, 200); return p.notes.length ? { ...p, ...(legende && { legende }) } : null; }
   const texte = t === 'texte' || t === 'retenir' ? propre(b.texte, max) : uneLigne(b.texte, t === 'formule' ? 600 : 160); if (!texte) return null; const legende = t === 'formule' ? uneLigne(b.legende, 200) : ''; return { t, texte, ...(legende && { legende }) };
 }
 const nettoyerBlocs = (l, illustration, { blocs, texte }) => (Array.isArray(l) ? l : []).slice(0, blocs * 2).map((b) => nettoyerBloc(b, illustration, texte)).filter(Boolean).slice(0, blocs);
@@ -37,9 +42,10 @@ export const blocsDe = (quiz) => [...(quiz?.questions || []).flatMap((q) => [...
 export const mediasDe = (quiz) => blocsDe(quiz).filter(media);
 export const avecFiches = (quiz) => blocsDe(quiz).some((b) => !vide(b));
 // Pour garder une fiche : les blocs vides restent (on peut être en train de les écrire), les adresses fabriquées par le navigateur, non
-export const blocNu = (b) => { if (!media(b)) return b.t === 'tableau' ? { t: b.t, lignes: b.lignes.map((l) => [...l]), entete: b.entete !== false } : { t: b.t, texte: b.texte || '', ...(b.legende && { legende: b.legende }) }; const o = b.origine || b; return { t: b.t, k: b.k, image: o.image || null, video: o.video || null, ...(b.legende && { legende: b.legende }), ...(b.alt && { alt: b.alt }) }; };
+export const blocNu = (b) => { if (!media(b)) return b.t === 'tableau' ? { t: b.t, lignes: b.lignes.map((l) => [...l]), entete: b.entete !== false } : b.t === 'portee' ? { ...nettoyerPortee(b), ...(b.legende && { legende: b.legende }) } : { t: b.t, texte: b.texte || '', ...(b.legende && { legende: b.legende }) }; const o = b.origine || b; return { t: b.t, k: b.k, image: o.image || null, video: o.video || null, ...(b.legende && { legende: b.legende }), ...(b.alt && { alt: b.alt }), ...(b.t === 'schema' && { reperes: nettoyerReperes(b.reperes) }) }; };
 export const ficheNue = (f) => (f && (f.titre?.trim() || f.courte?.length || f.longue?.length) ? { ...(f.titre?.trim() && { titre: f.titre }), courte: (f.courte || []).map(blocNu), longue: (f.longue || []).map(blocNu) } : null);
-export const vide = (b) => (media(b) ? !b.image && !b.video : b.t === 'tableau' ? (b.entete !== false && b.lignes.length > 1 ? b.lignes.slice(1) : b.lignes).every((l) => l.every((c) => !c.trim())) : !b.texte?.trim());
+export const vide = (b) => (media(b) ? !b.image && !b.video : b.t === 'portee' ? !b.notes?.length : b.t === 'tableau' ? (b.entete !== false && b.lignes.length > 1 ? b.lignes.slice(1) : b.lignes).every((l) => l.every((c) => !c.trim())) : !b.texte?.trim());
+export { porteeVierge };
 export const plein = (l) => (l || []).filter((b) => !vide(b));
 
 // ---------- l'écriture légère ----------
@@ -78,14 +84,14 @@ export function enBlocs(texte) {
 const direLigne = (l) => l.map((x) => (typeof x === 'string' ? x : x.g === 'formule' ? ` ${direFormule(x.t)} ` : x.g === 'api' ? '' : x.g === 'haut' ? ({ 2: ' au carré', 3: ' au cube' }[x.c[0]] || (/^\p{L}+$/u.test(x.c[0]) ? x.c[0] : ` exposant ${x.c[0]}`)) : direLigne(x.c))).join('').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1').trim(); // la phonétique ne se prononce pas : la voix dirait n'importe quoi
 const phrase = (t) => (t && !/[.!?…:;]$/.test(t) ? `${t}.` : t);
 export function dit(b) {
-  if (media(b)) return phrase(direLigne(enLigne(b.legende || ''))); if (b.t === 'formule') return phrase(direFormule(b.texte)) + (b.legende ? ` ${phrase(direLigne(enLigne(b.legende)))}` : ''); if (b.t === 'tableau') return b.lignes.slice(b.entete === false ? 0 : 1).map((l) => phrase(l.map((c) => direLigne(enLigne(c))).filter(Boolean).join(', '))).join(' ');
+  if (media(b)) return [phrase(direLigne(enLigne(b.legende || ''))), ...(b.reperes || []).map((r, i) => r.t && `${i + 1}, ${phrase(direLigne(enLigne(r.t)))}`)].filter(Boolean).join(' '); if (b.t === 'portee') return phrase(direLigne(enLigne(b.legende || ''))); if (b.t === 'formule') return phrase(direFormule(b.texte)) + (b.legende ? ` ${phrase(direLigne(enLigne(b.legende)))}` : ''); if (b.t === 'tableau') return b.lignes.slice(b.entete === false ? 0 : 1).map((l) => phrase(l.map((c) => direLigne(enLigne(c))).filter(Boolean).join(', '))).join(' ');
   return (b.t === 'retenir' ? 'À retenir. ' : '') + enBlocs(b.texte).flatMap((x) => (x.p ? [x.p.map(direLigne).join(' ')] : x.items.map(direLigne))).map(phrase).join(' ');
 }
 export const direBlocs = (l) => plein(l).map(dit);
 
 // ---------- le temps de lire ----------
 // Une classe lit à peu près quinze signes par seconde sur un écran ; une formule, un tableau ou une image demandent un temps d'arrêt
-export function dureeLecture(l) { let s = 3; for (const b of plein(l)) s += b.t === 'video' || b.t === 'son' ? Math.min(90, b.video.fin ? b.video.fin - (b.video.debut || 0) + 3 : 25) : b.t === 'image' ? 4 : b.t === 'formule' ? 5 : dit(b).length / 15 + (b.t === 'tableau' ? 2 : 0.4); return Math.min(120, Math.max(7, s)); }
+export function dureeLecture(l) { let s = 3; for (const b of plein(l)) s += b.t === 'video' || b.t === 'son' ? Math.min(90, b.video.fin ? b.video.fin - (b.video.debut || 0) + 3 : 25) : b.t === 'image' ? 4 : b.t === 'schema' ? 5 + dit(b).length / 15 : b.t === 'portee' ? 4 + Math.min(40, dureePortee(nettoyerPortee(b))) + dit(b).length / 15 : b.t === 'formule' ? 5 : dit(b).length / 15 + (b.t === 'tableau' ? 2 : 0.4); return Math.min(120, Math.max(7, s)); }
 
 // ---------- la place ----------
 // Le surplus d'une fiche courte passe dans la longue : « n » blocs entiers, ou la fin du dernier texte quand il est seul à déborder

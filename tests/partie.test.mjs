@@ -137,7 +137,7 @@ test('cris : chaque personnage a une voix enregistrée, sauf le robot ; auteurs 
 test('packs à part : sans les vivants, les robots et les mèmes, il reste un jeu complet', async () => {
   const D = mkdtempSync(join(tmpdir(), 'pickwizz-')); // une copie des seules listes, sans packs/prives.js
   try {
-    for (const f of ['packs/liste', 'packs/charger', 'cris', 'avatar/catalogue', 'avatar/robes', 'avatar/equipes']) cpSync(new URL(`../js/${f}.js`, import.meta.url), join(D, 'js', `${f}.js`)); writeFileSync(join(D, 'package.json'), '{"type":"module"}');
+    for (const f of ['packs/liste', 'packs/charger', 'cris', 'avatar/catalogue', 'avatar/robes', 'avatar/equipes', 'moods']) cpSync(new URL(`../js/${f}.js`, import.meta.url), join(D, 'js', `${f}.js`)); writeFileSync(join(D, 'package.json'), '{"type":"module"}');
     const m = await import(pathToFileURL(join(D, 'js/packs/charger.js'))), { VOIX, CRIS } = await import(pathToFileURL(join(D, 'js/cris.js')));
     assert.ok(!m.TOUS.includes('robots') && !m.TOUS.includes('memes')); for (const k of ['ia', 'informatique']) { const l = m.pack(k).ids; assert.ok(l.length >= 9 && l.length <= pack(k).ids.length, k); for (const p of l) assert.ok(VOIX[p] in CRIS, p); }
   } finally { rmSync(D, { recursive: true, force: true }); }
@@ -182,8 +182,8 @@ test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
 });
 test('quiz publiés : dix questions variées, une anecdote partout, chaque illustration créditée', () => {
   for (const f of JSON.parse(readFileSync('quiz/index.json', 'utf8')).filter((x) => x.id !== 'chauffe')) {
-    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); assert.equal(quiz.questions.length, 10, f.id); assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
-    for (const q of quiz.questions) { assert.ok(q.info.length > 20 && q.info.length < 170, q.texte); assert.ok(!(q.video || /^http/.test(q.image || '')) || q.credit, `crédit manquant : ${q.texte}`); assert.equal(new Set(q.choix).size, q.choix.length); }
+    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); const long = ['logos', 'pubs'].includes(f.id); assert.equal(quiz.questions.length, long ? 50 : 10, f.id); assert.equal(f.n, quiz.questions.length, f.id); if (!long) assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
+    for (const q of quiz.questions) { assert.ok(q.info.length > 20 && q.info.length < (long ? 200 : 170), q.texte); assert.ok(!(q.video || /^http/.test(q.image || '')) || q.credit, `crédit manquant : ${q.texte}`); assert.equal(new Set(q.choix).size, q.choix.length); }
   }
 });
 
@@ -229,4 +229,20 @@ test('une réponse envoyée se change tant que tout le monde n’a pas répondu'
   avancer(3); assert.equal(p.repondre(pid(1), vise(p, [0]), 2), true); assert.equal(a.delai, d, 'la même réponse garde son temps'); assert.equal(p.repondre(pid(1), vise(p, [2]), 3), true); assert.deepEqual(a.rep, [2]); assert.ok(a.delai > d, 'la rapidité se mesure sur la dernière réponse');
   assert.equal(p.repondre(pid(1), vise(p, [0]), 1), false, 'un message en retard ne défait rien'); assert.deepEqual(a.rep, [2]); assert.equal(p.nRepondu, 1);
   p.repondre(pid(2), vise(p, [0]), 1); assert.equal(p.repondre(pid(1), vise(p, [0]), 4), false, 'tout le monde a répondu'); avancer(1); assert.equal(p.phase, 'resultat'); assert.equal(a.part, 1); assert.deepEqual(dits.filter((x) => ['repond', 'corrige'].includes(x)), ['repond', 'corrige', 'repond']);
+});
+test('caches et rideau : gardés s’ils sont justes, jetés sinon', () => {
+  const lire = (plus) => verifierQuiz({ titre: 'T', questions: [{ ...Q.questions[0], ...plus }] }).quiz.questions[0], tube = 'https://www.youtube.com/watch?v=No26JKQKZNE';
+  assert.deepEqual(lire({ image: 'img/a.png', caches: [[10, 20, 30, 40], [0, 0, 0, 5], ['x', 1, 2, 3], 'non', [1, 2, 3]] }).caches, [[10, 20, 30, 40]]); assert.equal(lire({ image: 'img/a.png', caches: 'non' }).caches, undefined); assert.equal(lire({ caches: [[1, 1, 5, 5]] }).caches, undefined, 'pas de cache sans image');
+  assert.equal(lire({ video: { src: tube, debut: 14, fin: 23.5, rideau: true } }).video.rideau, true); assert.equal(lire({ video: { src: tube, rideau: 'oui' } }).video.rideau, undefined);
+});
+test('quiz logos et pubs : 50 questions de 10 secondes, rien ne donne la réponse', () => {
+  const lire = (n) => JSON.parse(readFileSync(new URL(`../quiz/${n}.json`, import.meta.url), 'utf8')), nu = (t) => t.normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  for (const n of ['logos', 'pubs']) { const z = lire(n), v = verifierQuiz(z); assert.deepEqual(v.erreurs || [], [], n); assert.equal(v.quiz.questions.length, 50); assert.equal(new Set(z.questions.map((q) => q.choix[q.bonnes[0]])).size, 50, `${n} : une marque par question`);
+    for (const q of z.questions) { const m = q.choix[q.bonnes[0]]; assert.equal(q.duree, 10); assert.equal(q.bonnes.length, 1); assert.equal(new Set(q.choix.map(nu)).size, 4, q.texte); assert.ok(!nu(q.texte).includes(nu(m)), `${m} est dans la question`); assert.ok(q.credit, m); } }
+  for (const { video: v, choix, bonnes } of lire('pubs').questions) { assert.ok(youtube(v.src) && v.rideau, choix[bonnes[0]]); assert.ok(v.fin > v.debut && v.fin - v.debut <= 10, choix[bonnes[0]]); }
+});
+test('enregistrer puis rouvrir un quiz garde le rideau, les caches et les bornes', async () => {
+  globalThis.addEventListener ??= () => {}; globalThis.document ??= { addEventListener() {}, documentElement: { style: {} } }; globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} }); const { enFichier } = await import('../js/medias.js');
+  const src = 'https://www.youtube.com/watch?v=No26JKQKZNE', v = verifierQuiz({ titre: 'T', questions: [{ ...Q.questions[0], video: { src, debut: 14, fin: 23.5, rideau: true } }, { ...Q.questions[0], image: 'img/a.png', caches: [[10, 20, 30, 40]] }] }).quiz, z = verifierQuiz(JSON.parse(JSON.stringify(await enFichier(v)))).quiz.questions;
+  assert.deepEqual(z[0].video, { src, debut: 14, fin: 23.5, rideau: true }); assert.deepEqual(z[1].caches, [[10, 20, 30, 40]]);
 });

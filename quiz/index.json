@@ -10,7 +10,17 @@
    "tete": "melon",
    "main": "micro"
   },
-  "couleur": "#E8384F"
+  "couleur": "#E8384F",
+  "decor": "friterie",
+  "theme": "culture",
+  "niveau": 1,
+  "ages": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "cinema",
@@ -21,7 +31,15 @@
   "vedette": {
    "p": "me_clap"
   },
-  "couleur": "#E32636"
+  "couleur": "#E32636",
+  "decor": "cinema",
+  "theme": "cinema",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "acteurs",
@@ -32,7 +50,15 @@
   "vedette": {
    "p": "me_melies"
   },
-  "couleur": "#D9A400"
+  "couleur": "#D9A400",
+  "decor": "gala",
+  "theme": "cinema",
+  "niveau": 4,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "musique",
@@ -43,7 +69,16 @@
   "vedette": {
    "p": "radiocassette"
   },
-  "couleur": "#7B2FF2"
+  "couleur": "#7B2FF2",
+  "decor": "concert",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "livres",
@@ -54,7 +89,15 @@
   "vedette": {
    "p": "shakespeare"
   },
-  "couleur": "#14994A"
+  "couleur": "#14994A",
+  "decor": "bibliotheque",
+  "theme": "livres",
+  "niveau": 4,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "genies",
@@ -65,7 +108,16 @@
   "vedette": {
    "p": "curie"
   },
-  "couleur": "#1E63E9"
+  "couleur": "#1E63E9",
+  "decor": "labo",
+  "theme": "sciences",
+  "niveau": 3,
+  "ages": [
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "bonbons",
@@ -76,7 +128,17 @@
   "vedette": {
    "p": "ourson"
   },
-  "couleur": "#E83F8E"
+  "couleur": "#E83F8E",
+  "decor": "bonbons",
+  "theme": "detente",
+  "niveau": 2,
+  "ages": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "ocean",
@@ -87,7 +149,17 @@
   "vedette": {
    "p": "pieuvre"
   },
-  "couleur": "#0E9BB5"
+  "couleur": "#0E9BB5",
+  "decor": "recif",
+  "theme": "nature",
+  "niveau": 2,
+  "ages": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  },
  {
   "id": "animaux",
@@ -98,6 +170,56 @@
   "vedette": {
    "p": "paresseux"
   },
-  "couleur": "#E8842A"
+  "couleur": "#E8842A",
+  "decor": "jungle",
+  "theme": "nature",
+  "niveau": 2,
+  "ages": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "logos",
+  "titre": "Logos sans leur nom",
+  "sujet": "50 logos connus à reconnaître en 10 secondes, sans lire le nom de la marque",
+  "n": 50,
+  "duree": 500,
+  "vedette": {
+   "p": "me_scoop"
+  },
+  "couleur": "#2446B8",
+  "decor": "plateau",
+  "theme": "culture",
+  "niveau": 2,
+  "ages": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "pubs",
+  "titre": "Une page de pub !",
+  "sujet": "50 extraits de pubs télé cultes : quelle marque se cache derrière ?",
+  "n": 50,
+  "duree": 500,
+  "vedette": {
+   "p": "patineuse"
+  },
+  "couleur": "#C2185B",
+  "decor": "cinema",
+  "theme": "fun",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  }
 ]

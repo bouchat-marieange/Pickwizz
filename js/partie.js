@@ -1,5 +1,6 @@
 // Les règles du jeu, sans écran ni réseau : phases, réponses, points, classement.
 // Le grand écran est seul maître ; un GSM ne reçoit jamais la bonne réponse avant la fin du chrono.
+import { identite } from './identite.js';
 import { valider, simple, hasard, PERSONNAGES, EMPLACEMENTS } from './avatar/catalogue.js';
 import { TENUES_LIEU } from './packs/tenues-lieu.js';
 import { MOODS, SUPERS } from './moods.js';
@@ -30,10 +31,12 @@ export const youtube = (u) => /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube(?:-noco
 export const estSon = (u) => /^data:audio\/|^[^?#]+\.(mp3|ogg|oga|opus|m4a|wav|flac)(?:[?#]|$)/i.test(u); // un extrait à écouter se règle comme une vidéo, sans image
 export const estVideo = (u) => /^data:video\/|^[^?#]+\.(mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i.test(u) || estSon(u) || !!youtube(u);
 export function secondes(t) { if (typeof t === 'string' && /^\d+(:\d{1,2}){0,2}$/.test(t.trim())) t = t.trim().split(':').reduce((a, x) => a * 60 + +x, 0); return Number.isFinite(t) && t > 0 ? t : 0; }
+// Des caches sur une image, en pour cent de sa largeur et de sa hauteur : [gauche, haut, largeur, hauteur]. Ils tombent avec la réponse.
+export const caches = (l) => (Array.isArray(l) ? l : []).slice(0, 12).map((c) => (Array.isArray(c) ? c.slice(0, 4).map(Number) : [])).filter((c) => c.length === 4 && c.every((n) => Number.isFinite(n) && n >= -5 && n <= 110) && c[2] > 0 && c[3] > 0);
 function illustration(x) {
   const v = x.video ?? (typeof x.image === 'string' && estVideo(x.image) ? x.image : null), src = typeof v === 'string' ? v : v?.src;
-  if (typeof src !== 'string' || !src) return { image: typeof x.image === 'string' && x.image ? x.image : null, video: null };
-  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0, ...((v.son === true || estSon(src)) && { son: true }) } };
+  if (typeof src !== 'string' || !src) return { image: typeof x.image === 'string' && x.image ? x.image : null, video: null, ...(x.image && caches(x.caches).length && { caches: caches(x.caches) }) };
+  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0, ...((v.son === true || estSon(src)) && { son: true }), ...(v.rideau === true && { rideau: true }) } }; // rideau : le titre d'une vidéo YouTube donnerait la réponse
 }
 
 // ---------- personnages au choix, personnages à gagner ----------
@@ -66,7 +69,7 @@ export function verifierQuiz(q) {
     questions.push({ type, texte: String(x.texte || '').trim(), choix, bonnes: type === 'sondage' ? [] : bonnes, duree: Math.min(900, Math.max(5, Math.round(+x.duree) || 20)), x: type === 'sondage' ? 0 : [0, 1, 2].includes(x.x) ? x.x : 1, ...illustration(x), info: ligne(x.info, 300), credit: ligne(x.credit, 200), ...(/^[a-z0-9]{4,12}$/.test(x.k) && { k: x.k }) }); const fiche = nettoyerFiche(x.fiche, illustration); if (fiche) questions.at(-1).fiche = fiche;
   });
   if (!questions.length) erreurs.push('Ce questionnaire est vide.'); const fiches = nettoyerLibres(q.fiches, illustration);
-  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, ...(q.mien === true && { mien: true }), ...choixPacks(q), questions, ...(fiches.length && { fiches }) } };
+  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, ...(q.mien === true && { mien: true }), ...identite(q), ...choixPacks(q), questions, ...(fiches.length && { fiches }) } };
 }
 export function melanger(l, r = Math.random) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const vraiFaux = (q) => q.choix.length === 2 && q.choix.every((c) => /^(vrai|faux|oui|non)$/i.test(c));

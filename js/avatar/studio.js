@@ -69,14 +69,14 @@ function appareil() {
   return (photo = { canvas, rendu, scene, cam: new THREE.PerspectiveCamera(24, 1, 0.1, 50) });
 }
 // cadre : buste (par défaut), tete, pied, ou le nom d'un emplacement d'accessoire à montrer de près
-const CADRES = { buste: [0.68, 0.56], tete: [0.86, 0.5], pied: [0.52, 0.72], yeux: [0.62, 0.36], visage: [0.52, 0.38], cou: [0.42, 0.42], main: [0.52, 0.62], aura: [0.55, 0.86], habit: [0.4, 0.52], pieds: [0.13, 0.34], coiffure: [0.8, 0.56], regard: [0.68, 0.3], fard: [0.66, 0.34], bas: [0.24, 0.42], silhouette: [0.5, 0.6] };
-export function portrait(fiche, { taille = 256, cadre = 'buste', mode = 'repos', angle = -0.24, mood = '', hd = true, format = 'image/png', instant = 1.2, vise = null } = {}) {
-  const cle = JSON.stringify([fiche, taille, cadre, mode, angle, mood, hd, format, instant, vise]);
+const CADRES = { vedette: [0.68, 0.56], visage_vedette: [0.8, 0.4], pied_vedette: [0.52, 0.66], buste: [0.68, 0.56], tete: [0.86, 0.5], pied: [0.52, 0.72], yeux: [0.62, 0.36], visage: [0.52, 0.38], cou: [0.42, 0.42], main: [0.52, 0.62], aura: [0.55, 0.86], habit: [0.4, 0.52], pieds: [0.13, 0.34], coiffure: [0.8, 0.56], regard: [0.68, 0.3], fard: [0.66, 0.34], bas: [0.24, 0.42], silhouette: [0.5, 0.6] };
+export function portrait(fiche, { taille = 256, cadre = 'buste', mode = 'repos', angle = -0.24, mood = '', hd = true, format = 'image/png', instant = 1.2, vise = null, tout = false } = {}) {
+  const cle = JSON.stringify([fiche, taille, cadre, mode, angle, mood, hd, format, instant, vise, tout]);
   if (cache.has(cle)) return cache.get(cle);
-  const a = appareil(), p = new Perso(fiche, { hd }); p.calme = true; p.mode = mode; p.faitsMode = new Set();
+  const a = appareil(), p = new Perso(fiche, { hd, tout }); p.calme = true; p.mode = mode; p.faitsMode = new Set();
   p.objet.rotation.y = cadre === 'main' ? 0 : angle; a.scene.add(p.objet);
   p.t = 0; if (mood) p.mood(mood); for (let i = 0; i < instant / 0.03; i++) p.tic(0.03); p.clin = 2; p.tic(0.001);
-  const [ky, kd] = (fiche.p === 'champignon' && { buste: [0.6, 0.64], tete: [0.56, 0.62] }[cadre]) || CADRES[cadre] || CADRES.buste, H = p.hauteur, cy = vise ? vise[1] : H * ky, demi = vise ? vise[2] : H * kd, x = vise ? vise[0] : cadre === 'main' ? 0.34 : 0; // vise : [x, y, demi-hauteur] pour cadrer une scène à la main
+  const [ky, kd] = (fiche.p === 'champignon' && { buste: [0.6, 0.64], tete: [0.56, 0.62] }[cadre]) || CADRES[cadre] || CADRES.buste, H = p.hauteur, haut = p.f.tete && cadre.endsWith('vedette') ? 0.3 : 0, cy = vise ? vise[1] : H * ky + haut * 0.55, demi = vise ? vise[2] : H * kd + haut * 0.6, x = vise ? vise[0] : cadre === 'main' ? 0.34 : 0; // vise : [x, y, demi-hauteur] pour cadrer une scène à la main
   a.rendu.setSize(taille, taille, false);
   a.cam.position.set(x, cy + demi * 0.35, demi / Math.tan((12 * Math.PI) / 180)); a.cam.lookAt(x, cy, 0); a.cam.updateProjectionMatrix();
   a.rendu.render(a.scene, a.cam);

@@ -1,14 +1,17 @@
-/* L'intro : une balle rebondit, les lettres sortent de terre, et l'équilibriste arrive en roulant. Tout se joue en transform et opacity :
-   l'animation reste fluide pendant que le décor en 3D se construit derrière. */
+/* L'intro : une balle rebondit, les lettres sortent de terre, et l'équilibriste arrive en roulant. Tout se joue en transform (en pixels) et en opacity :
+   la carte graphique anime seule, et le mouvement reste fluide pendant que le décor en 3D se construit derrière. */
 .intro { position: fixed; inset: 0; z-index: 900; overflow: hidden; display: grid; place-items: center; background: #1B2E86; cursor: pointer; }
-.intro-ciel { position: absolute; inset: 0; background: radial-gradient(circle at 50% 46%, #3E66E0 0, #2446B8 32%, #18257A 66%, #0E1440 100%); }
-.intro-rayons { position: absolute; left: 50%; top: 46%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(rgba(255, 255, 255, .075) 0 10deg, transparent 10deg 20deg); -webkit-mask: radial-gradient(circle, #000 8%, transparent 46%); mask: radial-gradient(circle, #000 8%, transparent 46%); animation: intro-tour 60s linear infinite; }
-@keyframes intro-tour { to { rotate: 360deg; } }
+.intro-ciel, .intro-nuit { position: absolute; inset: 0; will-change: opacity; }
+.intro-ciel { background: radial-gradient(circle at 50% 46%, #3E66E0 0, #2446B8 32%, #18257A 66%, #0E1440 100%); }
+/* Les rayons tournent sous un voile fixe : pas de masque à recalculer à chaque image */
+.intro-rayons { position: absolute; left: 50%; top: 46%; width: 126vmax; height: 126vmax; margin: -63vmax 0 0 -63vmax; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 255, 255, .085) 0 10deg, transparent 10deg 20deg); will-change: transform, opacity; animation: intro-tour 60s linear infinite; }
+.intro-nuit { background: radial-gradient(circle at 50% 46%, #3E66E0 0, rgba(52, 90, 210, .6) 9%, rgba(36, 70, 184, .06) 26%, rgba(27, 47, 140, .5) 48%, #18257A 66%, #0E1440 100%); }
+@keyframes intro-tour { to { transform: rotate(360deg); } }
 .intro-logo { position: relative; width: min(74vw, 118vh, 62rem); aspect-ratio: 3821 / 2450; transform-origin: 0 0; will-change: transform; }
-.intro-logo svg, .intro-logo i { position: absolute; display: block; will-change: transform, opacity; overflow: visible; }
-.intro-logo .lettre { transform-origin: 45% 100%; } .intro-logo .troupe { position: absolute; inset: 0; will-change: transform; transform-origin: 81.4% 92%; }
-.intro-logo .etincelle { width: 3.2%; aspect-ratio: 1; margin: -1.6%; clip-path: polygon(50% 0, 61% 36%, 98% 36%, 68% 58%, 79% 95%, 50% 72%, 21% 95%, 32% 58%, 2% 36%, 39% 36%); opacity: 0; }
-.intro-ombre { border-radius: 50%; background: rgba(8, 12, 50, .42); }
+.intro-logo .etage { position: absolute; inset: 0; will-change: transform; } .intro-logo > .etage { transform-origin: 50% 55%; }
+.intro-logo .morceau, .intro-logo i, .intro-logo .traine { position: absolute; display: block; will-change: transform, opacity; } .intro-logo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.intro-logo .lettre { transform-origin: 45% 100%; } .intro-logo .fond { transform-origin: 50% 55%; } .intro-logo .traine { border-radius: 50%; background: #FFC400; opacity: 0; }
+.intro-logo .etincelle { left: 50%; top: 52%; width: 3.2%; aspect-ratio: 1; margin: -1.6%; clip-path: polygon(50% 0, 61% 36%, 98% 36%, 68% 58%, 79% 95%, 50% 72%, 21% 95%, 32% 58%, 2% 36%, 39% 36%); }
 .intro-passer { position: absolute; right: 1.4rem; bottom: 1.2rem; padding: .45rem 1rem; border: 0; border-radius: 2rem; background: rgba(255, 255, 255, .14); color: #FFF4E0; font: 600 1rem Gabarito, 'Trebuchet MS', system-ui, sans-serif; cursor: pointer; opacity: 0; animation: intro-voir .4s .8s forwards; } .intro-passer:hover, .intro-passer:focus-visible { background: rgba(255, 255, 255, .26); }
 @keyframes intro-voir { to { opacity: 1; } }
 .intro.fini { pointer-events: none; } .intro.fini .intro-passer { display: none; }

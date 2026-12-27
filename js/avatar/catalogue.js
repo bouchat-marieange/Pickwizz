@@ -1,6 +1,7 @@
 // Qui est qui : l'identité des personnages et la liste des accessoires.
 // Ce fichier ne contient que des données (pas de 3D), pour que les règles et les tests puissent le lire partout.
 import { ROBES } from './robes.js';
+import { MOODS } from '../moods.js';
 import { EQUIPES, MOTIFS_SPORT, SPORT, COURS, COMPLETS, deSport, colorable } from './equipes.js';
 export { ROBES, EQUIPES, MOTIFS_SPORT, SPORT, COURS, COMPLETS, deSport, colorable };
 // Remplis par les packs (js/packs/charger.js) : choix supplémentaires d'un personnage, et accessoires qui lui sont réservés
@@ -106,14 +107,21 @@ export const FAMILLES = [
 ];
 
 // Une fiche venue du réseau n'est jamais crue sur parole : on ne garde que ce qui existe.
-export function valider(f) {
+// « tout » : sur la vignette d'un quiz, même un personnage de pack se déguise.
+export function valider(f, tout = false) {
   const r = { p: Object.hasOwn(PERSONNAGES, f?.p) ? f.p : 'renard' }; if (f?.visage === 'sucette' && !f.main) f = { ...f, main: 'sucette' }; // les anciens avatars l'avaient à la bouche
-  const libre = habillable(r.p); for (const { id } of EMPLACEMENTS) r[id] = libre && toutDe(r.p, id).includes(f?.[id]) ? f[id] : '';
+  const libre = tout || habillable(r.p); for (const { id } of EMPLACEMENTS) r[id] = libre && toutDe(r.p, id).includes(f?.[id]) ? f[id] : '';
   for (const t of TRAITS[r.p] || []) r[t.id] = t.choix.some((x) => x.id === f?.[t.id]) ? f[t.id] : DEPARTS[r.p]?.[t.id] ?? t.choix[0].id;
   if (TRAITS[r.p]?.length && !r.bas) r.bas = DEPARTS[r.p]?.bas || 'jean'; // l’humain ne sort pas sans pantalon
   const robes = ROBES[r.p] || []; r.robe = (robes.find((x) => x.id === f?.robe) || robes[0])?.id || '';
   if (libre) { if (Object.hasOwn(EQUIPES, f?.equipe ?? '')) r.equipe = f.equipe; if (Object.hasOwn(MOTIFS_SPORT, f?.motif ?? '')) r.motif = f.motif; if (/^(\d{1,2}|non)$/.test(f?.numero ?? '')) r.numero = `${f.numero}`; } // les couleurs du vestiaire, si on les a choisies
   return r;
+}
+// La vedette d'une affiche : son costume, sans restriction, et sa pose { mood, cadre, place, angle }
+export const POSES = { cadre: ['visage', 'buste', 'pied'], place: ['gauche', 'centre', 'droite'] };
+export function vedetteSure(f) {
+  const r = valider(f, true), p = f?.pose, q = {}; if (p && typeof p === 'object') { if (Object.hasOwn(MOODS, p.mood || '')) q.mood = p.mood; for (const [k, l] of Object.entries(POSES)) if (l.includes(p[k])) q[k] = p[k]; if (Number.isFinite(p.angle)) q.angle = Math.max(-60, Math.min(60, Math.round(p.angle))); }
+  return Object.keys(q).length ? { ...r, pose: q } : r;
 }
 const un = (l) => l[Math.floor(Math.random() * l.length)];
 // Le personnage de départ : une couleur, et rien d'autre. Chacun ajoute ce qui lui plaît, sans rien devoir enlever.

@@ -5,6 +5,7 @@ import { Partie, verifierQuiz } from '../js/partie.js';
 import { LIMITES, avecFiches, blocsDe, mediasDe, ficheNue, blocNu, vide, plein, enLigne, enBlocs, dit, direBlocs, dureeLecture, couperTexte } from '../js/fiches/modele.js';
 import { lireFormule, enXML, direFormule, estChimie } from '../js/fiches/formules.js';
 import { PALETTE, signes, chercher } from '../js/fiches/symboles.js';
+import { porteeVierge, nettoyerPortee, nomNote, aJouer, mesurer, tracer, decrire, dureePortee } from '../js/fiches/portee.js';
 
 const q = (plus = {}) => ({ type: 'quiz', texte: 'Un ?', duree: 20, choix: ['a', 'b'], bonnes: [0], ...plus }), T = (texte) => ({ t: 'texte', texte }), F = { titre: 'Ma fiche', courte: [T('Court.')], longue: [T('Long.')] };
 const ouvrir = (questions, plus) => verifierQuiz({ titre: 'T', questions, ...plus }).quiz, xml = (s) => enXML(lireFormule(s).arbre).replace(/ (?:mathvariant|form|lspace|rspace|stretchy)="[^"]*"/g, '');
@@ -90,3 +91,31 @@ test('symboles : chaque signe a un nom, et se retrouve en cherchant', () => {
 });
 test('symboles : ce que la palette insère se lit sans souci une fois rempli', () => { for (const s of signes().filter((x) => /^\$.*\$$/.test(x.i))) { const f = s.i.slice(1, -1).replace('¦', 'x').replace('()', '(y)'); assert.ok(!lireFormule(f).souci, `${s.nom} : ${f} : ${lireFormule(f).souci}`); } });
 test('symboles : la phonétique de cinq langues est là', () => { const g = PALETTE.find((o) => o.id === 'api').groupes.map((x) => x.nom).join(); for (const l of ['Français', 'Anglais', 'Néerlandais', 'Allemand', 'Espagnol']) assert.ok(g.includes(l), l); });
+
+// ---------- les schémas ----------
+test('schéma : ses repères restent dans l’image, un nom vide se garde, et le trop-plein s’arrête', () => {
+  const z = ouvrir([q({ fiche: { courte: [{ t: 'schema', image: 'https://exemple.be/a.png', legende: 'Une cellule', reperes: [{ x: 150, y: -4, t: ' Noyau\n' }, { x: 12.345, y: 50, t: '' }, { x: 'a', y: 2 }, null, ...Array(40).fill({ x: 1, y: 1, t: 'x' })] }] } })]), b = z.questions[0].fiche.courte[0];
+  assert.equal(b.t, 'schema'); assert.deepEqual(b.reperes.slice(0, 2), [{ x: 100, y: 0, t: 'Noyau' }, { x: 12.3, y: 50, t: '' }]); assert.equal(b.reperes.length, 20); assert.equal(mediasDe(z).length, 1);
+  assert.deepEqual(ouvrir([q({ fiche: JSON.parse(JSON.stringify(ficheNue(z.questions[0].fiche))) })]).questions[0].fiche, z.questions[0].fiche); assert.match(dit({ ...b, reperes: b.reperes.slice(0, 2) }), /^Une cellule\. 1, Noyau\.$/);
+});
+test('schéma : ni vidéo, ni image absente', () => { const L = ouvrir([q({ fiche: { courte: [T('a'), { t: 'schema', reperes: [{ x: 1, y: 1, t: 'x' }] }, { t: 'schema', image: 'https://exemple.be/a.mp4' }] } })]).questions[0].fiche.courte; assert.deepEqual(L.map((b) => b.t), ['texte', 'video']); assert.ok(vide({ t: 'schema', image: null, reperes: [{ x: 1, y: 1 }] })); });
+
+// ---------- les portées ----------
+const N = (p, d = 'noire', a) => ({ d, n: [{ p, ...(a && { a }) }] }), P = (plus = {}) => ({ ...porteeVierge(), ...plus });
+test('portée : ce qui vient d’ailleurs est ramené à des valeurs connues', () => {
+  const b = nettoyerPortee({ cle: '<svg>', armure: 99, mesure: '7/13', tempo: 'x', noms: 'oui', notes: [{ d: 'longue', n: [{ p: 40, a: 'zz' }, { p: 40 }, { p: 'a' }, null] }, { b: '"><script>' }, null, 'x', ...Array(300).fill(N(0))] });
+  assert.deepEqual([b.cle, b.armure, b.mesure, b.tempo, b.noms], ['sol', 7, '', 90, false]); assert.deepEqual(b.notes[0], { d: 'noire', n: [{ p: 9 }] }); assert.deepEqual(b.notes[1], { b: 'simple' }); assert.ok(b.notes.length <= 96); assert.doesNotMatch(tracer(b).svg, /script|undefined|NaN/);
+  assert.deepEqual(nettoyerPortee(b), b); const z = ouvrir([q({ fiche: { courte: [{ t: 'portee', notes: [] }, { t: 'portee', cle: 'fa', notes: [N(1)], legende: 'Un air' }] } })]).questions[0].fiche.courte; assert.equal(z.length, 1); assert.equal(z[0].legende, 'Un air'); assert.deepEqual(blocNu(z[0]), z[0]); assert.equal(dit(z[0]), 'Un air.');
+});
+test('portée : le nom des notes suit la clé et l’armure', () => {
+  assert.deepEqual([-6, -4, -2, 0, 4].map((p) => nomNote(P(), { p })), ['do', 'mi', 'sol', 'si', 'fa']); assert.equal(nomNote(P({ cle: 'fa' }), { p: 0 }), 'ré'); assert.equal(nomNote(P({ cle: 'fa' }), { p: 2 }), 'fa'); assert.equal(nomNote(P({ cle: 'ut' }), { p: 0 }), 'do');
+  assert.equal(nomNote(P({ armure: 1 }), { p: 4 }), 'fa dièse'); assert.equal(nomNote(P({ armure: 1 }), { p: 4, a: 'n' }), 'fa'); assert.equal(nomNote(P({ armure: -2 }), { p: 0 }), 'si bémol'); assert.equal(nomNote(P({ armure: -2 }), { p: 3 }), 'mi bémol'); assert.equal(nomNote(P({ armure: -2 }), { p: 2 }), 'ré');
+});
+test('portée : on entend les bonnes hauteurs, et une altération dure jusqu’à la barre', () => {
+  assert.deepEqual(aJouer(P({ notes: [N(-6), N(-1), N(0), N(1)] })).map((x) => x.midi[0]), [60, 69, 71, 72]); assert.equal(aJouer(P({ cle: 'fa', notes: [N(2)] }))[0].midi[0], 53); assert.equal(aJouer(P({ cle: 'ut', notes: [N(0)] }))[0].midi[0], 60);
+  assert.deepEqual(aJouer(P({ mesure: '2/4', notes: [N(-3, 'noire', 'd'), N(-3), N(-3), N(-3, 'noire', 'b')] })).map((x) => x.midi[0]), [66, 66, 65, 64]); assert.deepEqual(aJouer(P({ notes: [{ d: 'noire', pt: true, n: [] }, N(0, 'croche')] })).map((x) => [x.t, x.d]), [[0, 1.5], [1.5, 0.5]]); assert.equal(dureePortee(P({ tempo: 60, notes: [N(0), N(0)] })), 2);
+});
+test('portée : les barres se posent quand la mesure est pleine, sauf à la fin ou si une barre suit', () => {
+  assert.deepEqual(mesurer(P({ mesure: '3/4', notes: [N(0), N(0), N(0), N(0), N(0, 'blanche')] })).map((x) => x.barre), [false, false, true, false, false]); assert.equal(mesurer(P({ mesure: '2/4', notes: [N(0, 'blanche'), { b: 'fin' }] }))[0].barre, false); assert.ok(mesurer(P({ mesure: '', notes: Array(9).fill(N(0)) })).every((x) => !x.barre));
+});
+test('portée : longue, elle passe à la ligne sans perdre une note', () => { const b = P({ notes: Array.from({ length: 60 }, (_, i) => N((i % 9) - 4, i % 3 ? 'croche' : 'noire')) }), t = tracer(b, { large: 48 }); assert.ok(t.lieux.portees.length > 2); assert.deepEqual(t.lieux.temps.map((x) => x.i), b.notes.map((_, i) => i)); assert.ok(t.lieux.temps.every((x) => x.x < 48)); assert.ok(t.l <= 49); assert.match(decrire(b), /^Portée en clé de sol, mesure à 4 4 : /); });

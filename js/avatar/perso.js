@@ -43,9 +43,9 @@ const NIVEAUX = [{ pas: 0.04, couches: 11, fin: 1 }, { pas: 0.052, couches: 5, f
 const poseNeutre = () => ({ e: 1, px: 0, pz: 0, to: 0, dy: 0, dx: 0, ry: 0, rx: 0, rz: 0, tx: 0, ty: 0, tz: 0, g: [0.42, 0.35, 0, 1], d: [0.42, 0.35, 0, 1], jg: [0.05, 0, 0, 1], jd: [0.05, 0, 0, 1], yeux: 'ouvert', bouche: 'repos', o: 1, b: 1, gx: null, gy: null, or: 0, qu: 0, ai: 0, z: 1, sx: 1, sy: 1, pivot: 0 });
 
 export class Perso {
-  constructor(fiche, { hd = true, niveau = hd ? 0 : 1 } = {}) { this.niveau = niveau; this.fin = NIVEAUX[niveau].fin; finesse(this.fin, () => this.batir(fiche)); }
-  batir(fiche) {
-    this.f = valider(fiche); this.hd = this.niveau === 0; this.car = CARACTERES[this.f.p]; const robe = (ROBES[this.f.p] || []).find((r) => r.id === this.f.robe) || {};
+  constructor(fiche, { hd = true, niveau = hd ? 0 : 1, tout = false } = {}) { this.niveau = niveau; this.fin = NIVEAUX[niveau].fin; finesse(this.fin, () => this.batir(fiche, tout)); }
+  batir(fiche, tout) {
+    this.f = valider(fiche, tout); this.hd = this.niveau === 0; this.car = CARACTERES[this.f.p]; const robe = (ROBES[this.f.p] || []).find((r) => r.id === this.f.robe) || {};
     this.c = CORPS[this.f.p]; if (typeof this.c === 'function') this.c = this.c(this.f, robe); this.cle = this.c.cle || this.f.p; // cle : même clé, même silhouette (peau, relief et patrons partagés)
     const teintes = teinteur(robe.t); this.teinte = this.teintes = teintes; this.robe = robe; this.fond = this.teinte(this.c.fond); this.matiere = robe.matiere || this.c.matiere || 'fourrure';
     this.objet = new THREE.Group();   // placé par le décor

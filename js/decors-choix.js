@@ -1,9 +1,10 @@
 // La fenêtre de choix du décor : les lieux rangés par catégorie, avec une recherche qui ne craint ni les accents ni les fautes de majuscules.
 import { h, ico, bouton, feuillet, pluriel } from './ui.js';
 import { jouer } from './son.js';
+import { sansAccent } from './identite.js';
 import { LIEUX, NOMS_DECORS, CATEGORIES, MOTS_CLES } from './decors-liste.js';
 
-export const sansAccent = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[’']/g, ' ').toLowerCase();
+export { sansAccent };
 const parmi = (id) => CATEGORIES.filter((c) => c.lieux.includes(id)), INDEX = new Map();
 const texteDe = (id) => INDEX.get(id) || INDEX.set(id, sansAccent([NOMS_DECORS[id].nom, NOMS_DECORS[id].phrase, MOTS_CLES[id] || '', ...parmi(id).map((c) => `${c.nom} ${c.mots || ''}`)].join(' '))).get(id);
 // Chaque mot tapé doit commencer un mot du lieu ; un lieu dont le nom correspond passe devant

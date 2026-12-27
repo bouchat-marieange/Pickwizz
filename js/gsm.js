@@ -1,8 +1,9 @@
 // Le GSM : pseudo, création de l'avatar en 3D, réponses, retours et rang.
-import { h, ico, bouton, pastille, avis, feuillet, curseur, confettis, compter, minuterie, pluriel, typo, $ } from './ui.js';
+import { h, ico, bouton, pastille, avis, feuillet, curseur, confettis, compter, minuterie, pluriel, typo, calme, $ } from './ui.js';
 import { icone } from './icones.js';
 import { Liaison, LOCAL } from './reseau.js';
 import { REPONSES, MAX_JOUEURS, TYPES, GAGNANTS, pseudo } from './partie.js';
+import { pseudoAuHasard } from './pseudos.js';
 import { Vitrine, portrait } from './avatar/studio.js';
 import { ACCESSOIRES } from './avatar/accessoires.js';
 import { PERSONNAGES, EMPLACEMENTS, ROBES, TRAITS, EQUIPES, MOTIFS_SPORT, SPORT, COURS, COMPLETS, colorable, deSport, valider, simple, hasard, listeDe, toutDe, habillable, DEPARTS } from './avatar/catalogue.js';
@@ -69,8 +70,10 @@ function entree(message) {
   noterIci(''); liaison?.fermer(); liaison = null; vue = null; cle = ''; valide = recue = false;
   const c = h('input.champ.code', { type: 'text', value: code, maxlength: 5, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Code de la partie', placeholder: 'CODE', oninput: () => { c.value = c.value.toUpperCase().replace(/[^A-Z]/g, ''); } });
   const n = h('input.champ', { type: 'text', value: nom, maxlength: 15, autocomplete: 'nickname', 'aria-label': 'Ton pseudo', placeholder: 'Ton pseudo', enterkeyhint: 'go' }), e = h('p.erreur', { role: 'alert' }, message || '');
+  // Le dé propose un pseudo à chaque appui ; le clavier reste rangé
+  let tours = 0; const de = h('button.champ-de', { type: 'button', 'aria-label': 'Tirer un pseudo au hasard', title: 'Un pseudo au hasard', onclick: () => { reveiller(); jouer('pop'); n.value = pseudoAuHasard(); e.textContent = ''; dit.textContent = n.value; de.style.setProperty('--t', `${++tours * 360}deg`); if (!calme()) n.animate([{ transform: 'translateY(.35em)', opacity: 0.2 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.3,1.5,.5,1)' }); } }, ico('de')), dit = h('span.cache-visuel', { 'aria-live': 'polite' });
   montrer('entree', h('form', { onsubmit: (ev) => { ev.preventDefault(); reveiller(); if (c.value.length !== 5) { e.textContent = 'Le code compte 5 lettres : il est affiché sur le grand écran ou dans ton invitation.'; c.focus(); return; } if (!pseudo(n.value)) { e.textContent = 'Choisis un pseudo pour entrer en piste.'; n.focus(); return; } if (c.value !== code) sceau = ''; code = c.value; nom = pseudo(n.value); ecrire('kwizz-nom', nom); jouer('lever'); loges(deja()); } },
-    h('h1.logo', {}, h('img', { src: 'img/logo.svg', alt: 'Pickwizz !' })), h('div.scene3d', {}, scene3d()), h('label', {}, 'Code de la partie', c), h('label', {}, 'Ton pseudo', n), h('p.aide', {}, 'Un surnom suffit : tout le monde le verra à l’écran.'), e, h('button.btn.grand', { type: 'submit' }, h('span', {}, 'Choisir mon personnage'))));
+    h('h1.logo', {}, h('img', { src: 'img/logo.svg', alt: 'Pickwizz !' })), h('div.scene3d', {}, scene3d()), h('label', {}, 'Code de la partie', c), h('label', {}, 'Ton pseudo', h('span.avec-de', {}, n, de, dit)), h('p.aide', {}, 'Un surnom suffit : tout le monde le verra à l’écran.'), e, h('button.btn.grand', { type: 'submit' }, h('span', {}, 'Choisir mon personnage'))));
 }
 // Avant de choisir son personnage : demander au grand écran quels packs sont de la partie. S'il tarde, on commence avec ceux de base.
 let attendue = null;

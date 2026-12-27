@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="css/commun.css">
 <link rel="stylesheet" href="css/ecran.css">
+<link rel="stylesheet" href="css/bibliotheque.css">
 <link rel="stylesheet" href="css/editeur.css">
 <link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/fiches.css">
@@ -38,6 +39,20 @@
 </head>
 <body class="ecran sombre">
 <div id="intro" class="intro"></div>
+<button id="plein" class="pastille" type="button" aria-label="Plein écran" title="Plein écran (touche F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ouvre" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="ferme" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
+<script>
+  // Le plein écran, prêt dès la première image. Aucun navigateur ne l'ouvre sans un geste : une fois choisi, il revient tout seul au premier clic des ouvertures suivantes.
+  (function () {
+    var b = document.getElementById('plein'), page = document.documentElement, CLE = 'kwizz-plein', choisi = ''; try { choisi = localStorage.getItem(CLE) || ''; } catch (e) { /* navigation privée */ }
+    if (!page.requestFullscreen) { b.hidden = true; return; }
+    var entrer = function () { return page.requestFullscreen({ navigationUI: 'hide' }).catch(function () { dispatchEvent(new Event('plein-refuse')); }); };
+    window.pleinEcran = function () { revenir(); return document.fullscreenElement ? document.exitFullscreen() : entrer(); };
+    var geste = function (e) { if (e.key === 'Escape' || (e.target.closest && e.target.closest('#plein'))) return; revenir(); if (!document.fullscreenElement) entrer(); }, revenir = function () { removeEventListener('click', geste, true); removeEventListener('keydown', geste, true); };
+    if (choisi) { addEventListener('click', geste, true); addEventListener('keydown', geste, true); }
+    b.addEventListener('click', window.pleinEcran);
+    document.addEventListener('fullscreenchange', function () { var oui = !!document.fullscreenElement, t = oui ? 'Quitter le plein écran' : 'Plein écran'; b.setAttribute('aria-label', t); b.title = t + ' (touche F)'; try { localStorage.setItem(CLE, oui ? '1' : ''); } catch (e) { /* idem */ } });
+  })();
+</script>
 <canvas id="piste" aria-hidden="true"></canvas>
 <div id="etiquettes" aria-hidden="true"></div>
 <div id="voile" aria-hidden="true"></div>

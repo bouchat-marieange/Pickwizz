@@ -1,0 +1,1125 @@
+{
+ "id": "pubs",
+ "titre": "Une page de pub !",
+ "sujet": "50 extraits de pubs télé cultes : quelle marque se cache derrière ?",
+ "decor": "cinema",
+ "theme": "fun",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "annees80",
+  "humain"
+ ],
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Quelle eau a fait rouler ces bébés ?",
+   "duree": 10,
+   "choix": [
+    "Spa",
+    "Vittel",
+    "Evian",
+    "Volvic"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=ccCDgXb3Gtk",
+    "debut": 11,
+    "fin": 21,
+    "rideau": true
+   },
+   "credit": "Chaîne « MAD Paris », via YouTube",
+   "info": "« Roller Babies » (2009) est entré dans le Livre Guinness des records : la pub avait déjà été vue plus de 45 millions de fois en ligne en novembre 2009."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pour quel chocolat cette marmotte travaille-t-elle ?",
+   "duree": 10,
+   "choix": [
+    "Milka",
+    "Côte d’Or",
+    "Lindt",
+    "Nestlé"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=0_ytHd4mlZc",
+    "debut": 9,
+    "fin": 17.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "« Et la marmotte, elle met le chocolat dans le papier d’alu ! » Depuis 1998, cette réplique sert à dire qu’on ne croit pas un mot d’une histoire."
+  },
+  {
+   "type": "quiz",
+   "texte": "1978 : quelle marque de machines à laver a rendu cette lavandière célèbre ?",
+   "duree": 10,
+   "choix": [
+    "Miele",
+    "Brandt",
+    "Whirlpool",
+    "Vedette"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=F7p3VSqMi2A",
+    "debut": 4,
+    "fin": 11.8,
+    "rideau": true
+   },
+   "credit": "Chaîne « Le Publiblivore », via YouTube",
+   "info": "La Mère Denis s’appelait Jeanne-Marie Le Calvé. Elle avait vraiment été lavandière, en Normandie. Sa phrase « C’est ben vrai, ça ! » est restée culte."
+  },
+  {
+   "type": "quiz",
+   "texte": "2011 : quelle marque de voitures a engagé ce tout petit Dark Vador ?",
+   "duree": 10,
+   "choix": [
+    "Ford",
+    "Volkswagen",
+    "Toyota",
+    "Audi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=hBuQopNu2Is",
+    "debut": 2,
+    "fin": 12,
+    "rideau": true
+   },
+   "credit": "Chaîne « Creativos de Internet », via YouTube",
+   "info": "Dans le reste du film, il croit démarrer une voiture grâce à la Force. Lancée pour le Super Bowl, c’est la pub vidéo la plus vue au monde en 2011. Sous le casque, Max Page avait six ans."
+  },
+  {
+   "type": "quiz",
+   "texte": "1990 : pour quelle maison claquent tous ces volets ?",
+   "duree": 10,
+   "choix": [
+    "Chanel",
+    "Dior",
+    "Guerlain",
+    "Yves Saint Laurent"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=4PPBwAfGiak",
+    "debut": 7,
+    "fin": 16.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « Le Publiblivore », via YouTube",
+   "info": "Pour ce parfum, « Égoïste », Jean-Paul Goude a fait construire une fausse façade de palace près de Rio de Janeiro. Le film a reçu un Lion d’or à Cannes."
+  },
+  {
+   "type": "quiz",
+   "texte": "1971 : pour quelle boisson ces jeunes chantent-ils sur une colline ?",
+   "duree": 10,
+   "choix": [
+    "Pepsi",
+    "Fanta",
+    "Coca-Cola",
+    "7Up"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=2msbfN81Gm0",
+    "debut": 2,
+    "fin": 12,
+    "rideau": true
+   },
+   "credit": "Chaîne « CokeConversations », via YouTube",
+   "info": "L’idée de la chanson est née en janvier 1971, dans un aéroport : des passagers bloqués par le brouillard se consolaient avec un Coca. Le film a été tourné près de Rome."
+  },
+  {
+   "type": "quiz",
+   "texte": "2011 : pour quelle chaîne cet ours dirige-t-il un tournage ?",
+   "duree": 10,
+   "choix": [
+    "TF1",
+    "Canal+",
+    "Arte",
+    "HBO"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=OWOeEqyD_gM",
+    "debut": 22,
+    "fin": 32,
+    "rideau": true
+   },
+   "credit": "Chaîne « Viralmente », via YouTube",
+   "info": "Ce grand réalisateur est une peau d’ours posée devant une télé : à force de regarder des films, elle a tout appris du cinéma. Une idée de l’agence BETC."
+  },
+  {
+   "type": "quiz",
+   "texte": "1992 : quelle lessive a donné la parole aux singes ?",
+   "duree": 10,
+   "choix": [
+    "Dash",
+    "Ariel",
+    "Persil",
+    "Omo"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=z-7jUn4FJ1Q",
+    "debut": 1,
+    "fin": 7.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « Souviens Toi », via YouTube",
+   "info": "Les singes d’Omo Micro parlent une langue inventée pour la pub : le « poldomoldave ». Il en reste une formule culte : « touti rikiki, maousse costo »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Tu as de la peine pour cette lampe ? Quel magasin en est responsable ?",
+   "duree": 10,
+   "choix": [
+    "Conforama",
+    "Maisons du Monde",
+    "Brico",
+    "IKEA"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=dBqhIVyfsRg",
+    "debut": 16,
+    "fin": 26,
+    "rideau": true
+   },
+   "credit": "Chaîne « cheedogg », via YouTube",
+   "info": "À la fin, un homme se moque de toi : une lampe n’a pas de sentiments, et la nouvelle est bien mieux ! Ce film de 2002 est signé Spike Jonze."
+  },
+  {
+   "type": "quiz",
+   "texte": "1975 : quelle marque de pâtes fait craquer ce curé ?",
+   "duree": 10,
+   "choix": [
+    "Panzani",
+    "Barilla",
+    "Lustucru",
+    "Buitoni"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Kj8XuYUiPRY",
+    "debut": 4,
+    "fin": 11.8,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "Voici Don Patillo, joué par André Aubert. Il parodie Don Camillo, le curé italien que Fernandel jouait au cinéma."
+  },
+  {
+   "type": "quiz",
+   "texte": "1985 : quelle marque de jeans a osé cette lessive en public ?",
+   "duree": 10,
+   "choix": [
+    "Wrangler",
+    "Levi’s",
+    "Lee",
+    "Diesel"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Q56M5OZS1A8",
+    "debut": 33,
+    "fin": 43,
+    "rideau": true
+   },
+   "credit": "Chaîne « oonai5000 », via YouTube",
+   "info": "Nick Kamen lave son 501 dans une laverie, sur un air de Marvin Gaye. Selon une estimation souvent citée, les ventes de ce jean ont ensuite bondi de 800 % au Royaume-Uni."
+  },
+  {
+   "type": "quiz",
+   "texte": "2013 : Jean-Claude Van Damme a l’air calme… Pour quelle marque de camions ?",
+   "duree": 10,
+   "choix": [
+    "Scania",
+    "DAF",
+    "Volvo",
+    "Mercedes-Benz"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=M7FIvfx5J10",
+    "debut": 11,
+    "fin": 20,
+    "rideau": true
+   },
+   "credit": "Chaîne « Volvo Trucks », via YouTube",
+   "info": "La caméra recule et tout s’explique : l’acteur belge est debout sur les rétroviseurs de deux camions, qui s’écartent jusqu’au grand écart !"
+  },
+  {
+   "type": "quiz",
+   "texte": "Il est perdu dans le désert… Quel bonbon va lui faire un deuxième effet ?",
+   "duree": 10,
+   "choix": [
+    "Kiss Cool",
+    "Tic Tac",
+    "Ricola",
+    "Fisherman’s Friend"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=jbnZEW1GS44",
+    "debut": 5,
+    "fin": 13,
+    "rideau": true
+   },
+   "credit": "Chaîne « R2dd-video », via YouTube",
+   "info": "Le « deuxième effet Kiss Cool » a quitté la pub pour la langue de tous les jours : on le dit d’une conséquence qui arrive après coup."
+  },
+  {
+   "type": "quiz",
+   "texte": "1990 : pour quelle boisson cette femme va-t-elle défier un lion ?",
+   "duree": 10,
+   "choix": [
+    "Badoit",
+    "Schweppes",
+    "San Pellegrino",
+    "Perrier"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=1Sz8LtIR73I",
+    "debut": 4,
+    "fin": 13.4,
+    "rideau": true
+   },
+   "credit": "Chaîne « MAD Paris », via YouTube",
+   "info": "Elle rugit plus fort que le lion et garde la bouteille. Ce film de Jean-Paul Goude a reçu un Grand Prix au festival de la publicité de Cannes."
+  },
+  {
+   "type": "quiz",
+   "texte": "1993 : quelle compagnie d’assurances raconte la vie sur cet air de valse ?",
+   "duree": 10,
+   "choix": [
+    "AXA",
+    "Ethias",
+    "CNP",
+    "MAAF"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=6gxwLaeZgWQ",
+    "debut": 8,
+    "fin": 18,
+    "rideau": true
+   },
+   "credit": "Chaîne « Thomas », via YouTube",
+   "info": "La musique est la Valse n° 2 de Dmitri Chostakovitch. Beaucoup de gens la connaissent grâce à cette série de pubs, commencée en 1993."
+  },
+  {
+   "type": "quiz",
+   "texte": "2022 : de quelle marque sont ces oursons qui se font des câlins ?",
+   "duree": 10,
+   "choix": [
+    "Lutti",
+    "Haribo",
+    "Carambar",
+    "Têtes Brûlées"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=TCZEfdbRbwo",
+    "debut": 14,
+    "fin": 22.3,
+    "rideau": true
+   },
+   "credit": "Chaîne « PubTélé », via YouTube",
+   "info": "Le nom de la marque cache celui de son créateur et de sa ville : HAns RIegel, de BOnn, en Allemagne."
+  },
+  {
+   "type": "quiz",
+   "texte": "1984 : quelle marque d’ordinateurs s’annonce à coups de marteau ?",
+   "duree": 10,
+   "choix": [
+    "IBM",
+    "Apple",
+    "Atari",
+    "Commodore"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=ErwS24cBZPc",
+    "debut": 37,
+    "fin": 47,
+    "rideau": true
+   },
+   "credit": "Chaîne « Retro Recipes x Commodore », via YouTube",
+   "info": "Ridley Scott a réalisé ce film pour le lancement du Macintosh, diffusé pendant le Super Bowl de 1984. Il fait un clin d’œil au roman « 1984 » de George Orwell."
+  },
+  {
+   "type": "quiz",
+   "texte": "Début des années 80 : quel produit la fait glisser d’un bout à l’autre de la table ?",
+   "duree": 10,
+   "choix": [
+    "Cif",
+    "Ajax",
+    "Monsieur Propre",
+    "Pliz"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=--KirgsIX9I",
+    "debut": 11,
+    "fin": 17.3,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "« J’ferais pas ça tous les jours ! » Avec cette réplique, la comédienne Marie-Pierre Casey est devenue une vedette de la pub."
+  },
+  {
+   "type": "quiz",
+   "texte": "2007 : George Clooney croit qu’on parle de lui. Mais de quel café parle-t-on ?",
+   "duree": 10,
+   "choix": [
+    "Nespresso",
+    "Senseo",
+    "Lavazza",
+    "Douwe Egberts"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=0AWb4jp1LkE",
+    "debut": 25,
+    "fin": 34.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « LLandROC », via YouTube",
+   "info": "Riche, profond, sensuel… Les deux femmes décrivent leur tasse, pas l’acteur. C’est le gag de toute la série de pubs avec George Clooney."
+  },
+  {
+   "type": "quiz",
+   "texte": "Il cabosse sa voiture pour qu’elle ressemble à un modèle… de quelle marque ?",
+   "duree": 10,
+   "choix": [
+    "Fiat",
+    "Renault",
+    "Peugeot",
+    "Toyota"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=No26JKQKZNE",
+    "debut": 14,
+    "fin": 23.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « flyeast », via YouTube",
+   "info": "Il rêve d’une 206 ! Ce film du début des années 2000 a été tourné à Jaipur, en Inde. L’éléphant a donné un coup de fesses, pardon, un coup de main."
+  },
+  {
+   "type": "quiz",
+   "texte": "2005 : quelle marque de voitures écrase un sushi et une baguette ?",
+   "duree": 10,
+   "choix": [
+    "Citroën",
+    "Volkswagen",
+    "Toyota",
+    "Renault"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=zdskZXFTF3I",
+    "debut": 9,
+    "fin": 18.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « EmileVictor », via YouTube",
+   "info": "Juste avant, une saucisse allemande explose contre le mur. La baguette, elle, s’écrase en douceur : une façon de dire que les voitures françaises protègent mieux que les autres."
+  },
+  {
+   "type": "quiz",
+   "texte": "2005 : quelle marque de téléviseurs a lâché toutes ces balles ?",
+   "duree": 10,
+   "choix": [
+    "Samsung",
+    "Sony",
+    "Philips",
+    "LG"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=KMl5l6mOySU",
+    "debut": 30,
+    "fin": 40,
+    "rideau": true
+   },
+   "credit": "Chaîne « TheGreatSaltLake », via YouTube",
+   "info": "Environ 250 000 balles rebondissantes ont vraiment dévalé les rues de San Francisco. Elles n’ont pas été ajoutées par ordinateur !"
+  },
+  {
+   "type": "quiz",
+   "texte": "1984 : quelles pâtes Germaine sert-elle à ces drôles de clients ?",
+   "duree": 10,
+   "choix": [
+    "Barilla",
+    "Panzani",
+    "Lustucru",
+    "Buitoni"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HD4ALrzDP_A",
+    "debut": 17,
+    "fin": 25,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "Le film est d’Étienne Chatiliez. Quatre ans plus tard, il tournera au cinéma « La vie est un long fleuve tranquille »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle boisson raconte ses pubs avec ces dessins ?",
+   "duree": 10,
+   "choix": [
+    "Red Bull",
+    "Monster",
+    "Burn",
+    "Coca-Cola"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=5-pwocjR0MQ",
+    "debut": 4,
+    "fin": 14,
+    "rideau": true
+   },
+   "credit": "Chaîne « Flying Planet », via YouTube",
+   "info": "La recette ne change pas : un gag en dessin animé, une gorgée, et le personnage s’envole. « Red Bull donne des ailes. »"
+  },
+  {
+   "type": "quiz",
+   "texte": "2011 : quelle compagnie aérienne s’envole avec ces deux danseurs ?",
+   "duree": 10,
+   "choix": [
+    "Air France",
+    "Brussels Airlines",
+    "KLM",
+    "Lufthansa"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=ivYr-eQJxUA",
+    "debut": 42,
+    "fin": 52,
+    "rideau": true
+   },
+   "credit": "Chaîne « MAD Paris », via YouTube",
+   "info": "Le film a été tourné au Maroc, dans le désert près de Ouarzazate, sur un miroir de 400 m² et en un seul plan. La danse est d’Angelin Preljocaj."
+  },
+  {
+   "type": "quiz",
+   "texte": "Vers 1970 : de quel chocolat Salvador Dalí est-il devenu fou ?",
+   "duree": 10,
+   "choix": [
+    "Suchard",
+    "Poulain",
+    "Menier",
+    "Lanvin"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=YbMvV91XkRE",
+    "debut": 5,
+    "fin": 10,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "« Je suis fou du chocolat Lanvin ! » Le peintre a aussi joué dans des pubs pour une compagnie aérienne, des voitures et un médicament."
+  },
+  {
+   "type": "quiz",
+   "texte": "Noël 2018 : quel opérateur a fait danser ce papa ?",
+   "duree": 10,
+   "choix": [
+    "Orange",
+    "Bouygues Telecom",
+    "Proximus",
+    "SFR"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=YTZWKKeSa3U",
+    "debut": 8,
+    "fin": 18,
+    "rideau": true
+   },
+   "credit": "Chaîne « ArtboxLTproduction », via YouTube",
+   "info": "Il danse sur « Come and Get Your Love », de Redbone. C’est la chanson sur laquelle Star-Lord danse au début des « Gardiens de la Galaxie »."
+  },
+  {
+   "type": "quiz",
+   "texte": "2003 : quelle marque a démonté une voiture pour cette réaction en chaîne ?",
+   "duree": 10,
+   "choix": [
+    "BMW",
+    "Toyota",
+    "Honda",
+    "Mazda"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=BYsHFos9kHE",
+    "debut": 34,
+    "fin": 44,
+    "rideau": true
+   },
+   "credit": "Chaîne « The Hall of Advertising », via YouTube",
+   "info": "Le film s’appelle « Cog », le mot anglais pour une dent d’engrenage. Pendant deux minutes, des pièces de Honda Accord se poussent l’une l’autre."
+  },
+  {
+   "type": "quiz",
+   "texte": "1971 : quelle marque de collants fait danser ces jambes de toutes les couleurs ?",
+   "duree": 10,
+   "choix": [
+    "Well",
+    "Le Bourget",
+    "Dim",
+    "Wolford"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=bDyYVFrhbAs",
+    "debut": 23,
+    "fin": 33,
+    "rideau": true
+   },
+   "credit": "Chaîne « DIM PARIS », via YouTube",
+   "info": "Le célèbre « pa pa pa pa pa pa » des pubs Dim vient de la musique d’un film de 1967. Elle est de Lalo Schifrin, le compositeur de « Mission : Impossible »."
+  },
+  {
+   "type": "quiz",
+   "texte": "1988 : quelle marque pêche ces bâtonnets de poisson ?",
+   "duree": 10,
+   "choix": [
+    "Findus",
+    "Iglo",
+    "Pescanova",
+    "Marie"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=fnn4QY895U8",
+    "debut": 14,
+    "fin": 22,
+    "rideau": true
+   },
+   "credit": "Chaîne « Archipub », via YouTube",
+   "info": "Le Captain Iglo a un jumeau au Royaume-Uni : Captain Birdseye. Le journal « The Times » a même publié un faux avis de décès du personnage en 1971."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle société de transport belge a embauché ces fourmis ?",
+   "duree": 10,
+   "choix": [
+    "De Lijn",
+    "TEC",
+    "STIB",
+    "SNCB"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=slCRDW5kShU",
+    "debut": 13,
+    "fin": 23,
+    "rideau": true
+   },
+   "credit": "Chaîne « Creative Conspiracy (CC) », via YouTube",
+   "info": "La morale de cette pub flamande : il est plus malin de voyager en groupe. Alors, prends le bus !"
+  },
+  {
+   "type": "quiz",
+   "texte": "2007 : quel chocolat a donné rendez-vous à ce gorille ?",
+   "duree": 10,
+   "choix": [
+    "Toblerone",
+    "Galler",
+    "Mars",
+    "Cadbury"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=NNerJzj1kjU",
+    "debut": 40,
+    "fin": 50,
+    "rideau": true
+   },
+   "credit": "Chaîne « OS - Old Stuff », via YouTube",
+   "info": "Le gorille attend son moment pour se déchaîner à la batterie sur « In the Air Tonight », de Phil Collins. Le chocolat n’apparaît qu’à la toute fin."
+  },
+  {
+   "type": "quiz",
+   "texte": "1996 : quel chocolat fait sensation dans les soirées chics ?",
+   "duree": 10,
+   "choix": [
+    "Mon Chéri",
+    "Ferrero Rocher",
+    "After Eight",
+    "Lindor"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HFBu-FHENbE",
+    "debut": 14,
+    "fin": 20.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « Archipub », via YouTube",
+   "info": "Les « réceptions de l’ambassadeur » ont fait le tour du monde. Elles ont été parodiées partout, même dans d’autres pubs."
+  },
+  {
+   "type": "quiz",
+   "texte": "1983 : quelle eau fait bouger toute cette bande en blanc ?",
+   "duree": 10,
+   "choix": [
+    "Vittel",
+    "Contrex",
+    "Hépar",
+    "Spa"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=PE_cIhPN6UQ",
+    "debut": 4,
+    "fin": 14,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "Le slogan « Buvez, éliminez ! » a marqué les années 80. Beaucoup de gens le connaissent encore par cœur."
+  },
+  {
+   "type": "quiz",
+   "texte": "1985 : quelle marque chausse ces danseurs pour 200 francs maximum ?",
+   "duree": 10,
+   "choix": [
+    "André",
+    "Bata",
+    "Éram",
+    "Bally"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=F-QchTtMhTw",
+    "debut": 14,
+    "fin": 24,
+    "rideau": true
+   },
+   "credit": "Chaîne « MAD Paris », via YouTube",
+   "info": "Le slogan arrive juste après la fin de ton extrait : « Il faudrait être fou pour dépenser plus. »"
+  },
+  {
+   "type": "quiz",
+   "texte": "2011 : il faut pédaler pour animer ce danseur de lumière. Quelle eau a eu cette idée ?",
+   "duree": 10,
+   "choix": [
+    "Hépar",
+    "Vittel",
+    "Badoit",
+    "Contrex"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=GimoLDYI_JE",
+    "debut": 44,
+    "fin": 54,
+    "rideau": true
+   },
+   "credit": "Chaîne « Nestlé », via YouTube",
+   "info": "Plus elles pédalent, plus le danseur se déshabille. La morale du film : on mincirait mieux si c’était plus fun."
+  },
+  {
+   "type": "quiz",
+   "texte": "1994 : quelles piles font ramer ces lapins roses ?",
+   "duree": 10,
+   "choix": [
+    "Duracell",
+    "Energizer",
+    "Varta",
+    "Philips"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=WWvV75MFPks",
+    "debut": 4,
+    "fin": 14,
+    "rideau": true
+   },
+   "credit": "Chaîne « PubTélé Rétro », via YouTube",
+   "info": "Ce lapin est né en 1973. Aux États-Unis, c’est pourtant un concurrent, Energizer, qui a le droit de montrer un lapin rose dans ses pubs !"
+  },
+  {
+   "type": "quiz",
+   "texte": "1993 : quel café se boit dans cette ambiance très bleue ?",
+   "duree": 10,
+   "choix": [
+    "Jacques Vabre",
+    "Carte Noire",
+    "Grand’Mère",
+    "Nescafé"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Ou3bGhgMOXk",
+    "debut": 15,
+    "fin": 24.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « Page de Rushs », via YouTube",
+   "info": "Son slogan, « Un café nommé désir », joue avec le titre d’une pièce de Tennessee Williams : « Un tramway nommé Désir »."
+  },
+  {
+   "type": "quiz",
+   "texte": "1982 : quel réseau de transport chante son ticket ?",
+   "duree": 10,
+   "choix": [
+    "STIB",
+    "SNCF",
+    "SNCB",
+    "RATP"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=JwF4AKEjH70",
+    "debut": 4,
+    "fin": 14,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "« T’as le ticket chic, t’as le ticket choc ! » Le petit ticket jaune du métro et du bus parisiens avait droit à sa chanson."
+  },
+  {
+   "type": "quiz",
+   "texte": "2010 : « Hello, ladies. » Quel gel douche cet homme vient-il vendre ?",
+   "duree": 10,
+   "choix": [
+    "Axe",
+    "Nivea Men",
+    "Old Spice",
+    "Adidas"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=owGykVbfgUE",
+    "debut": 1,
+    "fin": 9,
+    "rideau": true
+   },
+   "credit": "Chaîne « Old Spice », via YouTube",
+   "info": "En trente secondes, l’acteur Isaiah Mustafa passe d’une salle de bains à un bateau, puis à un cheval, sans que la caméra semble s’arrêter."
+  },
+  {
+   "type": "quiz",
+   "texte": "2017 : dans quel supermarché ce garçon tombe-t-il amoureux ?",
+   "duree": 10,
+   "choix": [
+    "Carrefour",
+    "Intermarché",
+    "Delhaize",
+    "Lidl"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=8cLPOlZJdBc",
+    "debut": 14,
+    "fin": 21,
+    "rideau": true
+   },
+   "credit": "Chaîne « Epic Ads », via YouTube",
+   "info": "Pour plaire à la caissière, il se met à cuisiner et à mieux manger. La chanson de Mouloudji qu’on entend, « L’amour, l’amour, l’amour », a donné son titre à la pub."
+  },
+  {
+   "type": "quiz",
+   "texte": "1996 : quelle boisson se cache derrière cet homme-bouteille très méchant ?",
+   "duree": 10,
+   "choix": [
+    "Fanta",
+    "Oasis",
+    "Orangina",
+    "Schweppes"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=A3lNSNP7foQ",
+    "debut": 14,
+    "fin": 24,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "« Mais pourquoi est-il si méchant ? » Sous le costume d’Orangina Rouge, le comédien Maurice Lamy avait la réponse : « Parce queeee ! »"
+  },
+  {
+   "type": "quiz",
+   "texte": "2012 : quelle chaîne de télé a posé un gros bouton rouge sur une place flamande ?",
+   "duree": 10,
+   "choix": [
+    "TNT",
+    "VTM",
+    "HBO",
+    "Netflix"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=UM7EMzVaNCk",
+    "debut": 44,
+    "fin": 54,
+    "rideau": true
+   },
+   "credit": "Chaîne « Dexter Productions », via YouTube",
+   "info": "La scène se passe à Aarschot, en Brabant flamand. Un bouton, un doigt, et une scène d’action éclate en vrai devant les passants."
+  },
+  {
+   "type": "quiz",
+   "texte": "1982 : quelle boisson arrive toujours à l’heure du petit déjeuner ?",
+   "duree": 10,
+   "choix": [
+    "Banania",
+    "Nescafé",
+    "Ovomaltine",
+    "Ricoré"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=r0IWHVNE0s0",
+    "debut": 15,
+    "fin": 20.5,
+    "rideau": true
+   },
+   "credit": "Chaîne « Archipub », via YouTube",
+   "info": "« L’ami du petit déjeuner » est un mélange de café et de chicorée. Son refrain est resté dans beaucoup de têtes."
+  },
+  {
+   "type": "quiz",
+   "texte": "1998 : quelle marque de sport fait jouer des footballeurs brésiliens dans un aéroport ?",
+   "duree": 10,
+   "choix": [
+    "Adidas",
+    "Puma",
+    "Umbro",
+    "Nike"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=munMGzeqCQE",
+    "debut": 52,
+    "fin": 59,
+    "rideau": true
+   },
+   "credit": "Chaîne « Chugboat2006 », via YouTube",
+   "info": "Ronaldo et ses coéquipiers trompent l’attente avant l’embarquement. C’était l’année de la Coupe du monde en France."
+  },
+  {
+   "type": "quiz",
+   "texte": "2006 : quelle marque montre comment on fabrique un visage d’affiche ?",
+   "duree": 10,
+   "choix": [
+    "Dove",
+    "Nivea",
+    "L’Oréal",
+    "Garnier"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=a0-2h_wFo-0",
+    "debut": 28,
+    "fin": 38,
+    "rideau": true
+   },
+   "credit": "Chaîne « Anthony Kalamut », via YouTube",
+   "info": "Maquillage, coiffure, puis retouches à l’ordinateur : en une minute environ, le film « Evolution » montre pourquoi les visages des affiches ont l’air irréels."
+  },
+  {
+   "type": "quiz",
+   "texte": "2002 : quel jeu donne envie de quitter son bureau comme ça ?",
+   "duree": 10,
+   "choix": [
+    "PMU",
+    "Keno",
+    "Loto",
+    "Tac-O-Tac"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Yy60_xNBxs4",
+    "debut": 10,
+    "fin": 20,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "Un gagnant déguisé en poussin vient saluer ses anciens patrons en pleine réunion. « Au revoir, président ! » est passé dans le langage courant."
+  },
+  {
+   "type": "quiz",
+   "texte": "2011 : Charlize Theron file dans les coulisses d’un défilé. Pour quel parfumeur ?",
+   "duree": 10,
+   "choix": [
+    "Chanel",
+    "Dior",
+    "Lancôme",
+    "Givenchy"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=XJWSx1MqT1M",
+    "debut": 14,
+    "fin": 24,
+    "rideau": true
+   },
+   "credit": "Chaîne « You are So French », via YouTube",
+   "info": "Le film « J’adore » a été tourné au château de Versailles, dans la galerie des Glaces, par Jean-Jacques Annaud, le réalisateur de « L’Ours »."
+  },
+  {
+   "type": "quiz",
+   "texte": "1985 : quel produit a changé la vie d’Alice Sapritch ?",
+   "duree": 10,
+   "choix": [
+    "Décap’Four",
+    "Jex Four",
+    "Cif",
+    "Ajax"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=1dgTW0xGReA",
+    "debut": 1,
+    "fin": 7,
+    "rideau": true
+   },
+   "credit": "Chaîne « La Maison de la Pub », via YouTube",
+   "info": "Au cinéma, elle jouait la terrible dame de compagnie de « La Folie des grandeurs ». Ici, elle se moque d’elle-même pour vendre un nettoyant pour four."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pour quelle boisson ces fruits partent-ils en vacances ?",
+   "duree": 10,
+   "choix": [
+    "Oasis",
+    "Tropicana",
+    "Minute Maid",
+    "Capri-Sun"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=X5A_2Jh8BYM",
+    "debut": 37,
+    "fin": 46,
+    "rideau": true
+   },
+   "credit": "Chaîne « Oasis Be Fruit », via YouTube",
+   "info": "La mangue, l’ananas, la poire et les autres fruits de la bande jouent aux vedettes dans les pubs de la marque."
+  }
+ ]
+}

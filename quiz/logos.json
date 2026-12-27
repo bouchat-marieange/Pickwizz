@@ -1,0 +1,1095 @@
+{
+ "id": "logos",
+ "titre": "Logos sans leur nom",
+ "sujet": "50 logos connus à reconnaître en 10 secondes, sans lire le nom de la marque",
+ "decor": "plateau",
+ "theme": "culture",
+ "niveau": 2,
+ "ages": [
+  9,
+  12,
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "d_medias",
+  "humain"
+ ],
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Une pomme croquée : à qui est-elle ?",
+   "duree": 10,
+   "choix": [
+    "Apple",
+    "Microsoft",
+    "Dell",
+    "Samsung"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Rob Janoff l’a dessinée en 1977. La bouchée sert à ne pas la confondre avec une cerise."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette virgule est la signature de quelle marque de sport ?",
+   "duree": 10,
+   "choix": [
+    "Reebok",
+    "Puma",
+    "Fila",
+    "Nike"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Elle s’appelle le « swoosh ». Carolyn Davidson, étudiante en graphisme, l’a dessinée en 1971 pour 35 dollars."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ces arches dorées te donnent faim. Où es-tu ?",
+   "duree": 10,
+   "choix": [
+    "McDonald’s",
+    "Quick",
+    "Burger King",
+    "KFC"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/3/36/McDonald%27s_Golden_Arches.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Au départ, ces arches étaient de vrais arcs jaunes, construits de chaque côté des restaurants."
+  },
+  {
+   "type": "quiz",
+   "texte": "Sur quoi vas-tu cliquer ?",
+   "duree": 10,
+   "choix": [
+    "Twitch",
+    "Netflix",
+    "YouTube",
+    "Dailymotion"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "La toute première vidéo date d’avril 2005. Elle dure 19 secondes et se passe devant des éléphants, au zoo de San Diego."
+  },
+  {
+   "type": "quiz",
+   "texte": "À qui sont ces trois bandes ?",
+   "duree": 10,
+   "choix": [
+    "Puma",
+    "Asics",
+    "Le Coq sportif",
+    "Adidas"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Adidas_Logo.svg",
+   "caches": [
+    [
+     0,
+     64,
+     100,
+     36
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "La marque porte le nom de son fondateur, Adolf Dassler, que tout le monde appelait Adi."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une étoile à trois branches : quelle marque de voitures ?",
+   "duree": 10,
+   "choix": [
+    "Mercedes-Benz",
+    "Volvo",
+    "Lexus",
+    "Mazda"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Mercedes-Benz_Star_2022.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Les trois branches représentent la terre, l’eau et l’air : partout où l’on voulait mettre des moteurs."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un téléphone dans une bulle verte : quelle application ?",
+   "duree": 10,
+   "choix": [
+    "WhatsApp",
+    "Skype",
+    "Viber",
+    "Signal"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Son nom est un jeu de mots avec « What’s up? », « quoi de neuf ? » en anglais."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quatre anneaux qui se tiennent : quelle marque ?",
+   "duree": 10,
+   "choix": [
+    "Toyota",
+    "Škoda",
+    "Audi",
+    "Opel"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Un anneau pour chacune des quatre marques réunies en 1932 : Audi, DKW, Horch et Wanderer."
+  },
+  {
+   "type": "quiz",
+   "texte": "Le nom est caché entre deux moitiés de pain. Quel restaurant ?",
+   "duree": 10,
+   "choix": [
+    "Burger King",
+    "McDonald’s",
+    "Five Guys",
+    "Quick"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Burger_King_2020.svg",
+   "caches": [
+    [
+     3,
+     31,
+     94,
+     48
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "En 2021, la chaîne a repris un logo très proche de celui qu’elle utilisait dans les années 1970 et 1980."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un appareil photo aux couleurs du soleil couchant : quelle application ?",
+   "duree": 10,
+   "choix": [
+    "Instagram",
+    "Snapchat",
+    "BeReal",
+    "Pinterest"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Instagram_logo_2022.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Jusqu’en 2016, le logo montrait un vieil appareil photo brun et beige."
+  },
+  {
+   "type": "quiz",
+   "texte": "Rouge, blanc, bleu : quelle boisson ?",
+   "duree": 10,
+   "choix": [
+    "Coca-Cola",
+    "Pepsi",
+    "Orangina",
+    "Dr Pepper"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Pepsi_2023.svg",
+   "caches": [
+    [
+     5,
+     38,
+     90,
+     24
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "En 1893, son inventeur l’appelait « Brad’s Drink », la boisson de Brad. Elle s’appelle Pepsi-Cola depuis 1898."
+  },
+  {
+   "type": "quiz",
+   "texte": "Trois ondes sur un rond vert : où écoutes-tu ta musique ?",
+   "duree": 10,
+   "choix": [
+    "SoundCloud",
+    "Spotify",
+    "Apple Music",
+    "Deezer"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Spotify vient de Suède. Le service a été fondé à Stockholm en 2006."
+  },
+  {
+   "type": "quiz",
+   "texte": "Rouge, jaune, vert, et un œil bleu : quel navigateur ?",
+   "duree": 10,
+   "choix": [
+    "Microsoft Edge",
+    "Safari",
+    "Firefox",
+    "Google Chrome"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Chrome est sorti en 2008."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cinq anneaux entrelacés : de quel événement s’agit-il ?",
+   "duree": 10,
+   "choix": [
+    "La Coupe du monde",
+    "Les Jeux olympiques",
+    "Le Tour de France",
+    "L’Eurovision"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Olympic_rings_without_rims.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Pierre de Coubertin les a dessinés en 1913. Ils représentent les cinq continents."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce sourire orange est aussi une flèche. Quelle entreprise ?",
+   "duree": 10,
+   "choix": [
+    "Zalando",
+    "eBay",
+    "Temu",
+    "Amazon"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
+   "caches": [
+    [
+     0,
+     0,
+     100,
+     62
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "La flèche va du A au Z du nom : on y vend de tout, de A à Z."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un P debout, un S couché : quelle console ?",
+   "duree": 10,
+   "choix": [
+    "PlayStation",
+    "Wii",
+    "Sega Dreamcast",
+    "Xbox"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Playstation_logo_colour.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "La première PlayStation est sortie au Japon le 3 décembre 1994."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une note de musique un peu décalée : quelle application ?",
+   "duree": 10,
+   "choix": [
+    "Shazam",
+    "Deezer",
+    "TikTok",
+    "Spotify"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/TikTok_logo.svg",
+   "caches": [
+    [
+     28,
+     0,
+     72,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "En Chine, l’application a une cousine qui s’appelle Douyin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Bleu et blanc dans un cercle noir : quelle marque de voitures ?",
+   "duree": 10,
+   "choix": [
+    "Volkswagen",
+    "BMW",
+    "Alfa Romeo",
+    "Fiat"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg",
+   "caches": [
+    [
+     9,
+     13,
+     21,
+     24
+    ],
+    [
+     39,
+     1,
+     22,
+     19
+    ],
+    [
+     70,
+     13,
+     21,
+     24
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Ces couleurs sont celles de la Bavière, où la marque est née. L’histoire de l’hélice d’avion est une légende."
+  },
+  {
+   "type": "quiz",
+   "texte": "Trois points sur un domino : que vas-tu commander ?",
+   "duree": 10,
+   "choix": [
+    "Un Subway",
+    "Un Quick",
+    "Une Pizza Hut",
+    "Une Domino’s Pizza"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Domino%27s_pizza_logo.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Les trois points représentent les trois premières pizzerias de la chaîne."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce petit oiseau bleu a disparu en 2023. Quel était ce réseau ?",
+   "duree": 10,
+   "choix": [
+    "Skype",
+    "Tumblr",
+    "Twitter",
+    "Telegram"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Logo_of_Twitter.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, licence Apache 2.0",
+   "info": "L’oiseau s’appelait Larry, comme le joueur de basket Larry Bird. Le réseau s’appelle maintenant X."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un losange : quelle marque française ?",
+   "duree": 10,
+   "choix": [
+    "Citroën",
+    "Peugeot",
+    "Dacia",
+    "Renault"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Renault_2021.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Renault a un losange pour emblème depuis 1925."
+  },
+  {
+   "type": "quiz",
+   "texte": "Deux cercles qui se croisent. Que sors-tu de ton portefeuille ?",
+   "duree": 10,
+   "choix": [
+    "Une Visa",
+    "Une Mastercard",
+    "Une American Express",
+    "Une carte Bancontact"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Mastercard_2019_logo.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "En 2019, la marque a retiré son nom du logo : les deux cercles suffisent pour la reconnaître."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quatre carrés de couleur : quelle entreprise ?",
+   "duree": 10,
+   "choix": [
+    "IBM",
+    "Intel",
+    "Microsoft",
+    "Google"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+   "caches": [
+    [
+     24,
+     0,
+     76,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Ce logo date de 2012. Avant lui, la marque avait gardé le même pendant 25 ans."
+  },
+  {
+   "type": "quiz",
+   "texte": "Deux chevrons dans un ovale : quelle marque de voitures ?",
+   "duree": 10,
+   "choix": [
+    "Peugeot",
+    "Citroën",
+    "Seat",
+    "Renault"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Citroen_2022.svg",
+   "caches": [
+    [
+     0,
+     82,
+     100,
+     18
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Les chevrons rappellent les engrenages en forme de V que fabriquait André Citroën avant ses voitures."
+  },
+  {
+   "type": "quiz",
+   "texte": "Tu le vois souvent sur un quai, en Belgique. Qui est-ce ?",
+   "duree": 10,
+   "choix": [
+    "La SNCB",
+    "De Lijn",
+    "Le TEC",
+    "La STIB"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/SNCB_logo.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Ce B dans un ovale est l’œuvre d’Henry van de Velde, grand architecte belge de l’Art nouveau."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un animal de feu autour d’un globe violet : quel navigateur ?",
+   "duree": 10,
+   "choix": [
+    "Opera",
+    "Safari",
+    "Firefox",
+    "Brave"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, Mozilla, licence MPL 2.0",
+   "info": "En anglais, « firefox » est aussi un surnom du panda roux. Sur le logo, c’est pourtant un renard."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que vas-tu attraper avec cette balle ?",
+   "duree": 10,
+   "choix": [
+    "Un Lapin crétin",
+    "Un Pokémon",
+    "Un Minion",
+    "Un Digimon"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Pok%C3%A9_Ball_icon.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Les premiers jeux Pokémon sont sortis au Japon en 1996."
+  },
+  {
+   "type": "quiz",
+   "texte": "Trois ovales emboîtés : quelle marque japonaise ?",
+   "duree": 10,
+   "choix": [
+    "Toyota",
+    "Honda",
+    "Nissan",
+    "Suzuki"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Toyota.svg",
+   "caches": [
+    [
+     27,
+     0,
+     73,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Les deux ovales du milieu dessinent un T. L’emblème date de 1989."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un simple carré de couleur : quel opérateur ?",
+   "duree": 10,
+   "choix": [
+    "Telenet",
+    "Proximus",
+    "Orange",
+    "VOO"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Orange_logo.svg",
+   "caches": [
+    [
+     2,
+     68,
+     96,
+     30
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "En Belgique, cet opérateur s’appelait Mobistar jusqu’en 2016."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une tête de robot vert : quel système pour téléphone ?",
+   "duree": 10,
+   "choix": [
+    "Windows Phone",
+    "BlackBerry",
+    "iOS",
+    "Android"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Android_logo_2019_%28stacked%29.svg",
+   "caches": [
+    [
+     0,
+     69,
+     100,
+     31
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Ce petit robot a un surnom : Bugdroid."
+  },
+  {
+   "type": "quiz",
+   "texte": "Deux manettes côte à côte : quelle console ?",
+   "duree": 10,
+   "choix": [
+    "Game Boy",
+    "PlayStation 5",
+    "Nintendo Switch",
+    "Xbox One"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Nintendo_Switch_logo.svg",
+   "caches": [
+    [
+     8,
+     63,
+     84,
+     27
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le dessin montre les deux Joy-Con, les manettes qui se détachent. La console est sortie en mars 2017."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un toit rouge en forme de chapeau : où manges-tu ?",
+   "duree": 10,
+   "choix": [
+    "Domino’s Pizza",
+    "Subway",
+    "Pizza Hut",
+    "KFC"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Pizza_Hut_logo.svg",
+   "caches": [
+    [
+     18,
+     39,
+     62,
+     45
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Deux frères, Dan et Frank Carney, ont ouvert le premier restaurant en 1958, au Kansas."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une sphère barrée d’un X : quelle console ?",
+   "duree": 10,
+   "choix": [
+    "Xbox",
+    "Nintendo 64",
+    "Steam Deck",
+    "PlayStation"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Xbox_logo_%282019%29.svg",
+   "caches": [
+    [
+     0,
+     62,
+     100,
+     38
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le nom vient de « DirectX Box » : DirectX est un outil de Microsoft pour créer des jeux."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une étiquette rouge en ailes de chauve-souris : quelle marque de jeans ?",
+   "duree": 10,
+   "choix": [
+    "Diesel",
+    "Wrangler",
+    "Levi’s",
+    "Lee"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/7/75/Levi%27s_logo.svg",
+   "caches": [
+    [
+     8,
+     14,
+     84,
+     58
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Sa forme reprend la double couture en arc des poches arrière du jeans."
+  },
+  {
+   "type": "quiz",
+   "texte": "Deux yeux et un sourire : quel jouet ?",
+   "duree": 10,
+   "choix": [
+    "Lego",
+    "Playmobil",
+    "Polly Pocket",
+    "Barbie"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Playmobil_logo.svg",
+   "caches": [
+    [
+     0,
+     45,
+     100,
+     55
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Ces figurines allemandes, créées par Hans Beck, sont arrivées dans les magasins en 1974."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une lettre qui roule à l’électricité : quelle marque ?",
+   "duree": 10,
+   "choix": [
+    "BYD",
+    "Polestar",
+    "Toyota",
+    "Tesla"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tesla_T_symbol.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "La marque porte le nom de Nikola Tesla, inventeur et pionnier du courant alternatif."
+  },
+  {
+   "type": "quiz",
+   "texte": "Où vas-tu dormir ce soir ?",
+   "duree": 10,
+   "choix": [
+    "Au Club Med",
+    "Dans un Ibis",
+    "Dans un Airbnb",
+    "Dans un Hilton"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg",
+   "caches": [
+    [
+     32,
+     0,
+     68,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Ce symbole a un nom : le Bélo. Il est apparu en 2014."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette épingle te montre le chemin. Quelle application ?",
+   "duree": 10,
+   "choix": [
+    "Plans d’Apple",
+    "Google Maps",
+    "Waze",
+    "Citymapper"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Google_Maps_icon_%282020%29.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Google Maps existe depuis 2005."
+  },
+  {
+   "type": "quiz",
+   "texte": "Il ne reste qu’une boucle de couleur. Quelle marque belge ?",
+   "duree": 10,
+   "choix": [
+    "Proximus",
+    "bpost",
+    "Belfius",
+    "Telenet"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Proximus_logo_2014.svg",
+   "caches": [
+    [
+     0,
+     0,
+     32,
+     100
+    ],
+    [
+     53,
+     0,
+     47,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Son ancien nom était Belgacom. Le changement date de 2015."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce symbole bleu est tout récent. Quel magasin ?",
+   "duree": 10,
+   "choix": [
+    "Intersport",
+    "Go Sport",
+    "Action",
+    "Decathlon"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Decathlon_-_logo_%28France%2C_2024%29.svg",
+   "caches": [
+    [
+     20.5,
+     0,
+     79.5,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le nouveau logo est arrivé en 2024. Le premier magasin avait ouvert en 1976, près de Lille."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une étoile et une flèche : quelle marque de baskets ?",
+   "duree": 10,
+   "choix": [
+    "Converse",
+    "New Balance",
+    "Kappa",
+    "Vans"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Converse_logo.svg",
+   "caches": [
+    [
+     0,
+     80,
+     100,
+     20
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le modèle Chuck Taylor porte le nom d’un joueur de basket devenu vendeur pour la marque."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un globe en puzzle auquel il manque des pièces. Quel site ?",
+   "duree": 10,
+   "choix": [
+    "Larousse",
+    "Duolingo",
+    "Wikipédia",
+    "Google Traduction"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wikipedia-logo-v2.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, Fondation Wikimedia, CC BY-SA 3.0",
+   "info": "Les pièces manquantes rappellent que l’encyclopédie n’est jamais finie. Elle est née en janvier 2001."
+  },
+  {
+   "type": "quiz",
+   "texte": "Il passe chez toi avec le courrier. Qui est-ce ?",
+   "duree": 10,
+   "choix": [
+    "DHL",
+    "bpost",
+    "FedEx",
+    "Mondial Relay"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Bpost_logo.svg",
+   "caches": [
+    [
+     45,
+     60,
+     55,
+     40
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "L’entreprise s’appelait La Poste jusqu’en 2010."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des runes de Viking dans ton téléphone. Quelle technologie ?",
+   "duree": 10,
+   "choix": [
+    "L’USB",
+    "Le Bluetooth",
+    "Le NFC",
+    "Le wifi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Bluetooth.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le nom vient d’Harald à la dent bleue, un roi danois. Le logo unit ses initiales, H et B, en runes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un cercle avec une flèche : quelle marque suédoise ?",
+   "duree": 10,
+   "choix": [
+    "Ikea",
+    "Scania",
+    "Saab",
+    "Volvo"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Volvo-Iron-Mark-Black.svg",
+   "caches": [
+    [
+     7,
+     39,
+     86,
+     21
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "C’est l’ancien symbole du fer. En latin, « volvo » veut dire « je roule »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle banque se cache sous ce rond bleu ?",
+   "duree": 10,
+   "choix": [
+    "Belfius",
+    "KBC",
+    "ING",
+    "Argenta"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/KBC_logo.svg",
+   "caches": [
+    [
+     0,
+     65,
+     100,
+     35
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Elle est née en 1998 de la réunion de la Kredietbank, de CERA et des assurances ABB."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une bulle violette avec deux yeux : où regardes-tu des parties en direct ?",
+   "duree": 10,
+   "choix": [
+    "Steam",
+    "Discord",
+    "Kick",
+    "Twitch"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Twitch_Glitch_Logo_Purple.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le site a été lancé en 2011. Il venait d’un autre site de vidéos en direct, Justin.tv."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des étoiles qui s’envolent sur un carré vert. Quelle banque ?",
+   "duree": 10,
+   "choix": [
+    "ING",
+    "BNP Paribas",
+    "KBC",
+    "Crelan"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/BNP_Paribas.svg",
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Regarde bien : en montant, les étoiles prennent la forme d’un oiseau. En Belgique, la banque ajoute le nom Fortis."
+  },
+  {
+   "type": "quiz",
+   "texte": "Trois courbes en quart de cercle : quelle marque de montagne ?",
+   "duree": 10,
+   "choix": [
+    "The North Face",
+    "Columbia",
+    "Quechua",
+    "Patagonia"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/The_North_Face_logo.svg",
+   "caches": [
+    [
+     0,
+     0,
+     64,
+     100
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Le dessin représente Half Dome, une grande paroi du parc de Yosemite, en Californie."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dernière question, la plus dure : à quel magasin est ce bout d’orange ?",
+   "duree": 10,
+   "choix": [
+    "Delhaize",
+    "Carrefour",
+    "Aldi",
+    "Colruyt"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Colruyt_logo.svg",
+   "caches": [
+    [
+     0,
+     14,
+     81,
+     86
+    ]
+   ],
+   "credit": "Marque déposée. Image : Wikimedia Commons, domaine public",
+   "info": "Franz Colruyt a commencé en 1928 comme grossiste à Lembeek, près de Hal."
+  }
+ ]
+}

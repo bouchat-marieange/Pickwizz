@@ -101,6 +101,8 @@ function parterre(n) {
 // l : largeur visible (en mètres de piste) ; e : hauteur de l'œil (angle) ; dx, dy : où tombe la cible à l'écran
 const VUES = { accueil: { l: 30, y: 2.7, e: 0.25, dx: 0.245, dy: 0.0 }, salon: { l: 24, y: 2.4, e: 0.3, dx: 0.19, dy: 0.03 }, intro: { l: 21, y: 1.6, e: 0.24, dx: 0, dy: -0.23 }, large: { l: 25, y: 1, e: 0.42, dx: 0, dy: 0.06 }, resultat: { l: 12.1, y: 1.9, e: 0.2, dx: 0, dy: 0.02 }, classement: { l: 26.5, y: 1.4, e: 0.33, dx: 0.215, dy: -0.06 }, podium: { l: 18, y: 2.7, e: 0.2, dx: 0, dy: 0.0 }, atelier: { l: 26, y: 1, e: 0.4, dx: 0, dy: -0.12 } };
 
+const souffler = () => new Promise((r) => setTimeout(r)); // on rend la main au navigateur
+
 export class Piste {
   constructor(canvas, etiquettes, { surSon = () => {}, surBruit = null, ratio = 2, decor = 'chapiteau' } = {}) {
     this.canvas = canvas; this.zone = etiquettes; this.surSon = surSon; this.surBruit = surBruit; this.acteurs = new Map(); this.t = 0; this.minuteurs = []; this.k = 0;
@@ -111,7 +113,7 @@ export class Piste {
     this.cam = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.5, 120);
     this.C = { l: new Ressort(24, 26, 9.5), x: new Ressort(0, 26, 9.5), y: new Ressort(1, 26, 9.5), z: new Ressort(0, 26, 9.5), e: new Ressort(0.36, 26, 9.5), a: new Ressort(0, 26, 9.5), dx: new Ressort(0.2, 26, 9.5), dy: new Ressort(0, 26, 9.5) }; this.balance = 0.05;
     this.foule = new Foule(this); this.tambours = []; this.batir(); this.installer(DECORS[decor] ? decor : Object.keys(DECORS)[0]); /* le premier lieu doit être chargé avant (chargerDecor) */ this.lentes = 0; this.moy = 16;
-    let avant = performance.now(); const boucle = (t) => { requestAnimationFrame(boucle); if (this.gel) { avant = t; if (++this.passe % 15 === 0) this.image(1e-4, 0); return; } /* en pause : la scène est figée, juste redessinée si la fenêtre change */ if (this.voile && ++this.passe % 3) return; const vrai = Math.max(0, t - avant), dt = Math.min(0.05, vrai / 1000); avant = t; this.image(dt, vrai); }; requestAnimationFrame(boucle);
+    let avant = performance.now(); const boucle = (t) => { requestAnimationFrame(boucle); if (this.coulisse) { avant = t; return; } if (this.gel) { avant = t; if (++this.passe % 15 === 0) this.image(1e-4, 0); return; } /* en pause : la scène est figée, juste redessinée si la fenêtre change */ if (this.voile && ++this.passe % 3) return; const vrai = Math.max(0, t - avant), dt = Math.min(0.05, vrai / 1000); avant = t; this.image(dt, vrai); }; requestAnimationFrame(boucle);
   }
 
   // ---------- le lieu ----------
@@ -138,6 +140,14 @@ export class Piste {
     if (!net) { for (const t of [...L.K.toiles]) { await dodo(24); if (perdu()) return; this.rendu.initTexture(t); } try { await this.rendu.compileAsync(L.g, this.cam, this.scene); } catch { /* les matières se prépareront à la première image */ } if (perdu()) return; }
     if (fondu) { s.transition = 'opacity .18s'; s.opacity = 0; await dodo(190); if (perdu()) return; } this.installer(id, L); this.sursaut = 1; this.surBruit?.('changement'); this.image(0.001, 0);
     if (fondu) { await dodo(30); s.transition = 'opacity .35s'; } s.opacity = 1;
+  }
+
+  // À l'ouverture, pendant que le logo s'anime : le lieu et ses personnages se préparent sans rien dessiner. Les matières se fabriquent à part et les
+  // images partent une à une vers la carte graphique, qui garde ainsi ses forces pour le logo. La première vraie image est prête quand la promesse se résout.
+  async preparer() {
+    const T = new Set(this.lieu.K.toiles); this.scene.traverse((o) => [o.material].flat().forEach((m) => { if (m) for (const k in m) if (m[k]?.isTexture && m[k].image && !m[k].isRenderTargetTexture) T.add(m[k]); }));
+    for (const t of T) { await souffler(); this.rendu.initTexture(t); }
+    try { await this.rendu.compileAsync(this.scene, this.cam); } catch { /* les matières se prépareront à la première image */ } await souffler(); this.image(0.001, 0);
   }
 
   // L'enseigne annonce la suite : le code, la question en cours, le bravo final

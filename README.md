@@ -10,7 +10,21 @@ Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/
 
 Les GSM des joueurs passent par la page publiée du jeu, même quand le grand écran tourne sur ton ordinateur. Ils ont donc la dernière version **publiée**, pas forcément celle de ton dossier.
 
-Une courte animation du logo joue à l'ouverture. Un clic ou une touche la passe ; `index.html?sansintro` l'évite.
+Une courte animation du logo joue à l'ouverture, avec la signature sonore du jeu (« Les huit rebonds »). Un clic ou une touche la passe ; `index.html?sansintro` l'évite.
+
+L'icône **plein écran**, en haut à droite, est là dès la première image. Un navigateur n'accepte le plein écran qu'après un geste : si tu l'as choisi une fois, il revient au premier clic des ouvertures suivantes.
+
+L'accueil tient en trois boutons : **Jouer**, **Créer un quiz**, **Rejoindre une partie**.
+
+## Trouver un quiz
+
+« Jouer » ouvre la bibliothèque, avec deux onglets : **Mes quiz** et **Communauté** (les quiz publiés avec le jeu). La recherche porte sur le titre, le sujet et le thème. En dessous, trois filtres (thème, difficulté, âge) et le classement. À côté de la recherche :
+
+- **Créer** : un nouveau quiz.
+- **Importer** : un fichier de quiz Pickwizz (`.json`).
+- **Convertir** : un document Word, Excel, PDF, CSV ou texte qui contient déjà des questions et leurs réponses. Le document est lu dans le navigateur, il ne part pas en ligne. La lecture d'un PDF demande une connexion.
+
+La difficulté va de 1 étoile (facile) à 5 étoiles (sans filet).
 
 ## Répéter sans classe
 
@@ -62,9 +76,9 @@ Un fichier vidéo ou son posé depuis ton ordinateur ne voyage pas : à distance
 
 Pour écarter quelqu'un : « Joueurs », puis la croix à côté du surnom. Le jeu propose alors de fermer la piste, car une personne retirée pourrait revenir sous un autre surnom.
 
-## Les huit quiz fournis
+## Les quiz fournis
 
-Dix questions chacun, avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ».
+Dix questions chacun, sauf les deux derniers (50 questions de 10 secondes), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ».
 
 | Quiz | Thème | Décor | À voir ou à écouter |
 |---|---|---|---|
@@ -76,8 +90,12 @@ Dix questions chacun, avec un décor, des personnages et des surprises à gagner
 | Le quiz qui colle aux dents | bonbons | pays des bonbons | 4 photos, 3 fiches |
 | Plongée en eaux bizarres | animaux marins | récif | 1 film, 1 chant de baleine, 6 photos |
 | Drôles de bêtes | animaux | jungle | 1 cri mystère, 7 photos |
+| Logos sans leur nom | marques | plateau de tournage | 50 logos, le nom masqué jusqu'à la réponse |
+| Une page de pub ! | publicités télé | cinéma | 50 extraits de 10 secondes au plus |
 
 Les extraits et les photos viennent de Wikimedia Commons, en direct : il faut une connexion sur le grand écran. Ils sont dans le domaine public ou sous licence Creative Commons, et leur auteur s'affiche avec la réponse. Les quatre films datent de 1895 à 1923. Pour un usage hors de la classe, vérifie la durée des droits dans ton pays.
+
+Les logos restent des marques déposées. Les publicités sont lues sur YouTube, dans son lecteur, et la plupart viennent de chaînes d'archives non officielles : une vidéo peut disparaître un jour.
 
 Pour un film récent, ajoute toi-même un extrait avec « Illustrations » ou dans l'éditeur, sur ton ordinateur. En Belgique, l'exception d'enseignement vaut pour une classe et un accès protégé, pas pour un site ouvert à tous.
 
@@ -113,7 +131,9 @@ Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les per
 
 ## Écrire ou modifier un questionnaire
 
-« Nouveau quiz », à l'accueil, ouvre l'éditeur. Le crayon sur une affiche crée une copie modifiable, et « Modifier les questions », au salon, corrige le questionnaire ouvert.
+« Créer un quiz », à l'accueil, commence par une fiche : titre, thème, difficulté, public, puis la vedette de l'affiche. Elle se tire au hasard (vedette aléatoire) ou se compose avec tous les personnages, vêtements et accessoires (vedette personnalisée). Les questions viennent ensuite. « Faire ma version », sur un quiz de la communauté, en crée une copie modifiable.
+
+Le temps pour répondre se choisit parmi quelques durées, ou se règle librement en minutes et secondes (5 s à 15 min), au clavier ou avec les flèches.
 
 Quatre sortes de questions : une seule bonne réponse, plusieurs bonnes réponses, réponses à remettre dans l'ordre, sondage. Les questionnaires restent dans ce navigateur : « Enregistrer le fichier » les met à l'abri ou les emmène sur un autre ordinateur.
 
@@ -121,11 +141,25 @@ Quatre sortes de questions : une seule bonne réponse, plusieurs bonnes réponse
 
 Chaque question peut avoir une fiche. La **fiche courte** s'affiche pendant le jeu, après la bonne réponse, et tient toujours sur un écran. La **fiche longue** ne sort que dans le PDF. Des fiches libres accueillent la matière sans question.
 
-Dans l'éditeur, « Fiche de matière » ouvre l'atelier : texte, sous-titre, « À retenir », formule, tableau, image, vidéo et son, avec un aperçu en direct et une palette de symboles (maths, chimie, phonétique de cinq langues, lettres accentuées, physique, musique). Les formules s'écrivent simplement (`x^2`, `H_2O`, `racine(x)`, `a/b`) ou comme en LaTeX (`\frac{a}{b}`).
+Dans l'éditeur, « Fiche de matière » ouvre l'atelier : texte, sous-titre, « À retenir », formule, tableau, image, schéma, portée, vidéo et son, avec un aperçu en direct et une palette de symboles (maths, chimie, phonétique de cinq langues, lettres accentuées, physique, musique). Les formules s'écrivent simplement (`x^2`, `H_2O`, `racine(x)`, `a/b`) ou comme en LaTeX (`\frac{a}{b}`).
+
+- **Schéma avec légende** : un clic sur l'image pose un repère numéroté, puis on écrit son nom. Un nom laissé vide donne une ligne à compléter.
+- **Portée de musique** : on clique sur la portée pour poser une note, on la glisse pour la déplacer. Clé, armure, mesure, durées, silences, altérations, nom des notes, et un bouton pour écouter.
+- **Supprimer une fiche** : la petite corbeille, dans la liste des questions. Une confirmation est demandée, et la question reste.
 
 « Fiches en PDF » exporte les fiches courtes, longues ou les deux, en A4 portrait ou paysage, avec le logo du jeu. Dans la fenêtre d'impression, choisis « Enregistrer au format PDF ». Une vidéo ou un son en ligne y devient une vignette avec un lien et un code QR.
 
 Le réglage « Fiches de matière » choisit quand elles passent : après chaque question, si quelqu'un s'est trompé, ou jamais.
+
+## Proposer un quiz à la communauté
+
+Trois étapes, depuis la fiche d'un de tes quiz :
+
+1. **Le contrôle du jeu** : fiche complète, au moins 5 questions, réponses en ordre, pas de donnée personnelle.
+2. **La relecture par Claude** : il vérifie chaque réponse, au besoin sur internet, puis la difficulté et le public annoncés. Il signale et ne corrige rien : c'est toi qui vérifies et qui confirmes.
+3. **La publication** : le quiz rejoint la communauté sur cet ordinateur, puis part en ligne à la prochaine publication du jeu.
+
+La relecture demande de lancer Pickwizz depuis l'ordinateur. Elle passe par le programme Claude Code et ton compte Claude, sans clé API. À faire une seule fois, dans PowerShell : `claude auth login`. En ligne, le jeu enregistre un fichier à envoyer à la personne qui gère ce Pickwizz, qui le fait relire à la réception.
 
 ## Lecture à voix haute
 
@@ -140,6 +174,8 @@ Dès le salon, les questions et les réponses s'enregistrent avec la voix choisi
 ## Images, vidéos et sons
 
 « Illustrations », au salon, ajoute une image, une courte vidéo ou un son à chaque question : fichier de l'ordinateur, lien direct ou lien YouTube, avec un début et une fin au choix. Un son se joue sur un tourne-disque : le bras se pose, le vinyle tourne, sans rien dévoiler. L'image s'affiche en grand, réponses juste en dessous. Pour une vidéo, la musique et les bruitages s'effacent, le chrono attend, puis le son revient. L'extrait de la question suivante se charge à l'avance. Les ajouts restent dans ce navigateur ; « Enregistrer le questionnaire complet » en fait un fichier à garder.
+
+Le titre d'une vidéo YouTube donne parfois la réponse. Coche « Cacher le titre YouTube » : l'extrait se prépare derrière un rideau de scène, qui s'ouvre une fois le titre parti (5 à 7 secondes).
 
 N'utilise que des images et des extraits que tu peux montrer en classe. YouTube reçoit une demande du grand écran quand un extrait YouTube s'affiche.
 
@@ -190,7 +226,7 @@ Le **chrono d'atelier** (1 à 120 minutes) sert à un travail en groupe, sans qu
 
 ## Ajouter un questionnaire
 
-Le plus simple : le bouton d'ouverture de fichier, sur l'accueil, avec un fichier `.json` comme celui-ci.
+Le plus simple : « Importer », dans la bibliothèque, avec un fichier `.json` comme celui-ci.
 
 ```json
 {
@@ -206,18 +242,19 @@ Le plus simple : le bouton d'ouverture de fichier, sur l'accueil, avec un fichie
 - `type` : `quiz` (une réponse, vrai ou faux compris), `multi` (plusieurs réponses), `ordre` (choix écrits dans le bon ordre), `sondage` (sans points).
 - `choix` : 2 à 4 réponses. `bonnes` : leurs numéros, en partant de 0.
 - `duree` : 5 à 900 secondes. `x` : 0, 1 ou 2 pour des points nuls, simples ou doubles.
-- `image` : adresse d'une image (facultatif).
-- `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo.
+- `image` : adresse d'une image (facultatif). `caches` : des zones masquées jusqu'à la réponse, en pour cent de l'image (`[[gauche, haut, largeur, hauteur]]`).
+- `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo, ou `"rideau": true` pour cacher le titre YouTube.
 - `info` : l'anecdote affichée avec la réponse, 300 signes au plus (facultatif).
 - `credit` : l'auteur et la licence de l'illustration (facultatif).
 - `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `parmi` : pour un pack à thème pris en partie, les personnages gardés (`{"genies": ["curie", "darwin"]}`). `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).
 - `decor`, au même niveau que `titre` : le lieu conseillé, parmi ceux de `js/decors-liste.js` (facultatif).
+- `theme`, `niveau` (1 à 5) et `ages` (parmi 6, 9, 12, 15, 18), au même niveau que `titre` : ils servent aux filtres. Les thèmes sont dans `js/identite.js`.
 
 Pour le publier avec le site, place le fichier dans `quiz/`, ajoute son entrée dans `quiz/index.json` et une ligne dans `.gitignore`.
 
 ## Vie privée
 
-Aucun compte, aucune base de données : la partie vit dans la page du grand écran et disparaît avec elle. Les surnoms, avatars et réponses passent directement d'un appareil à l'autre, avec un serveur de mise en relation public (PeerJS) et un relais de secours chiffré (MQTT). Le QR code contient une empreinte du grand écran : un GSM qui l'a scanné n'accepte aucun autre écran. Taper le code à la main marche aussi, sans cette vérification. Demande des surnoms plutôt que des noms complets. Le grand écran et les GSM lisent les sons chez Wikimedia, sans rien lui transmettre sur la partie. Le fichier de résultats se télécharge seulement si on le demande.
+Aucun compte, aucune base de données : la partie vit dans la page du grand écran et disparaît avec elle. Les surnoms, avatars et réponses passent directement d'un appareil à l'autre, avec un serveur de mise en relation public (PeerJS) et un relais de secours chiffré (MQTT). Le QR code contient une empreinte du grand écran : un GSM qui l'a scanné n'accepte aucun autre écran. Taper le code à la main marche aussi, sans cette vérification. Demande des surnoms plutôt que des noms complets. Le grand écran et les GSM lisent les sons chez Wikimedia, sans rien lui transmettre sur la partie. Le fichier de résultats se télécharge seulement si on le demande. Quand tu demandes une relecture, le texte du quiz part chez Claude avec ton compte ; les images et les vidéos ne partent pas.
 
 ## Modifier
 
@@ -229,7 +266,11 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
 - `js/decors/` : les 134 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
 - `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
-- `js/medias.js` : images, vidéos et sons d'illustration
+- `js/medias.js` : images, vidéos et sons d'illustration, caches et rideau
+- `js/bibliotheque.js` : recherche, filtres et fiches des quiz ; `js/identite.js` : thèmes, niveaux et âges ; `js/affiche.js` et `js/vedette.js` : l'affiche et sa vedette
+- `js/importer.js` et `js/convertir.js` : lire un document et y trouver les questions
+- `js/verification.js` et `js/proposer.js` : contrôle du jeu, relecture par Claude, publication ; `outils/serveur.py` : le serveur du jeu, qui parle au programme Claude
+- `js/pseudos.js` : les pseudos tirés au dé ; `js/signature.js` : la signature sonore
 - `js/fiches/` : fiches de matière, formules, symboles et PDF
 - `js/invitation.js` et `js/loin.js` : l'invitation et l'écran des joueurs à distance
 - `js/intro.js` : l'animation du logo à l'ouverture

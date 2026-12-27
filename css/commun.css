@@ -24,7 +24,7 @@ small { font-size: .86em; font-weight: 450; } [hidden] { display: none !importan
 .btn.framboise { --f: var(--framboise); --o: var(--framboise-f); --e: #fff; } .btn.roi { --f: var(--roi); --o: #14286F; --e: #fff; } .btn.papier { --f: var(--blanc); --o: #CDB48A; } .btn.grand { font-size: 1.55em; }
 .btn.discret { background: none; box-shadow: none; font-weight: 650; text-decoration: underline; text-underline-offset: .22em; padding: .4em .5em; }
 .pastille { width: 2.7em; height: 2.7em; display: grid; place-items: center; border-radius: 50%; background: var(--creme); color: var(--marine); box-shadow: 0 .2em 0 #CDB48A; transition: transform .45s var(--rebond); }
-.pastille:hover { transform: rotate(-8deg) scale(1.07); } .pastille:active { transform: scale(1.1, .85); transition-duration: .06s; } .pastille.plate { box-shadow: none; background: var(--creme-2); }
+.pastille:hover { transform: rotate(-8deg) scale(1.07); } .pastille:active { transform: scale(1.1, .85); transition-duration: .06s; } .pastille > .ico { width: 1.25em; height: 1.25em; } .pastille.plate { box-shadow: none; background: var(--creme-2); }
 
 /* Le ticket : bords poinçonnés */
 .ticket { --r: .7rem; background: var(--blanc); color: var(--marine); border-radius: 1rem; mask: radial-gradient(circle var(--r) at 0 50%, #0000 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--r) at 100% 50%, #0000 98%, #000) 100% 0 / 51% 100% no-repeat; }
@@ -75,3 +75,10 @@ dialog.feuillet { border: 0; padding: 1rem; background: none; max-width: none; m
 .rep { --noir: #14112A; --fond: #FBF8F0; position: relative; isolation: isolate; background: var(--fond); color: var(--noir); border: .38rem solid var(--c); box-shadow: 0 .34rem 0 var(--o); }
 /* Un filet sombre autour de la lettre : même le jaune reste lisible sur le blanc */
 .rep-l { flex: none; min-width: 1.05em; text-align: center; color: var(--c); font-family: var(--titre); font-weight: 400; line-height: .95; -webkit-text-stroke: .085em #14112A; paint-order: stroke fill; }
+
+/* ---------- des caches sur une image, un rideau devant une vidéo ---------- */
+.im-cachee { width: 100%; height: 100%; display: grid; place-items: center; container-type: size; } .im-boite { --r: 1.6; position: relative; width: min(100cqw, 100cqh * var(--r)); aspect-ratio: var(--r); } .im-boite img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.im-boite > i { position: absolute; border-radius: min(1cqw, 1.4cqh); background: repeating-linear-gradient(45deg, #E8384F 0 min(3cqw, 4cqh), #D22A42 0 min(6cqw, 8cqh)); box-shadow: 0 .12rem .4rem rgb(20 20 50 / .35); }
+.rideau { position: relative; overflow: hidden; width: 100%; height: 100%; background: #0C1030; } .rideau iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; } .rideau .pan { position: absolute; inset: 0 49.6% 0 0; background: repeating-linear-gradient(90deg, #8E1229 0, #C8283F 3.2%, #E8384F 6%, #C8283F 9%, #8E1229 12.5%); box-shadow: 0 0 1.4rem rgb(0 0 0 / .5); transition: transform 1s cubic-bezier(.6, 0, .25, 1); } .rideau .pan + .pan { inset: 0 0 0 49.6%; } .rideau p { position: absolute; inset: 0; display: grid; place-items: center; font: 400 2.4rem/1.2 var(--titre); color: #FFF4E0; text-shadow: 0 .16rem 0 #5E0E1E; transition: opacity .3s; } .rideau.ouvert .pan { transform: translateX(-101%); } .rideau.ouvert .pan + .pan { transform: translateX(101%); } .rideau.ouvert p { opacity: 0; }
+.il-rideau { display: flex; align-items: center; gap: .5rem; flex: 1 1 100%; font-weight: 600; cursor: pointer; } .il-rideau input { width: 1.15rem; height: 1.15rem; accent-color: var(--roi); flex: none; }
+@media (prefers-reduced-motion: reduce) { .rideau .pan { transition: none; } }

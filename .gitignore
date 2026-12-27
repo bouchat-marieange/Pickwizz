@@ -15,6 +15,7 @@
 !/css/
 !/j/
 !/js/
+!/son/
 !/outils/
 /outils/convertir.py
 /outils/voix-microsoft.txt
@@ -30,6 +31,8 @@
 !/quiz/bonbons.json
 !/quiz/ocean.json
 !/quiz/animaux.json
+!/quiz/logos.json
+!/quiz/pubs.json
 !/tests/
 __pycache__/
 *.csv

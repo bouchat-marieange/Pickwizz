@@ -2,6 +2,7 @@
 // Le GSM demande ce qui lui manque (« montre ») et redemande tant que rien n'arrive ; le grand écran ne donne que ce qui est déjà à l'écran.
 import { h, ico, pastille, pluriel } from './ui.js';
 import { image, video } from './medias.js';
+import { caches } from './partie.js';
 import { rendreBloc, texteCourt } from './fiches/rendu.js';
 
 // Une adresse venue du grand écran : une page sûre, ce même site, ou une image déjà dans le message
@@ -23,9 +24,9 @@ export function figure(v, encore) {
   const grand = pastille('loupe', 'Agrandir ou réduire', (e) => { e.stopPropagation(); el.classList.toggle('grand'); });
   chercher(v.i, 'ill', encore).then((m) => {
     if (figure.a !== a) return; const src = sure(m.src, { film }); if (!src) return rate(m.reste ? 'Cet extrait n’est que sur l’écran de qui anime la partie.' : 'Cette image n’est pas arrivée.');
-    if (!film) { a.l = image(src, { surRatio: forme, surRate: rate }); a.l.el.alt = 'Illustration de la question'; el.replaceChildren(h('div.loin-c', {}, a.l.el, grand)); el.onclick = () => el.classList.toggle('grand'); return; }
+    if (!film) { a.l = image(src, { surRatio: forme, surRate: rate, caches: caches(m.caches) }); (a.l.img || a.l.el).alt = 'Illustration de la question'; el.replaceChildren(h('div.loin-c', {}, a.l.el, grand)); el.onclick = () => el.classList.toggle('grand'); return; }
     const lancer = h('button.btn.loin-lire', { type: 'button', onclick: () => { el.classList.remove('a-lancer'); a.l.lire(); } }, ico('lecture'), h('span', {}, v.ill === 'son' ? 'Écouter' : 'Lire l’extrait'));
-    a.l = video({ src, debut: +m.debut || 0, fin: +m.fin || 0, son: v.ill === 'son' }, { surRatio: forme, surRate: rate, surFin: () => {}, surGeste: () => el.classList.add('a-lancer') }); forme(a.l.ratio); el.replaceChildren(h('div.loin-c', {}, a.l.el, lancer, pastille('rejouer', 'Revoir l’extrait', () => { el.classList.remove('a-lancer'); a.l.rejouer(); }), grand)); if (a.veut) a.l.lire();
+    a.l = video({ src, debut: +m.debut || 0, fin: +m.fin || 0, son: v.ill === 'son', ...(m.rideau === true && { rideau: true }) }, { surRatio: forme, surRate: rate, surFin: () => {}, surGeste: () => el.classList.add('a-lancer') }); forme(a.l.ratio); el.replaceChildren(h('div.loin-c', {}, a.l.el, lancer, pastille('rejouer', 'Revoir l’extrait', () => { el.classList.remove('a-lancer'); a.l.rejouer(); }), grand)); if (a.veut) a.l.lire();
   }); return el;
 }
 // Le grand écran lance l'extrait : ici aussi, dès qu'il est là
@@ -37,7 +38,7 @@ export const ranger = () => { const a = figure.a; if (!a) return; a.l?.fermer();
 // Sur un GSM, la bristol devient une feuille lignée qu'on fait défiler du pouce
 export function fiche(i, encore) {
   const F = { lecteurs: [] }, e = h('article.loin-fiche', { lang: 'fr' }, h('p.loin-mot', {}, ico('fiche'), 'La fiche arrive…')); fiche.fermer(); fiche.a = F;
-  chercher(i, 'fiche', encore).then((m) => { if (fiche.a !== F) return; e.replaceChildren(h('h2', {}, texteCourt(String(m.titre || ''))), ...(Array.isArray(m.blocs) ? m.blocs : []).map((b) => { if (b.image) b = { ...b, image: sure(b.image) }; if (b.video) b = { ...b, video: { ...b.video, src: sure(b.video.src, { film: true }) } }; if (b.reste || (b.image === '' && !b.video) || b.video?.src === '') return h('p.loin-mot', {}, ico('film'), 'Cet extrait est sur l’écran de qui anime la partie.'); return rendreBloc(b, { lecteurs: true, F }); })); });
+  chercher(i, 'fiche', encore).then((m) => { if (fiche.a !== F) return; e.replaceChildren(h('h2', {}, texteCourt(String(m.titre || ''))), ...(Array.isArray(m.blocs) ? m.blocs : []).map((b) => { if (b.image) b = { ...b, image: sure(b.image) }; if (b.video) b = { ...b, video: { ...b.video, src: sure(b.video.src, { film: true }) } }; if (b.reste || (b.image === '' && !b.video) || b.video?.src === '') return h('p.loin-mot', {}, ico('film'), 'Cet extrait est sur l’écran de qui anime la partie.'); return rendreBloc(b, { lecteurs: true, F, large: 34 }); })); });
   return e;
 }
 fiche.fermer = () => { fiche.a?.lecteurs.forEach((l) => l.fermer()); fiche.a = null; };
