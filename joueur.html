@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Kwizz en piste !</title>
+<title>Pikwizz</title>
 <meta name="description" content="Rejoins la piste avec ton GSM.">
 <meta name="theme-color" content="#141B4D">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -34,7 +34,14 @@
 <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:1.5rem">Active JavaScript pour jouer.</p></noscript>
 <script>
   if (location.protocol === 'file:') document.querySelector('main').innerHTML = '<div class="vide-titre"><h1>Presque !</h1><p>Le quiz ne peut pas tourner depuis un fichier ouvert directement. Lance-le ou publie le dossier comme expliqué dans le fichier README.</p></div>';
+  // Un fichier n'est pas arrivé (Wi-Fi capricieux) : on réessaie deux fois, puis on le dit
+  function pasArrive() {
+    if (location.protocol === 'file:') return; var n = 2; try { n = +sessionStorage.getItem('kwizz-essais') || 0; sessionStorage.setItem('kwizz-essais', n + 1); } catch (e) { /* navigation privée */ }
+    if (n < 2) return setTimeout(function () { location.reload(); }, 700 * (n + 1));
+    try { sessionStorage.removeItem('kwizz-essais'); } catch (e) { /* idem */ }
+    document.querySelector('main').innerHTML = '<div class="vide-titre"><h1>La connexion a flanché</h1><p>Une partie du jeu n’est pas arrivée. Vérifie le Wi-Fi, puis recharge la page.</p><button class="btn" type="button" onclick="location.reload()">Recharger</button></div>';
+  }
 </script>
-<script type="module" src="js/gsm.js"></script>
+<script type="module" src="js/gsm.js" onerror="pasArrive()" onload="try { sessionStorage.removeItem('kwizz-essais') } catch (e) {}"></script>
 </body>
 </html>

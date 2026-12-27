@@ -21,6 +21,17 @@
 /quiz/*
 !/quiz/index.json
 !/quiz/chauffe.json
+!/quiz/cinema.json
+!/quiz/acteurs.json
+!/quiz/musique.json
+!/quiz/livres.json
+!/quiz/genies.json
+!/quiz/bonbons.json
+!/quiz/ocean.json
+!/quiz/animaux.json
+!/quiz/images/
+/quiz/images/*
+!/quiz/images/ombre-*.webp
 !/tests/
 __pycache__/
 *.csv

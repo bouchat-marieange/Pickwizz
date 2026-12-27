@@ -1,0 +1,22 @@
+{
+ "id": "genies",
+ "titre": "Le club des génies",
+ "sujet": "Sciences : grandes découvertes, petites manies et une expérience filmée sur la Lune",
+ "decor": "labo",
+ "packs": ["genies","colocs","humain"],
+ "verrous": ["einstein","curie"],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {"type":"quiz","texte":"Qui a reçu un prix Nobel de physique, puis un prix Nobel de chimie ?","duree":20,"choix":["Marie Curie","Albert Einstein","Niels Bohr","Rosalind Franklin"],"bonnes":[0],"info":"Ses carnets sont encore radioactifs : on les conserve dans des boîtes en plomb."},
+  {"type":"quiz","texte":"Enfant, Albert Einstein était nul en maths.","duree":12,"choix":["Vrai","Faux"],"bonnes":[1],"info":"C’est une légende. À 15 ans, il maîtrisait déjà le calcul différentiel et intégral."},
+  {"type":"quiz","texte":"Qui a imaginé cette « vis aérienne », il y a plus de cinq cents ans ?","duree":20,"choix":["Léonard de Vinci","Galilée","Gutenberg","Jules Verne"],"bonnes":[0],"image":"https://upload.wikimedia.org/wikipedia/commons/3/37/Leonardo_da_Vinci_helicopter.jpg","credit":"Léonard de Vinci, domaine public, via Wikimedia Commons","info":"Elle n’aurait jamais décollé, mais elle fait penser à un hélicoptère. Vinci écrivait de droite à gauche, comme dans un miroir."},
+  {"type":"quiz","texte":"En 1843, qu’a publié Ada Lovelace ?","duree":20,"choix":["Le premier programme informatique","La première carte de la Lune","Le premier livre de cuisine","Le plan du premier métro"],"bonnes":[0],"info":"Elle l’a écrit pour une machine qui n’a jamais été terminée ! Ada Lovelace était aussi la fille du poète Lord Byron."},
+  {"type":"quiz","texte":"À côté d’Einstein, ce prêtre né à Charleroi est le père…","duree":20,"choix":["de la théorie du Big Bang","de la pénicilline","de la dynamite","du téléphone"],"bonnes":[0],"image":"https://upload.wikimedia.org/wikipedia/commons/c/c6/MillikanLemaitreEinstein.jpg","credit":"Photographe inconnu, domaine public, via Wikimedia Commons","info":"Georges Lemaître parlait d’« atome primitif ». Le nom « Big Bang » a été lancé plus tard par Fred Hoyle, un astronome qui n’y croyait pas."},
+  {"type":"quiz","texte":"Sur la Lune, David Scott lâche un marteau et une plume. Qui touche le sol en premier ?","duree":20,"choix":["Les deux en même temps","Le marteau","La plume","Aucun : ils flottent"],"bonnes":[0],"video":{"src":"https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Apollo_15_feather_and_hammer_drop.ogv/Apollo_15_feather_and_hammer_drop.ogv.480p.vp9.webm","debut":13,"fin":41},"credit":"NASA, 1971, domaine public, via Wikimedia Commons","info":"Sans air pour freiner la plume, tout tombe à la même vitesse. L’expérience a été filmée en 1971, pendant la mission Apollo 15."},
+  {"type":"quiz","texte":"Quels animaux Nikola Tesla soignait-il dans ses chambres d’hôtel, à New York ?","duree":20,"choix":["Des pigeons","Des chats","Des lapins","Des écureuils"],"bonnes":[0],"info":"Il avait une préférée, une pigeonne blanche. Les plaintes à cause des pigeons l’ont aidé à se faire expulser d’un hôtel en 1923."},
+  {"type":"quiz","texte":"À Cambridge, que faisaient Charles Darwin et le « Glutton Club » ?","duree":20,"choix":["Ils goûtaient des animaux insolites","Ils mangeaient sans les mains","Ils élevaient des dindons","Ils collectionnaient les fromages"],"bonnes":[0],"info":"« Glutton », c’est « glouton ». Pendant ses voyages, Darwin a continué à goûter presque tout ce qu’il étudiait."},
+  {"type":"ordre","texte":"Remets ces inventions dans l’ordre, de la plus ancienne à la plus récente.","duree":40,"choix":["L’imprimerie de Gutenberg","La lunette astronomique","La machine à vapeur de Watt","L’ampoule d’Edison"],"info":"Vers 1450 pour l’imprimerie, 1608 pour la lunette, 1769 pour la machine de Watt et 1879 pour l’ampoule d’Edison."},
+  {"type":"multi","texte":"Qui a reçu un prix Nobel ?","duree":25,"choix":["Albert Einstein","Marie Curie","Nikola Tesla","Stephen Hawking"],"bonnes":[0,1],"x":2,"info":"Einstein l’a reçu pour l’effet photoélectrique, pas pour la relativité. Tesla et Hawking n’en ont jamais eu."}
+ ]
+}

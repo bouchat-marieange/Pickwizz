@@ -1,7 +1,7 @@
 // Les vêtements. Chacun est taillé dans la peau même du personnage : on garde les morceaux de peau à couvrir,
 // on coupe net au ras du col, des manches et de l'ourlet, puis on décolle le tissu d'un ou deux centimètres.
 // Il est donc cousu sur les mêmes os que le corps : il plie, s'étire et respire avec lui, sans jamais le traverser.
-import { THREE, geo, fuseau, relief, etoile, eclairForme, coeur, toileTexture } from './outils.js';
+import { THREE, geo, detail, fuseau, relief, etoile, eclairForme, coeur, toileTexture } from './outils.js';
 import { Volume } from './volume.js';
 import { draper, nouvelle } from './matieres.js';
 
@@ -15,7 +15,7 @@ const patrons = new Map(), tondus = new Map();
 // Hauteur du col : sous le menton, et toujours au-dessus des épaules
 // Sans cou (nuage, poisson, frites…), le col plonge sous la bouche et remonte sur les côtés
 const montee = (p, d) => (p.c.tronc ? 0 : p.C.H * 0.17 * doux((d - 0.2) / 0.22));
-const hautCol = (p, h) => { const c = p.c, V = p.C; return V.H * (c.tronc ? min(0.94, max(c.cou + 0.13, (c.bras?.y ?? 0.6) + (c.bras?.r ?? 0.13) / V.H + 0.06)) : c.cou) + (h.col ?? 0); };
+const hautCol = (p, h) => { const c = p.c, V = p.C; if (h.ceinture) return V.H * h.ceinture; return V.H * (c.tronc ? min(0.94, max(c.cou + 0.13, (c.bras?.y ?? 0.6) + (c.bras?.r ?? 0.13) / V.H + 0.06)) : c.cou) + (h.col ?? 0); };
 function couper(p, h) {
   const { g } = p.tissu, P = g.attributes.position.array, N3 = g.attributes.normal.array, si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, mb = g.userData.membre, N = P.length / 3, os = p.chair.os, V = p.C;
   const iC = os.indexOf(p.gC), nus = (l) => new Set((l || []).flatMap((b) => b.os.map((o) => os.indexOf(o)))), bras = nus(p.bras), jamb = nus(p.jambes), yc = p.gC.matrixWorld.elements[13], zc = p.gC.matrixWorld.elements[14], col = yc + hautCol(p, h), bas = yc + (p.c.tronc ? V.H : hautCol(p, h) / 0.88) * (h.bas ?? 0.1), lb = p.brasG?.long || 0.4, lj = p.jambes?.[0].long || 0.2, F = new Float32Array(N), loin = 0.5;
@@ -56,12 +56,12 @@ const impressions = new Map();
 const imprimer = (cle, f) => { if (!impressions.has(cle)) { const t = toileTexture(256, 256, f, { repete: [1, 1] }); t.userData.commun = true; impressions.set(cle, t); } return impressions.get(cle); };
 
 // Enfile un vêtement : la fiche h dit la matière, la coupe et le décor
-export function vetir(p, id, h) {
-  const cle = [p.f.p, p.niveau, id].join('.'); if (!patrons.has(cle)) patrons.set(cle, couper(p, h)); const { G, F } = patrons.get(cle), ep = h.gonfle ?? (typeof h.ep === 'number' ? h.ep : 0.024);
+export function vetir(p, id, h) { // ceinture : hauteur (en part du tronc) où s'arrête un pantalon ou une jupe
+  const cle = [p.cle, p.niveau, id].join('.'); if (!patrons.has(cle)) patrons.set(cle, couper(p, h)); const { G, F } = patrons.get(cle), ep = h.gonfle ?? (typeof h.ep === 'number' ? h.ep : 0.024);
   const coul = (c) => new THREE.Color(c), hx = (c, w) => { const x = coul(c); return { value: new THREE.Vector4(x.r, x.g, x.b, w) }; }, seul = !p.c.tronc, V = p.C;
   const u = { ...p.uPeau, uChapeau: { value: new THREE.Vector4(99, 0, 99, 99) } }; if (h.peindre) u[seul ? 'uToileT' : 'uToileC'] = { value: p.toileHabit(id, V, h.c, (t) => h.peindre(t, seul ? { H: hautCol(p, h) / 0.88, A: V.A * 0.86, a: (y) => V.a(y) } : V)) };
   const r = h.raies, m = draper(nouvelle(h.m || 'toile', p.hd, { side: THREE.DoubleSide }), h.m || 'toile', { chair: u, fin: p.hd, habit: { uOurlet: hx(h.ourlet || h.c, h.ourlet ? h.large ?? 0.03 : -1), uCouture: hx(h.couture || BLANC, h.couture ? h.point ?? 0.045 : 0), uRaies: { value: new THREE.Vector3(r?.n || 0, r?.l || 0.5, r?.d || 0) }, uRaieC: { value: coul(r?.c || BLANC) }, ...(h.imprime ? { uImprime: { value: imprimer(id, h.imprime) }, uImpF: { value: h.maille ?? 1.6 } } : {}) } });
-  p.mats.set('habit', m); const x = new THREE.SkinnedMesh(G, m); x.bind(p.os, new THREE.Matrix4()); x.frustumCulled = false; x.userData.libre = true; x.castShadow = true; p.racine.add(x); p.habit = x;
+  p.mats.set(p.mats.has('habit') ? 'habit' + p.mats.size : 'habit', m); const x = new THREE.SkinnedMesh(G, m); x.bind(p.os, new THREE.Matrix4()); x.frustumCulled = false; x.userData.libre = true; x.castShadow = true; p.racine.add(x); p.habit = x;
   // Sous le tissu, plus de poil : on le rase jusqu'au bord, en douceur
   if (p.poils) {
     const k = [p.tissu.cle, id].join('.'); if (!tondus.has(k)) { const i = p.poils.geometry, g = new THREE.InstancedBufferGeometry(), a0 = i.attributes.aPoil.array, a = new Float32Array(a0.length); for (let v = 0; v < a.length; v++) a[v] = a0[v] * (1 - doux((F[v] + 0.05) / 0.05)); for (const [n, at] of Object.entries(i.attributes)) g.setAttribute(n, at); g.setAttribute('aPoil', new THREE.BufferAttribute(a, 1)); g.setIndex(i.index); g.instanceCount = i.instanceCount; g.userData.partage = true; tondus.set(k, g); }
@@ -85,14 +85,15 @@ function atelier(p, ep, h) {
     bouton(x, y, r, c, mat) { const g = new THREE.Group(); g.add(p.piece(geo.cyl(1, 1, 18), c, { r: [PI / 2, 0, 0], s: [r, r * 0.5, r] }, mat), p.piece(geo.tore(0.16), c, { p: [0, 0, r * 0.25], s: r * 0.86, ombre: false }, mat)); return o.poser(g, x, y, 0.004); },
     trait: (pts, r, c, mat, off = 0.004, aplat = 1) => { const g = fuseau(pts.map(([x, y]) => o.face(x, y, off)), r, r, { seg: pts.length * 6, cotes: 8 }); gC.add(p.piece(g, c, {}, mat)); void aplat; },
     // bourrelet qui fait le tour : col, ceinture, col roulé, capuche rabattue
-    anneau(y, r, c, { mat, off = 0, haut = 1, trou = 0, seg = 60 } = {}) {
-      const Y = (u) => (typeof y === 'function' ? y(u) : y > o.col - 0.07 ? y + montee(p, abs(u - 0.5) * 2) : y), R = (u) => (typeof r === 'function' ? r(u) : r), pos = [], idx = [], n = 10;
+    anneau(y, r, c, { mat, off = 0, haut = 1, trou = 0, seg: s0 = 60 } = {}) {
+      const seg = detail(s0, 22);
+      const Y = (u) => (typeof y === 'function' ? y(u) : y > o.col - 0.07 ? y + montee(p, abs(u - 0.5) * 2) : y), R = (u) => (typeof r === 'function' ? r(u) : r), pos = [], idx = [], n = detail(10, 6);
       for (let i = 0; i <= seg; i++) { const u = trou / 2 + (1 - trou) * (i / seg) + (trou ? 0.5 : 0), q = V3(...o.tour(u % 1, Y(u % 1), typeof off === 'function' ? off(u % 1) : off)), t = V3(q.x, 0, q.z).normalize(), k = R(u % 1); for (let j = 0; j <= n; j++) { const a = (j / n) * TAU; pos.push(q.x + t.x * C(a) * k, q.y + S(a) * k * haut, q.z + t.z * C(a) * k); if (i < seg && j < n) { const w = i * (n + 1) + j; idx.push(w, w + 1, w + n + 1, w + 1, w + n + 2, w + n + 1); } } }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals(); const m = p.piece(g, c, {}, mat || 'tissu'); gC.add(m); return m;
     },
     // jupe : part du tissu et s'évase, avec des plis ; elle balance avec les hanches
     jupe(y0, long, evase, c, { plis = 12, creux = 0.03, mat, dents = 0, relever = 0 } = {}) {
-      const nu = 96, nv = 10, pos = [], idx = [], uv = [], sol = -p.corps.position.y + 0.05, L = min(long, y0 - sol); const R0 = tour(nu + 1, (_, i) => { const q = o.tour((i / nu) % 1, y0, 0.004); return Math.hypot(q[0], q[2]); });
+      const nu = detail(96, plis * 4), nv = detail(10, 5), pos = [], idx = [], uv = [], sol = -p.corps.position.y + 0.05, L = min(long, y0 - sol); const R0 = tour(nu + 1, (_, i) => { const q = o.tour((i / nu) % 1, y0, 0.004); return Math.hypot(q[0], q[2]); });
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, t = j / nv, a = PI * 1.5 - u * TAU, w = S(u * TAU * plis), r = R0[i] + evase * t ** 0.8 + creux * t * w, y = -L * t - dents * t * abs(w) + relever * t * t; pos.push(C(a) * r, y, S(a) * r); uv.push(u, t); if (i < nu && j < nv) { const q = j * (nu + 1) + i; idx.push(q, q + nu + 1, q + 1, q + 1, q + nu + 1, q + nu + 2); } }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       const G = p.groupe(gC, 0, y0, 0); G.add(p.piece(g, c, {}, mat || 'tissu')); p.ballant(G, { raideur: 60, amorti: 4, force: 0.35 }); return G;
@@ -126,7 +127,7 @@ const FICHES = {
     },
     plus(p, o) { o.poser(p.piece(geo.boule(14), '#FF3B3B', { s: 0.034 }), 0, p.C.H * 0.42 - 0.045, 0.01); o.anneau(o.col - 0.012, 0.042, '#1F7A54', { off: -0.012, mat: 'tricot', haut: 1.1 }); } },
   capuche: { nom: 'Sweat à capuche', c: '#6C63D9', manche: 0.95, bas: 0.03, ep: 0.036, ourlet: '#5249B8', large: 0.045, couture: '#9A93F0', point: 0.065,
-    peindre(t, V) { const H = V.H; t.forme([[-0.23, H * 0.12], [0.23, H * 0.12], [0.23, H * 0.24], [0.13, H * 0.4], [-0.13, H * 0.4], [-0.23, H * 0.24]], '#5A51C4', { rond: false }); texte(t, V, 'KWIZZ', H * 0.56, 0.12, '#FFE27A'); },
+    peindre(t, V) { const H = V.H; t.forme([[-0.23, H * 0.12], [0.23, H * 0.12], [0.23, H * 0.24], [0.13, H * 0.4], [-0.13, H * 0.4], [-0.23, H * 0.24]], '#5A51C4', { rond: false }); texte(t, V, 'PIKWIZZ', H * 0.56, 0.095, '#FFE27A'); },
     plus(p, o) { o.capuche('#6C63D9', '#4B43A8'); p.paire((s) => { o.trait([[s * 0.07, o.col - 0.03], [s * 0.08, o.col - 0.12], [s * 0.075, o.col - 0.2]], 0.011, CREME, 'vinyle', 0.014); o.poser(p.piece(geo.capsule(0.013, 0.03), OR, {}, 'metal'), s * 0.075, o.col - 0.215, 0.016); }); } },
   cuir: { nom: 'Perfecto clouté', m: 'blouson', c: '#24222E', manche: 0.94, bas: 0.12, ep: 0.036, ourlet: '#15141C', large: 0.028, couture: '#5B586E', point: 0.045, ouvert: (t) => 0.1 + 0.34 * max(0, t) ** 1.4,
     plus(p, o) {

@@ -1,7 +1,7 @@
 // Les accessoires, modelés d'après les planches A à F, plus quelques nouveautés.
 // Aucun n'a de taille fixe : chacun mesure d'abord le personnage (tour de tête, écart des yeux,
 // tour de cou…) puis se fabrique à ses mesures. C'est ce qui les fait tomber juste partout.
-import { THREE, geo, fuseau, relief, forme, etoile, coeur, eclairForme, toileTexture, maille } from './outils.js';
+import { THREE, geo, detail, fuseau, relief, forme, etoile, coeur, eclairForme, toileTexture, maille } from './outils.js';
 import { Volume } from './volume.js';
 import { habit } from './vetements.js';
 import { pieds } from './chaussures.js';
@@ -24,13 +24,13 @@ export function coiffe(p, { monte = 0, force = null, souple = 120, incl = 0, ton
 // Coupole qui contient forcément le dessus du crâne
 export function coupole(o, h, off = 0) {
   const H = max(h, o.toit + 0.06), V = new Volume({ A: o.A + off, H: 2 * H, D: (o.B + off) / (o.A + off), m: o.m, n: o.n });
-  V.h = H; V.sommet = (u, y, e = 0) => V.P(u, H + y, e).setY(y + e * (y / H)); V.dessus = (e = 0) => { const g = V.peau(H, 2 * H, e, { nu: 48, nv: 18 }); g.translate(0, -H, 0); return g; };
+  V.h = H; V.sommet = (u, y, e = 0) => V.P(u, H + y, e).setY(y + e * (y / H)); V.dessus = (e = 0) => { const g = V.peau(H, 2 * H, e, { nu: detail(48, 20), nv: detail(18, 7) }); g.translate(0, -H, 0); return g; };
   return V;
 }
 export const ourlet = (o, r, off = 0, haut = 1) => { const V = new Volume({ A: o.A, H: 1, D: o.B / o.A, m: 30, n: o.n }); const g = V.anneau(0.5, r, off, { haut }); g.translate(0, -0.5, 0); return g; };
 // Bord de chapeau : une couronne plate, ondulée si on veut
 export function bord(o, l, { ep = 0.05, onde = () => 0, ang = [0, TAU], avant = () => 1 } = {}) {
-  const N = 72, M = 6, pos = [], idx = [], [a0, a1] = ang;
+  const N = detail(72, 28), M = detail(6, 3), pos = [], idx = [], [a0, a1] = ang;
   for (const f of [1, -1]) for (let i = 0; i <= N; i++) for (let j = 0; j <= M; j++) {
     const a = a0 + ((a1 - a0) * i) / N, t = j / M, L = l * avant(a), e = ep * 0.5 * Math.sqrt(max(0.02, 1 - (t * 2 - 1) ** 6)) * f, rx = o.A - 0.05 + (L + 0.05) * t, rz = o.B - 0.05 + (L + 0.05) * t;
     pos.push(S(a) * rx, onde(a, t) + e, C(a) * rz);
@@ -234,11 +234,6 @@ const visage = {
   } },
   clown: { nom: 'Nez de clown', poser(p) { p.nez.visible = false; const y = p.bec ? p.fy(p.c.bouche.y + 0.05) : p.yb + 0.1 * kv(p); p.tete.add(p.piece(geo.boule(28), '#E8284F', { p: [0, y, p.T.z(0, y) + 0.075], s: 0.125 }), p.piece(geo.boule(10), BLANC, { p: [-0.045, y + 0.055, p.T.z(0, y) + 0.172], s: [0.032, 0.02, 0.01], r: [-0.5, -0.3, 0.6], ombre: false }, 'lueur')); if (p.bec) { p.bL = 0.42; p.yb = y - 0.17; p.dessinerBouche('sourire'); p.bec = null; } } },
   vampire: { nom: 'Sourire de vampire', poser(p) { if (p.bec) { p.nez.visible = false; p.bec = null; p.yb = p.fy(p.c.bouche.y); p.bL = 0.6; } p.bL = max(p.bL, 0.58 * kv(p)); p.dessinerBouche('vampire'); } },
-  sucette: { nom: 'Sucette', poser(p) {
-    const g = aLaBouche(p, 0.05), k = 0.17; g.quaternion.identity(); g.add(p.piece(fuseau([[0, 0, -0.03], [0.12, 0.0, 0.12], [0.24, 0.02, 0.2]], 0.018, 0.018), '#F5D9A8'));
-    const map = toileTexture(256, 256, (c) => { c.translate(128, 128); for (let i = 0; i < 12; i++) { c.fillStyle = i % 2 ? '#FFF0DA' : '#F46FA8'; c.beginPath(); c.moveTo(0, 0); for (let r = 0; r <= 130; r += 6) { const t = (i / 12) * TAU + r * 0.02; c.lineTo(C(t) * r, S(t) * r); } for (let r = 130; r >= 0; r -= 6) { const t = ((i + 1.04) / 12) * TAU + r * 0.02; c.lineTo(C(t) * r, S(t) * r); } c.fill(); } });
-    const d = p.groupe(g, 0.31, 0.04, 0.22); d.rotation.y = -0.12; d.add(p.piece(geo.boule(28), '#F46FA8', { s: [k, k, 0.055] })); const f = maille(new THREE.CircleGeometry(k * 0.93, 36), p.matMap('sucette', map, { rug: 0.12 }), { p: [0, 0, 0.05], ombre: false }); d.add(f); p.anime((t) => { g.rotation.z = 0.06 * S(t * 2.2); });
-  } },
   bulle: { nom: 'Bulle de chewing-gum', poser(p) { const g = aLaBouche(p, 0, 0), b = p.piece(geo.boule(30), '#FF9CC6', { p: [0, 0, 0.21], s: 0.21, ombre: false }, 'bulle'), e = p.piece(geo.boule(10), BLANC, { p: [-0.075, 0.09, 0.375], s: [0.045, 0.026, 0.012], r: [-0.4, -0.3, 0.7], ombre: false }, 'lueur'); g.quaternion.identity(); const i = p.groupe(g); b.userData.libre = e.userData.libre = true; i.add(b, e); b.renderOrder = 6; const d = Math.random() * 7; p.anime((t) => { const k = p.calme ? 0.8 : ((t + d) % 7) / 7; i.scale.setScalar(k < 0.86 ? 0.25 + 0.85 * (k / 0.86) ** 0.7 + 0.03 * S(t * 9) : k < 0.89 ? 1.35 : 0.08); }); } },
   pipe: { nom: 'Pipe à bulles', poser(p) { const g = aLaBouche(p, 0.06); g.quaternion.identity(); g.add(p.piece(fuseau([[0, 0, -0.03], [0.1, 0, 0.12], [0.2, -0.06, 0.19], [0.27, -0.14, 0.2]], 0.024, 0.045), '#5D3420'), p.piece(geo.cyl(1, 0.8, 24), '#8A5230', { p: [0.31, -0.06, 0.2], s: [0.085, 0.17, 0.085] }), p.piece(geo.boule(18), '#8A5230', { p: [0.31, -0.14, 0.2], s: [0.075, 0.055, 0.075] }), p.piece(geo.tore(0.22), '#A66A40', { p: [0.31, 0.025, 0.2], r: [PI / 2, 0, 0], s: 0.077 }), p.piece(geo.cyl(), '#3B1F12', { p: [0.31, 0.02, 0.2], s: [0.066, 0.015, 0.066] })); let q = 1; p.anime((t, dt) => { q -= dt; if (q < 0 && !p.calme) { q = 0.5 + Math.random() * 0.8; const w = p.tete.position; p.emettre('bulle', 1, { x: g.position.x + 0.31, y: p.corps.position.y + w.y + g.position.y + 0.1, z: g.position.z + 0.22, large: 0.03 }); } }); } },
   bandana: { nom: 'Bandana', poser(p) {
@@ -283,6 +278,12 @@ const cou = {
 
 // ================= E. objets tenus =================
 const main = {
+  // Une grande sucette tenue par son bâton : la spirale regarde devant, le poing serre le bas du bâton
+  sucette: { nom: 'Sucette', poser(p) {
+    const g = enMain(p), k = 0.2, map = toileTexture(256, 256, (c) => { c.translate(128, 128); for (let i = 0; i < 12; i++) { c.fillStyle = i % 2 ? '#FFF0DA' : '#F46FA8'; c.beginPath(); c.moveTo(0, 0); for (let r = 0; r <= 130; r += 6) { const t = (i / 12) * TAU + r * 0.02; c.lineTo(C(t) * r, S(t) * r); } for (let r = 130; r >= 0; r -= 6) { const t = ((i + 1.04) / 12) * TAU + r * 0.02; c.lineTo(C(t) * r, S(t) * r); } c.fill(); } }), mf = p.matMap('sucette', map, { rug: 0.12 });
+    g.add(manche(p, '#FFF3DC', 0.56, 0.02, 0.13)); const d = p.groupe(g, 0, 0.55, 0); d.add(p.piece(geo.boule(30), '#F46FA8', { s: [k, k, 0.06] })); for (const s of [1, -1]) d.add(maille(new THREE.CircleGeometry(k * 0.93, 36), mf, { p: [0, 0, s * 0.056], r: [0, s > 0 ? 0 : PI, 0], ombre: false }));
+    p.paire((s) => g.add(p.piece(geo.cone(10), '#6FD3E8', { p: [s * 0.045, 0.335, 0.012], r: [0, 0, s * PI / 2], s: [0.036, 0.075, 0.022] }))); g.add(p.piece(geo.boule(10), '#3FA9C6', { p: [0, 0.335, 0.018], s: 0.02 })); d.rotation.y = -0.12;
+  } },
   trophee: { nom: 'Trophée', poser(p) { const g = enMain(p), q = [[0, 0.0], [0.13, 0.02], [0.15, 0.06], [0.06, 0.1], [0.05, 0.16], [0.1, 0.22], [0.2, 0.34], [0.23, 0.5], [0.235, 0.6], [0.21, 0.6], [0.19, 0.48], [0.1, 0.36], [0, 0.34]].map(([x, y]) => new THREE.Vector2(x, y)); g.add(p.piece(new THREE.LatheGeometry(new THREE.SplineCurve(q).getPoints(40), 32), '#FFB01F', { p: [0, 0.03, 0] }, 'metal'), p.piece(geo.boite(0.14), NUIT, { p: [0, -0.01, 0], s: [0.3, 0.1, 0.3] })); p.paire((s) => g.add(p.piece(fuseau([[s * 0.2, 0.56, 0], [s * 0.34, 0.58, 0], [s * 0.34, 0.42, 0], [s * 0.18, 0.34, 0]], 0.026, 0.026, { cotes: 9 }), OR, {}, 'metal'))); minois(p, g, 0, 0.5, 0.215, 1.15); } },
   micro: { nom: 'Micro', poser(p) { const g = enMain(p); g.add(p.piece(geo.cyl(1.25, 0.9, 20), NUIT, { p: [0, 0.1, 0], s: [0.062, 0.42, 0.062] }), p.piece(geo.boule(24), (x, y, z) => (S(y * 24 + Math.atan2(x, z) * 10) * S(y * 24 - Math.atan2(x, z) * 10) > 0.15 ? '#8D97AA' : '#C4CCDA'), { p: [0, 0.44, 0], s: 0.165 }, 'metal'), p.piece(geo.tore(0.16), '#DDE3EE', { p: [0, 0.42, 0], r: [PI / 2, 0, 0], s: 0.162 }, 'metal'), p.piece(geo.boule(10), '#2EBD6B', { p: [0, 0.18, 0.066], s: [0.018, 0.026, 0.012] }), p.piece(geo.boule(10), '#E8384F', { p: [0, 0.12, 0.062], s: [0.018, 0.018, 0.012] })); minois(p, g, 0, 0.5, 0.155, 0.95); } },
   baguette: { nom: 'Baguette magique', poser(p) { const g = enMain(p); g.add(manche(p, NUIT, 0.6, 0.032)); const e = p.groupe(g, 0, 0.58, 0); e.add(p.piece(relief(etoile(5, 1, 0.56), 0.32, 0.16), OR, { s: 0.19 })); minois(p, e, 0, 0.01, 0.065, 0.85); let q = 1; p.anime((t, dt) => { e.rotation.z = 0.2 * S(t * 3); q -= dt; if (q < 0 && !p.calme) { q = 1.4 + Math.random() * 2; const w = p.objet.worldToLocal(e.getWorldPosition(new THREE.Vector3())); p.emettre('eclat', 3, { x: w.x, y: w.y, z: w.z, force: 0.6, large: 0.12 }); } }); } },

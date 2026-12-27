@@ -1,7 +1,7 @@
 // Les chaussures. On mesure d'abord le pied (patte, sabot, griffes…) sur la peau du personnage, puis on
 // fabrique la chaussure autour. Une semelle épaisse rehausse vraiment le personnage : rien ne s'enfonce dans le sol.
 // Un personnage sans jambes les porte quand même… à sa façon.
-import { THREE, geo, fuseau, relief, etoile, eclairForme } from './outils.js';
+import { THREE, geo, detail, fuseau, relief, etoile, eclairForme } from './outils.js';
 
 const { sin: S, cos: C, PI, abs, max, min, sqrt } = Math, TAU = PI * 2;
 const CREME = '#FFF3E0', NUIT = '#23274A', OR = '#FFC233', BLANC = '#FFFFFF', MARINE = '#171A42';
@@ -32,19 +32,19 @@ function dechausser(p) {
 }
 // Dessus de chaussure : un galet à fond plat, plus bas vers la pointe
 function coque(p, m, c, { g = 0.022, pointe = 0.35, bec = 0, large = 1, long = 0, haut = 0, mat = 'vinyle', talon = 0 } = {}) {
-  const q = new THREE.SphereGeometry(1, 36, 22), P = q.attributes.position, L = (m.z1 - m.z0) / 2 + g + long / 2, zc = (m.z1 + m.z0) / 2 + long / 2, W = (m.w + g) * large, B = -m.h, H = m.h + m.a + haut;
+  const q = new THREE.SphereGeometry(1, detail(36), detail(22, 7)), P = q.attributes.position, L = (m.z1 - m.z0) / 2 + g + long / 2, zc = (m.z1 + m.z0) / 2 + long / 2, W = (m.w + g) * large, B = -m.h, H = m.h + m.a + haut;
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i), y = max(P.getY(i), -0.45), t = (y + 0.45) / 1.45, av = (z + 1) / 2; P.setXYZ(i, x * W * (1 - 0.12 * (1 - av)) * (1 + 0.08 * (y < 0 ? 1 : 0)), B + t * H * (1 - pointe * av ** 1.5) + bec * max(0, z) ** 4, zc + z * L); }
   q.computeVertexNormals(); void talon; return p.piece(q, c, {}, mat);
 }
 // Semelle : contour du pied, épaisse de t, posée sous le pied
 function semelle(p, m, c, t, { g = 0.03, large = 1, long = 0, mat = 'vinyle', bec = 0, cambre = 0 } = {}) {
-  const L = (m.z1 - m.z0) / 2 + g + long / 2, zc = (m.z1 + m.z0) / 2 + long / 2, W = (m.w + g) * large, s = new THREE.Shape(); tour(40, (k, i) => { const a = k * TAU, x = Math.sign(C(a)) * abs(C(a)) ** 0.8 * W * (1 - 0.1 * (1 - S(a)) * 0.5 - cambre * max(0, 1 - ((S(a) + 0.15) / 0.4) ** 2)), y = Math.sign(S(a)) * abs(S(a)) ** 0.85 * L; s[i ? 'lineTo' : 'moveTo'](x, y); }); s.closePath();
+  const L = (m.z1 - m.z0) / 2 + g + long / 2, zc = (m.z1 + m.z0) / 2 + long / 2, W = (m.w + g) * large, s = new THREE.Shape(); tour(detail(40, 14), (k, i) => { const a = k * TAU, x = Math.sign(C(a)) * abs(C(a)) ** 0.8 * W * (1 - 0.1 * (1 - S(a)) * 0.5 - cambre * max(0, 1 - ((S(a) + 0.15) / 0.4) ** 2)), y = Math.sign(S(a)) * abs(S(a)) ** 0.85 * L; s[i ? 'lineTo' : 'moveTo'](x, y); }); s.closePath();
   const q = relief(s, max(0.01, t - 0.012), 0.006); q.rotateX(PI / 2); q.translate(0, 0, zc); if (bec) { const P = q.attributes.position; for (let i = 0; i < P.count; i++) { const z = (P.getZ(i) - zc) / L; P.setY(i, P.getY(i) + bec * max(0, z) ** 4); } q.computeVertexNormals(); }
   return p.piece(q, c, { p: [0, -m.h - t / 2 + 0.004, 0] }, mat);
 }
 // Tige : la partie qui monte autour de la cheville
 function tige(p, m, c, h, { g = 0.03, evase = 1.06, mat = 'vinyle2', fond = 0 } = {}) {
-  const H = min(h, m.haut * 0.9 + 0.02), r = m.r + g, q = new THREE.CylinderGeometry(r * evase, r * 1.03, H, 30, 4, true); q.translate(0, H / 2 - 0.03 + fond, 0); const o = new THREE.Group(); o.add(p.piece(q, c, {}, mat)); o.haut = H - 0.03 + fond; o.r = r * evase; return o;
+  const H = min(h, m.haut * 0.9 + 0.02), r = m.r + g, q = new THREE.CylinderGeometry(r * evase, r * 1.03, H, detail(30), detail(4, 2), true); q.translate(0, H / 2 - 0.03 + fond, 0); const o = new THREE.Group(); o.add(p.piece(q, c, {}, mat)); o.haut = H - 0.03 + fond; o.r = r * evase; return o;
 }
 const bourrelet = (p, r, y, e, c, mat, o = {}) => p.piece(geo.tore(e / r), c, { p: [0, y, 0], r: [PI / 2, 0, 0], s: [r, r, r * (o.haut || 1)] }, mat);
 // Point du dessus du pied, en remontant du bout vers la cheville (k de 0 à 1)
@@ -52,7 +52,7 @@ const cou = (m, k, off = 0.022, pointe = 0.35) => { const L = (m.z1 - m.z0) / 2 
 const lacets = (p, g, m, c, n = 3) => { for (let i = 0; i < n; i++) { const [, y, z] = cou(m, 0.35 + (i / n) * 0.62), w = m.w * 0.42; g.add(p.piece(fuseau([[-w, y - 0.012, z], [0, y + 0.014, z + 0.006], [w, y - 0.012, z]], 0.012, 0.012, { seg: 10, cotes: 6 }), c, { ombre: false })); } };
 
 // f(p, groupe, mesures, côté) fabrique une chaussure ; talon : épaisseur de la semelle
-const paire = (nom, talon, f, nu = false) => ({ nom, poser(p) {
+export const paire = (nom, talon, f, nu = false) => ({ nom, poser(p) {
   const m = mesurer(p), t = typeof talon === 'function' ? talon(m) : talon;
   if (p.jambes) { p.jambes.forEach((b, i) => { if (!nu) b.bout.clear(); const g = p.groupe(b.bout); f(p, g, m, i ? 1 : -1, t); }); if (!nu) dechausser(p); p.rehausse(t); return; }
   // Sans jambes : les chaussures sont là, et elles marchent toutes seules
@@ -63,6 +63,13 @@ export const pieds = {
   baskets: paire('Baskets montantes', 0.045, (p, g, m) => {
     const c = '#E23B4E'; g.add(coque(p, m, c), semelle(p, m, '#FFFDF6', 0.055), semelle(p, m, '#2B4C9E', 0.014, { g: 0.034 })); const t = tige(p, m, c, 0.14); g.add(t, bourrelet(p, t.r, t.haut, 0.018, '#FFFDF6'));
     const [, , z] = cou(m, 0); g.add(p.piece(geo.boule(20), '#FFFDF6', { p: [0, -m.h + 0.012, z - 0.01], s: [m.w * 0.82, m.h * 0.75, (m.z1 - z) + 0.03] })); lacets(p, g, m, '#FFFDF6'); g.add(p.piece(relief(eclairForme(), 0.2, 0.08), OR, { p: [m.w + 0.022, -m.h * 0.1, m.z0 * 0.2], r: [0, PI / 2, 0], s: 0.05 }));
+  }),
+  // Baskets montantes en toile : bout et bande de caoutchouc blanc, œillets, surpiqûres, écusson rond à la cheville
+  toile: paire('Baskets en toile', 0.045, (p, g, m) => {
+    const c = '#23232F', B = '#FFFDF6'; g.add(coque(p, m, c, { mat: 'tissu' }), semelle(p, m, B, 0.055), semelle(p, m, '#D8283F', 0.009, { g: 0.0335 })); const t = tige(p, m, c, 0.2, { mat: 'tissu' }), [, , z] = cou(m, 0); g.add(t, bourrelet(p, t.r, t.haut, 0.013, B));
+    g.add(p.piece(geo.boule(24), B, { p: [0, -m.h + 0.02, z - 0.005], s: [m.w * 0.9, m.h * 0.86, (m.z1 - z) + 0.04] }), p.piece(geo.boule(20), '#ECE6D8', { p: [0, -m.h - 0.004, z + 0.012], s: [m.w * 0.98, m.h * 0.42, (m.z1 - z) + 0.044] })); lacets(p, g, m, B, 4);
+    p.paire((s) => { for (let i = 0; i < 4; i++) { const [, y, q] = cou(m, 0.35 + (i / 4) * 0.62); g.add(p.piece(geo.boule(8), '#D5DBE8', { p: [s * m.w * 0.44, y - 0.008, q], s: 0.013 }, 'metal')); } const e = p.groupe(g, s * (t.r - 0.002), t.haut * 0.55, 0); e.rotation.y = s * PI / 2; e.add(p.piece(geo.cyl(1, 1, 24), B, { r: [PI / 2, 0, 0], s: [0.05, 0.014, 0.05] }), p.piece(relief(etoile(4, 1, 0.36), 0.2, 0.06), '#2B4C9E', { p: [0, 0, 0.008], s: 0.036 })); });
+    g.add(p.piece(fuseau([[0, -m.h + 0.02, m.z0 - 0.028], [0, 0, m.z0 - 0.026], [0, t.haut * 0.6, -t.r - 0.004]], 0.013, 0.011), B));
   }),
   lumineuses: paire('Baskets lumineuses', 0.06, (p, g, m, s) => {
     g.add(coque(p, m, '#F4F6FC', { mat: 'soyeux' }), semelle(p, m, '#FFFFFF', 0.03)); const l = semelle(p, m, s > 0 ? '#3FF0D8' : '#FF5DC8', 0.04, { g: 0.034, mat: 'lueur' }); l.position.y -= 0.03; l.userData.libre = true; g.add(l); lacets(p, g, m, s > 0 ? '#3FF0D8' : '#FF5DC8');
@@ -76,6 +83,14 @@ export const pieds = {
     const c = '#24222E'; g.add(coque(p, m, c, { mat: 'blouson', g: 0.028, pointe: 0.25 }), semelle(p, m, '#121118', 0.05), semelle(p, m, '#F2C230', 0.008, { g: 0.036 })); const t = tige(p, m, c, 0.2, { mat: 'blouson', g: 0.034 }); g.add(t, bourrelet(p, t.r, t.haut, 0.02, '#38354A'));
     for (let i = 0; i < 9; i++) { const k = i / 8, z = m.z0 + (m.z1 - m.z0) * k; g.add(p.piece(geo.boite(0.1), '#121118', { p: [0, -m.h - 0.056, z], s: [(m.w + 0.02) * 2 * sqrt(max(0.1, 1 - (k * 2 - 1) ** 2 * 0.75)), 0.03, 0.026] })); } lacets(p, g, m, '#F2C230', 3);
     for (let i = 0; i < 7; i++) { const a = (i / 7) * TAU; g.add(p.piece(geo.cone(8), '#D5DBE8', { p: [S(a) * (t.r + 0.012), t.haut - 0.045, C(a) * (t.r + 0.012)], r: [PI / 2, 0, -a], s: [0.016, 0.034, 0.016] }, 'metal')); }
+  }),
+  // Bottines de chantier : nubuck jaune foncé, col matelassé brun, semelle épaisse à gros crampons
+  chantier: paire('Bottines de chantier', 0.075, (p, g, m) => {
+    const c = '#AE7A12', b = '#4A2F1B', n = '#241A14'; g.add(coque(p, m, c, { mat: 'tissu', g: 0.032, pointe: 0.18 }), semelle(p, m, '#C6952F', 0.018, { g: 0.04 }), semelle(p, m, n, 0.05, { g: 0.044 })); const t = tige(p, m, c, 0.2, { mat: 'tissu', g: 0.04, evase: 1.08 }); g.add(t, bourrelet(p, t.r, t.haut - 0.006, 0.034, b, 'blouson'));
+    for (let i = 0; i < 6; i++) { const k = i / 5, z = m.z0 + (m.z1 - m.z0) * k; g.add(p.piece(geo.boite(0.15), n, { p: [0, -m.h - 0.056, z], s: [(m.w + 0.035) * 2 * sqrt(max(0.15, 1 - (k * 2 - 1) ** 2 * 0.72)), 0.04, 0.042] })); }
+    const [, , zb] = cou(m, 0); g.add(p.piece(geo.boule(22), '#9C6A0E', { p: [0, -m.h + 0.03, zb - 0.012], s: [m.w * 0.98, m.h * 0.95, (m.z1 - zb) + 0.045] }, 'tissu')); lacets(p, g, m, '#F0D9A4', 3);
+    p.paire((s) => { for (let i = 0; i < 3; i++) { const [, y, z] = cou(m, 0.35 + (i / 3) * 0.62); g.add(p.piece(geo.boule(8), '#8E97A8', { p: [s * m.w * 0.46, y - 0.004, z], s: 0.016 }, 'metal')); } for (let i = 0; i < 2; i++) g.add(p.piece(geo.boule(8), '#8E97A8', { p: [s * 0.045, t.haut * (0.35 + i * 0.35), t.r + 0.006], s: [0.018, 0.012, 0.014] }, 'metal'), p.piece(fuseau([[-0.045, t.haut * (0.35 + i * 0.35), t.r + 0.004], [0, t.haut * (0.42 + i * 0.35), t.r + 0.016], [0.045, t.haut * (0.35 + i * 0.35), t.r + 0.004]], 0.01, 0.01, { seg: 8, cotes: 6 }), '#F0D9A4', { ombre: false })); g.add(p.piece(geo.boite(0.2), b, { p: [s * (t.r + 0.004), t.haut * 0.5, -0.01], r: [0, s * PI / 2, 0], s: [0.075, 0.04, 0.012] }, 'blouson')); });
+    g.add(p.piece(fuseau([[0, t.haut - 0.02, -t.r - 0.004], [0, t.haut + 0.05, -t.r - 0.02], [0, t.haut - 0.005, -t.r + 0.03]], 0.012, 0.012, { cotes: 7 }), b));
   }),
   santiags: paire('Santiags', 0.05, (p, g, m) => {
     const c = '#A2582C'; g.add(coque(p, m, c, { mat: 'blouson', long: 0.09, pointe: 0.5, bec: 0.035 }), semelle(p, m, '#4A2614', 0.03, { long: 0.09, bec: 0.035 }), p.piece(geo.boite(0.2), '#4A2614', { p: [0, -m.h - 0.03, m.z0 + 0.035], s: [m.w * 1.5, 0.05, 0.1] }), p.piece(geo.cone(16), '#D5DBE8', { p: [0, -m.h + 0.03, m.z1 + 0.075], r: [PI / 2, 0, 0], s: [0.035, 0.06, 0.03] }, 'metal'));
@@ -109,4 +124,4 @@ export const pieds = {
   chaussettes: paire('Chaussettes dépareillées', 0.006, (p, g, m, s) => { const [a, b] = s > 0 ? ['#F2559B', '#FFE27A'] : ['#2FA9C4', '#FFF3E0'], f = (x, y, z) => (s > 0 ? S(y * 95 + z * 30) > 0 : S(x * 55) * S(z * 48 + y * 30) > 0.15) ? a : b; g.add(coque(p, m, (x, y, z) => (z > m.z1 - 0.05 ? a : f(x, y, z)), { mat: 'tricot', g: 0.018, pointe: 0.25 })); const t = tige(p, m, (x, y, z) => f(x, y, z), 0.2, { g: 0.02, mat: 'tricot' }); g.add(t, bourrelet(p, t.r, t.haut, 0.018, a, 'tricot')); if (s < 0) g.add(p.piece(geo.boule(12), '#F9C9B6', { p: [m.w * 0.3, -m.h * 0.2, m.z1 + 0.012], s: [0.035, 0.035, 0.022] })); }),
   ressorts: paire('Chaussures à ressort', 0.17, (p, g, m, s) => { g.add(coque(p, m, '#7B4FE0', { mat: 'vernis' }), semelle(p, m, '#FFC933', 0.026)); lacets(p, g, m, '#FFC933', 2); const r = min(m.w, 0.14) * 0.85, q = p.groupe(g, 0, -m.h - 0.02, (m.z0 + m.z1) / 2 * 0.7); q.add(p.piece(fuseau(tour(41, (k) => { const a = k * TAU * 3.6; return [C(a) * r, -0.13 * k, S(a) * r]; }), 0.014, 0.014, { seg: 110, cotes: 7 }), '#C9D0DE', {}, 'metal'), p.piece(geo.cyl(1, 1, 24), '#E8384F', { p: [0, -0.14, 0], s: [r * 1.25, 0.022, r * 1.25] })); p.anime((t) => { q.scale.y = 1 + 0.03 * S(t * 9 + s); }); }),
 };
-export { CREME, NUIT };
+export { CREME, NUIT, coque, semelle, tige, bourrelet, cou, lacets, mesurer };

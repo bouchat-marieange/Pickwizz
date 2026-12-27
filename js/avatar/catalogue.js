@@ -2,6 +2,10 @@
 // Ce fichier ne contient que des données (pas de 3D), pour que les règles et les tests puissent le lire partout.
 import { ROBES } from './robes.js';
 export { ROBES };
+// Remplis par les packs (js/packs/charger.js) : choix supplémentaires d'un personnage, et accessoires qui lui sont réservés
+export const TRAITS = {}, PROPRES = {};
+export const listeDe = (p, e) => (PROPRES[p]?.[e]?.length ? [...PROPRES[p][e], ...LISTES[e]] : LISTES[e]);
+export const habillable = (p) => !PERSONNAGES[p]?.fini; // les personnages des packs arrivent tout faits : ni accessoire ni vêtement à choisir
 export const EMPLACEMENTS = [
   { id: 'habit', nom: 'Vêtement' }, { id: 'pieds', nom: 'Chaussures' }, { id: 'tete', nom: 'Chapeau' }, { id: 'yeux', nom: 'Lunettes' },
   { id: 'visage', nom: 'Visage' }, { id: 'cou', nom: 'Cou' }, { id: 'main', nom: 'Dans la main' }, { id: 'aura', nom: 'Autour' },
@@ -71,35 +75,36 @@ export const PERSONNAGES = {
 
 export const LISTES = {
   habit: ['mariniere', 'capuche', 'noel', 'cuir', 'jean', 'smoking', 'hawai', 'carreaux', 'pois', 'dentelle', 'tutu', 'peignoir', 'foot', 'cire', 'doudoune', 'heros', 'astro', 'armure', 'labo', 'gilet', 'pyjama', 'os', 'bagnard'],
-  pieds: ['baskets', 'lumineuses', 'bottes', 'rangers', 'santiags', 'chaussons', 'chaussettes', 'sabots', 'escarpins', 'tongs', 'palmes', 'clown', 'roulettes', 'glace', 'lunaires', 'ressorts'],
+  pieds: ['baskets', 'toile', 'lumineuses', 'bottes', 'rangers', 'chantier', 'santiags', 'chaussons', 'chaussettes', 'sabots', 'escarpins', 'tongs', 'palmes', 'clown', 'roulettes', 'glace', 'lunaires', 'ressorts'],
   tete: ['couronne', 'casquette', 'bonnet', 'sorcier', 'beret', 'chantier', 'pirate', 'viking', 'hautdeforme', 'melon', 'cornet',
     'casque', 'iroquois', 'cornes', 'noel', 'renne', 'lapin', 'cowboy', 'paille', 'toque', 'fete', 'diplome', 'helice', 'hache', 'fleurs', 'scaphandre'],
   yeux: ['rondes', 'soleil', 'monocle', 'heros', 'troisd', 'coeurs', 'plongee', 'scotch', 'etoiles', 'hypnose',
     'vr', 'cacheoeil', 'ski', 'pixels', 'venitien', 'steampunk', 'loupes'],
-  visage: ['moustache', 'barbe', 'clown', 'vampire', 'sucette', 'bulle', 'pipe', 'bandana', 'joues', 'pomme',
+  visage: ['moustache', 'barbe', 'clown', 'vampire', 'bulle', 'pipe', 'bandana', 'joues', 'pomme',
     'piercing', 'corbeau', 'guerrier', 'rose', 'langue', 'groin', 'perenoel'],
   cou: ['noeud', 'cravate', 'echarpe', 'perles', 'medaille', 'fleurs', 'eclair', 'pointes', 'marin', 'gaufrettes',
     'chaine', 'croix', 'fraise', 'guirlande', 'boa', 'bouee', 'cloche', 'photo'],
-  main: ['trophee', 'micro', 'baguette', 'livre', 'tasse', 'ballon', 'drapeau', 'parapluie', 'glace', 'casserole', 'poulet',
+  main: ['sucette', 'trophee', 'micro', 'baguette', 'livre', 'tasse', 'ballon', 'drapeau', 'parapluie', 'glace', 'casserole', 'poulet',
     'surf', 'bouquins', 'burger', 'guitare', 'cadeau', 'gsm', 'skate', 'ballons', 'popcorn', 'clap', 'manette', 'pizza', 'sabre', 'marteau', 'trident', 'citrouille', 'sucredorge', 'oeuf', 'vhs', 'radio', 'epee', 'loupe', 'canard', 'bouquet', 'bombe'],
   aura: ['etoiles', 'eclairs', 'coeurs', 'confettis', 'flammes', 'flocons', 'arcenciel', 'lauriers', 'cape', 'drache',
     'anges', 'demons', 'bulles', 'notes', 'chauvesouris', 'cranes', 'feuilles', 'papillons', 'planetes', 'neige', 'fantomes', 'points', 'idee', 'colere', 'sueur', 'haha', 'bravo', 'trefles', 'engrenages', 'tournis', 'brise', 'dodo', 'peur', 'beurk', 'dollars', 'soleil'],
 };
 // Comment les personnages sont rangés dans l'éditeur
 export const FAMILLES = [
-  { nom: 'Poils et pattes', ids: ['renard', 'chat', 'bichon', 'ours', 'lapin', 'koala', 'loup', 'cerf', 'capibara', 'chameau', 'cochon', 'paresseux'] },
-  { nom: 'Plumes, écailles et petites bêtes', ids: ['hibou', 'perroquet', 'pingouin', 'grenouille', 'gecko', 'tortue', 'abeille', 'axolotl'] },
-  { nom: 'Sous l’eau', ids: ['orque', 'dauphin', 'baleine', 'requin', 'poisson', 'pieuvre', 'moule'] },
-  { nom: 'Dinosaures', ids: ['trex', 'tricera', 'diplo', 'stego', 'ptero'] },
-  { nom: 'Rebelles et monstres', ids: ['punk', 'gothique', 'grunge', 'zombie', 'squelette', 'momie', 'diable', 'fantome', 'monstre'] },
-  { nom: 'Légendes', ids: ['dragon', 'licorne', 'phenix', 'yeti', 'minotaure', 'cyclope', 'gorgone', 'alien', 'robot'] },
-  { nom: 'Drôles de choses', ids: ['frites', 'gaufre', 'praline', 'chou', 'champignon', 'cactus', 'nuage'] },
+  { id: 'poils', nom: 'Poils et pattes', c: '#C97A3A', ids: ['renard', 'chat', 'bichon', 'ours', 'lapin', 'koala', 'loup', 'cerf', 'capibara', 'chameau', 'cochon', 'paresseux'] },
+  { id: 'plumes', nom: 'Plumes, écailles et petites bêtes', c: '#6BBF4B', ids: ['hibou', 'perroquet', 'pingouin', 'grenouille', 'gecko', 'tortue', 'abeille', 'axolotl'] },
+  { id: 'mer', nom: 'Sous l’eau', c: '#2F8FCB', ids: ['orque', 'dauphin', 'baleine', 'requin', 'poisson', 'pieuvre', 'moule'] },
+  { id: 'dinos', nom: 'Dinosaures', c: '#5E8C3A', ids: ['trex', 'tricera', 'diplo', 'stego', 'ptero'] },
+  { id: 'rebelles', nom: 'Rebelles et monstres', c: '#7A4394', ids: ['punk', 'gothique', 'grunge', 'zombie', 'squelette', 'momie', 'diable', 'fantome', 'monstre'] },
+  { id: 'legendes', nom: 'Légendes', c: '#D22D5D', ids: ['dragon', 'licorne', 'phenix', 'yeti', 'minotaure', 'cyclope', 'gorgone', 'alien', 'robot'] },
+  { id: 'choses', nom: 'Drôles de choses', c: '#F2B84B', ids: ['frites', 'gaufre', 'praline', 'chou', 'champignon', 'cactus', 'nuage'] },
 ];
 
 // Une fiche venue du réseau n'est jamais crue sur parole : on ne garde que ce qui existe.
 export function valider(f) {
-  const r = { p: Object.hasOwn(PERSONNAGES, f?.p) ? f.p : 'renard' };
-  for (const { id } of EMPLACEMENTS) r[id] = LISTES[id].includes(f?.[id]) ? f[id] : '';
+  const r = { p: Object.hasOwn(PERSONNAGES, f?.p) ? f.p : 'renard' }; if (f?.visage === 'sucette' && !f.main) f = { ...f, main: 'sucette' }; // les anciens avatars l'avaient à la bouche
+  const libre = habillable(r.p); for (const { id } of EMPLACEMENTS) r[id] = libre && listeDe(r.p, id).includes(f?.[id]) ? f[id] : '';
+  for (const t of TRAITS[r.p] || []) r[t.id] = t.choix.some((x) => x.id === f?.[t.id]) ? f[t.id] : t.choix[0].id;
   const robes = ROBES[r.p] || []; r.robe = (robes.find((x) => x.id === f?.robe) || robes[0])?.id || '';
   return r;
 }
@@ -108,6 +113,6 @@ const un = (l) => l[Math.floor(Math.random() * l.length)];
 export function hasard(p = un(Object.keys(PERSONNAGES))) {
   const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }, melange = EMPLACEMENTS.map((e) => e.id).sort(() => Math.random() - 0.5), n = 2 + Math.floor(Math.random() * 3);
   for (const id of melange) r[id] = '';
-  for (const id of melange.slice(0, n)) r[id] = un(LISTES[id]);
+  for (const id of melange.slice(0, n)) r[id] = un(listeDe(p, id)); for (const t of TRAITS[p] || []) r[t.id] = t.choix[0].id === '' && Math.random() < 0.62 ? '' : un(t.choix).id; // barbe, fard et particularités : un peu, pas toujours
   return valider(r);
 }

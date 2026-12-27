@@ -2,6 +2,10 @@
  "id": "chauffe",
  "titre": "Tour de chauffe belge",
  "sujet": "Sept questions légères pour tester le son et les GSM",
+ "decor": "friterie",
+ "packs": ["poils", "plumes", "mer", "dinos", "rebelles", "legendes", "choses", "humain", "belges"],
+ "verrous": ["gille", "neufboules"],
+ "deblocage": "defi",
  "questions": [
   { "type": "sondage", "texte": "Avant de commencer : quelle est ta forme du jour ?", "duree": 15, "choix": ["Croustillante", "Bien refermée", "Fondante", "Minuscule mais fière"] },
   { "type": "quiz", "texte": "L’Atomium a été construit pour…", "duree": 20, "choix": ["l’Exposition universelle de 1958", "les Jeux olympiques d’Anvers", "l’arrivée de l’euro", "un parc aquatique"], "bonnes": [0] },

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube } from '../js/partie.js';
+import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube, choixPacks, PACKS_DEPART } from '../js/partie.js';
+import { pack, TOUS } from '../js/packs/charger.js';
 import { fenetre, tension, TEMPO, PISTES, BRUITS, LICENCES, adresses, fiche, gainDe } from '../js/musique.js';
 
 const Q = { titre: 'T', questions: [
@@ -72,14 +73,31 @@ test('un joueur retiré ne revient pas quand la piste est fermée, les autres ga
 test('les questionnaires fournis sont complets et leurs images existent', () => {
   const liste = JSON.parse(readFileSync('quiz/index.json', 'utf8')); assert.equal(liste.length, readdirSync('quiz').filter((f) => f.endsWith('.json') && !['index.json', 'perso.json'].includes(f)).length);
   if (existsSync('quiz/perso.json')) liste.push(...JSON.parse(readFileSync('quiz/perso.json', 'utf8'))); // sur l'ordinateur seulement
-  for (const f of liste) { const { erreurs, quiz } = verifierQuiz(JSON.parse(readFileSync(f.fichier || `quiz/${f.id}.json`, 'utf8'))); assert.deepEqual(erreurs, []); assert.equal(quiz.questions.length, f.n); for (const q of quiz.questions) if (q.image && !q.image.startsWith('data:')) assert.ok(existsSync(`quiz/images/${q.image}`), q.image); }
+  for (const f of liste) { const { erreurs, quiz } = verifierQuiz(JSON.parse(readFileSync(f.fichier || `quiz/${f.id}.json`, 'utf8'))); assert.deepEqual(erreurs, []); assert.equal(quiz.questions.length, f.n); for (const q of quiz.questions) if (q.image && !/^(data|https):/.test(q.image)) assert.ok(existsSync(`quiz/images/${q.image}`), q.image); }
 });
 
 test('moods : refusés avant de répondre, trop rapprochés, inconnus ou coupés', () => {
   let t = 1000; const p = new Partie({ quiz: verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0] }] }).quiz, horloge: () => t, hasard: () => 0 }); p.rejoindre('aaaaaaaa', 'Ana'); p.rejoindre('bbbbbbbb', 'Bob');
-  assert.equal(p.mood('aaaaaaaa', 'joie'), true); assert.equal(p.mood('aaaaaaaa', 'rire'), false); assert.equal(p.mood('zzzzzzzz', 'joie'), false); t += 3000; assert.equal(p.mood('aaaaaaaa', 'constructor'), false); assert.equal(p.mood('aaaaaaaa', 'rire'), true);
-  p.lancer(); t += 3000; assert.equal(p.mood('aaaaaaaa', 'joie'), false); p.ouvrir(); assert.equal(p.mood('aaaaaaaa', 'joie'), false); p.repondre('aaaaaaaa', [0]); assert.equal(p.mood('aaaaaaaa', 'joie'), true);
-  t += 3000; p.reglages.moods = 'hors'; assert.equal(p.mood('aaaaaaaa', 'joie'), false); assert.equal(p.vue('aaaaaaaa').moods, false); p.resultat(); assert.equal(p.mood('aaaaaaaa', 'joie'), true); t += 3000; p.reglages.moods = 'jamais'; assert.equal(p.mood('aaaaaaaa', 'joie'), false);
+  assert.equal(p.mood('aaaaaaaa', 'joie'), true); assert.equal(p.mood('aaaaaaaa', 'rire'), false); assert.equal(p.mood('zzzzzzzz', 'joie'), false); t += 5000; assert.equal(p.mood('aaaaaaaa', 'rire'), false); t += 1000; assert.equal(p.mood('aaaaaaaa', 'constructor'), false); assert.equal(p.mood('aaaaaaaa', 'rire'), true);
+  p.lancer(); t += 6000; assert.equal(p.mood('aaaaaaaa', 'joie'), false); p.ouvrir(); assert.equal(p.mood('aaaaaaaa', 'joie'), false); p.repondre('aaaaaaaa', [0]); assert.equal(p.mood('aaaaaaaa', 'joie'), true);
+  t += 6000; p.reglages.moods = 'hors'; assert.equal(p.mood('aaaaaaaa', 'joie'), false); assert.equal(p.vue('aaaaaaaa').moods, false); p.resultat(); assert.equal(p.mood('aaaaaaaa', 'joie'), true); t += 6000; p.reglages.moods = 'jamais'; assert.equal(p.mood('aaaaaaaa', 'joie'), false);
+});
+
+test('super moods : une scène et un défi pour chacun, un seul gain par question, le reste à la fin', async () => {
+  const { MOODS, SUPERS } = await import('../js/moods.js'), { PERSONNAGES } = await import('../js/avatar/catalogue.js'), source = readFileSync('js/avatar/supermoods.js', 'utf8'), sons = readFileSync('js/son.js', 'utf8');
+  for (const [id, s] of Object.entries(SUPERS)) { assert.ok(!(id in MOODS), id); assert.ok(s.nom && s.defi.t && typeof s.defi.si === 'function' && s.d > 3 && s.d < 6, id); assert.ok(PERSONNAGES[s.vu.p], id); assert.match(source, new RegExp(`^  ${id}: \\(k, p, x, s\\)`, 'm'), id); }
+  for (const [, n] of source.matchAll(/bruit\('(\w+)'\)/g)) assert.ok(sons.includes(`mood_${n}:`), `bruit ${n}`);
+  let t = 1000; const Q = { texte: 'Un ?', choix: ['a', 'b'], bonnes: [0] }, p = new Partie({ quiz: verifierQuiz({ questions: [Q, Q, Q] }).quiz, horloge: () => t, hasard: () => 0 }); const a = p.rejoindre('aaaaaaaa', 'Ana').j, b = p.rejoindre('bbbbbbbb', 'Bob', {}, ['mood:sabre']).j, juste = () => p.ordre.indexOf(0), supers = (j) => j.gagne.filter((x) => x.startsWith('mood:'));
+  assert.equal(p.mood('aaaaaaaa', 'lotus'), false); assert.equal(p.mood('bbbbbbbb', 'sabre'), true); // gagné lors d'une autre partie
+  p.lancer(); p.ouvrir(); t += 1000; p.repondre('aaaaaaaa', [juste()]); p.repondre('bbbbbbbb', [1 - juste()]); p.resultat();
+  assert.deepEqual(supers(a), ['mood:lotus']); assert.ok(a.promis.length >= 2); assert.deepEqual(supers(b), ['mood:mini']); assert.equal(p.fort('aaaaaaaa'), true); assert.equal(p.fort('bbbbbbbb'), false); assert.equal(p.vue('aaaaaaaa').fort, true); assert.equal(p.mood('aaaaaaaa', 'lotus'), true); assert.equal(p.mood('aaaaaaaa', 'barbare'), false);
+  while (p.phase !== 'podium') p.suite(); assert.equal(a.promis.length, 0); assert.ok(a.acquis.has('mood:barbare') && a.acquis.has('mood:micro') && a.acquis.has('mood:eclair')); assert.ok(!b.acquis.has('mood:barbare')); p.recommencer(); assert.ok(a.acquis.has('mood:lotus')); t += 9000; p.reglages.supers = false; assert.equal(p.mood('aaaaaaaa', 'lotus'), false);
+});
+
+test('une dalle laissée vide ne décale pas les bonnes réponses, et un questionnaire écrit ici garde ses clés', () => {
+  const { quiz } = verifierQuiz({ id: 'qabc', mien: true, questions: [{ k: 'ab12cd34', type: 'multi', texte: 'Un ?', choix: ['a', ' ', 'c', 'd'], bonnes: [0, 3] }, { k: '<b>', texte: 'Deux ?', choix: ['', 'x', 'y', null], bonnes: [2] }] });
+  assert.equal(quiz.mien, true); assert.deepEqual(quiz.questions[0].choix, ['a', 'c', 'd']); assert.deepEqual(quiz.questions[0].bonnes, [0, 2]); assert.equal(quiz.questions[0].k, 'ab12cd34'); assert.deepEqual(quiz.questions[1].bonnes, [1]); assert.ok(!('k' in quiz.questions[1]));
+  assert.match(verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', '', 'c'], bonnes: [1] }] }).erreurs[0], /aucune bonne réponse/);
 });
 
 test('extrait vidéo : le chrono attend, puis chacun garde tout son temps', () => {
@@ -95,17 +113,50 @@ test('illustrations : images, fichiers vidéo et liens YouTube reconnus', () => 
   for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQ?t=3', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ', 'youtube.com/shorts/dQw4w9WgXcQ']) assert.equal(youtube(u), 'dQw4w9WgXcQ', u); assert.equal(youtube('https://exemple.be/watch?v=dQw4w9WgXcQ'), null); assert.equal(youtube('https://exemple.be/?u=youtube.com/embed/dQw4w9WgXcQ'), null);
 });
 
-test('décors : quatorze lieux, chacun avec sa vignette, son fond sonore et ses musiques', async () => {
-  const { LIEUX, NOMS_DECORS } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 14);
+test('décors : trente-sept lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
+  const { LIEUX, NOMS_DECORS } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 37);
   for (const id of LIEUX) {
-    assert.ok(NOMS_DECORS[id].nom && NOMS_DECORS[id].phrase, id); assert.ok(existsSync(new URL(`../img/decors/${id}.webp`, import.meta.url)), `vignette ${id}`); const A = AMBIANCES[id]; assert.ok(A.musiques.morceaux.length >= 3, id);
+    assert.ok(NOMS_DECORS[id].nom && NOMS_DECORS[id].phrase, id); assert.ok(existsSync(new URL(`../js/decors/${id}.js`, import.meta.url)), `fichier ${id}`); assert.ok(existsSync(new URL(`../img/decors/${id}.webp`, import.meta.url)), `vignette ${id}`); const A = AMBIANCES[id]; assert.ok(A.musiques.morceaux.length >= 3, id);
     for (const f of [A.fond, A.fond2].filter(Boolean)) { assert.ok(f.fin - f.debut >= 4 && LICENCES[f.l] && f.qui && f.titre, `${id} ${f.titre}`); } for (const m of A.musiques.morceaux) assert.ok(m.length === 6 && LICENCES[m[5]] && m[4], `${id} ${m[1]}`);
   }
   assert.equal(verifierQuiz({ decor: 'noel', questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0] }] }).quiz.decor, 'noel');
 });
 
 test('cris : chaque personnage a une voix enregistrée, sauf le robot ; auteurs et licences connus', async () => {
-  const { CRIS, VOIX, BRUITAGES } = await import('../js/cris.js'), persos = readdirSync(new URL('../img/persos/', import.meta.url)).map((f) => f.replace('.webp', '')); assert.equal(persos.length, 57); assert.equal(CRIS.robot, null);
+  const { CRIS, VOIX, BRUITAGES } = await import('../js/cris.js'), persos = readdirSync(new URL('../img/persos/', import.meta.url)).map((f) => f.replace('.webp', '')); assert.equal(persos.length, 283); assert.equal(CRIS.robot, null);
   for (const p of persos) { assert.ok(VOIX[p] in CRIS, p); if (p !== 'robot') assert.ok([CRIS[VOIX[p]]].flat().some((f) => f.appel?.length), p); }
   for (const f of [...Object.values(CRIS).flat(), ...Object.values(BRUITAGES)].filter(Boolean)) assert.ok(f.f && f.titre && f.qui && LICENCES[f.l], f.f);
+});
+
+test('packs : un choix fautif revient au départ, et il reste toujours quelqu’un à jouer', () => {
+  assert.deepEqual(choixPacks({}).packs, PACKS_DEPART); assert.deepEqual(choixPacks({ packs: ['nimporte', 'mer', 'mer', 3] }).packs, ['mer']); assert.deepEqual(choixPacks({ packs: ['mer'], verrous: ['orque', 'renard', 'tete:couronne', 'x:y', 4] }).verrous, ['orque', 'tete:couronne']);
+  const tout = pack('mer').ids; assert.deepEqual(choixPacks({ packs: ['mer'], verrous: tout }).verrous, []); assert.equal(choixPacks({ deblocage: 'jamais' }).deblocage, 'deux'); assert.equal(choixPacks({ suit: false }).suit, false);
+  for (const k of TOUS) { const x = pack(k); assert.ok(x.nom && x.phrase && x.c && x.ids.length && x.decors.length, k); }
+});
+test('verrous : un personnage fermé se gagne, puis se porte dès le classement suivant', () => {
+  let t = 1e6; const { quiz } = verifierQuiz({ ...Q, packs: ['mer', 'dinos'], verrous: ['orque', 'dauphin', 'trex', 'tricera', 'tete:couronne'], deblocage: 'deux' }), p = new Partie({ quiz, horloge: () => t, hasard: () => 0.5 }), gains = []; p.surGain = (j, l) => gains.push([j.nom, l]);
+  p.rejoindre(pid(1), 'Ada', { p: 'orque', tete: 'couronne' }); p.rejoindre(pid(2), 'Bob', { p: 'renard' }); p.rejoindre(pid(3), 'Cléo', { p: 'orque' }, ['orque', 12]); const [a, b, c] = [1, 2, 3].map((n) => p.joueurs.get(pid(n)));
+  assert.notEqual(a.avatar.p, 'orque'); assert.notEqual(a.avatar.tete, 'couronne'); assert.ok(p.persos.includes(b.avatar.p)); assert.equal(c.avatar.p, 'orque');
+  p.lancer(); p.ouvrir(); p.repondre(pid(1), vise(p, [2])); t += 4000; p.repondre(pid(2), vise(p, [2])); p.repondre(pid(3), vise(p, [0])); p.resultat(); assert.equal(gains.length, 1); assert.equal(gains[0][0], 'Ada'); const x = a.gagne[0]; assert.ok(quiz.verrous.includes(x)); assert.deepEqual(p.vue(pid(1)).gagne.filter((y) => !y.startsWith('mood:')), [x]); assert.ok(!p.vue(pid(2)).gagne?.some((y) => !y.startsWith('mood:')));
+  a.acquis.add('trex'); const avant = a.avatar.p; p.tenue(pid(1), { p: 'trex' }); assert.equal(a.avatar.p, avant); assert.equal(p.vue(pid(1)).avatar.p, 'trex'); p.suite(); assert.equal(p.phase, 'classement'); assert.equal(a.avatar.p, 'trex'); p.tenue(pid(2), { p: 'trex' }); assert.notEqual(b.avatar.p, 'trex');
+  while (p.phase !== 'podium') p.suite(); assert.ok(a.gagne.length >= 1); assert.ok(a.gagne.every((y) => a.acquis.has(y))); p.recommencer(); assert.deepEqual(a.gagne, []); assert.ok(a.acquis.has('trex'));
+});
+
+test('bruits : chaque bruit appelé par un lieu existe, et chaque enregistrement cité est connu', async () => {
+  const { BRUITAGES, CRIS } = await import('../js/cris.js'), s = readFileSync('js/son.js', 'utf8'), i = s.indexOf('const LIEU = {'), b = s.slice(i + 13, s.indexOf('\n};', i) + 2);
+  const LIEU = new Function(`return (${b})`)();
+  for (const [nom, L] of Object.entries(LIEU)) for (const [cle] of L) assert.ok(cle[0] === '=' || (cle[0] === '#' ? cle.slice(1) in BRUITAGES : cle in CRIS), `${nom} : ${cle}`);
+  for (const f of readdirSync('js/decors')) for (const m of readFileSync(`js/decors/${f}`, 'utf8').matchAll(/(?:parfois\(L, |surBruit\?*\.?\()'([a-z_]+)'/g)) assert.ok(m[1] in LIEU, `${f} : ${m[1]}`);
+});
+test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
+  const lire = (x) => verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0], ...x }] }).quiz.questions[0];
+  assert.deepEqual(lire({ video: { src: 'https://exemple.be/air.ogg', debut: 3, fin: 9 } }).video, { src: 'https://exemple.be/air.ogg', debut: 3, fin: 9, son: true });
+  assert.equal(lire({ video: { src: 'https://exemple.be/film.ogg.480p.vp9.webm' } }).video.son, undefined); assert.equal(lire({ video: { src: 'https://exemple.be/cri.webm', son: true } }).video.son, true);
+  const q = lire({ info: '  Une\n anecdote ', credit: 'x'.repeat(400) }); assert.equal(q.info, 'Une anecdote'); assert.equal(q.credit.length, 200); assert.equal(lire({ info: 4 }).info, '');
+});
+test('quiz publiés : dix questions variées, une anecdote partout, chaque illustration créditée', () => {
+  for (const f of JSON.parse(readFileSync('quiz/index.json', 'utf8')).filter((x) => x.id !== 'chauffe')) {
+    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); assert.equal(quiz.questions.length, 10, f.id); assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
+    for (const q of quiz.questions) { assert.ok(q.info.length > 20 && q.info.length < 170, q.texte); assert.ok(!(q.video || /^http/.test(q.image || '')) || q.credit, `crédit manquant : ${q.texte}`); assert.equal(new Set(q.choix).size, q.choix.length); }
+  }
 });

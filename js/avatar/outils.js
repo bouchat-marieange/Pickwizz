@@ -8,6 +8,7 @@ const G = (cle, f) => { if (!memo.has(cle)) { const g = f(); g.userData.partage 
 // Finesse des formes : 1 pour un personnage vu de près, moins dans la foule. Réglée le temps d'une fabrication.
 let fin = 1; export const finesse = (k, f) => { const av = fin; fin = k; try { return f(); } finally { fin = av; } };
 const F = (d, m = 8) => (fin === 1 || d <= m ? d : Math.max(m, Math.round(d * fin)));
+export const detail = F; // nombre de facettes selon le niveau de détail en cours : dans la foule, personne ne voit une semelle à quarante pans
 export const geo = {
   boule: (d = 24) => { d = F(d); return G('b' + d, () => new THREE.SphereGeometry(1, d, Math.round(d * 0.7))); },
   dome: (d = 28) => { d = F(d); return G('d' + d, () => new THREE.SphereGeometry(1, d, Math.min(14, Math.round(d * 0.5)), 0, Math.PI * 2, 0, Math.PI / 2)); },

@@ -1,0 +1,22 @@
+{
+ "id": "acteurs",
+ "titre": "Sous les projecteurs",
+ "sujet": "Actrices et acteurs : visages, records et vies cachées des stars",
+ "decor": "gala",
+ "packs": ["stars","acteurs","humain"],
+ "verrous": ["monroe","willsmith"],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {"type":"quiz","texte":"Qui est cette actrice au chapeau léopard ?","duree":20,"choix":["Audrey Hepburn","Grace Kelly","Sophia Loren","Jeanne Moreau"],"bonnes":[0],"video":{"src":"https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/Charade_%281963%29.webm/Charade_%281963%29.webm.480p.vp9.webm","debut":1198.5,"fin":1216},"credit":"Stanley Donen, 1963, domaine public, via Wikimedia Commons","info":"L’extrait vient de Charade (1963), une comédie policière tournée à Paris. En face d’elle : Walter Matthau."},
+  {"type":"quiz","texte":"Et où Audrey Hepburn est-elle née ?","duree":20,"choix":["À Ixelles","À Amsterdam","À Londres","À New York"],"bonnes":[0],"info":"Elle est née le 4 mai 1929 à Ixelles, rue Keyenveld, où une plaque le rappelle."},
+  {"type":"quiz","texte":"Quelle star du cinéma se cache dans l’ombre ?","duree":20,"choix":["Charlie Chaplin","Louis de Funès","Marlene Dietrich","Bourvil"],"bonnes":[0],"image":"ombre-chaplin.webp","info":"Chaplin écrivait, jouait, réalisait… et composait. La mélodie de « Smile », c’est lui !"},
+  {"type":"quiz","texte":"À 17 ans, dans quelle discipline Bruce Lee devient-il champion de Hong Kong ?","duree":20,"choix":["Le cha-cha-cha","Le tennis de table","Les échecs","Le patin à roulettes"],"bonnes":[0],"info":"En 1958, il gagne le championnat de cha-cha-cha de Hong Kong, la même année qu’un tournoi de boxe entre écoles."},
+  {"type":"ordre","texte":"Qui est né en premier ? Remets-les dans l’ordre.","duree":40,"choix":["Charlie Chaplin","Audrey Hepburn","Tom Hanks","Emma Watson"],"info":"Charlie Chaplin en 1889, Audrey Hepburn en 1929, Tom Hanks en 1956 et Emma Watson en 1990."},
+  {"type":"quiz","texte":"Pour quel film Leonardo DiCaprio a-t-il reçu son premier Oscar ?","duree":20,"choix":["The Revenant","Titanic","Inception","Gatsby le Magnifique"],"bonnes":[0],"info":"C’était en 2016, après quatre nominations perdues comme acteur. Pour Titanic, il n’avait même pas été nommé !"},
+  {"type":"quiz","texte":"Cette star d’Hollywood a aussi co-inventé…","duree":20,"choix":["un système de guidage radio","le four à micro-ondes","le cinéma en couleur","le grille-pain"],"bonnes":[0],"image":"https://upload.wikimedia.org/wikipedia/commons/8/83/Hedy_Lamarr_Publicity_Photo_for_The_Heavenly_Body_1944.jpg","credit":"Photo publicitaire MGM, 1944, domaine public, via Wikimedia Commons","info":"Hedy Lamarr a breveté en 1942, avec le compositeur George Antheil, le saut de fréquence. Le Bluetooth utilise une idée voisine."},
+  {"type":"quiz","texte":"Qui surnomme-t-on « The Muscles from Brussels » ?","duree":20,"choix":["Jean-Claude Van Damme","Matthias Schoenaerts","Benoît Poelvoorde","Arnold Schwarzenegger"],"bonnes":[0],"info":"Né à Berchem-Sainte-Agathe, Jean-Claude Van Damme a aussi suivi cinq ans de danse classique."},
+  {"type":"multi","texte":"Qui est né en Belgique ?","duree":25,"choix":["Virginie Efira","Benoît Poelvoorde","Matthias Schoenaerts","Dany Boon"],"bonnes":[0,1,2],"info":"Virginie Efira est née à Schaerbeek, Benoît Poelvoorde à Namur et Matthias Schoenaerts à Anvers. Dany Boon vient d’Armentières, en France."},
+  {"type":"quiz","texte":"Qui a gagné quatre Oscars pour ses rôles, un record ?","duree":20,"choix":["Katharine Hepburn","Meryl Streep","Jack Nicholson","Leonardo DiCaprio"],"bonnes":[0],"x":2,"info":"Et elle n’est jamais venue en chercher un seul ! Meryl Streep et Jack Nicholson en ont trois chacun."}
+ ]
+}

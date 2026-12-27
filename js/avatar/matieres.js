@@ -65,6 +65,9 @@ export const MATIERES = {
   cuir: { motif: 'galets', f: 1.25, relief: 1.35, ombre: 0.6, rug: 0.58, bord: 0.28, varie: 0.22, brille: 0.25 },
   mouille: { motif: 'grain', f: 0.8, relief: 0.18, ombre: 0.12, rug: 0.2, bord: 0.5, varie: 0.14, brille: 1 },
   metal: { motif: 'brosse', f: 0.9, relief: 0.35, ombre: 0.35, rug: 0.34, bord: 0.12, varie: 0.06, metal: 0.72, brille: 0.35 },
+  peau: { motif: 'grain', f: 1.2, relief: 0.12, ombre: 0.08, rug: 0.55, bord: 0.32, varie: 0.07, brille: 0.32 },
+  cheveux: { motif: 'brosse', f: 0.8, relief: 1, ombre: 0.55, rug: 0.5, bord: 0.5, varie: 0.16, brille: 0.28 },
+  crepu: { motif: 'galets', f: 3.4, relief: 1.2, ombre: 0.65, rug: 0.9, bord: 0.4, varie: 0.18 },
   pate: { motif: 'grain', f: 1.4, relief: 0.8, ombre: 0.35, rug: 0.62, bord: 0.3, varie: 0.2, brille: 0.2 },
   feuille: { motif: 'grain', f: 1.1, relief: 0.4, ombre: 0.25, rug: 0.5, bord: 0.4, varie: 0.22, brille: 0.35 },
   nuage: { poil: 0.12, brin: 0.075, rug: 1, bord: 0.55, varie: 0.12, couche: 0.4 },
@@ -120,8 +123,8 @@ uniform highp sampler3D uGrain; uniform vec4 uS; uniform vec4 uS2;   // uS : bri
 #endif`;
 const FRAG_COULEUR = /* glsl */ `#include <color_fragment>
   #ifdef CHAIR
-    if (vPeint.x > 0.002) diffuseColor.rgb += vPeint.x * toile(uToileT, vBind - uOT, uVT);
-    if (vPeint.y > 0.002) diffuseColor.rgb += vPeint.y * toile(uToileC, vBind - uOC, uVC);
+    if (vPeint.x > 0.002) diffuseColor.rgb += vPeint.x * diffuse * toile(uToileT, vBind - uOT, uVT);
+    if (vPeint.y > 0.002) diffuseColor.rgb += vPeint.y * diffuse * toile(uToileC, vBind - uOC, uVC);
   #endif
   #ifdef HABIT
     #ifdef IMPRIME

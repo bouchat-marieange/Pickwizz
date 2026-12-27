@@ -140,6 +140,7 @@ export const sons = {
   galop: () => { for (let i = 0; i < 14; i++) bruit(i * 0.075, 0.035, { f: i % 2 ? 620 : 420, v: 0.35, q: 3 }); },
   renifle: () => [0, 0.17, 0.34].forEach((t) => bruit(t, 0.11, { f: 1300, vers: 2600, v: 0.18, q: 1.6, att: 0.04 })),
   fond: () => { note(420, 0, 0.9, { type: 'sine', v: 0.2, vers: 110 }); bruit(0.1, 0.8, { f: 500, vers: 160, v: 0.12, q: 1.5, att: 0.2 }); },
+  laser: () => { bruit(0, 0.3, { f: 900, vers: 3200, v: 0.2, q: 1.2, att: 0.04 }); [82, 123.5, 164].forEach((f, i) => note(f, 0.05, 2.6, { type: 'sine', v: 0.16 / (i + 1), vers: f * 1.02 })); },
   // --- le jeu
   arrive: () => { boing(260, 0.4, 0.2); gamme([523, 659, 784], 0.07, { v: 0.2 }); },
   part: () => gamme([659, 494], 0.1, { v: 0.16 }),
@@ -170,14 +171,16 @@ function bruiter(nom, ...a) {
 }
 const NIVEAU = { arrive: 0.5, part: 0.45, trappe: 0.7, clic: 0.5, choix: 0.7, repondu: 0.8, roulement: 0.55, boing: 0.7, pop: 0.8, perdu: 0.8, clochette: 0.7, eclat: 0.5, flamme: 0.6, gargouille: 0.7, tonnerre: 0.9 };
 export function jouer(nom, ...a) { if (!pret()) return; try { bruiter(nom, ...a); } catch { /* audio indisponible */ } }
-export const prechauffer = (noms) => preparer(noms || ['clic', 'choix', 'repondu', 'arrive', 'pop', 'boing', 'trappe', 'bonne', 'roulement', 'cymbale', 'gong', 'bravo', 'part'].map((n) => `#${n}`));
+export const prechauffer = (noms) => preparer(noms || ['clic', 'choix', 'repondu', 'arrive', 'pop', 'boing', 'trappe', 'bonne', 'roulement', 'cymbale', 'gong', 'bravo', 'part', 'deblocage'].map((n) => `#${n}`));
 export { preparer };
 // Un personnage dit ou fait quelque chose. Trop de monde à la fois : on en laisse passer quelques-uns.
 let recents = [];
+const AUSSI = { hum: 'parle', hop: 'content' }; // un « hum » ou un « hop » se dit avec la voix du personnage
 export function voix(V, quoi, ...a) {
-  if (!pret()) return; const t = performance.now(); recents = recents.filter((x) => t - x < 260); if (recents.length > 3) return; recents.push(t);
+  quoi = AUSSI[quoi] || quoi;
+  if (!pret()) return; if (quoi === 'bruit') return effet(`mood_${a[0]}`); const t = performance.now(); recents = recents.filter((x) => t - x < 260); if (recents.length > 3) return; recents.push(t);
   try {
-    if (quoi === 'riff') return riff(); if (!VOCAL[quoi] && quoi !== 'cri') return bruiter(quoi, ...a);
+    if (quoi === 'riff') return riff(); if (LIEU[quoi] && !VOCAL[quoi] && !sons[quoi]) return effet(quoi); if (!VOCAL[quoi] && quoi !== 'cri') return bruiter(quoi, ...a);
     if (V.id !== 'robot' && quoi in HUMEUR) return crier(V, quoi === 'cri' ? a[0] || 'appel' : a[0] < 0 ? 'triste' : HUMEUR[quoi], quoi);
     if (quoi === 'cri') { [quoi, a] = { content: ['bip', [3]], triste: ['panne', []], rire: ['rire', []], surpris: ['bip', [1]] }[a[0]] || ['parle', []]; } regle(quoi, V.g || 1); VOCAL[quoi](V, ...a);
   } catch { /* idem */ }
@@ -185,8 +188,9 @@ export function voix(V, quoi, ...a) {
 // Chaque espèce a son vrai cri, choisi selon l'humeur ; s'il n'est pas encore chargé, elle se tait plutôt que de parler comme une machine.
 const HUMEUR = { cri: 'appel', parle: 'appel', hou: 'appel', ouhou: 'appel', miaou: 'appel', croa: 'appel', couac: 'appel', groin: 'appel', couic: 'appel', grogne: 'appel', grommelle: 'triste', soupir: 'triste', snif: 'triste', baille: 'triste', content: 'content', wahou: 'content', fanfare: 'content', rire: 'rire', ricane: 'rire', oh: 'surpris', bouh: 'surpris', halete: 'content' };
 const PRETE = { baille: 'baillement', soupir: 'soupir', snif: 'soupir' }; // un bâillement ou un soupir de bébé, si l'espèce n'a pas de cri triste à elle
+const MUETS = new Set(['chaplin']); // le cinéma muet : des bruitages, jamais une voix
 function crier(V, h, quoi) {
-  const cle = !V.id || (PRETE[quoi] && (quoi === 'baille' || !aHumeur(V.id, 'triste'))) ? PRETE[quoi] || 'rire' : V.id;
+  const cle = !V.id || (PRETE[quoi] && !MUETS.has(V.id) && (quoi === 'baille' || !aHumeur(V.id, 'triste'))) ? PRETE[quoi] || 'rire' : V.id;
   entendre(cle, h, ctx, busFx, { ton: (cle === V.id && partagee(V.id) ? Math.min(1.25, Math.max(0.82, (V.f / 230) ** 0.3)) : 1) * (0.95 + R() * 0.1), v: CRI, attendre: true });
 }
 const CRI = 1;
@@ -205,6 +209,46 @@ const LIEU = {
   roulettes: [['#blague', 1, 1]], rires: [['foule_rit', 1, 1]], bobine: [['=badaboum', 1, 0.8], ['flash_photo', 1, 1, 0.2]], popcorn: [['#pop', 1, 1], ['#pop', 1.3, 1, 0.12], ['#pop', 0.9, 1, 0.21], ['#pop', 1.5, 1, 0.36]], crochet: [['#part', 0.8, 1]], bravos: [['applaudissements', 1, 1]],
   gloups: [['rot', 1, 0.9, 0.5]], chat: [['#ronron', 1, 1]], tonneau: [['=badaboum', 1, 1]], tchin: [['#repondu', 1, 1], ['#repondu', 1.35, 1, 0.12]], rembobine: [['#trappe', 1.8, 0.8]], synthe: [['=serie', 1, 1]],
   vague: [['eclaboussure', 0.9, 1]], mouettes: [['oie', 1.5, 0.6]], mouette: [['oie', 1.6, 0.25]], geyser: [['#plouf', 1.1, 1], ['bulles', 1, 0.7]], volcan: [['feu', 1, 1], ['#hourra', 1, 0.6, 0.3]], dino: [['dinosaure', 0.8, 0.3]], trounoir: [['#trappe', 0.7, 1]], soucoupe: [['=teleporte', 1, 1]], bip: [['=clic', 1, 0.5]], rot: [['rot', 1, 0.8]],
+  sifflote: [['voix_siffleuse', 1, 1]], souffle: [['souffle', 1.1, 0.8]],
+  // les super moods
+  mood_laser: [['=laser', 1, 1]], mood_fouet: [['souffle', 1.9, 0.7]], mood_epee: [['metal', 1.25, 0.8]], mood_gloire: [['clochette', 1, 0.8], ['fanfare', 1.1, 0.7, 0.1]], mood_masse: [['tonnerre', 1.5, 0.7], ['chute_objets', 0.75, 0.9]], mood_pouf: [['=pouf', 1, 1]], mood_effort: [['voix_heroique', 1, 0.8]],
+  mood_explosion: [['petard_confettis', 0.7, 1], ['tonnerre', 1.6, 0.6], ['feu', 1.1, 0.7, 0.15]], mood_teleport: [['clochette', 1.7, 0.7], ['souffle', 1.3, 0.8, 0.05]], mood_sifflet: [['vapeur', 1.1, 1], ['sifflet', 1.1, 0.6, 0.25]], mood_croque: [['machouille', 1.1, 1]], mood_rot: [['rot', 1, 0.9]], mood_ronfle: [['ronflement', 1, 0.8]],
+  mood_charge: [['vapeur', 0.75, 0.7], ['#roulement', 1.2, 0.7, 0.4]], mood_snob: [['voix_moqueuse', 1, 0.8]], mood_fond: [['bulles', 0.7, 0.9], ['#glou', 0.75, 0.8, 0.4]], mood_ressort: [['#boing', 1.1, 1]], mood_retrecit: [['#pop', 1.3, 0.9], ['#pop', 1.7, 0.8, 0.1], ['#pop', 2.1, 0.7, 0.2]], mood_grandit: [['#pop', 1.2, 0.8], ['#pop', 0.9, 0.9, 0.12], ['#pop', 0.6, 1, 0.26]],
+  mood_magie: [['clochette', 0.85, 0.7], ['clochette', 1.27, 0.6, 0.35], ['bulles', 1, 0.5, 0.5]], mood_flash: [['flash_photo', 1, 0.9]], mood_supporters: [['voix_supporter', 1, 1], ['applaudissements', 1, 0.8, 0.2]], mood_course: [['galop', 1.5, 0.9]], mood_tonnerre: [['tonnerre', 1.2, 0.8]],
+  mood_groove: [0, 1, 2, 3].flatMap((i) => [['doop', i % 2 ? 1.25 : 1, 0.8, i * 0.8], ['graines', 1.3, 0.35, i * 0.8 + 0.2], ['tapotis', 1.2, 0.45, i * 0.8 + 0.4], ['graines', 1.45, 0.35, i * 0.8 + 0.6]]), mood_disco: [['sifflet_fete', 1.1, 0.7], ...[0, 1, 2, 3, 4, 5].flatMap((i) => [['doop', 0.8, 0.9, 0.3 + i * 0.58], ['grelot', 1.2, 0.35, 0.59 + i * 0.58]])], mood_agent: [1, 1.06, 1.12, 1.06].map((k, i) => ['doop', 0.75 * k, 0.85, i * 0.42]),
+  mood_robotise: [['cliquetis', 1.1, 0.7]], mood_popcorn: [['#pop', 1.4, 0.6], ['croustille', 1.1, 0.7, 0.1]], mood_claque: [['rebond', 1.1, 1]], mood_envol: [['souffle', 0.8, 1], ['feu', 1.2, 0.8, 0.1]], mood_compte: [['ding', 1, 0.6]], mood_micro: [['rebond', 0.8, 1], ['chute_objets', 1.3, 0.6, 0.12]],
+  // les vingt-deux nouveaux lieux : le support se dérobe (_faux), ou fait la fête (_juste)
+  lunapark_faux: [['#boing', 1, 0.9], ['#boing', 1.15, 0.8, 0.32], ['#boing', 1.3, 0.7, 0.6], ['#trappe', 1.4, 0.6, 0.9]], lunapark_juste: [['sifflet_fete', 1, 0.8], ['pieces', 1, 0.6, 0.25], ['#hourra', 1.1, 0.6, 0.4]],
+  arcade_faux: [['cliquetis', 0.8, 1], ['#trappe', 0.8, 0.8, 0.3], ['chute_objets', 0.9, 0.6, 1.3]], arcade_juste: [['pieces', 1, 1], ['piano_jouet', 1.15, 0.8, 0.25]],
+  skatepark_faux: [['graines', 0.85, 1], ['chute_objets', 1, 0.9, 0.7]], skatepark_juste: [['voix_supporter', 1, 0.9], ['graines', 1.1, 0.4]],
+  piscine_faux: [['gonfleur', 0.8, 0.9], ['#plouf', 1, 1, 0.7], ['#glou', 0.9, 0.9, 1.3]], piscine_juste: [['eclaboussure', 1.1, 0.9], ['rire', 1.1, 0.7, 0.3]],
+  aquaparc_faux: [['#trappe', 1.1, 0.8], ['#plouf', 0.85, 1, 0.9], ['eclaboussure', 1, 0.7, 1.3]], aquaparc_juste: [['eclaboussure', 0.9, 1], ['#hourra', 1.1, 0.7, 0.3]],
+  campagne_faux: [['feuillage', 0.75, 1], ['chute_objets', 0.8, 0.7, 0.45], ['poule', 1.1, 0.8, 0.8]], campagne_juste: [['coq', 1, 0.9], ['clochette', 0.8, 0.5, 0.4]],
+  cafe_faux: [['tasses', 0.9, 0.7], ['#glou', 0.75, 1, 0.3], ['gorgee', 0.8, 0.9, 1.4]], cafe_juste: [['vapeur', 1, 0.7], ['tasses', 1.15, 0.8, 0.35]],
+  coloc_faux: [['pouet', 0.7, 0.8], ['#boing', 0.85, 0.9, 0.5]], coloc_juste: [['#repondu', 1, 0.8], ['#repondu', 1.26, 0.8, 0.12], ['#repondu', 1.5, 0.8, 0.24], ['applaudissements', 1.1, 0.6, 0.3]],
+  cabane_faux: [['grincement', 1, 1], ['#trappe', 0.9, 0.5, 0.5], ['hibou', 1, 0.8, 1]], cabane_juste: [['merle', 1.1, 0.9], ['hibou', 1.25, 0.7, 0.6]],
+  absurdie_faux: [['#pop', 0.8, 1], ['tapotis', 1.2, 0.9, 0.2], ['tapotis', 1.35, 0.8, 0.55], ['pouet', 1.1, 0.7, 0.9]], absurdie_juste: [['oie', 1.4, 0.6], ['pouet', 1.2, 0.8, 0.3], ['piano_jouet', 1.3, 0.6, 0.4]],
+  recif_faux: [['bulles', 0.8, 1], ['#pop', 0.6, 0.8, 0.5], ['baleine', 1.3, 0.5, 0.8]], recif_juste: [['dauphin', 1, 0.8], ['bulles', 1.2, 0.8, 0.2]],
+  sorciers_faux: [['vapeur', 1, 0.9], ['#pop', 0.55, 1, 0.25], ['grenouille', 1, 0.8, 0.8]], sorciers_juste: [['clochette', 1.5, 0.8], ['clochette', 1.9, 0.6, 0.2], ['#hourra', 1.1, 0.6, 0.35]],
+  ruines_faux: [['feuillage', 0.9, 1], ['#part', 0.7, 0.6, 0.5], ['perroquet', 1, 0.7, 1]], ruines_juste: [['merle', 1, 0.9], ['feuillage', 1.2, 0.6], ['cerf', 1.1, 0.5, 0.5]],
+  serre_faux: [['croque', 0.75, 1], ['machouille', 0.8, 0.9, 0.7], ['rot', 1, 0.8, 1.7]], serre_juste: [['perroquet', 1.1, 0.8], ['gouttes', 1.1, 0.7, 0.25]],
+  bonbons_faux: [['#glou', 0.7, 1], ['gorgee', 0.75, 0.8, 0.7]], bonbons_juste: [['#pop', 1.2, 0.9], ['#pop', 1.5, 0.8, 0.15], ['piano_jouet', 1.25, 0.7, 0.25]],
+  olympe_faux: [['tonnerre', 1.2, 0.9], ['chevre', 1, 1, 0.55], ['chevre', 1.2, 0.8, 1.3]], olympe_juste: [['#gong', 1.3, 0.5], ['#bravo', 1, 0.7, 0.2]],
+  labo_faux: [['bulles', 1, 1], ['petard_confettis', 0.8, 0.8, 0.62], ['voix_enrhumee', 1, 0.8, 1.5]], labo_juste: [['bulles', 1.3, 0.9], ['ding', 1, 0.8, 0.3]],
+  friterie_faux: [['gonfleur', 1.2, 1], ['#trappe', 1.3, 0.8, 0.45], ['chute_objets', 1.1, 0.6, 1.4]], friterie_juste: [['klaxon', 1, 0.6], ['fanfare', 1, 1, 0.35]],
+  marche_faux: [['cliquetis', 1.1, 0.8], ['gorgee', 0.9, 1, 0.4], ['tasses', 0.8, 0.7, 1.1]], marche_juste: [['vapeur', 1, 0.8], ['ding', 0.9, 0.8, 0.2], ['metal', 1.2, 0.6, 0.3]],
+  merveilles_faux: [['tasses', 1, 0.7], ['#plouf', 1.3, 0.8, 0.35], ['#glou', 1.2, 0.8, 0.9]], merveilles_juste: [['tasses', 1.2, 0.9], ['#repondu', 1.4, 0.7, 0.3], ['rire', 1.1, 0.6, 0.45]],
+  bibliotheque_faux: [['pages', 0.9, 1], ['chute_livres', 1, 0.8, 0.5], ['voix_timide', 1, 0.8, 1.3]], bibliotheque_juste: [['pages', 1.2, 0.9], ['machine_ecrire', 1, 0.7, 0.3], ['applaudissements', 1.1, 0.4, 0.5]],
+  gala_faux: [['fanfare', 1.15, 0.7], ['#part', 0.9, 0.7, 0.3], ['chute_objets', 0.9, 0.7, 1]], gala_juste: [['applaudissements', 1, 1], ['appareils', 1, 0.7, 0.1], ['flash_photo', 1, 0.8, 0.6]],
+  concert_faux: [['vapeur', 1.8, 0.7], ['petard_confettis', 0.7, 1, 0.5], ['tonnerre', 1.5, 0.5, 0.52], ['voix_supporter', 1, 0.7, 1.2]], concert_juste: [['voix_supporter', 1, 0.9], ['metal', 1.15, 0.5], ['applaudissements', 1, 0.8, 0.3]],
+  // les petits bruits qui passent de temps en temps, tout bas : ils accompagnent un détail animé du lieu
+  lunapark_manege: [['#hourra', 1.15, 0.22], ['clochette', 0.9, 0.2, 0.3]], arcade_borne: [['pieces', 1.1, 0.3], ['piano_jouet', 1.4, 0.16, 0.2]], skatepark_train: [['sifflet', 0.75, 0.16], ['graines', 0.7, 0.3, 0.2]],
+  piscine_sifflet: [['sifflet', 1, 0.22]], aquaparc_cris: [['eclaboussure', 0.9, 0.32], ['#hourra', 1.2, 0.18, 0.15]], campagne_vache: [['taureau', 1.12, 0.3], ['clochette', 0.6, 0.2, 0.5]],
+  bulles: [['bulles', 1, 0.3]], goutte: [['gouttes', 1, 0.35]], ploc: [['#pop', 0.7, 0.35], ['#glou', 0.9, 0.2, 0.12]], foudre: [['tonnerre', 1.25, 0.26]], chouette: [['hibou', 1.2, 0.28]], canard: [['canards', 0.75, 0.3]],
+  coloc_frigo: [['grincement', 1.25, 0.24], ['cliquetis', 1.1, 0.2, 0.5]], cabane_gresille: [['cliquetis', 1.7, 0.16]], cabane_hibou: [['hibou', 1, 0.3]], cabane_toc: [['tapotis', 0.7, 0.35]], ruines_canards: [['canards', 1, 0.3]],
+  sorciers_escalier: [['grincement', 0.8, 0.26]], sorciers_comete: [['clochette', 1.7, 0.24], ['souffle', 1.3, 0.2]], bibliotheque_tiroirs: [['grincement', 1.4, 0.18], ['tapotis', 0.9, 0.24, 0.35]], bibliotheque_ver: [['croque', 1.4, 0.24]], bibliotheque_chut: [['souffle', 1.6, 0.26]],
+  eclair: [['petard_confettis', 1.4, 0.14], ['feu', 1.6, 0.2]], os: [['noix', 0.9, 0.28], ['cliquetis', 0.8, 0.2, 0.1]], pigeon: [['colombe', 0.95, 0.3]], miaou: [['chat', 1.1, 0.28]], wok: [['feu', 1.1, 0.28], ['metal', 1.3, 0.16, 0.15]],
+  sourire: [['#ronron', 1, 0.3]], cafe_vapeur: [['vapeur', 1.1, 0.24], ['tasses', 1, 0.2, 0.4]], lapin: [['tapotis', 1.4, 0.3]], loir: [['ronflement', 1.35, 0.24]], klaxon: [['klaxon', 1, 0.18]], flash: [['flash_photo', 1, 0.28]], concert_batterie: [['#roulement', 1.25, 0.2], ['#cymbale', 1, 0.2, 1.6]], concert_foule: [['voix_supporter', 1.1, 0.18]],
 };
 export function effet(nom) {
   if (!pret()) return; for (const [cle, ton, v, t = 0] of LIEU[nom] || []) try { if (cle[0] === '=') { if (t) setTimeout(() => pret() && bruiter(cle.slice(1)), t * 1000); else bruiter(cle.slice(1)); } else entendre(cle, 'appel', ctx, busFx, { ton: ton * (0.96 + R() * 0.08), v, t }); } catch { /* audio indisponible */ }
@@ -300,8 +344,8 @@ function poserFond() {
     if (!A.fond2) return; const y = f.touche; if (y?.joue) { if (y.a.currentTime > y.F.fin - 1 || y.a.ended) { y.arreter(1); f.dans = 30 + R() * 30; } } else if ((f.dans -= 0.25) < 0) (f.touche ||= lecteur(A.fond2)).lancer(0.8);
   }, 250);
 }
-// Le décor change : son fond sonore et, si on les a choisies, ses musiques
-export function ambiance(id) { if (id === decor) return; decor = id; poserFond(); if (son.piste === 'lieu' && piste) { arreterPiste(0.9); demarrerPiste(); } }
+// Le décor change : son fond sonore, les bruits de ses supports (demandés d'avance) et, si on les a choisies, ses musiques
+export function ambiance(id) { if (id === decor) return; decor = id; preparer(['faux', 'juste'].flatMap((q) => (LIEU[`${id}_${q}`] || []).map(([c]) => c)).filter((c) => c[0] !== '=')); poserFond(); if (son.piste === 'lieu' && piste) { arreterPiste(0.9); demarrerPiste(); } }
 
 // ---- la couche de tension : une horloge, puis un cœur, enregistrés pour de vrai ----
 const echantillons = {}; let demandes = false, minuteur = 0, tTic = 0, tCoeur = 0;

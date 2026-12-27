@@ -158,6 +158,262 @@ export const CRIS = {
   sifflet_fete: { f: 'e/e0/Luftr%C3%BCssel.ogg', titre: 'Luftrüssel', qui: 'Flo Sorg', l: 'dp', db: -3, ton: 1.1, doux: 4000, appel: [[0.59, 1.2]] },
   petard_confettis: { f: 'a/a1/Fireworks_simulation_so.ogg', titre: 'Fireworks simulation so', qui: 'mary905', l: 'dp', db: -2.5, ton: 1.2, doux: 4000, appel: [[0.79, 1.35]] },
   bouchon: { f: 'c/c1/Mouth_pop.ogg', titre: 'Mouth pop', qui: 'cori', l: 'dp', db: -3, appel: [[1.03, 0.25], [4.61, 0.26], [8.36, 0.3]] },
+
+  // Les voix de toute la troupe : de vraies personnes, surtout des rires, des « euh » et des chansonnettes
+  // une dame qui éclate de rire, « wyoh, yahay ! », « pah ! »
+  voix_claire: [
+    { f: '5/51/Bursting_out_laughing.ogg', titre: 'Bursting out laughing', qui: 'ezwa', l: 'dp', db: -7, ton: 1.05, doux: 5000, appel: [[2.39, 0.41], [4.35, 0.65]], rire: [[0.37, 2.02], [9.47, 1.47]] },
+    { f: '5/5a/Wyoh_yahay.ogg', titre: 'Wyoh yahay', qui: 'ezwa', l: 'dp', db: 6.5, ton: 1.1, content: [[0.25, 2.63]] },
+    { f: '1/15/Pah.ogg', titre: 'Pah', qui: 'ezwa', l: 'dp', db: 3, ton: 1.1, surpris: [[0.31, 0.33]] },
+  ],
+  // une dame au rire grave et chaleureux
+  voix_rieuse: { f: '8/89/Lachen_Mix_MM.ogg', titre: 'Lachen Mix MM', qui: 'Thirunavukkarasye-Raveendran', l: 'by4', db: -2.5, doux: 5000, appel: [[0.01, 1.37], [2, 1.5]], rire: [[2, 1.5], [3.6, 1.99]] },
+  // un petit rire tranquille
+  voix_douce: { f: 'c/cb/Laughter%28s%29.ogg', titre: 'Laughter(s)', qui: 'sagetyrtle', l: 'cc0', db: -1, doux: 5000, appel: [[8.12, 0.75], [6.28, 1.05]], content: [[3.83, 1.37]], rire: [[0.59, 1.61], [31.79, 1.16]], surpris: [[9.89, 0.8]] },
+  // un gros rire du ventre, ralenti
+  voix_grave: [
+    { f: '4/4d/Weird_cartoonish_laughs.ogg', titre: 'Weird cartoonish laughs', qui: 'stilgar', l: 'dp', db: -2.5, ton: 0.8, doux: 4000, appel: [[9.15, 0.33], [8.57, 0.48]], content: [[2.36, 1.34]], rire: [[2.36, 2.11], [4.98, 1.58]] },
+    { f: '6/6c/Male_grunts_jumps.ogg', titre: 'Male grunts jumps', qui: 'stilgar', l: 'dp', db: -3.5, ton: 0.9, doux: 3000, triste: [[6.07, 0.66]], surpris: [[1.16, 0.68]] },
+  ],
+  // les rires de dessin animé d’un monsieur
+  voix_farceuse: { f: '4/4d/Weird_cartoonish_laughs.ogg', titre: 'Weird cartoonish laughs', qui: 'stilgar', l: 'dp', db: -3, ton: 1.2, doux: 5000, appel: [[9.15, 0.33], [6.67, 0.8]], rire: [[10.21, 1.02], [0.7, 1.37]], surpris: [[9.58, 0.21]] },
+  // il essaie de ne pas rire, il n’y arrive pas
+  voix_moqueuse: { f: 'd/de/Short_male_snorts_and_giggles.ogg', titre: 'Short male snorts and giggles', qui: 'pfranzen', l: 'by3', db: -8, doux: 5000, appel: [[7.41, 0.39], [0.75, 0.56]], rire: [[10.15, 1.29], [12.48, 0.71]], surpris: [[4.79, 0.79]] },
+  // un petit rire et un raclement de gorge, ralentis
+  voix_ancienne: [
+    { f: 'e/ef/Laughter_and_clearing_voice.ogg', titre: 'Laughter and clearing voice', qui: 'ezwa', l: 'dp', db: -4.5, ton: 0.82, doux: 3500, appel: [[6.17, 0.72], [3.01, 1.54]], rire: [[0.33, 2.32]] },
+    { f: '5/55/Three_sighs.ogg', titre: 'Three sighs', qui: 'ezwa', l: 'dp', db: 4, ton: 0.85, doux: 3500, triste: [[10.42, 1.08]] },
+  ],
+  // « euh… », « hm hm hm »
+  voix_savante: [
+    { f: 'f/f4/Euh_hm_hm_hm_niania.ogg', titre: 'Euh hm hm hm niania', qui: 'ezwa', l: 'dp', db: 7, ton: 0.85, doux: 4000, appel: [[0.11, 1.64]] },
+    { f: 'e/ea/Euh_1.ogg', titre: 'Euh 1', qui: 'ezwa', l: 'dp', db: 6.5, ton: 0.85, doux: 4000, appel: [[0.17, 0.78]], surpris: [[0.17, 0.78]] },
+    { f: '3/31/Hm_and_sigh.ogg', titre: 'Hm and sigh', qui: 'ezwa', l: 'dp', db: 6.5, ton: 0.85, doux: 4000, triste: [[3.68, 1.68]] },
+  ],
+  // un « euh » tout petit, un soupir
+  voix_timide: [
+    { f: '5/58/Euh_2.ogg', titre: 'Euh 2', qui: 'ezwa', l: 'dp', db: 14, ton: 1.2, doux: 4000, appel: [[0.19, 0.61]] },
+    { f: '9/95/Four_sighs.ogg', titre: 'Four sighs', qui: 'ezwa', l: 'dp', db: 4, ton: 1.15, doux: 4000, triste: [[13.29, 1.07]], content: [[1.19, 0.93]] },
+  ],
+  // une dame fredonne un air sans nom
+  voix_chantante: { f: '5/5b/Woman_humming_a_nondescript_tune.wav', titre: 'Woman humming a nondescript tune', qui: 'PSsoundproject', l: 'cc0', db: 6.5, appel: [[6.85, 1.07], [7.98, 1.41]], content: [[1.92, 2.02]], triste: [[5.28, 1.55]] },
+  // « lala la lala »
+  voix_lala: [
+    { f: '1/1d/Lala_la_lala_la_lala_la_lala.ogg', titre: 'Lala la lala la lala la lala', qui: 'ezwa', l: 'dp', db: 6, ton: 1.05, appel: [[0.59, 1.45], [6.41, 1.07]], content: [[6.41, 2.23]] },
+    { f: '5/54/Poupalapoupouh.ogg', titre: 'Poupalapoupouh', qui: 'ezwa', l: 'dp', db: 10.5, ton: 1.1, appel: [[0.45, 0.97]], surpris: [[0.79, 0.33]] },
+  ],
+  // on sifflote
+  voix_siffleuse: [
+    { f: 'd/d2/Human_whistling.ogg', titre: 'Human whistling', qui: 'TwoWings', l: 'dp', db: 0.5, doux: 5000, appel: [[0.15, 1.3]] },
+    { f: '8/86/Soft_whistle.ogg', titre: 'Soft whistle', qui: 'stilgar', l: 'dp', db: 13.5, doux: 5000, content: [[1.99, 1.23]], appel: [[3.63, 1.48]], surpris: [[0.19, 0.41]] },
+  ],
+  // « mnium mnium mnium », et la gorgée
+  voix_gourmande: [
+    { f: 'd/d9/Mnium_mnium_mnium.ogg', titre: 'Mnium mnium mnium', qui: 'ezwa', l: 'dp', db: 8, ton: 1.05, appel: [[0.57, 1.55], [2.63, 1.49]], content: [[0.57, 2.38]] },
+    { f: 'd/d5/Swallowing_gulp.ogg', titre: 'Swallowing gulp', qui: 'gregoryweir', l: 'dp', db: 0.5, surpris: [[0.03, 0.33]] },
+  ],
+  // un petit garçon chatouillé
+  voix_enfantine: { f: '1/17/Boy_giggle.ogg', titre: 'Boy giggle', qui: 'thatjeffcarter', l: 'by3', db: -4, doux: 5000, appel: [[0.42, 0.55], [4.99, 1.24]], content: [[1.07, 1.4]], rire: [[17.05, 1.24], [15.15, 0.91]], surpris: [[14.54, 0.59]] },
+  // des rires de lutins
+  voix_lutine: { f: '1/1c/Elf_laughter.ogg', titre: 'Elf laughter', qui: 'stephan', l: 'dp', db: -3.5, doux: 5000, appel: [[0.91, 0.38], [0.13, 0.75]], content: [[8.91, 0.92]], rire: [[3.21, 1.37], [5.53, 0.95]], surpris: [[7.89, 0.41]] },
+  // des grognements bougons
+  voix_ronchonne: [
+    { f: '6/6c/Male_grunts_jumps.ogg', titre: 'Male grunts jumps', qui: 'stilgar', l: 'dp', db: -3.5, ton: 0.85, doux: 2500, appel: [[3.16, 0.66], [5.01, 0.43], [6.07, 0.66]] },
+    { f: '4/4f/Frustration.ogg', titre: 'Frustration', qui: 'ezwa', l: 'dp', db: -5, ton: 0.8, doux: 2500, triste: [[1.13, 1.14]], surpris: [[3.66, 1.1]] },
+  ],
+  // « wah, tah, tah, taah ! »
+  voix_heroique: [
+    { f: 'd/d9/Wah_tah_tah_taah.ogg', titre: 'Wah tah tah taah', qui: 'ezwa', l: 'dp', db: 7.5, appel: [[0.07, 1.88]], surpris: [[0.77, 0.38]] },
+    { f: '5/5a/Wyoh_yahay.ogg', titre: 'Wyoh yahay', qui: 'ezwa', l: 'dp', db: 6.5, ton: 0.95, doux: 4000, content: [[0.25, 2.63]] },
+  ],
+  // des percussions à la bouche
+  voix_bouche: { f: '1/15/Mouth_percussion.ogg', titre: 'Mouth percussion', qui: 'stilgar', l: 'dp', db: -5, doux: 5000, appel: [[8.2, 1.21], [4.32, 0.87], [1.78, 0.43]] },
+  // des bravos et des « wouhou »
+  voix_supporter: { f: 'a/a8/Clapping_hurray.ogg', titre: 'Clapping hurray', qui: 'starlite', l: 'dp', db: -5.5, doux: 5000, appel: [[9.97, 1.38]], content: [[3.5, 1.93]] },
+  // une petite toux et un coup d’air comprimé
+  voix_enrhumee: [
+    { f: '6/6a/Cough_1.ogg', titre: 'Cough 1', qui: 'ezwa', l: 'dp', db: -3, ton: 1.1, doux: 3000, appel: [[3.7, 0.8]], triste: [[15.82, 0.84]] },
+    { f: '0/02/Can_of_compressed_air.ogg', titre: 'Can of compressed air', qui: 'stilgar', l: 'dp', db: -3, ton: 1.2, doux: 3000, content: [[1.29, 1.12]], surpris: [[0.15, 0.87]] },
+  ],
+
+  // Les objets, les gourmandises et les plantes
+  // une cafetière en acier, la sonnette d’une machine à écrire, la porte d’un four
+  ding: [
+    { f: '4/4b/Ting.ogg', titre: 'Ting', qui: 'thore', l: 'dp', db: -0.5, ton: 1.1, doux: 6000, appel: [[0.27, 1.36]] },
+    { f: '9/9f/406243_stubb_typewriter-ding-near-mono.wav', titre: '406243 stubb typewriter-ding-near-mono', qui: '_stubb', l: 'cc0', db: 8.5, doux: 6000, content: [[0, 0.79]] },
+    { f: '7/7a/Metal_box_springs_open.ogg', titre: 'Metal box springs open', qui: 'stephan', l: 'dp', db: 0, ton: 1.3, doux: 5000, surpris: [[0.02, 1.22]] },
+  ],
+  // une petite chasse d’eau
+  chasse_eau: { f: '5/56/Toilet_flush_%28Gravity_Sound%29.wav', titre: 'Toilet flush (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -6.5, ton: 1.35, doux: 2500, appel: [[1.03, 1.87]], surpris: [[0.28, 0.64]] },
+  // du caoutchouc qui couine
+  pouet: { f: '6/6e/Rubber_squeaking.ogg', titre: 'Rubber squeaking', qui: 'stephan', l: 'dp', db: 0, ton: 1.1, doux: 5000, appel: [[5.79, 1.16], [8, 1.34]], content: [[8, 1.72]], triste: [[3.61, 1.73]] },
+  // un petit « doop »
+  doop: { f: 'b/b3/Cute_doop.ogg', titre: 'Cute doop', qui: 'stephan', l: 'dp', db: 7, ton: 1.1, appel: [[0.45, 0.4]] },
+  // un ressort de dessin animé
+  rebond: { f: 'e/ee/Boing_raw.ogg', titre: 'Boing raw', qui: 'cfork', l: 'by4', db: -1, ton: 1.2, appel: [[0, 2.01]] },
+  // de belles bouchées croquantes
+  croque: [
+    { f: '8/8f/Crunch_2_%28Gravity_Sound%29.wav', titre: 'Crunch 2 (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -5.5, doux: 5000, appel: [[0.1, 1.08]] },
+    { f: 'e/e8/Big_bite_%28Gravity_Sound%29.wav', titre: 'Big bite (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -3.5, doux: 5000, appel: [[0.02, 0.4]], surpris: [[0.02, 0.4]] },
+    { f: '7/79/Eating_something_crunchy_2_%28Gravity_Sound%29.wav', titre: 'Eating something crunchy 2 (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -1.5, doux: 5000, content: [[0.02, 1.71]] },
+  ],
+  // ça croustille
+  croustille: [
+    { f: '3/35/Eating_something_crunchy_%28Gravity_Sound%29.wav', titre: 'Eating something crunchy (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -6, ton: 1.05, doux: 5000, appel: [[0.31, 0.59], [1.63, 0.46]], content: [[0.31, 1.78]] },
+    { f: '2/28/Crunch_3_%28Gravity_Sound%29.wav', titre: 'Crunch 3 (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -4, ton: 1.1, doux: 5000, appel: [[0.02, 1.02]] },
+  ],
+  // un chewing-gum bouche ouverte
+  machouille: { f: '4/4d/Chewing_gum_mouth_open.ogg', titre: 'Chewing gum mouth open', qui: 'ezwa', l: 'dp', db: 12.5, doux: 5000, appel: [[0.09, 0.71], [3.35, 1.09]], content: [[6.26, 1.61]] },
+  // on boit un grand verre
+  gorgee: [
+    { f: '4/44/Drinking_a_glass_of_wat.ogg', titre: 'Drinking a glass of wat', qui: 'ezwa', l: 'dp', db: 1.5, ton: 1.05, doux: 5000, appel: [[4.66, 0.46], [3.06, 0.94]], content: [[3.06, 2.06]] },
+    { f: '4/46/Baby_swallow_up.ogg', titre: 'Baby swallow up', qui: 'natalie', l: 'dp', db: 14, ton: 1.1, doux: 5000, triste: [[2.87, 1.35]] },
+  ],
+  // des spaghettis qu’on casse
+  spaghettis: { f: '8/85/Breaking_spaghetti.ogg', titre: 'Breaking spaghetti', qui: 'stilgar', l: 'dp', db: -3.5, doux: 5000, appel: [[0.86, 0.74], [1.82, 1.08]] },
+  // une pluie de petits grains dans un hochet
+  graines: { f: '8/8b/Rolling_toy_rattle_on_floor.ogg', titre: 'Rolling toy rattle on floor', qui: 'stephan', l: 'dp', db: -4.5, ton: 1.2, doux: 5000, appel: [[5.23, 0.64], [16, 1.32]], content: [[0.36, 1.69]] },
+  // des noix qu’on ouvre
+  noix: { f: '8/88/Cracking_peanuts.ogg', titre: 'Cracking peanuts', qui: 'stephan', l: 'dp', db: -0.5, ton: 0.85, doux: 5000, appel: [[0.16, 0.95], [2.85, 1.05]], surpris: [[5.13, 0.31]] },
+  // une cassette qu’on glisse dans l’autoradio
+  cassette: { f: 'f/f2/Car_stereo_tapedeck.ogg', titre: 'Car stereo tapedeck', qui: 'stephan', l: 'dp', db: -3, doux: 5000, appel: [[0.17, 0.61], [5.59, 0.78]], surpris: [[3.15, 0.33]] },
+  // clic, clac, un stylo à ressort
+  cliquetis: { f: '9/95/Retractable_pen_clickin.ogg', titre: 'Retractable pen clickin', qui: 'stilgar', l: 'dp', db: -3.5, doux: 5000, appel: [[2.81, 0.74], [3.89, 0.47]], content: [[13.68, 0.58]], surpris: [[10.05, 0.29]] },
+  // un soufflet qui gonfle, une bouteille qui fait pschitt
+  gonfleur: [
+    { f: '8/8c/Blasebalg_luftpumpe.ogg', titre: 'Blasebalg luftpumpe', qui: 'bunnyton', l: 'dp', db: 0, ton: 1.1, doux: 4000, appel: [[0.07, 0.84], [1.05, 0.82]], triste: [[2.16, 1.32]] },
+    { f: '9/9d/Zzrrrp_sizzle.ogg', titre: 'Zzrrrp sizzle', qui: 'stephan', l: 'dp', db: 0, doux: 5000, surpris: [[0.09, 0.77]], content: [[0.09, 1.75]] },
+  ],
+  // on souffle doucement
+  souffle: { f: 'b/bc/Windy_breath.ogg', titre: 'Windy breath', qui: 'stilgar', l: 'dp', db: 4.5, ton: 1.1, doux: 2500, appel: [[5.93, 1.16], [7.3, 1.84]], content: [[12.27, 2.25]] },
+  // des gouttes dans une jarre enterrée
+  gouttes: { f: '5/54/Suikinkutsu-LS100128.ogg', titre: 'Suikinkutsu-LS100128', qui: 'Fg2', l: 'dp', db: -1.5, appel: [[7.84, 1.31], [15.3, 1.42]], content: [[13.35, 1.38]], surpris: [[11.75, 0.47]] },
+  // des feuilles qu’on froisse
+  feuillage: [
+    { f: '9/92/Leaf_crunch_%28Gravity_Sound%29.wav', titre: 'Leaf crunch (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -6.5, doux: 5000, appel: [[0.27, 0.85]] },
+    { f: '2/2e/Leaf_crunch_3_%28Gravity_Sound%29.wav', titre: 'Leaf crunch 3 (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -2, ton: 1.1, doux: 5000, appel: [[0.19, 0.72]] },
+  ],
+  // un coup de dents, puis le petit rot
+  gloutonne: [
+    { f: '8/8e/Hollow_crunch_%28Gravity_Sound%29.wav', titre: 'Hollow crunch (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: 4.5, ton: 0.9, doux: 5000, appel: [[0.28, 0.26]] },
+    { f: 'e/e8/Big_bite_%28Gravity_Sound%29.wav', titre: 'Big bite (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -3.5, ton: 0.9, doux: 5000, appel: [[0.02, 0.4]] },
+    { f: '5/54/Burp.ogg', titre: 'Burp', qui: 'ezwa', l: 'dp', db: -2.5, ton: 1.2, doux: 4000, content: [[0.16, 0.69]] },
+  ],
+  // une page qui se tourne, un livre qui claque
+  pages: [
+    { f: '6/6b/Turning_a_page.ogg', titre: 'Turning a page', qui: 'planish', l: 'dp', db: 11, ton: 1.1, doux: 6000, appel: [[1.13, 1.54]] },
+    { f: '5/55/Hardcover_books_dropped.ogg', titre: 'Hardcover books dropped', qui: 'stilgar', l: 'dp', db: -3.5, ton: 1.1, doux: 4000, surpris: [[0.01, 0.92]] },
+  ],
+  // des pas dans la neige
+  pas_neige: { f: 'f/f8/Crunchy_Snow_Walking_Sound_Effect_-_Human_Sounds.opus', titre: 'Crunchy Snow Walking Sound Effect - Human Sounds', qui: 'Free Sounds Library', l: 'by3', db: -5.5, ton: 1.1, doux: 4000, appel: [[6.6, 0.44], [4.49, 0.93]], content: [[4.49, 2.11]] },
+  // un gong poli
+  metal: [
+    { f: '2/2c/Gong55.ogg', titre: 'Gong55', qui: 'stephan', l: 'cc0', db: 1.5, ton: 1.6, doux: 3000, appel: [[0.02, 2.1]] },
+    { f: '7/7a/Metal_box_springs_open.ogg', titre: 'Metal box springs open', qui: 'stephan', l: 'dp', db: 0, doux: 4000, surpris: [[0.02, 1.22]] },
+  ],
+  // une sonnette de vélo
+  sonnette: [
+    { f: 'b/b2/Bell-ring.flac', titre: 'Bell-ring', qui: 'qubodup', l: 'cc0', db: 4.5, doux: 7000, appel: [[0, 1.14]] },
+    { f: '1/15/Bicycle-bell.wav', titre: 'Bicycle-bell', qui: 'Xampi8', l: 'by3', db: 5, doux: 7000, content: [[1.86, 0.92]] },
+  ],
+  // un coup de sifflet
+  sifflet: { f: '7/7d/218318_splicesound_referee-whistle-blow-gymnasium.wav', titre: '218318 splicesound referee-whistle-blow-gymnasium', qui: 'SpliceSound', l: 'cc0', db: 0.5, ton: 0.9, doux: 4000, appel: [[0.05, 1.01]], surpris: [[0.05, 0.69]] },
+  // des grelots de traîneau
+  grelot: { f: 'c/ce/Sleigh_bells.wav', titre: 'Sleigh bells', qui: 'The Midnite Wolf', l: 'cc0', db: 14, doux: 7000, appel: [[0, 1.42], [2.92, 1.46]], content: [[2.92, 2.37]] },
+  // une machine à écrire, et sa sonnette en bout de ligne
+  machine_ecrire: [
+    { f: '2/25/WWS_Typewriter.ogg', titre: 'WWS Typewriter', qui: 'Work With Sounds / Konrad Gutkowski', l: 'by4', db: 2.5, doux: 5000, content: [[1.07, 1.2]], appel: [[0.51, 0.57]] },
+    { f: '9/9f/406243_stubb_typewriter-ding-near-mono.wav', titre: '406243 stubb typewriter-ding-near-mono', qui: '_stubb', l: 'cc0', db: 8.5, doux: 6000, surpris: [[0, 0.79]] },
+  ],
+
+  // D’autres bêtes, et quelques voix à deux temps
+  // des claves, comme des pinces qui claquent
+  pinces: { f: '7/76/Clave_pattern.ogg', titre: 'Clave pattern', qui: 'Freddythehat', l: 'dp', db: -2, ton: 1.2, appel: [[0, 0.96], [2.34, 0.88]], content: [[1.98, 1.98]], surpris: [[4.75, 0.32]] },
+  // des ongles sur un carreau
+  tapotis: { f: '1/14/Nails_on_tile_%28Gravity_Sound%29.wav', titre: 'Nails on tile (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: 2, ton: 1.25, doux: 5000, appel: [[0.59, 0.36], [1.39, 0.43]], content: [[0.59, 1.26]] },
+  // un cochon, plus grave
+  sanglier: [
+    { f: 'a/ac/Pig_grunt_-_Erdie.ogg', titre: 'Pig grunt - Erdie', qui: 'erdie', l: 'by3', db: 1, ton: 0.95, doux: 3000, appel: [[0, 0.66]] },
+    { f: 'c/c0/Man_grunts_like_pig.ogg', titre: 'Man grunts like pig', qui: 'stilgar', l: 'dp', db: -3.5, ton: 0.95, doux: 2500, content: [[2.77, 0.79]], surpris: [[1.99, 0.38]] },
+  ],
+  // un wapiti, et ses grelots
+  renne: [
+    { f: '9/96/Elkbellow.ogg', titre: 'Elkbellow', qui: 'U.S. Fish and Wildlife Service', l: 'dp', db: 11, ton: 1.15, doux: 3500, appel: [[2.09, 1.48]], triste: [[0.88, 1.21]] },
+    { f: 'c/ce/Sleigh_bells.wav', titre: 'Sleigh bells', qui: 'The Midnite Wolf', l: 'cc0', db: 14, doux: 7000, content: [[2.92, 1.74]] },
+  ],
+  // un meuglement tout doux, celui d’une baleine à bosse
+  girafe: { f: '6/67/Humpback_whale_moo.ogg', titre: 'Humpback whale moo', qui: 'National Park Service (États-Unis)', l: 'dp', db: 5, ton: 1.1, doux: 1500, appel: [[8.41, 0.56], [0.45, 1.56]] },
+  // un cheval au galop
+  galop: [
+    { f: '6/6c/Horse_chase_%28Gravity_Sound%29.wav', titre: 'Horse chase (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: 3, doux: 4000, appel: [[0.72, 1.75], [5.43, 1.8]] },
+    { f: 'd/d9/Wah_tah_tah_taah.ogg', titre: 'Wah tah tah taah', qui: 'ezwa', l: 'dp', db: 7.5, ton: 1.05, content: [[0.07, 1.88]] },
+  ],
+  // un tout petit cheval
+  hippocampe: [
+    { f: 'd/db/Wiehern.ogg', titre: 'Wiehern', qui: 'Hü', l: 'dp', db: 13.5, ton: 1.75, doux: 2500, appel: [[0.01, 2.17]] },
+    { f: '9/94/Noisy_aquarium.ogg', titre: 'Noisy aquarium', qui: 'alys', l: 'dp', db: 7, ton: 1.2, doux: 4000, content: [[0, 1.08]] },
+  ],
+  // un gros rire, et le tonnerre derrière
+  zeus: [
+    { f: '4/4d/Weird_cartoonish_laughs.ogg', titre: 'Weird cartoonish laughs', qui: 'stilgar', l: 'dp', db: -1.5, ton: 0.75, doux: 3500, appel: [[8.57, 0.48]], rire: [[2.36, 2.11]] },
+    { f: 'f/f9/Getting_set_to_record_thunder.ogg', titre: 'Getting set to record thunder', qui: 'ezwa', l: 'dp', db: 14, ton: 1.1, doux: 1200, content: [[5.43, 2.24]], triste: [[5.43, 2.24]] },
+  ],
+  // un gros rire, et une vague
+  poseidon: [
+    { f: '4/4d/Weird_cartoonish_laughs.ogg', titre: 'Weird cartoonish laughs', qui: 'stilgar', l: 'dp', db: -3, ton: 0.85, doux: 3500, appel: [[9.15, 0.33]], rire: [[4.98, 1.58]] },
+    { f: '8/83/Bathtub_water_splashes.ogg', titre: 'Bathtub water splashes', qui: 'gradha', l: 'dp', db: 2.5, ton: 0.9, doux: 4000, content: [[20.8, 1.33]], surpris: [[16.95, 1.44]] },
+  ],
+  // « euh… », et une étincelle
+  tesla: [
+    { f: 'e/ea/Euh_1.ogg', titre: 'Euh 1', qui: 'ezwa', l: 'dp', db: 6.5, ton: 0.95, doux: 4000, appel: [[0.17, 0.78]] },
+    { f: '9/9d/Zzrrrp_sizzle.ogg', titre: 'Zzrrrp sizzle', qui: 'stephan', l: 'dp', db: 2, ton: 1.25, doux: 6000, content: [[0.09, 0.77]], surpris: [[0.09, 0.77]] },
+  ],
+  // un petit garçon qui rit, et l’eau de la fontaine
+  manneken: [
+    { f: '1/17/Boy_giggle.ogg', titre: 'Boy giggle', qui: 'thatjeffcarter', l: 'by3', db: -4, ton: 1.05, doux: 5000, appel: [[4.99, 1.24]], rire: [[17.05, 1.24]] },
+    { f: '8/83/Bathtub_water_splashes.ogg', titre: 'Bathtub water splashes', qui: 'gradha', l: 'dp', db: 1.5, ton: 1.4, doux: 4000, content: [[16.95, 1.44]] },
+  ],
+  // le cinéma muet : un piano, un projecteur Super 8, un petit klaxon, et jamais un mot
+  cinema_muet: [
+    { f: '8/88/Barroom_Ballet_%28ISRC_USUAN1100310%29.mp3', titre: 'Barroom Ballet (ISRC USUAN1100310)', qui: 'Kevin MacLeod', l: 'by3', db: -3, doux: 5000, appel: [[8.75, 2.07], [10.82, 2.1]], content: [[31.69, 2.09]], triste: [[48.4, 2.09]], rire: [[25.41, 2.12]] },
+    { f: 'c/cd/WWS_Super8MovieProjector8211Projection.ogg', titre: 'WWS Super8MovieProjector8211Projection', qui: 'Work With Sounds / La Fonderie', l: 'by4', db: -6.5, ton: 1.1, doux: 4000, appel: [[6.45, 1.51]] },
+    { f: '1/15/WWS_CITROEN2CV6Charlestonhorn.ogg', titre: 'WWS CITROEN2CV6Charlestonhorn', qui: 'Work With Sounds / Technical Museum of Slovenia', l: 'by4', db: -5, ton: 1.35, doux: 2500, surpris: [[2.67, 0.7]] },
+  ],
+  // un grand souffle, des gouttes, une éclaboussure
+  eau_calme: [
+    { f: 'b/bc/Windy_breath.ogg', titre: 'Windy breath', qui: 'stilgar', l: 'dp', db: 8.5, ton: 1.05, doux: 2500, appel: [[5.93, 1.16]] },
+    { f: '5/54/Suikinkutsu-LS100128.ogg', titre: 'Suikinkutsu-LS100128', qui: 'Fg2', l: 'dp', db: -1.5, ton: 1.1, appel: [[7.84, 1.31]], content: [[15.3, 1.42]], triste: [[13.35, 1.38]] },
+    { f: '8/83/Bathtub_water_splashes.ogg', titre: 'Bathtub water splashes', qui: 'gradha', l: 'dp', db: 2, ton: 1.15, doux: 4000, surpris: [[16.95, 1.44]] },
+  ],
+
+  // Les bruits des lieux
+  // une vieille porte qui grince
+  grincement: [
+    { f: 'f/f3/Open_squeaky_door_%28Gravity_Sound%29.wav', titre: 'Open squeaky door (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: 3.5, doux: 4000, appel: [[0.75, 1.83]] },
+    { f: '7/74/Door_handle_creaking.ogg', titre: 'Door handle creaking', qui: 'stephan', l: 'dp', db: 3.5, doux: 4000, appel: [[0.06, 1.61]] },
+  ],
+  // le klaxon d’une 2 CV
+  klaxon: { f: '1/15/WWS_CITROEN2CV6Charlestonhorn.ogg', titre: 'WWS CITROEN2CV6Charlestonhorn', qui: 'Work With Sounds / Technical Museum of Slovenia', l: 'by4', db: -4.5, ton: 1.15, doux: 3500, appel: [[2.67, 0.7], [4.51, 1.12]] },
+  // des pièces qu’on secoue
+  pieces: { f: '4/46/Shaking_coins_in_palm.ogg', titre: 'Shaking coins in palm', qui: 'ezwa', l: 'dp', db: 2, doux: 6000, appel: [[0.38, 1.1], [1.57, 0.9]] },
+  // un piano jouet
+  piano_jouet: { f: '8/82/Pop_Goes_the_Weasel_on_Toy_Piano.mp3', titre: 'Pop Goes the Weasel on Toy Piano', qui: 'Kevin MacLeod', l: 'by3', db: 6.5, ton: 1.1, doux: 5000, appel: [[0.45, 2.3]] },
+  // une fanfare qui passe
+  fanfare: { f: 'c/ce/March_brass_band_playing_parading_by.ogg', titre: 'March brass band playing parading by', qui: 'stephan', l: 'dp', db: 3.5, doux: 5000, appel: [[0.02, 2.01]] },
+  // les photographes en rafale
+  appareils: { f: '0/00/Ausl%C3%B6seger%C3%A4usch_SLR_Serienaufnahme_bis_Puffer_voll.oga', titre: 'Auslösegeräusch SLR Serienaufnahme bis Puffer voll', qui: 'Smial', l: 'cc0', db: -5.5, doux: 5000, appel: [[0.23, 1.61]] },
+  // de l’eau sur des pierres brûlantes
+  vapeur: { f: 'b/b8/Water_vaporizing_on_hot_stones.ogg', titre: 'Water vaporizing on hot stones', qui: 'natalie', l: 'dp', db: 2.5, ton: 1.1, doux: 4000, appel: [[0.07, 1.66]] },
+  // de la vaisselle qui tinte
+  tasses: { f: 'c/c9/Chiming_pottery.ogg', titre: 'Chiming pottery', qui: 'stephan', l: 'dp', db: 3, doux: 6000, appel: [[0.21, 1.93], [19.23, 1.63]] },
+  // un petit coq
+  coq: { f: 'c/c5/Small_rooster_crowing.ogg', titre: 'Small rooster crowing', qui: 'alys', l: 'dp', db: -5, ton: 1.15, doux: 4000, appel: [[2.64, 1.76]] },
+  // des canards qui amerrissent
+  canards: { f: 'b/b4/Ducks_landing_in_water.ogg', titre: 'Ducks landing in water', qui: 'U.S. Fish and Wildlife Service', l: 'dp', db: 11.5, doux: 5000, appel: [[2.81, 1.84]] },
+  // des livres qui tombent
+  chute_livres: { f: '5/55/Hardcover_books_dropped.ogg', titre: 'Hardcover books dropped', qui: 'stilgar', l: 'dp', db: -3.5, doux: 4000, appel: [[0.01, 0.92]] },
+  // quelque chose de lourd bascule sur le plancher
+  chute_objets: { f: '4/4b/Softcover_books_dropped.ogg', titre: 'Softcover books dropped', qui: 'stilgar', l: 'dp', db: -5, ton: 0.9, doux: 3000, appel: [[0.05, 0.69], [3.86, 0.41]] },
 };
 
 // Quelle voix pour quel personnage du catalogue. Un astérisque en commentaire = pas de vrai cri libre pour cette espèce, on emprunte.
@@ -170,6 +426,38 @@ export const VOIX = {
   paresseux: 'baillement' /* * */, tortue: 'soupir' /* * */, koala: 'ours' /* * */, chameau: 'taureau' /* * */,
   alien: 'dauphin', nuage: 'soupir', champignon: 'soupir', cactus: 'etonnement', frites: 'rire', gaufre: 'rire', praline: 'rire', chou: 'bebe',
   zombie: 'baillement', momie: 'etonnement', squelette: 'rire',
+  // les packs, dans l’ordre du catalogue
+  patineuse: 'voix_rieuse', laque: 'voix_claire', breakeur: 'voix_bouche', synthe: 'voix_lala', radiocassette: 'cassette', cassetete: 'cliquetis',
+  styliste: 'voix_claire', cuisiniere: 'voix_douce', guitariste: 'voix_chantante', fossiles: 'voix_savante', vanneur: 'voix_moqueuse', comedien: 'voix_gourmande',
+  theoricien: 'voix_savante', laserman: 'voix_enrhumee', astrologue: 'voix_timide', ingenieur: 'voix_siffleuse', voisine: 'voix_rieuse', neurologue: 'voix_douce',
+  comte: 'voix_grave', cousue: 'voix_lala', poupee: 'rire', clownaffreux: 'voix_farceuse', epouvantail: 'corbeau', puits: 'gouttes', masque: 'fantome', loupgarou: 'loup',
+  perenoel: 'voix_grave', merenoel: 'voix_rieuse', saintnicolas: 'voix_ancienne', lutin: 'voix_lutine', renne: 'renne', neige: 'pas_neige', epice: 'croustille', cassenoix: 'noix',
+  citrouille: 'voix_farceuse', sorciere: 'voix_moqueuse', chauvesouris: 'chauvesouris', araignee: 'tapotis', faucheuse: 'voix_ronchonne', chatnoir: 'chat', momiebonbon: 'fantome',
+  grillepain: 'ding', chaussette: 'voix_lutine', patate: 'voix_ronchonne', trone: 'chasse_eau', pouletgomme: 'pouet', bananeheros: 'voix_heroique', pigeon: 'colombe', oeilpattes: 'doop',
+  meduse: 'bulles', hippocampe: 'hippocampe' /* * */, crabe: 'pinces', fugu: 'gonfleur', narval: 'orque' /* * */, loutre: 'ratonlaveur' /* * */, etoilemer: 'applaudissements',
+  cornet: 'croque', pasteque: 'croque', ananas: 'voix_farceuse', flamantgonflable: 'gonfleur', surfeuse: 'voix_claire', vacancier: 'ronflement', sauveteuse: 'sifflet',
+  apprentie: 'voix_claire', gaffeur: 'voix_moqueuse', directrice: 'voix_ancienne', potions: 'voix_ronchonne', gardien: 'voix_grave', grimoire: 'pages',
+  passeur: 'voix_ronchonne', ado: 'voix_enfantine', eclaireuse: 'voix_siffleuse', sporifere: 'souffle', girafe: 'girafe' /* * */, chienguide: 'chien',
+  tournesol: 'voix_chantante', carnivore: 'gloutonne', monstera: 'feuillage', bonsai: 'voix_ancienne', succulente: 'gouttes', pissenlit: 'souffle',
+  ourson: 'rebond', donut: 'voix_gourmande', cupcake: 'rire', cotonsucre: 'souffle', cuberdon: 'bouchon', reglisse: 'machouille', guimauve: 'machouille',
+  zeus: 'zeus', athena: 'hibou', poseidon: 'poseidon', anubis: 'loup', valkyrie: 'galop', pegase: 'cheval', quetzal: 'perroquet',
+  einstein: 'voix_savante', curie: 'voix_douce', vinci: 'voix_ancienne', lovelace: 'voix_rieuse', darwin: 'voix_savante', hypatie: 'voix_chantante', tesla: 'tesla', lemaitre: 'voix_moqueuse',
+  gille: 'grelot', manneken: 'manneken', ketje: 'voix_enfantine', zinneke: 'chien', neufboules: 'metal', cycliste: 'sonnette', sanglier: 'sanglier', supporter: 'voix_supporter',
+  ramen: 'gorgee', sushi: 'gorgee', spaghetti: 'spaghettis', pizza: 'voix_gourmande', taco: 'croustille', hamburger: 'croque', couscous: 'graines', croissant: 'croustille',
+  alice: 'voix_enfantine', chapelier: 'voix_farceuse', lapinblanc: 'lapin', cheshire: 'chat', reine: 'voix_rieuse', carte: 'pages', chenille: 'voix_savante', loir: 'ronflement',
+  king: 'voix_farceuse', murakami: 'voix_douce', nothomb: 'voix_moqueuse', schmitt: 'voix_chantante', lovecraft: 'voix_timide', zweig: 'voix_savante', kafka: 'voix_enrhumee', dickinson: 'voix_claire', bronte: 'voix_lala',
+  balzac: 'voix_gourmande', flaubert: 'voix_supporter', camus: 'voix_siffleuse', tolstoi: 'voix_ancienne', dostoievski: 'voix_ronchonne', dickens: 'voix_heroique', rice: 'voix_chantante', proust: 'voix_enrhumee', doyle: 'voix_savante',
+  dicaprio: 'voix_heroique', pitt: 'voix_gourmande', jolie: 'voix_douce', winslet: 'voix_lala', moore: 'voix_claire', stewart: 'voix_timide', pattinson: 'voix_grave', zendaya: 'voix_rieuse',
+  chalamet: 'voix_farceuse', cruise: 'voix_supporter', kidman: 'voix_chantante', depp: 'voix_siffleuse', lawrence: 'voix_moqueuse', theron: 'voix_savante', portman: 'voix_enfantine', johansson: 'voix_chantante',
+  stone: 'voix_lala', weaver: 'voix_savante', diaz: 'voix_rieuse', watson: 'voix_claire', leto: 'voix_moqueuse', carrey: 'voix_bouche', hanks: 'voix_ancienne', williams: 'voix_farceuse',
+  marceau: 'voix_douce', efira: 'voix_rieuse', gibson: 'voix_supporter', willis: 'voix_grave', demimoore: 'voix_ancienne', swayze: 'voix_chantante', willsmith: 'voix_farceuse', murphy: 'voix_bouche',
+  madonna: 'voix_chantante', jackson: 'voix_enfantine', prince: 'voix_siffleuse', lauper: 'voix_enfantine', oconnor: 'voix_douce', amylee: 'voix_lala', mercury: 'voix_supporter', lennox: 'voix_grave',
+  eilish: 'voix_timide', tyler: 'voix_grave', adele: 'voix_rieuse', geike: 'voix_douce', axl: 'voix_ronchonne', cobain: 'voix_enrhumee', stromae: 'voix_bouche', angele: 'voix_rieuse',
+  paradis: 'voix_enfantine', jagger: 'voix_moqueuse', aretha: 'voix_chantante', elvis: 'voix_grave', lennon: 'voix_farceuse', goldman: 'voix_timide', hallyday: 'voix_ronchonne', sardou: 'voix_ronchonne',
+  mika: 'voix_lutine', brucedickinson: 'voix_heroique', bono: 'voix_heroique', sia: 'voix_lala', anouk: 'voix_moqueuse', depretto: 'voix_claire',
+  shakespeare: 'voix_heroique', austen: 'voix_claire', shelley: 'voix_lala', hugo: 'voix_grave', colette: 'voix_chantante', christie: 'voix_timide', simenon: 'machine_ecrire', yourcenar: 'voix_douce',
+  chaplin: 'cinema_muet', monroe: 'voix_claire', hepburn: 'voix_douce', defunes: 'voix_ronchonne', brucelee: 'eau_calme', baker: 'voix_chantante', dean: 'voix_siffleuse', dietrich: 'voix_savante', kelly: 'voix_timide', bourvil: 'voix_moqueuse',
+  humain: 'voix_douce',
 };
 
 // Les bruitages du jeu, en vrais sons doux (mêmes noms que dans son.js quand ils existent). d = [début, durée] dans le fichier.
@@ -194,4 +482,5 @@ export const BRUITAGES = {
   bisou: { f: '0/0a/Lip_smack.ogg', titre: 'Lip smack', qui: 'mastermesh', l: 'dp', db: -2, ton: 1.15, d: [0.96, 0.15] }, // un bisou
   plouf: { f: 'c/cf/Jump_into_Water_%28Gravity_Sound%29.mp3', titre: 'Jump into Water (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: -8, ton: 1.4, doux: 5000, d: [0.01, 1.55] }, // un plouf
   glou: { f: '9/94/Noisy_aquarium.ogg', titre: 'Noisy aquarium', qui: 'alys', l: 'dp', db: 7, doux: 4000, d: [0, 1.15] }, // les bulles d’un aquarium
+  deblocage: { f: '9/97/Bristol_Chimes.ogg', titre: 'Bristol Chimes', qui: 'BristolStories', l: 'by3', db: 9, ton: 1.15, doux: 7000, d: [0, 2.58] }, // un petit arbre à carillons, comme un cadeau qui s’ouvre
 };

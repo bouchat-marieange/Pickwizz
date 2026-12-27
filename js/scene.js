@@ -6,11 +6,14 @@ import { Perso } from './avatar/perso.js';
 import { Ressort } from './avatar/elastique.js';
 import { REPONSES } from './partie.js';
 import { calme } from './ui.js';
-import { DECORS, Lieu, N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet, vignetteDecor } from './decors.js';
+import { DECORS, Lieu, chargerDecor, N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet, vignetteDecor } from './decors.js';
 import { NOMS_DECORS } from './decors-liste.js';
-export { N_AMPOULES, DECORS, NOMS_DECORS, vignetteDecor };
+import { SUPERS } from './moods.js';
+import { Foule } from './foule.js';
+export { N_AMPOULES, DECORS, NOMS_DECORS, vignetteDecor, chargerDecor };
 
 const PI = Math.PI, TAU = PI * 2, S = Math.sin, R = Math.random, borne = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = THREE.MathUtils.lerp;
+const FOULE = 30; // au-delà, les prénoms se montrent à tour de rôle
 const FOV = 30, LARG = 1.42, HAUT = 1.9; // encombrement d'un personnage à l'échelle 1
 
 // Range n personnages dans un cercle, aussi grands que possible, en quinconce.
@@ -43,14 +46,9 @@ export function chorale(n, r, haut = 3, max = 1.05, tailles = []) {
     if (sommet <= haut || s < 0.16) return out;
   }
 }
-// n places dans un rectangle centré sur (0, 0), en rangs de l'avant vers l'arrière : les coulisses, de part et d'autre d'une image
-function coulisse(n, large, prof, max = 1.25) {
-  for (let s = max; ; s -= 0.02) { const cap = Math.max(1, Math.floor(large / (1.5 * s))), rangs = Math.ceil(n / cap), pas = Math.min(2.5 * s, 2.6); if ((rangs - 1) * pas > prof && s > 0.3) continue; const out = [], jeu = rangs > 1 ? Math.min(0.36 * s, Math.max(0, large - cap * 1.42 * s) / 2) : 0; let k = 0; // rangs espacés et décalés : on voit au moins la tête de ceux de derrière
-    for (let i = 0; i < rangs; i++) { const m = Math.floor((n - k) / (rangs - i)); for (let j = 0; j < m; j++) out.push({ x: (j - (m - 1) / 2) * 1.5 * s + (i % 2 ? jeu : -jeu), z: (i - (rangs - 1) / 2) * pas, s }); k += m; } return out; }
-}
-
 // ---------- comment on quitte un support quand la réponse est fausse ----------
-// Chaque lieu a sa manière (DECORS[id].depart). pas(a, d, dt, o, lieu) rend vrai quand c'est fini.
+// Chaque lieu a sa manière : DECORS[id].depart est un nom ci-dessous, ou une manière à lui, { apres, fin, init(d, aides), pas(a, d, dt, o, aides) }, aides = { retomber, tomber }.
+// pas(a, d, dt, o) rend vrai quand c'est fini.
 // d : { t, i, n, u (au hasard), x, y, z, s, ry } au départ ; o : le support ; fin : 'cache' (sorti de scène) ou 'sol' (resté, un peu penaud).
 const DEPARTS = {
   // la trappe s'ouvre : on tombe
@@ -96,12 +94,12 @@ function tomber(a, d, dt, o) { d.vy -= 24 * dt; a.y += d.vy * dt; const k = born
 
 // Le public du podium s'installe devant, au bord de la piste, sans cacher les chiffres des marches 2 et 3.
 function parterre(n) {
-  for (let s = 0.66; ; s -= 0.03) { const L = []; for (let z = 4.9; z >= 2.3; z -= 1.15 * s) { const demi = Math.min(2.3, Math.sqrt(5.75 * 5.75 - z * z) - s * 0.6); L.push({ z, cap: Math.floor((2 * demi) / (1.5 * s)) + 1 }); } const total = L.reduce((a, l) => a + l.cap, 0); if (total < n && s > 0.25) continue;
+  for (let s = 0.66; ; s -= 0.03) { const L = []; for (let z = n > 30 ? 4.35 : 4.9; z >= 2.3; z -= 1.15 * s) { const demi = Math.min(2.3, Math.sqrt(5.75 * 5.75 - z * z) - s * 0.6); L.push({ z, cap: Math.floor((2 * demi) / (1.5 * s)) + 1 }); } const total = L.reduce((a, l) => a + l.cap, 0); if (total < n && s > 0.25) continue;
     const out = []; let reste = n; for (const l of L) { const m = Math.min(l.cap, reste); reste -= m; for (let j = 0; j < m; j++) out.push({ x: (j - (m - 1) / 2) * 1.5 * s, z: l.z, s }); } return out; }
 }
 
 // l : largeur visible (en mètres de piste) ; e : hauteur de l'œil (angle) ; dx, dy : où tombe la cible à l'écran
-const VUES = { accueil: { l: 30, y: 2.7, e: 0.25, dx: 0.245, dy: 0.0 }, salon: { l: 24, y: 2.4, e: 0.3, dx: 0.19, dy: 0.03 }, intro: { l: 21, y: 1.6, e: 0.24, dx: 0, dy: -0.23 }, question: { l: 26.5, y: 1, e: 0.44, dx: 0.23, dy: 0.06 }, large: { l: 25, y: 1, e: 0.42, dx: 0, dy: 0.06 }, resultat: { l: 12.1, y: 1.9, e: 0.2, dx: 0, dy: 0.02 }, classement: { l: 26.5, y: 1.4, e: 0.33, dx: 0.215, dy: 0.02 }, podium: { l: 18, y: 2.7, e: 0.2, dx: 0, dy: 0.0 }, media: { l: 23.5, y: 1.1, e: 0.36, dx: 0, dy: 0.08 }, atelier: { l: 26, y: 1, e: 0.4, dx: 0, dy: -0.12 } };
+const VUES = { accueil: { l: 30, y: 2.7, e: 0.25, dx: 0.245, dy: 0.0 }, salon: { l: 24, y: 2.4, e: 0.3, dx: 0.19, dy: 0.03 }, intro: { l: 21, y: 1.6, e: 0.24, dx: 0, dy: -0.23 }, large: { l: 25, y: 1, e: 0.42, dx: 0, dy: 0.06 }, resultat: { l: 12.1, y: 1.9, e: 0.2, dx: 0, dy: 0.02 }, classement: { l: 26.5, y: 1.4, e: 0.33, dx: 0.215, dy: -0.06 }, podium: { l: 18, y: 2.7, e: 0.2, dx: 0, dy: 0.0 }, atelier: { l: 26, y: 1, e: 0.4, dx: 0, dy: -0.12 } };
 
 export class Piste {
   constructor(canvas, etiquettes, { surSon = () => {}, surBruit = null, ratio = 2, decor = 'chapiteau' } = {}) {
@@ -112,17 +110,17 @@ export class Piste {
     this.hemi = this.scene.children.find((x) => x.isHemisphereLight);
     this.cam = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.5, 120);
     this.C = { l: new Ressort(24, 26, 9.5), x: new Ressort(0, 26, 9.5), y: new Ressort(1, 26, 9.5), z: new Ressort(0, 26, 9.5), e: new Ressort(0.36, 26, 9.5), a: new Ressort(0, 26, 9.5), dx: new Ressort(0.2, 26, 9.5), dy: new Ressort(0, 26, 9.5) }; this.balance = 0.05;
-    this.tambours = []; this.batir(); this.installer(DECORS[decor] ? decor : 'chapiteau'); this.lentes = 0; this.moy = 16;
-    let avant = performance.now(); const boucle = (t) => { requestAnimationFrame(boucle); const vrai = Math.max(0, t - avant), dt = Math.min(0.05, vrai / 1000); avant = t; this.image(dt, vrai); }; requestAnimationFrame(boucle);
+    this.foule = new Foule(this); this.tambours = []; this.batir(); this.installer(DECORS[decor] ? decor : Object.keys(DECORS)[0]); /* le premier lieu doit être chargé avant (chargerDecor) */ this.lentes = 0; this.moy = 16;
+    let avant = performance.now(); const boucle = (t) => { requestAnimationFrame(boucle); if (this.voile && ++this.passe % 3) return; const vrai = Math.max(0, t - avant), dt = Math.min(0.05, vrai / 1000); avant = t; this.image(dt, vrai); }; requestAnimationFrame(boucle);
   }
 
   // ---------- le lieu ----------
   batir() {
     // ce qui ne change pas d'un lieu à l'autre : l'état des soixante lumières et les ombres « taches » sous les personnages
     this.A = Array.from({ length: N_AMPOULES }, (_, i) => { const a = -PI / 2 + ((i + 0.5) / N_AMPOULES) * TAU; return { a, x: Math.cos(a) * (RAYON + 0.2), z: S(a) * (RAYON + 0.2), v: 1, r: new Ressort(1, 300, 8) }; }); this.allumees = N_AMPOULES; this.regime = 'fete';
-    this.ouverture = new Ressort(0, 60, 11); this.feux = new Ressort(1, 12, 7); this.titre = 'Kwizz en piste !';
+    this.ouverture = new Ressort(0, 60, 11); this.feux = new Ressort(1, 12, 7); this.titre = 'Pikwizz !';
     const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 4, 32, 32, 31); g.addColorStop(0, 'rgba(45,20,45,.55)'); g.addColorStop(1, 'rgba(45,20,45,0)'); k.fillStyle = g; k.fillRect(0, 0, 64, 64);
-    this.taches = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 72); this.taches.frustumCulled = false; this.taches.renderOrder = 1; this.scene.add(this.taches);
+    this.taches = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 120); this.taches.frustumCulled = false; this.taches.renderOrder = 1; this.scene.add(this.taches);
   }
   // Monte un lieu et démonte le précédent. Les avatars ne bougent pas ; les supports déjà en scène sont refaits dans le nouveau style.
   construire(id) { return new Lieu(id, { lent: calme(), surBruit: (n) => this.surBruit?.(n), titre: this.titre }); }
@@ -136,7 +134,7 @@ export class Piste {
   // Change de lieu à chaud. Le nouveau se prépare en coulisse (une toile par image, pour ne pas figer l'écran), puis un fondu très court cache l'échange.
   // La promesse se résout quand le lieu est en place. Le dernier appel l'emporte.
   async decorer(id, { net = false } = {}) {
-    if (!DECORS[id] || id === this.decor) return; this.vise = id; const s = this.canvas.style, dodo = (ms) => new Promise((r) => setTimeout(r, ms)), fondu = !net && !calme() && !document.hidden, L = this.construire(id), perdu = () => { if (this.vise === id) return false; L.detruire(); return true; };
+    if (!Object.hasOwn(NOMS_DECORS, id) || id === this.decor) return; this.vise = id; if (!(await chargerDecor(id))) { if (this.vise === id) this.vise = this.lieu.id; return; } if (this.vise !== id) return; const s = this.canvas.style, dodo = (ms) => new Promise((r) => setTimeout(r, ms)), fondu = !net && !calme() && !document.hidden, L = this.construire(id), perdu = () => { if (this.vise === id) return false; L.detruire(); return true; };
     if (!net) { for (const t of [...L.K.toiles]) { await dodo(24); if (perdu()) return; this.rendu.initTexture(t); } try { await this.rendu.compileAsync(L.g, this.cam, this.scene); } catch { /* les matières se prépareront à la première image */ } if (perdu()) return; }
     if (fondu) { s.transition = 'opacity .18s'; s.opacity = 0; await dodo(190); if (perdu()) return; } this.installer(id, L); this.sursaut = 1; this.surBruit?.('changement'); this.image(0.001, 0);
     if (fondu) { await dodo(30); s.transition = 'opacity .35s'; } s.opacity = 1;
@@ -152,12 +150,14 @@ export class Piste {
   }
   apres(s, f) { const m = { t: s, f }; this.minuteurs.push(m); return m; }
   oublier() { this.minuteurs = []; }
+  // Sous le voile d'une question, la piste se voit à peine : une image sur trois suffit, la machine garde ses forces pour l'extrait vidéo
+  voiler(oui) { clearTimeout(this.tVoile); this.passe = 0; if (oui) this.tVoile = setTimeout(() => { this.voile = true; }, 700); else this.voile = false; }
 
   // ---------- acteurs ----------
   // Trois niveaux de détail : de près, en petite troupe, dans la foule. Quand la troupe grandit, les premiers arrivés s'allègent un à un.
   get niveau() { const n = this.acteurs.size; return n <= 5 ? 0 : n <= 16 ? 1 : 2; }
-  refaire(a, fiche, niveau) { const v = a.p, p = new Perso(fiche, { niveau }); p.surSon = v.surSon; Object.assign(p, { t: v.t, mode: v.mode, tMode: v.tMode, faitsMode: v.faitsMode || new Set() }); this.scene.remove(v.objet); v.detruire(); a.p = p; this.scene.add(p.objet); p.objet.visible = v.objet.visible; this.poser(a); return p; }
-  affiner(dt) { if ((this.tAffine = (this.tAffine ?? 0) - dt) > 0) return; this.tAffine = 0.3; const N = this.niveau; for (const a of this.acteurs.values()) if (a.p.niveau < N && !a.saut && !a.file.length && !a.p.enAction && !a.p.humeur) { this.refaire(a, a.p.f, N); return; } }
+  refaire(a, fiche, niveau) { const v = a.p, p = new Perso(fiche, { niveau }); p.surSon = v.surSon; Object.assign(p, { t: v.t, mode: v.mode, tMode: v.tMode, faitsMode: v.faitsMode || new Set() }); this.scene.remove(v.objet); v.detruire(); a.p = p; this.foule.perimer(a); this.foule.poser(a); p.objet.visible = v.objet.visible; this.poser(a); return p; }
+  affiner(dt) { if (this.vueNom === 'podium') return; if ((this.tAffine = (this.tAffine ?? 0) - dt) > 0) return; this.tAffine = 0.3; const N = this.niveau; for (const a of this.acteurs.values()) if (a.p.niveau < N && !a.saut && !a.file.length && !a.p.enAction && !a.p.humeur) { this.refaire(a, a.p.f, N); return; } }
   ajouter(id, fiche, nom = '', { entree = true, place } = {}) {
     let a = this.acteurs.get(id); if (a) { this.changer(id, fiche, nom); return a; }
     const p = new Perso(fiche, { niveau: this.niveau }); a = { id, p, nom, x: 0, y: 0, z: -10.6, s: 1, ry: 0, rx: 0, rz: 0, etage: 0, saut: null, file: [], etat: 'sol', vy: 0 }; p.surSon = (...q) => this.surSon(p.voix, ...q); this.scene.add(p.objet);
@@ -170,7 +170,7 @@ export class Piste {
     const p = this.refaire(a, fiche, this.niveau); p.faitsMode = new Set(); this.ombrer(a); p.def.etire.v = 0.6; p.def.choc(0.8); p.emettre('etoile', 6, { r: 0.8, v: 1.6 });
   }
   ombrer() { this.soleil.castShadow = this.ombres !== false && this.acteurs.size <= 14; } // à partir de quinze, les taches au sol suffisent
-  retirer(id) { const a = this.acteurs.get(id); if (!a) return; this.acteurs.delete(id); a.e.remove(); a.p.emettre('fumee', 5); this.scene.remove(a.p.objet); a.p.detruire(); }
+  retirer(id) { const a = this.acteurs.get(id); if (!a) return; this.acteurs.delete(id); this.foule.oublier(a); a.e.remove(); a.p.emettre('fumee', 5); this.scene.remove(a.p.objet); a.p.detruire(); }
   vider() { [...this.acteurs.keys()].forEach((k) => this.retirer(k)); }
   poser(a) {
     const o = a.p.objet, rx = a.rx || 0, rz = a.rz || 0; o.position.set(a.x, a.y, a.z); o.scale.setScalar(a.s); o.rotation.set(rx, a.ry, rz, 'ZXY');
@@ -194,22 +194,16 @@ export class Piste {
       if (bouge) this.sauter(a, c, { net, retard: R() * etale, d: 0.5, h: 0.9 + R() * 0.5 }); if (a.p.mode !== mode) this.apres(net ? 0 : R() * 0.4, () => a.p.passer(mode));
     });
   }
-  // Une grande image occupe le centre de l'écran, sur « part » de la largeur : les avatars se rangent de chaque côté, bien visibles.
-  // ids : qui ; vue : pour ajuster le cadrage ({ dy, e, y… }).
-  coulisses(ids = [...this.acteurs.keys()], part = 0.6, { net = false, mode = 'pense', vue = {}, etale = 0.4 } = {}) {
-    part = borne(part, 0.2, 0.84); const l = borne(9.4 / (1 - part), 17, 36); this.vue('media', { l, ...vue }, net); this.media = part;
-    const v = { ...VUES.media, l, ...vue }, asp = this.cam.aspect, large = l * Math.min(1, asp / 1.35), d = v.l / (2 * Math.tan((FOV * PI) / 360) * Math.max(1.35, asp)), cote = (large * (1 - part)) / 2, X = (large * (1 + part)) / 4;
-    const A = ids.map((id) => this.acteurs.get(id)).filter(Boolean).sort((a, b) => a.x - b.x), m = Math.ceil(A.length / 2);
-    [[A.slice(0, m), -1], [A.slice(m), 1]].forEach(([G, k]) => {
-      const L = coulisse(G.length, cote * 0.94, 7).sort((a, b) => a.x - b.x || a.z - b.z); // rangés de gauche à droite : personne ne croise personne
-      G.forEach((a, i) => { const q = L[i], z = q.z + 0.6, c = { x: (k * X + q.x) * (1 - (z * Math.cos(v.e)) / d), z, y: 0, s: q.s, ry: -k * 0.32 }; a.depart = null; a.file = []; a.p.objet.visible = true; a.neuf = false; if (['part', 'cache'].includes(a.etat)) Object.assign(a, { x: c.x, z: c.z, y: -4, rx: 0, rz: 0, tambour: null }); a.etat = 'sol'; this.sauter(a, c, { net, retard: R() * etale, d: 0.62, h: 1.5 }); if (a.p.mode !== mode) this.apres(net ? 0 : R() * 0.4, () => a.p.passer(mode)); });
-    });
-  }
   mode(id, m) { this.acteurs.get(id)?.p.passer(m); }
   tous(f) { [...this.acteurs.values()].forEach(f); }
   geste(id, g) { this.acteurs.get(id)?.p.faire(g); }
   // Un mood : au-delà d'une douzaine d'humeurs à la fois, la gestuelle reste mais les éléments autour attendent
-  mood(id, m) { const a = this.acteurs.get(id); if (!a || a.saut || a.depart || a.file.length || !a.p.objet.visible) return; let n = 0; this.acteurs.forEach((x) => { n += x.p.humeur ? 1 : 0; }); a.p.mood(m, { elements: n < 12 }); }
+  mood(id, m, fort = false) { const a = this.acteurs.get(id); if (!a || a.saut || a.depart || a.file.length || !a.p.objet.visible) return; let n = 0; this.acteurs.forEach((x) => { n += x.p.humeur ? 1 : 0; }); a.p.surCoup = (c) => this.coup(a, c); a.p.mood(m, { elements: n < (Object.hasOwn(SUPERS, m) ? 6 : 12), fort }); }
+  // Certaines scènes bousculent tout le monde : la masse écrase, l'attaque souffle, le géant fait trembler le sol
+  coup(a, type) {
+    this.secousse = Math.max(this.secousse || 0, { ecraser: 1, souffler: 0.8, trembler: 0.45 }[type] || 0);
+    this.acteurs.forEach((b) => { if (b === a || b.saut || b.depart || b.etat !== 'sol' || !b.p.objet.visible) return; const e = Math.abs(b.x - a.x), s = Math.sign(b.x - a.x) || 1; if (type === 'ecraser') return b.p.aplatir(e * 0.05); if (type === 'souffler') { b.p.def.pencher(-9 * s / (1 + e * 0.15)); b.p.def.choc(0.5); if (!b.p.enAction && this.acteurs.size <= 40) b.p.bondir(0.22, 0.4); } else if (!b.p.enAction) b.p.bondir(0.1 + 0.12 / (1 + e), 0.3); });
+  }
   noms(oui) { this.zone.classList.toggle('montre', !!oui); this.avecNoms = !!oui; this.acteurs.forEach((a) => { a.muet = false; }); }
 
   // ---------- les supports des réponses ----------
@@ -224,14 +218,15 @@ export class Piste {
   taille(a) { const p = a.p; if (!p.haut3d) { p.objet.updateWorldMatrix(true, true); const b = new THREE.Box3().setFromObject(p.tete), s = p.objet.scale.y || 1; p.haut3d = borne((b.max.y - p.objet.position.y - p.racine.position.y * s) / s, p.hauteur * 0.97, 2.15); } return p.haut3d; }
   // Où poser les supports, de quelle largeur, et d'où regarder : on compare quelques cadrages et on garde celui où les personnages sont le plus grands.
   // La question couvre le haut de l'écran et les cartes de réponse le bas : tout se joue entre les deux.
-  plan(groupes) {
+  // plafond : la part de l'écran cachée en plus par un haut ticket d'anecdote ; la troupe se fait plus petite et reste entière en dessous
+  plan(groupes, plafond = 0) {
     const n = groupes.length, asp = Math.max(1.35, this.cam.aspect), nb = groupes.map((q) => q.ids.length), T = groupes.map((q) => q.ids.map((id) => this.acteurs.get(id)).filter(Boolean).sort((a, b) => this.taille(a) - this.taille(b))); let mieux = null; // les grands chapeaux en haut de la pyramide
     for (const l of [12.1, 12.8, 13.6, 14.4, 15.2]) {
       const pas = (l * 0.96) / n, base = Math.min(1.9, pas * 0.455), petit = Math.min(base, 0.98), rs = nb.map((m) => borne(base * (0.72 + 0.17 * Math.sqrt(m)), m > 4 ? base : Math.min(base, 1.28), 2.1));
       for (let i = 0; i < n; i++) for (const j of [i - 1, i + 1]) if (j >= 0 && j < n) { const trop = rs[i] + rs[j] - (pas - 0.12); if (trop > 0) { const k = nb[i] < nb[j] || (nb[i] === nb[j] && i > j) ? i : j, q = k === i ? j : i, ote = Math.min(trop, rs[k] - petit); rs[k] -= ote; rs[q] -= trop - ote; } }
       const X = nb.map((_, i) => (i - (n - 1) / 2) * pas);
       if (n > 1) for (const [i, j, k] of [[0, 1, 1], [n - 1, n - 2, -1]]) { const a = Math.abs(X[i]), b = n > 2 ? Math.abs(X[j]) : -a, bord = l * 0.478; if (a + rs[i] * 1.07 > bord) { const x = Math.min(a, Math.max(a - 0.35, (bord + 1.07 * (b + rs[j] + 0.12)) / 2.07)); X[i] = -k * x; rs[i] = Math.max(petit, Math.min(rs[i], (bord - x) / 1.07)); } } // les deux du bord restent entiers à l'écran
-      const haut = (l / asp) * 0.475 - 0.72 - 0.42, P = T.map((L, i) => chorale(L.length, rs[i] - 0.06, haut - (groupes[i].bon ? MONTEE + 0.12 : 0), 1.05, L.map((a) => this.taille(a)))), note = Math.min(...P.map((L) => (L.length ? L[0].s : 1.05))) / l;
+      const haut = (l / asp) * (0.475 - plafond) - 0.72 - 0.42, P = T.map((L, i) => chorale(L.length, rs[i] - 0.06, haut - (groupes[i].bon ? MONTEE + 0.12 : 0), 1.05, L.map((a) => this.taille(a)))), note = Math.min(...P.map((L) => (L.length ? L[0].s : 1.05))) / l;
       if (!mieux || note > mieux.note * 1.04) mieux = { note, l, X, rs, P, T, vue: { l, y: H_SUPPORT - 0.72 + (0.135 * l) / asp } };
     }
     return mieux;
@@ -239,8 +234,8 @@ export class Piste {
 
   // Chaque groupe saute sur son support ; puis le lieu se débarrasse des mauvaises réponses à sa façon, et fête les bonnes.
   // groupes : [{ ids, bon: true|false|null, c, marque }]
-  verdict(groupes, absents = [], { surTrappe, surBon } = {}) {
-    this.oublier(); this.defaire(); const D = this.lieu.D, plan = this.plan(groupes); this.vue('resultat', plan.vue); this.noms(Math.max(0, ...groupes.map((q) => q.ids.length)) <= 8); this.feux.cible = 0.35; this.surBruit?.('support');
+  verdict(groupes, absents = [], { surTrappe, surBon, plafond = 0 } = {}) {
+    this.oublier(); this.defaire(); const D = this.lieu.D, plan = this.plan(groupes, plafond); this.vue('resultat', plan.vue); this.noms(Math.max(0, ...groupes.map((q) => q.ids.length)) <= 8); this.feux.cible = 0.35; this.surBruit?.('support');
     groupes.forEach((q, i) => {
       const t = this.tambour({ x: plan.X[i], r: plan.rs[i], h: H_SUPPORT, c: q.c, marque: q.marque }), L = plan.P[i], A = plan.T[i]; t.ids = q.ids; t.bon = q.bon;
       A.forEach((a, k) => { a.tambour = t; a.surTambour = false; a.file = []; a.depart = null; a.etat = 'sol'; a.p.objet.visible = true; a.p.passer('repos'); a.etage = L[k].y; a.porteurs = L[k].p.map((j) => A[j]); this.sauter(a, { x: t.x + L[k].x, z: L[k].z, y: t.h + 0.01 + L[k].y, s: L[k].s }, { d: 0.6, h: 1.7, retard: 0.45 + R() * 0.2 + L[k].e * 0.16 }); });
@@ -256,7 +251,7 @@ export class Piste {
   }
   // Un personnage quitte son support, à la manière du lieu
   partir(a, o, i, n) {
-    const nom = calme() ? 'doux' : this.lieu.D.depart, M = DEPARTS[nom] || DEPARTS.trappe; if (a.saut) { Object.assign(a, a.saut.c); a.saut = null; }
+    const nom = calme() ? 'doux' : this.lieu.D.depart, M = typeof nom === 'object' ? nom : DEPARTS[nom] || DEPARTS.trappe; if (a.saut) { Object.assign(a, a.saut.c); a.saut = null; }
     Object.assign(a, { etat: 'part', file: [], depart: { M, o, i, n, u: R(), t: -(M.apres || 0), pret: false } });
   }
 
@@ -265,7 +260,8 @@ export class Piste {
     this.oublier(); this.acteurs.forEach((a) => { a.etage = 0; a.porteurs = null; a.depart = null; a.tambour = null; a.surTambour = false; a.rx = a.rz = 0; }); this.defaire(); this.vue('podium'); this.noms(false); this.feux.cible = 0.3; // (on oublie le support de la dernière question, sinon on y serait ramené)
     const L = parterre(autres.length); autres.forEach((id, k) => { const a = this.acteurs.get(id); if (!a) return; a.p.passer('repos'); a.p.objet.visible = true; if (a.etat !== 'sol') { a.y = 0; a.s = L[k].s; a.etat = 'sol'; } this.sauter(a, { ...L[k], ry: PI * 0.86 * Math.sign(L[k].x || 1) }, { retard: R() * 0.6, fin: () => { if (R() < 0.5) this.apres(R() * 6, () => a.p.faire('bis')); } }); });
     const H = [3, 2, 1.25], X = [0, -3.35, 3.35], Cc = ['#FFC233', '#AFC1DE', '#D98A4B'], ordre = ids.map((_, i) => i).reverse();
-    ids.forEach((id) => { const a = this.acteurs.get(id); if (a) { a.etat = 'cache'; a.file = []; a.saut = null; a.p.objet.visible = false; } });
+    ids.forEach((id) => { const a = this.acteurs.get(id); if (a) { a.etat = 'cache'; a.file = []; a.saut = null; a.p.objet.visible = false; if (a.p.niveau > 1) this.refaire(a, a.p.f, 1); } }); // les trois premiers se voient de près
+    if (!ids.length) this.apres(1.6, () => { this.fete = 1; autres.forEach((id) => this.acteurs.get(id)?.p.passer('joie')); surFin?.(); }); // personne n'a marqué : on fête tout le monde
     ordre.forEach((i, k) => this.apres(1 + k * 2.1, () => {
       const t = this.tambour({ x: X[i], r: 1.4, h: H[i], c: Cc[i], marque: String(i + 1) }); t.y.k = 30; const a = this.acteurs.get(ids[i]); surMontee?.(i); this.surBruit?.('support');
       this.apres(0.9, () => { if (!a) return; Object.assign(a, { x: X[i], z: 0.05, y: 9, s: 1.05, etat: 'sol', ry: 0, tambour: t, surTambour: false }); a.p.objet.visible = true; a.p.passer('repos'); this.sauter(a, { x: X[i], z: 0.05, y: H[i] + 0.01, s: i ? 1.05 : 1.25 }, { d: 0.55, h: 0.2, fin: () => { a.p.passer('joie'); a.p.emettre('confetti', 14, { v: 3 }); t.tj = 0; t.v.juste?.(t); this.lieu.celebrer(X[i], H[i] + 0.3, 0, i ? 0.5 : 1.4); if (!i) { this.fete = 2; this.surBruit?.(this.lieu.D.bruits.juste); this.feux.cible = 1.3; this.tous((q) => { if (q.p.mode !== 'joie') { q.p.passer('joie'); this.sauter(q, { x: q.x, z: q.z, s: q.s, ry: -q.x * 0.04 }, { d: 0.5, h: 0.9, retard: R() * 0.5 }); } }); surFin?.(); } } }); });
@@ -280,19 +276,24 @@ export class Piste {
   tendre(k) { this.k = k; }
 
   // ---------- à chaque image ----------
+  // Au-delà de trente, tous les prénoms à la fois feraient un mur : on en montre quelques-uns, bien écartés, à tour de rôle. Qui vient d'arriver passe devant.
+  presenter(dt, t, v) {
+    if ((this.tNoms = (this.tNoms ?? 0) - dt) > 0) return; this.tNoms = 0.5; const pris = [], ou = (a) => { v.set(a.x, a.y + a.p.hauteur * a.s, a.z).project(this.cam); return [v.x, v.y]; }, loin = ([x, y]) => pris.every(([X, Y]) => Math.abs(X - x) > 0.13 || Math.abs(Y - y) > 0.07);
+    const L = [...this.acteurs.values()].filter((a) => a.p.objet.visible && a.y > -0.4); for (const a of L) if (a.dit > t) pris.push(ou(a)); L.filter((a) => !(a.dit > t)).sort((a, b) => (a.dit ?? -1) - (b.dit ?? -1)).slice(0, 40).forEach((a) => { if (pris.length >= 14) return; const q = ou(a); if (loin(q)) { pris.push(q); a.dit = t + 2.6 + R() * 1.2; } });
+  }
   image(dt, vrai) {
     const W = this.canvas.clientWidth, H = this.canvas.clientHeight; if (!W || !H) return; this.t += dt; const t = this.t, lent = calme();
     if (this.W !== W || this.H !== H || this.sale) { this.W = W; this.H = H; this.sale = false; this.rendu.setPixelRatio(this.ratio); this.rendu.setSize(W, H, false); this.cam.aspect = W / H; }
     for (let i = this.minuteurs.length - 1; i >= 0; i--) { const m = this.minuteurs[i]; if ((m.t -= dt) <= 0) { this.minuteurs.splice(i, 1); m.f(); } }
     this.affiner(dt);
     this.cadrer(dt, t, lent); this.allumer(dt, t, lent); this.tambours = this.tambours.filter((o) => { if (o.retrait > 0 && (o.retrait -= dt) <= 0) { if ((o.attente = (o.attente || 0) + dt) < 1.5 && this.occupe(o)) o.retrait = 1e-4; else o.y.cible = -o.h - 1.4; } o.g.position.y = o.y.tic(dt); if (o.tf !== undefined) o.tf += dt; if (o.tj !== undefined) o.tj += dt; o.v.tic(dt, t, o); if (o.sort && o.y.v < 0.4 && o.g.position.y < -o.h - 0.9) { o.v.detruire(); return false; } return true; });
-    const M = new THREE.Matrix4(), v = new THREE.Vector3(), Q = new THREE.Quaternion(), noms = this.avecNoms; let i = 0;
+    const M = new THREE.Matrix4(), v = new THREE.Vector3(), Q = new THREE.Quaternion(), noms = this.avecNoms, foule = noms && this.acteurs.size > FOULE; if (foule) this.presenter(dt, t, v); let i = 0;
     for (const a of this.acteurs.values()) {
-      this.bouger(a, dt); a.p.tic(dt); const sol = a.tambour && !a.tambour.sort && a.y > 0.5 && a.etat === 'sol' ? a.tambour.h + (a.etage || 0) : 0, haut = Math.max(0, a.y - sol + (a.p.racine.position.y || 0)), g = a.p.objet.visible && a.y > -0.5 && !a.etage ? a.s * 1.75 * (1 - Math.min(0.7, haut * 0.16)) : 0.0001;
-      if (i < 72) this.taches.setMatrixAt(i++, M.compose(v.set(a.x, sol + (a.tambour ? a.tambour.g.position.y * (sol ? 1 : 0) : 0) + 0.03, a.z), Q, new THREE.Vector3(g, 1, g * 0.8)));
-      if (noms) { v.set(a.x, a.y + (a.p.hauteur + 0.28) * a.s + a.p.racine.position.y * a.s, a.z).project(this.cam); const vu = !a.muet && a.p.objet.visible && a.y > -0.4 && Math.abs(v.x) < 1.05; a.e.style.transform = vu ? `translate(-50%,-100%) translate(${((v.x + 1) / 2) * W}px,${((1 - v.y) / 2) * H}px) scale(${borne(0.62 + a.s * 0.36, 0.7, 1.15)})` : 'translate(-200vw,0)'; a.e.style.zIndex = Math.round((a.z + 12) * 10); }
+      this.bouger(a, dt); this.foule.tic(a, dt); const sol = a.tambour && !a.tambour.sort && a.y > 0.5 && a.etat === 'sol' ? a.tambour.h + (a.etage || 0) : 0, haut = Math.max(0, a.y - sol + (a.p.racine.position.y || 0)), g = a.p.objet.visible && a.y > -0.5 && !a.etage ? a.s * 1.75 * (1 - Math.min(0.7, haut * 0.16)) : 0.0001;
+      if (i < 120) this.taches.setMatrixAt(i++, M.compose(v.set(a.x, sol + (a.tambour ? a.tambour.g.position.y * (sol ? 1 : 0) : 0) + 0.03, a.z), Q, new THREE.Vector3(g, 1, g * 0.8)));
+      if (noms) { v.set(a.x, a.y + (a.p.hauteur + 0.28) * a.s + a.p.racine.position.y * a.s, a.z).project(this.cam); const vu = !a.muet && (!foule || a.dit > t) && a.p.objet.visible && a.y > -0.4 && Math.abs(v.x) < 1.05; const ou = vu ? `translate(-50%,-100%) translate(${((v.x + 1) / 2) * W}px,${((1 - v.y) / 2) * H}px) scale(${borne(0.62 + a.s * 0.36, 0.7, 1.15)})` : 'translate(-200vw,0)'; if (ou !== a.ou) { a.ou = a.e.style.transform = ou; a.e.style.zIndex = Math.round((a.z + 12) * 10); } }
     }
-    this.taches.count = i; this.taches.instanceMatrix.needsUpdate = true; this.rendu.render(this.scene, this.cam);
+    this.taches.count = i; this.taches.instanceMatrix.needsUpdate = true; this.foule.image(dt); this.rendu.render(this.scene, this.cam);
     if (vrai < 400 && !document.hidden) { this.moy += (vrai - this.moy) * 0.03; this.alleger(vrai); }
   }
   // Machine un peu juste : on allège par paliers, et on revient en arrière si le palier ne change rien
@@ -306,7 +307,7 @@ export class Piste {
   }
   cadrer(dt, t, lent) {
     const C = this.C, v = {}; for (const k in C) v[k] = C[k].tic(lent ? 0.05 : dt); const a = v.a + (lent ? 0 : S(t * 0.13) * this.balance), W = this.W, H = this.H, asp = W / H, d = v.l / (2 * Math.tan((FOV * PI) / 360) * Math.max(1.35, asp)) , e = v.e + (lent ? 0 : S(t * 0.19) * 0.008) - this.k * 0.02;
-    this.cam.position.set(v.x + S(a) * Math.cos(e) * d, Math.max(0.6, v.y + S(e) * d), v.z + Math.cos(a) * Math.cos(e) * d); this.cam.lookAt(v.x, v.y, v.z); if (this.k > 0.75 && !lent) this.cam.rotation.z += S(t * 26) * 0.0011 * (this.k - 0.75) * 4; this.cam.setViewOffset(W, H, -v.dx * W, v.dy * H, W, H);
+    this.cam.position.set(v.x + S(a) * Math.cos(e) * d, Math.max(0.6, v.y + S(e) * d), v.z + Math.cos(a) * Math.cos(e) * d); this.cam.lookAt(v.x, v.y, v.z); if (this.secousse > 0) { this.secousse = Math.max(0, this.secousse - dt * 1.9); if (!lent) { this.cam.position.y += S(t * 71) * 0.07 * this.secousse ** 2; this.cam.rotation.z += S(t * 53) * 0.006 * this.secousse ** 2; } } if (this.k > 0.75 && !lent) this.cam.rotation.z += S(t * 26) * 0.0011 * (this.k - 0.75) * 4; this.cam.setViewOffset(W, H, -v.dx * W, v.dy * H, W, H);
   }
   allumer(dt, t, lent) {
     const L = this.lieu, D = L.D, Am = D.ampoule, c = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), E = new THREE.Vector3(), cp = L.halos.geometry.attributes.color, battement = this.alerte && S(t * 14) > 0, y = L.yAmpoule;
@@ -324,7 +325,7 @@ export class Piste {
     const d = a.depart;
     if (d) {
       if (d.t < 0) a.y = d.o.h + d.o.g.position.y + 0.01 + (a.etage || 0);
-      if ((d.t += dt) >= 0) { if (!d.pret) { d.pret = true; Object.assign(d, { x: a.x, y: a.y, z: a.z, s: a.s, ry: a.ry }); d.M.init?.(d); } if (d.M.pas(a, d, dt, d.o)) { a.depart = null; a.porteurs = null; a.etage = 0; a.tambour = null; if (d.M.fin) { a.etat = d.M.fin; a.rx = a.rz = 0; a.p.passer('peine'); } else { a.etat = 'cache'; a.p.objet.visible = false; } } }
+      if ((d.t += dt) >= 0) { if (!d.pret) { d.pret = true; Object.assign(d, { x: a.x, y: a.y, z: a.z, s: a.s, ry: a.ry }); d.M.init?.(d, { retomber, tomber }); } if (d.M.pas(a, d, dt, d.o, { retomber, tomber })) { a.depart = null; a.porteurs = null; a.etage = 0; a.tambour = null; if (d.M.fin) { a.etat = d.M.fin; a.rx = a.rz = 0; a.p.passer('peine'); } else { a.etat = 'cache'; a.p.objet.visible = false; } } }
       this.poser(a); return;
     }
     if (!a.saut && a.file.length) { const n = a.file[0]; if ((n.retard -= dt) <= 0) { a.file.shift(); a.etat = 'sol'; a.porteurs = n.c.y > 0.5 ? a.porteurs : null; a.saut = { ...n, t: 0, de: { x: a.x, y: a.y, z: a.z, s: a.s, ry: a.ry, rx: a.rx || 0, rz: a.rz || 0 } }; a.p.def.elan(0.9); } }

@@ -1,7 +1,7 @@
 // Un volume rond dont on connaît la surface en tout point.
 // C'est la clé de l'ajustement : chapeaux, lunettes et écharpes sont calculés sur cette surface,
 // donc ils épousent chaque personnage au lieu d'être posés « à peu près ».
-import { THREE, toileTexture } from './outils.js';
+import { THREE, toileTexture, detail } from './outils.js';
 
 const lisser = (pts, ferme = true, pas = 6) => {
   const n = pts.length, r = [];
@@ -64,7 +64,7 @@ export class Volume {
   }
   // Décalcomanie qui épouse le visage, centrée sur (cx, cy)
   decal(cx, cy, w, h, off = 0.008) {
-    const nx = 18, ny = 12, pos = [], nor = [], uv = [], idx = [], z0 = this.z(cx, cy, off);
+    const nx = detail(18, 9), ny = detail(12, 6), pos = [], nor = [], uv = [], idx = [], z0 = this.z(cx, cy, off);
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
       const x = cx + (i / nx - 0.5) * w, y = cy + (j / ny - 0.5) * h, n = this.NF(x, y);
       pos.push(x - cx, y - cy, this.z(x, y, off) - z0); nor.push(n.x, n.y, n.z); uv.push(i / nx, j / ny);
@@ -85,7 +85,7 @@ export class Volume {
   }
   anneau(y, r, off = 0, { cotes = 10, haut = null } = {}) {
     const pts = Array.from({ length: 48 }, (_, i) => this.P(i / 48, typeof y === 'function' ? y(i / 48) : y, off));
-    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 72, r, cotes, true);
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), detail(72, 28), r, detail(cotes, 6), true);
     if (haut) { const p = g.attributes.position, y0 = typeof y === 'function' ? 0 : y; for (let i = 0; i < p.count; i++) p.setY(i, y0 + (p.getY(i) - y0) * haut); g.computeVertexNormals(); }
     return g;
   }

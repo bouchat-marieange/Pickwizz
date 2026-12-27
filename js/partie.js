@@ -1,18 +1,22 @@
 // Les règles du jeu, sans écran ni réseau : phases, réponses, points, classement.
 // Le grand écran est seul maître ; un GSM ne reçoit jamais la bonne réponse avant la fin du chrono.
-import { valider } from './avatar/catalogue.js';
-import { MOODS } from './moods.js';
+import { valider, hasard, PERSONNAGES, EMPLACEMENTS } from './avatar/catalogue.js';
+import { MOODS, SUPERS } from './moods.js';
+import { DE_BASE, TOUS, pack, famille } from './packs/charger.js';
 
 export const REPONSES = [
-  { l: 'A', nom: 'Frite', icone: 'frite', c: '#FFC233', encre: '#22223B' },
-  { l: 'B', nom: 'Moule', icone: 'moule', c: '#6C3FC5', encre: '#FFFFFF' },
-  { l: 'C', nom: 'Praline', icone: 'praline', c: '#F06AB5', encre: '#22223B' },
-  { l: 'D', nom: 'Chou', icone: 'chou', c: '#2EBD6B', encre: '#22223B' },
+  // Une dalle est blanc cassé, avec un texte noir. c : son contour, sa lettre et sa couleur sur la piste ; o : la tranche, plus foncée
+  { l: 'A', nom: 'jaune', c: '#FFC400', o: '#B98600' },
+  { l: 'B', nom: 'bleu', c: '#1E63E9', o: '#123F9C' },
+  { l: 'C', nom: 'rouge', c: '#E32636', o: '#941320' },
+  { l: 'D', nom: 'vert', c: '#14994A', o: '#0B6230' },
 ];
-export const EMOTES = ['tic', 'bis', 'salut'], REPOS_MOOD = 2200; // millisecondes entre deux moods d'une même personne
+export const MAX_JOUEURS = 100;
+export const EMOTES = ['tic', 'bis', 'salut'], REPOS_MOOD = 5700; // six secondes sur le GSM, un souffle de moins ici pour les messages un peu en avance ; millisecondes entre deux moods d'une même personne : la machine du grand écran respire
 export const TYPES = {
   quiz: 'Choisis une réponse', multi: 'Coche toutes les bonnes réponses', ordre: 'Remets dans l’ordre', sondage: 'Donne ton avis, sans points',
 };
+const COMPTEURS = { rates: 0, eclairs: 0, premiers: 0, regne: 0, rebond: false }; // pour les défis des super moods
 const GRACE = 600; // une réponse partie à temps mais arrivée un poil tard compte encore
 export const LETTRES = 'BCDFGHJKLMNPQRSTVWXZ';
 export const nouveauCode = (r = Math.random) => Array.from({ length: 5 }, () => LETTRES[Math.floor(r() * LETTRES.length)]).join('');
@@ -21,27 +25,41 @@ export const nouveauCode = (r = Math.random) => Array.from({ length: 5 }, () => 
 // ---------- illustrations ----------
 // Une vidéo est un fichier, une adresse directe ou un lien YouTube ; on peut n'en garder qu'un morceau (« debut » et « fin », en secondes ou en 1:23).
 export const youtube = (u) => /^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})(?![\w-])/.exec(String(u).trim())?.[1] || null;
-export const estVideo = (u) => /^data:video\/|^[^?#]+\.(mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i.test(u) || !!youtube(u);
+export const estSon = (u) => /^data:audio\/|^[^?#]+\.(mp3|ogg|oga|opus|m4a|wav|flac)(?:[?#]|$)/i.test(u); // un extrait à écouter se règle comme une vidéo, sans image
+export const estVideo = (u) => /^data:video\/|^[^?#]+\.(mp4|m4v|webm|mov|ogv)(?:[?#]|$)/i.test(u) || estSon(u) || !!youtube(u);
 export function secondes(t) { if (typeof t === 'string' && /^\d+(:\d{1,2}){0,2}$/.test(t.trim())) t = t.trim().split(':').reduce((a, x) => a * 60 + +x, 0); return Number.isFinite(t) && t > 0 ? t : 0; }
 function illustration(x) {
   const v = x.video ?? (typeof x.image === 'string' && estVideo(x.image) ? x.image : null), src = typeof v === 'string' ? v : v?.src;
   if (typeof src !== 'string' || !src) return { image: typeof x.image === 'string' && x.image ? x.image : null, video: null };
-  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0 } };
+  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0, ...((v.son === true || estSon(src)) && { son: true }) } };
 }
 
+// ---------- personnages au choix, personnages à gagner ----------
+// packs : ceux que les GSM chargent et proposent. verrous : ce qui se gagne en jouant (un personnage, ou un accessoire écrit « tete:couronne »).
+export const PACKS_DEPART = [...DE_BASE, 'humain'];
+export const QUAND = { defi: 'À chaque question', manche: 'Au podium', deux: 'Les deux' };
+export const GAGNANTS = { meilleur: 'La meilleure réponse', trois: 'Les trois meilleures', justes: 'Toutes les bonnes réponses' };
+const estAccessoire = (x) => /^[a-z]+:[a-z0-9]+$/i.test(x) && EMPLACEMENTS.some((e) => x.startsWith(`${e.id}:`));
+export function choixPacks(q) {
+  const texte = (l) => [...new Set((Array.isArray(l) ? l : []).filter((x) => typeof x === 'string'))], packs = texte(q?.packs).filter((k) => TOUS.includes(k)); if (!packs.length) packs.push(...PACKS_DEPART);
+  const ids = packs.flatMap((k) => pack(k).ids); let verrous = texte(q?.verrous).filter((x) => ids.includes(x) || estAccessoire(x)); if (ids.every((p) => verrous.includes(p))) verrous = verrous.filter((x) => !pack(packs[0]).ids.includes(x)); // il reste toujours quelqu'un à jouer
+  return { packs, verrous, deblocage: Object.hasOwn(QUAND, q?.deblocage) ? q.deblocage : 'deux', gagnants: Object.hasOwn(GAGNANTS, q?.gagnants) ? q.gagnants : 'meilleur', suit: q?.suit !== false };
+}
+
+const ligne = (t, n) => (typeof t === 'string' ? t.replace(/\s+/g, ' ').trim().slice(0, n) : ''); // info : l'anecdote dite après la réponse ; credit : l'auteur et la licence de l'illustration
 export function verifierQuiz(q) {
   const erreurs = [], questions = [];
   if (!q || typeof q !== 'object' || !Array.isArray(q.questions)) return { erreurs: ['Ce fichier ne contient pas de liste « questions ».'], quiz: null };
   q.questions.forEach((x, i) => {
-    const ou = `Question ${i + 1} : `, choix = Array.isArray(x.choix) ? x.choix.map((c) => String(c).trim()).filter(Boolean).slice(0, 4) : [], type = Object.hasOwn(TYPES, x.type) ? x.type : 'quiz';
+    const ou = `Question ${i + 1} : `, lus = (Array.isArray(x.choix) ? x.choix : []).map((c) => String(c ?? '').trim()), places = lus.flatMap((c, k) => (c ? [k] : [])).slice(0, 4), choix = places.map((k) => lus[k]), type = Object.hasOwn(TYPES, x.type) ? x.type : 'quiz';
     if (!String(x.texte || '').trim()) erreurs.push(`${ou}il manque le texte.`);
     if (choix.length < 2) erreurs.push(`${ou}il faut au moins deux réponses.`);
-    const bonnes = type === 'ordre' ? choix.map((_, k) => k) : [...new Set((x.bonnes || []).filter((b) => Number.isInteger(b) && b >= 0 && b < choix.length))];
+    const bonnes = type === 'ordre' ? choix.map((_, k) => k) : places.flatMap((k, n) => (Array.isArray(x.bonnes) && x.bonnes.includes(k) ? [n] : [])); // une dalle laissée vide ne décale pas les bonnes réponses
     if (['quiz', 'multi'].includes(type) && !bonnes.length) erreurs.push(`${ou}aucune bonne réponse n’est indiquée.`);
-    questions.push({ type, texte: String(x.texte || '').trim(), choix, bonnes: type === 'sondage' ? [] : bonnes, duree: Math.min(900, Math.max(5, Math.round(+x.duree) || 20)), x: type === 'sondage' ? 0 : [0, 1, 2].includes(x.x) ? x.x : 1, ...illustration(x) });
+    questions.push({ type, texte: String(x.texte || '').trim(), choix, bonnes: type === 'sondage' ? [] : bonnes, duree: Math.min(900, Math.max(5, Math.round(+x.duree) || 20)), x: type === 'sondage' ? 0 : [0, 1, 2].includes(x.x) ? x.x : 1, ...illustration(x), info: ligne(x.info, 300), credit: ligne(x.credit, 200), ...(/^[a-z0-9]{4,12}$/.test(x.k) && { k: x.k }) });
   });
   if (!questions.length) erreurs.push('Ce questionnaire est vide.');
-  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, questions } };
+  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, ...(q.mien === true && { mien: true }), ...choixPacks(q), questions } };
 }
 export function melanger(l, r = Math.random) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const vraiFaux = (q) => q.choix.length === 2 && q.choix.every((c) => /^(vrai|faux|oui|non)$/i.test(c));
@@ -68,7 +86,7 @@ export function pseudo(t) { return String(t ?? '').normalize('NFC').replace(/[\p
 
 export class Partie {
   constructor({ quiz, code = nouveauCode(), reglages = {}, horloge = () => Date.now(), hasard = Math.random } = {}) {
-    this.quiz = quiz; this.code = code; this.t = horloge; this.r = hasard; this.joueurs = new Map(); this.exclus = new Set();
+    this.quiz = quiz.packs ? quiz : Object.assign(quiz, choixPacks(quiz)); this.sortis = new Set(); this.surGain = null; this.code = code; this.t = horloge; this.r = hasard; this.joueurs = new Map(); this.exclus = new Set();
     this.reglages = { melange: true, vitesse: true, temps: 1, auto: false, verrou: false, moods: 'toujours', ...reglages };
     this.phase = 'salon'; this.i = -1; this.ordre = []; this.depart = 0; this.fin = 0; this.pause = null; this.extrait = false; this.surChange = null; this.surJoueur = null; this.historique = [];
   }
@@ -80,21 +98,61 @@ export class Partie {
   // Moods : toujours, seulement hors des questions, ou jamais (au choix de l'enseignant·e)
   get moodsOuverts() { const m = this.reglages.moods; return m !== 'jamais' && !(m === 'hors' && this.phase === 'question'); }
   mood(pid, q) {
-    const j = this.joueurs.get(pid), t = this.t(); if (!j || !this.moodsOuverts || !Object.hasOwn(MOODS, q) || this.phase === 'intro' || (this.phase === 'question' && !j.rep) || t - (j.mood ?? -1e9) < REPOS_MOOD) return false; // pendant une question, on répond d'abord
+    const j = this.joueurs.get(pid), t = this.t(); if (!j || !this.moodsOuverts || !(Object.hasOwn(MOODS, q) || this.aSuper(j, q)) || this.phase === 'intro' || (this.phase === 'question' && !j.rep) || t - (j.mood ?? -1e9) < REPOS_MOOD) return false; // pendant une question, on répond d'abord
     j.mood = t; return true;
   }
+  // Les petits gestes partagent la même pause que les moods
+  souffle(pid) { const j = this.joueurs.get(pid), t = this.t(); if (!j || t - (j.mood ?? -1e9) < REPOS_MOOD) return false; j.mood = t; return true; }
+  // Un super mood se gagne : le défi vient d'être relevé, ou il l'avait été lors d'une autre partie
+  aSuper(j, q) { return this.reglages.supers !== false && Object.hasOwn(SUPERS, q) && j.acquis.has(`mood:${q}`); }
+  fort(pid) { const j = this.joueurs.get(pid); return !!j && j.score > 0 && (j.rang === 1 || (this.phase === 'resultat' && j.part === 1)); } // la masse du barbare n'obéit qu'à qui vient de gagner
+  defier(fin = false) {
+    if (this.reglages.supers === false) return; const L = [...this.joueurs.values()], c = { q: this.q, fin, n: L.length, duree: this.duree * 1000, justes: L.filter((j) => j.part === 1).sort((a, b) => a.delai - b.delai) };
+    // Une seule récompense par question : les autres défis réussis attendent leur tour, et tout ce qui reste tombe à la fin
+    for (const j of L) {
+      if (!fin && !j.rep) continue; for (const [id, s] of Object.entries(SUPERS)) if (!j.acquis.has(`mood:${id}`) && !j.promis.includes(id) && s.defi.si(j, c)) j.promis.push(id);
+      for (const id of j.promis.splice(0, fin ? 99 : 1)) { j.acquis.add(`mood:${id}`); j.gagne.push(`mood:${id}`); this.surSuper?.(j, id); }
+    }
+  }
   reste(t = this.t()) { if (this.phase !== 'question') return 0; return Math.max(0, (this.fin - (this.pause ?? t)) / 1000); }
-  aller(phase) { this.phase = phase; this.quand = this.t(); this.surChange?.(phase); }
+  aller(phase) { if (['salon', 'intro', 'classement'].includes(phase)) this.changerTenues(); this.phase = phase; this.quand = this.t(); this.surChange?.(phase); }
 
   // ---------- joueurs ----------
-  rejoindre(pid, nom, avatar) {
+  // Les personnages de cette partie dont le pack est bien chargé, et ce que cette personne a le droit de porter
+  get persos() { return this.quiz.packs.flatMap((k) => pack(k)?.ids || []).filter((p) => Object.hasOwn(PERSONNAGES, p)); }
+  ouvert(j, x) { return !this.quiz.verrous.includes(x) || !!j?.acquis?.has(x); }
+  permis(f, j) {
+    const l = this.persos.filter((p) => this.ouvert(j, p)); let r = valider(f); if (f?.p !== r.p || !l.includes(r.p)) r = l.length ? hasard(l[Math.floor(this.r() * l.length)]) : r;
+    for (const { id } of EMPLACEMENTS) if (r[id] && !this.ouvert(j, `${id}:${r[id]}`)) r = { ...r, [id]: '' }; return r;
+  }
+  offre() { const { packs, verrous, deblocage, gagnants } = this.quiz; return { packs, verrous, deblocage, gagnants }; }
+  // Hors du salon, une nouvelle tenue attend la fin du verdict : on ne se change pas au milieu d'une chute
+  tenue(pid, avatar) { const j = this.joueurs.get(pid); if (!j) return false; j.tenue = this.permis(avatar, j); if (['salon', 'classement'].includes(this.phase)) this.changerTenues(); return true; }
+  changerTenues() { for (const j of this.joueurs.values()) if (j.tenue) { j.avatar = j.tenue; j.tenue = null; this.surJoueur?.('change', j); } }
+  // Les réglages ont changé en cours de route : chacun garde son personnage s'il est encore permis
+  reviser() { for (const j of this.joueurs.values()) { const f = this.permis(j.avatar, j); if (JSON.stringify(f) !== JSON.stringify(j.avatar)) j.tenue = f; } if (['salon', 'classement'].includes(this.phase)) this.changerTenues(); }
+  // Un verrou s'ouvre, tiré au sort : d'abord ce que personne n'a encore gagné aujourd'hui. « tout » donne la famille entière.
+  debloquer(j, tout = false) {
+    const ici = this.persos, l = melanger(this.quiz.verrous.filter((x) => !j.acquis.has(x) && (x.includes(':') || ici.includes(x))), this.r).sort((a, b) => this.sortis.has(a) - this.sortis.has(b)); let gains = l.slice(0, 1);
+    if (tout) { const p = l.find((x) => !x.includes(':')); if (p) gains = [p, ...l.filter((x) => x !== p && famille(x) === famille(p))]; }
+    for (const x of gains) { j.acquis.add(x); this.sortis.add(x); j.gagne.push(x); } if (gains.length) this.surGain?.(j, gains); return gains;
+  }
+  recompenser() {
+    if (!this.quiz.verrous.length || this.quiz.deblocage === 'manche' || this.q.type === 'sondage') return;
+    const l = [...this.joueurs.values()].filter((j) => j.part === 1).sort((a, b) => b.gain - a.gain || a.delai - b.delai); l.slice(0, { meilleur: 1, trois: 3, justes: l.length }[this.quiz.gagnants]).forEach((j) => this.debloquer(j));
+  }
+  finir() {
+    for (const j of this.joueurs.values()) j.gagne = []; if (this.quiz.verrous.length && this.quiz.deblocage !== 'defi') this.classement().filter((j) => j.score > 0).slice(0, 3).forEach((j, i) => this.debloquer(j, i === 0)); this.defier(true); this.aller('podium');
+  }
+  rejoindre(pid, nom, avatar, acquis) {
     if (this.exclus.has(pid)) return { erreur: 'exclu' };
     const j0 = this.joueurs.get(pid); if (!j0 && this.reglages.verrou) return { erreur: 'verrou' };
-    if (!j0 && this.joueurs.size >= 60) return { erreur: 'plein' };
+    if (!j0 && this.joueurs.size >= MAX_JOUEURS) return { erreur: 'plein' };
     let n = pseudo(nom) || j0?.nom || 'Anonyme'; const pris = (x) => [...this.joueurs.values()].some((j) => j.pid !== pid && j.nom.toLocaleLowerCase('fr') === x.toLocaleLowerCase('fr'));
     if (pris(n)) { let k = 2; const base = n.slice(0, 12).trim(); while (pris(`${base} ${k}`)) k++; n = `${base} ${k}`; }
-    const j = j0 || { pid, score: 0, serie: 0, meilleure: 0, rep: null, delai: 0, gain: 0, bonus: 0, part: null, rang: null, avant: null, bonnes: 0 };
-    Object.assign(j, { nom: n, avatar: valider(avatar), present: true }); this.joueurs.set(pid, j); this.surJoueur?.(j0 ? 'change' : 'arrive', j); return { j };
+    const j = j0 || { pid, score: 0, serie: 0, meilleure: 0, rep: null, delai: 0, gain: 0, bonus: 0, part: null, rang: null, avant: null, bonnes: 0, acquis: new Set(), gagne: [], tenue: null, promis: [], ...COMPTEURS };
+    if (Array.isArray(acquis)) acquis.slice(0, 400).forEach((x) => typeof x === 'string' && x.length < 40 && j.acquis.add(x)); // ce que ce GSM a gagné lors d'autres parties
+    const f = this.permis(avatar, j); if (j0 && !['salon', 'classement'].includes(this.phase)) { if (JSON.stringify(f) !== JSON.stringify(j.avatar)) j.tenue = f; } else Object.assign(j, { avatar: f, tenue: null }); Object.assign(j, { nom: n, present: true }); this.joueurs.set(pid, j); this.surJoueur?.(j0 ? 'change' : 'arrive', j); return { j };
   }
   presence(pid, oui) { const j = this.joueurs.get(pid); if (!j || j.present === oui) return; j.present = oui; if (!oui && this.phase === 'salon') { this.joueurs.delete(pid); this.surJoueur?.('part', j); return; } this.surJoueur?.(oui ? 'revient' : 'absent', j); this.verifierTous(); }
   exclure(pid) { const j = this.joueurs.get(pid); if (!j) return; this.exclus.add(pid); this.joueurs.delete(pid); this.surJoueur?.('part', j); this.verifierTous(); }
@@ -103,13 +161,16 @@ export class Partie {
   // ---------- déroulé ----------
   lancer() { if (this.phase !== 'salon' || !this.joueurs.size) return false; this.question(0); return true; }
   question(i) {
-    this.i = i; this.ordre = ordreAffiche(this.q, this.reglages.melange, this.r); this.pause = null; this.extrait = false;
-    for (const j of this.joueurs.values()) Object.assign(j, { rep: null, delai: 0, gain: 0, bonus: 0, part: null });
-    this.lecture = Math.min(7, 2.6 + this.q.texte.length * 0.035); this.aller('intro');
+    this.i = i; this.ordre = ordreAffiche(this.q, this.reglages.melange, this.r); this.pause = null; this.extrait = this.lu = false;
+    for (const j of this.joueurs.values()) Object.assign(j, { rep: null, delai: 0, gain: 0, bonus: 0, part: null, gagne: [] });
+    // Le temps de lire, un peu plus quand il y a une image à regarder. Un extrait vidéo part tout de suite : on lit la question pendant qu'il joue.
+    this.lecture = this.q.video ? 0 : Math.min(8, 2.6 + this.q.texte.length * 0.035 + (this.q.image ? 1 : 0)); this.aller('intro');
   }
   ouvrir() { if (this.phase !== 'intro') return; this.depart = this.t(); this.fin = this.depart + this.duree * 1000; this.extrait = !!this.q.video; if (this.extrait) this.pause = this.depart; this.aller('question'); }
   // Pendant un extrait vidéo, le chrono attend : personne ne perd de temps à regarder
   finExtrait() { if (!this.extrait) return; this.extrait = false; this.reprendre(); this.surChange?.('extrait'); }
+  // La voix lit les réponses : le chrono attend, comme pour un extrait. « lu » le dit aux GSM.
+  lire(oui) { if (this.phase !== 'question' || this.extrait || !!this.lu === oui) return; this.lu = oui; if (oui) { this.pause ??= this.t(); this.tousPrets = 0; } else this.reprendre(); this.surChange?.('pause'); }
   revoir() { if (this.phase !== 'question' || !this.q.video || this.extrait) return; this.extrait = true; this.pause ??= this.t(); this.tousPrets = 0; this.surChange?.('extrait'); }
   reprendre() { if (!this.pause) return; const d = this.t() - this.pause; this.fin += d; this.depart += d; this.pause = null; this.verifierTous(); }
   // Les positions affichées deviennent des numéros de réponse d'origine
@@ -121,24 +182,26 @@ export class Partie {
     j.rep = r; j.delai = Math.min(this.duree * 1000, t - this.depart); this.surJoueur?.('repond', j); this.verifierTous(); return true;
   }
   verifierTous() { if (this.phase === 'question' && !this.pause && this.presents.length && this.presents.every((j) => j.rep)) this.tousPrets = this.t() + 900; else this.tousPrets = 0; }
-  pauser() { if (this.phase !== 'question' || this.extrait) return; if (this.pause) this.reprendre(); else { this.pause = this.t(); this.tousPrets = 0; } this.surChange?.('pause'); }
+  pauser() { if (this.phase !== 'question' || this.extrait) return; this.lu = false; if (this.pause) this.reprendre(); else { this.pause = this.t(); this.tousPrets = 0; } this.surChange?.('pause'); }
   ajouter(s) { if (this.phase !== 'question') return; this.fin = Math.max(this.t() + 1000, this.fin + s * 1000); this.surChange?.('temps'); }
   resultat() {
     if (this.phase !== 'question') return; const q = this.q, avant = this.classement(); avant.forEach((j, i) => { j.avant = this.i ? i + 1 : null; }); this.pause = null; this.extrait = false; this.tousPrets = 0;
     for (const j of this.joueurs.values()) {
       j.part = q.type === 'sondage' ? null : juste(q, j.rep); if (j.part === null) continue;
+      j.rebond = j.part === 1 && j.rates > 0; j.rates = j.part === 1 ? 0 : j.rep ? j.rates + 1 : j.rates; if (j.part === 1 && j.delai < 4000) j.eclairs++;
       if (j.part === 1) { j.serie++; j.bonnes++; } else j.serie = 0; j.meilleure = Math.max(j.meilleure, j.serie);
       j.bonus = q.x && j.part === 1 ? bonusSerie(j.serie) : 0; j.gain = points(q, j.rep, this.reglages.vitesse ? j.delai : 0, this.duree) + j.bonus; j.score += j.gain;
     }
-    this.classement().forEach((j, i) => { j.rang = i + 1; });
+    this.classement().forEach((j, i) => { j.rang = i + 1; j.regne = !i && j.score > 0 ? j.regne + 1 : 0; });
+    const vif = [...this.joueurs.values()].filter((j) => j.part === 1).sort((a, b) => a.delai - b.delai)[0]; if (vif) vif.premiers++;
     const n = q.choix.map((_, k) => [...this.joueurs.values()].filter((j) => (q.type === 'ordre' ? false : j.rep?.includes(k))).length);
     this.historique.push({ i: this.i, compte: n, justes: [...this.joueurs.values()].filter((j) => j.part === 1).length, repondu: [...this.joueurs.values()].filter((j) => j.rep).length, reponses: [...this.joueurs.values()].map((j) => ({ pid: j.pid, rep: j.rep, part: j.part, gain: j.gain, delai: j.delai })) });
-    this.compte = n; this.aller('resultat');
+    this.recompenser(); this.defier(); this.compte = n; this.aller('resultat');
   }
   // Le bouton « suite » : un seul geste pour faire avancer la partie
   suite() {
     if (this.phase === 'salon') return this.lancer(); if (this.phase === 'intro') return this.ouvrir(); if (this.phase === 'question') return this.extrait ? this.finExtrait() : this.resultat();
-    if (this.phase === 'resultat') { if (this.derniere) return this.aller('podium'); return this.q.type === 'sondage' || !this.q.x ? this.question(this.i + 1) : this.aller('classement'); }
+    if (this.phase === 'resultat') { if (this.derniere) return this.finir(); return this.q.type === 'sondage' || !this.q.x ? this.question(this.i + 1) : this.aller('classement'); }
     if (this.phase === 'classement') return this.question(this.i + 1);
   }
   tic() {
@@ -147,15 +210,15 @@ export class Partie {
     if (this.phase === 'question' && !this.pause && (t > this.fin + (this.presents.every((j) => j.rep) ? 0 : 250) || (this.tousPrets && t > this.tousPrets))) return this.resultat();
     if (this.reglages.auto && ((this.phase === 'resultat' && t - this.quand > 8500) || (this.phase === 'classement' && t - this.quand > 6000))) this.suite();
   }
-  recommencer(quiz = this.quiz) { this.quiz = quiz; this.i = -1; this.historique = []; for (const [pid, j] of this.joueurs) { if (!j.present) { this.joueurs.delete(pid); this.surJoueur?.('part', j); continue; } Object.assign(j, { score: 0, serie: 0, meilleure: 0, rep: null, gain: 0, bonus: 0, part: null, rang: null, avant: null, bonnes: 0 }); } this.aller('salon'); }
+  recommencer(quiz = this.quiz) { this.quiz = quiz.packs ? quiz : Object.assign(quiz, choixPacks(quiz)); this.i = -1; this.historique = []; for (const [pid, j] of this.joueurs) { if (!j.present) { this.joueurs.delete(pid); this.surJoueur?.('part', j); continue; } Object.assign(j, { score: 0, serie: 0, meilleure: 0, rep: null, gain: 0, bonus: 0, part: null, rang: null, avant: null, bonnes: 0, gagne: [], ...COMPTEURS }); } this.sortis.clear(); this.reviser(); this.aller('salon'); }
 
   // ---------- ce que chaque GSM a le droit de savoir ----------
   vue(pid) {
     const j = this.joueurs.get(pid); if (!j) return { phase: this.exclus.has(pid) ? 'exclu' : 'dehors', titre: this.quiz.titre };
-    const v = { phase: this.phase, nom: j.nom, avatar: j.avatar, score: j.score, titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length, moods: this.moodsOuverts };
+    const v = { phase: this.phase, nom: j.nom, avatar: j.tenue || j.avatar, score: j.score, ...(j.gagne.length && { gagne: j.gagne }), titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length, moods: this.moodsOuverts, supers: this.reglages.supers !== false, fort: this.fort(pid) };
     if (this.phase === 'salon') return v; const q = this.q;
     if (this.phase === 'intro') return { ...v, texte: q.texte, type: q.type, x: q.x };
-    if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!this.pause, extrait: this.extrait, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null };
+    if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!this.pause, extrait: this.extrait, lu: !!this.lu, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null };
     if (this.phase === 'resultat') return { ...v, type: q.type, part: j.part, gain: j.gain, bonus: j.bonus, serie: j.serie, rang: j.rang, sur: this.joueurs.size, repondu: !!j.rep, bonnes: q.type === 'ordre' ? q.choix : q.bonnes.map((k) => q.choix[k]), devant: this.devant(j) };
     if (this.phase === 'classement') return { ...v, rang: j.rang, avant: j.avant, sur: this.joueurs.size, devant: this.devant(j) };
     return { ...v, rang: j.rang, sur: this.joueurs.size, bonnesN: j.bonnes, notees: this.quiz.questions.filter((x) => x.type !== 'sondage').length, meilleure: j.meilleure };

@@ -21,7 +21,8 @@ export const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 export const pluriel = (n, mot, plus) => `${n.toLocaleString('fr-BE')} ${n > 1 ? plus || `${mot}s` : mot}`;
 export const minutes = (s) => { const t = Math.ceil(s - 1e-6), hh = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), ss = String(t % 60).padStart(2, '0'); return hh ? `${hh}:${String(m).padStart(2, '0')}:${ss}` : `${m}:${ss}`; };
 // Espace fine insécable devant la ponctuation double, à la française
-export const typo = (t) => String(t).replace(/[ \u00A0]([?!:;»])/g, '\u202F$1').replace(/«[ \u00A0]/g, '«\u202F');
+// Espaces fines avant la ponctuation double ; « va-t-il » ne se coupe jamais en fin de ligne
+export const typo = (t) => String(t).replace(/-(?=(?:t-)?(?:ils?|elles?|on|je|tu|ce|ci|là|nous|vous|moi|toi|les?|la)(?![\p{L}-]))/gu, '-\u2060').replace(/-t-(?=\u2060)/g, '-\u2060t-').replace(/[ \u00A0]([?!:;»])/g, '\u202F$1').replace(/«[ \u00A0]/g, '«\u202F');
 
 export function interrupteur(texte, valeur, change, aide) {
   const e = h('button.inter', { type: 'button', role: 'switch', 'aria-checked': String(!!valeur), onclick: () => { valeur = !valeur; e.setAttribute('aria-checked', String(valeur)); jouer(valeur ? 'pop' : 'clic'); change(valeur); } }, h('span.inter-t', {}, texte, aide && h('small', {}, aide)), h('span.inter-b', {}, h('i')));

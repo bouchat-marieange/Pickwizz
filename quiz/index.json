@@ -11,5 +11,93 @@
    "main": "micro"
   },
   "couleur": "#E8384F"
+ },
+ {
+  "id": "cinema",
+  "titre": "Silence, ça tourne !",
+  "sujet": "Cinéma : sept vrais extraits de film à reconnaître, du train des frères Lumière aux zombies",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "chaplin"
+  },
+  "couleur": "#E32636"
+ },
+ {
+  "id": "acteurs",
+  "titre": "Sous les projecteurs",
+  "sujet": "Actrices et acteurs : visages, records et vies cachées des stars",
+  "n": 10,
+  "duree": 225,
+  "vedette": {
+   "p": "monroe"
+  },
+  "couleur": "#D9A400"
+ },
+ {
+  "id": "musique",
+  "titre": "Oreilles grandes ouvertes",
+  "sujet": "Musique : quatre extraits à reconnaître à l’oreille, des stars et des instruments étranges",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "mercury"
+  },
+  "couleur": "#7B2FF2"
+ },
+ {
+  "id": "livres",
+  "titre": "Entre les lignes",
+  "sujet": "Littérature : premières phrases, manies d’écrivain·es et héros célèbres",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "shakespeare"
+  },
+  "couleur": "#14994A"
+ },
+ {
+  "id": "genies",
+  "titre": "Le club des génies",
+  "sujet": "Sciences : grandes découvertes, petites manies et une expérience filmée sur la Lune",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "einstein"
+  },
+  "couleur": "#1E63E9"
+ },
+ {
+  "id": "bonbons",
+  "titre": "Le quiz qui colle aux dents",
+  "sujet": "Bonbons : dix faits insolites, du nez de Gand aux coups de langue des mathématiciens",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "ourson"
+  },
+  "couleur": "#E83F8E"
+ },
+ {
+  "id": "ocean",
+  "titre": "Plongée en eaux bizarres",
+  "sujet": "Animaux marins : chants, super-pouvoirs et records sous la surface",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "pieuvre"
+  },
+  "couleur": "#0E9BB5"
+ },
+ {
+  "id": "animaux",
+  "titre": "Drôles de bêtes",
+  "sujet": "Animaux : dix faits insolites, des crottes cubiques au manchot général",
+  "n": 10,
+  "duree": 217,
+  "vedette": {
+   "p": "paresseux"
+  },
+  "couleur": "#E8842A"
  }
 ]

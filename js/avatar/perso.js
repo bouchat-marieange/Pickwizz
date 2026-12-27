@@ -12,11 +12,15 @@ import { ACCESSOIRES } from './accessoires.js';
 import './accessoires2.js';
 import { CARACTERES } from './caractere.js';
 import { HUMEURS } from './humeurs.js';
-import { MOODS, HUMEUR } from '../moods.js';
+import { MOODS, SUPERS, HUMEUR } from '../moods.js';
+
+// Les super moods et leurs objets n'arrivent que si quelqu'un en a débloqué un
+let JEUX = null, attenteJeux = null; export const chargerSupers = () => (attenteJeux ||= import('./supermoods.js').then((m) => (JEUX = m.JEUX), () => { attenteJeux = null; }));
 import { teinteur } from './robes.js';
 import { Bouffees } from './bouffees.js';
 
-const CORPS = { ...ANCIENS, ...CORPS2 };
+// Un corps est une fiche, ou une fonction (avatar, robe) → fiche quand sa forme dépend des choix (humains). Les packs ajoutent les leurs ici.
+export const CORPS = { ...ANCIENS, ...CORPS2 };
 export const MARINE = '#171A42', BLANC = '#FFFFFF';
 const fondre = (a, b, k) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), Math.min(1, Math.max(0, k))).getHexString();
 const clarte = (c) => { const x = new THREE.Color(c); return 0.21 * x.r + 0.72 * x.g + 0.07 * x.b; };
@@ -24,17 +28,20 @@ export const nuance = (c, k) => { const x = new THREE.Color(c), h = {}; x.getHSL
 const TENIR = [1.4, 0.45, 0.6, 1.3]; // bras tendu qui montre l'objet, à côté de la tête
 const toiles = new Map(); // les textures sont communes à tous les exemplaires d'un même personnage
 const peaux = new Map(), reliefs = new Map(); // la peau et le relief du visage aussi : on ne les taille qu'une fois
+// On garde en réserve les dernières formes taillées, pas toutes : un humain a des milliers de variantes
+const ranger = (m, k, v, n) => { m.set(k, v); if (m.size > n) { const [c, x] = m.entries().next().value; m.delete(c); for (const g of [x, x.g, x.i]) g?.dispose?.(); } return v; };
 const BRAS0 = 1.0; // angle des bras au moment où la peau est taillée
 // Trois niveaux de détail : 0 de près, 1 en petite troupe, 2 dans la foule
 const NIVEAUX = [{ pas: 0.04, couches: 11, fin: 1 }, { pas: 0.052, couches: 5, fin: 0.7 }, { pas: 0.07, couches: 3, fin: 0.45 }];
 
-const poseNeutre = () => ({ e: 1, px: 0, pz: 0, to: 0, dy: 0, dx: 0, ry: 0, rx: 0, rz: 0, tx: 0, ty: 0, tz: 0, g: [0.42, 0.35, 0, 1], d: [0.42, 0.35, 0, 1], jg: [0.05, 0, 0, 1], jd: [0.05, 0, 0, 1], yeux: 'ouvert', bouche: 'repos', o: 1, b: 1, gx: null, gy: null, or: 0, qu: 0, ai: 0, z: 1, pivot: 0 });
+const poseNeutre = () => ({ e: 1, px: 0, pz: 0, to: 0, dy: 0, dx: 0, ry: 0, rx: 0, rz: 0, tx: 0, ty: 0, tz: 0, g: [0.42, 0.35, 0, 1], d: [0.42, 0.35, 0, 1], jg: [0.05, 0, 0, 1], jd: [0.05, 0, 0, 1], yeux: 'ouvert', bouche: 'repos', o: 1, b: 1, gx: null, gy: null, or: 0, qu: 0, ai: 0, z: 1, sx: 1, sy: 1, pivot: 0 });
 
 export class Perso {
   constructor(fiche, { hd = true, niveau = hd ? 0 : 1 } = {}) { this.niveau = niveau; this.fin = NIVEAUX[niveau].fin; finesse(this.fin, () => this.batir(fiche)); }
   batir(fiche) {
-    this.f = valider(fiche); this.hd = this.niveau === 0; this.c = CORPS[this.f.p]; this.car = CARACTERES[this.f.p];
-    const robe = (ROBES[this.f.p] || []).find((r) => r.id === this.f.robe) || {}, teintes = teinteur(robe.t); this.teinte = this.teintes = teintes; this.robe = robe; this.fond = this.teinte(this.c.fond); this.matiere = robe.matiere || this.c.matiere || 'fourrure';
+    this.f = valider(fiche); this.hd = this.niveau === 0; this.car = CARACTERES[this.f.p]; const robe = (ROBES[this.f.p] || []).find((r) => r.id === this.f.robe) || {};
+    this.c = CORPS[this.f.p]; if (typeof this.c === 'function') this.c = this.c(this.f, robe); this.cle = this.c.cle || this.f.p; // cle : même clé, même silhouette (peau, relief et patrons partagés)
+    const teintes = teinteur(robe.t); this.teinte = this.teintes = teintes; this.robe = robe; this.fond = this.teinte(this.c.fond); this.matiere = robe.matiere || this.c.matiere || 'fourrure';
     this.objet = new THREE.Group();   // placé par le décor
     this.racine = new THREE.Group();  // sauts et pirouettes ; repère de la déformation
     this.corps = new THREE.Group(); this.jambe = this.c.pattes === null ? this.c.jambe : Math.max(0.25, (this.c.jambe ?? 0.2) + 0.06); this.corps.position.y = this.jambe; // assez de jambe pour rester visible d'en haut
@@ -48,7 +55,7 @@ export class Perso {
     this.nez = new THREE.Group(); this.tete.add(this.nez); // remplacé par le nez de clown
     this.w = this.T.a(this.fy(c.yeux[0][1]));              // demi-largeur du visage à hauteur des yeux
     this.hauteur = this.corps.position.y + this.tete.position.y + this.T.H;
-    this.batirCorps(); this.batirMembres(); c.batir?.(this); this.coudre(); this.batirVisage();
+    this.batirCorps(); this.batirMembres(); c.batir?.(this); this.coudre(); this.batirVisage(); c.habiller?.(this); // habiller : cheveux, vêtements et chaussures qui font partie du personnage
     this.teinte = (x) => x; // les accessoires gardent leurs couleurs, quelle que soit la robe
     for (const s of ['habit', 'pieds', 'tete', 'yeux', 'visage', 'cou', 'main', 'aura']) if (this.f[s]) ACCESSOIRES[s][this.f[s]].poser(this);
     souder(this.racine);
@@ -72,12 +79,13 @@ export class Perso {
       tissu: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: THREE.DoubleSide }),
       metal: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.24, metalness: 0.7 }),
       lueur: () => new THREE.MeshBasicMaterial({ vertexColors: true }),
+      halo: () => new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.4, depthWrite: false, side: THREE.DoubleSide }),
       mat: () => new THREE.MeshLambertMaterial({ vertexColors: true }),
       verre: () => P({ vertexColors: true, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, transparent: true, opacity: 0.42, depthWrite: false }),
       bulle: () => P({ vertexColors: true, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.05, transparent: true, opacity: 0.86 }),
       corps: () => draper(nouvelle(this.matiere, hd, { side: THREE.DoubleSide }), this.matiere, { fin: hd }), // même matière que la peau, pour ailes et nageoires
     }[nom]?.() ?? draper(nouvelle(nom, hd, { side: THREE.DoubleSide }), nom, { fin: hd });
-    if (nom !== 'corps' && !MATIERES[nom]) m.userData.vinyle = !['lueur', 'metal', 'mat'].includes(nom);
+    if (nom !== 'corps' && !MATIERES[nom]) m.userData.vinyle = !['lueur', 'halo', 'metal', 'mat'].includes(nom);
     this.mats.set(nom, m); return m;
   }
   matMap(cle, map, { trans = false, rug = 0.36, double = false, plat = false } = {}) {
@@ -117,13 +125,13 @@ export class Perso {
 
   // ---------- corps ----------
   toile(cle, V, fond, peindre, brute = false) {
-    const k = `${this.f.p}.${this.f.robe}.${cle}.${this.hd ? 1024 : 512}`;
-    if (!toiles.has(k)) { const t = V.toile(this.teinte(fond), peindre, this.hd ? 1024 : 512, this.teinte); t.userData.commun = true; if (brute) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } toiles.set(k, t); }
+    const k = `${this.cle}.${this.f.robe}.${cle}.${this.hd ? 1024 : 512}`;
+    if (!toiles.has(k)) { const t = V.toile(this.teinte(fond), peindre, this.hd ? 1024 : 512, this.teinte); t.userData.commun = true; if (brute) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } ranger(toiles, k, t, 240); }
     return brute ? toiles.get(k) : this.matMap(cle, toiles.get(k));
   }
   toileHabit(id, V, fond, peindre) {
-    const k = `habit.${this.f.p}.${id}.${this.hd ? 1024 : 512}`;
-    if (!toiles.has(k)) { const t = V.toile(fond, peindre, this.hd ? 1024 : 512); t.userData.commun = true; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; toiles.set(k, t); }
+    const k = `habit.${this.cle}.${id}.${this.hd ? 1024 : 512}`;
+    if (!toiles.has(k)) { const t = V.toile(fond, peindre, this.hd ? 1024 : 512); t.userData.commun = true; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; ranger(toiles, k, t, 240); }
     return toiles.get(k);
   }
   batirCorps() {
@@ -133,8 +141,8 @@ export class Perso {
     for (const b of T.bosses) if (b.c) chair.boule(this.tete, b.c, { p: [b.x, b.y, b.z], s: [b.rx, b.ry, b.rz], k: b.k ?? 0.08, poil: b.poil ?? 0.5 });
     this.racine.updateMatrixWorld(true); // le visage se lit déjà sur la surface fondue, avant même les membres
     if (!c.sansTete) {
-      if (!reliefs.has(this.f.p)) { chair.figer(); reliefs.set(this.f.p, chair.visage(this.tete, T)); }
-      const f = reliefs.get(this.f.p); T.z = (x, y, off = 0) => { const z = f(x, y); if (!off) return z; const a = (f(x + 0.02, y) - f(x - 0.02, y)) / 0.04, b = (f(x, y + 0.02) - f(x, y - 0.02)) / 0.04; return z + off * Math.min(2.2, Math.sqrt(1 + a * a + b * b)); };
+      if (!reliefs.has(this.cle)) { chair.figer(); reliefs.set(this.cle, chair.visage(this.tete, T)); }
+      const f = reliefs.get(this.cle); T.z = (x, y, off = 0) => { const z = f(x, y); if (!off) return z; const a = (f(x + 0.02, y) - f(x - 0.02, y)) / 0.04, b = (f(x, y + 0.02) - f(x, y - 0.02)) / 0.04; return z + off * Math.min(2.2, Math.sqrt(1 + a * a + b * b)); };
     }
   }
   batirMembres() {
@@ -164,13 +172,13 @@ export class Perso {
   // Taille la peau (ou la reprend si un autre exemplaire l'a déjà taillée), puis la coud sur les os
   coudre() {
     const { c, chair, hd, f } = this; this.racine.updateMatrixWorld(true);
-    const S = MATIERES[this.matiere], N = NIVEAUX[this.niveau], cle = [f.p, f.robe, f.tete ? 1 : 0, this.niveau].join('.');
+    const S = MATIERES[this.matiere], N = NIVEAUX[this.niveau], cle = [this.cle, f.robe, f.tete ? 1 : 0, this.niveau].join('.');
     if (!peaux.has(cle)) {
       chair.figer(); const t = this.tete.matrixWorld.elements, masque = (x, y, z) => this.rase(x - t[12], y - t[13], z - t[14]);
       const g = chair.habiller(chair.tailler(N.pas), { teinte: this.teinte, masque }), n = N.couches, i = new THREE.InstancedBufferGeometry();
       for (const a of ['position', 'normal', 'color', 'aPeint', 'aPoil', 'skinIndex', 'skinWeight']) i.setAttribute(a, g.attributes[a]);
       i.setIndex(g.index); i.setAttribute('aCouche', new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length: n }, (_, q) => ((q + 1) / n) ** 0.85)), 1)); i.instanceCount = n; i.userData.partage = true;
-      peaux.set(cle, { g, i });
+      ranger(peaux, cle, { g, i }, this.niveau ? 120 : 24);
     }
     const { g, i } = peaux.get(cle), T = this.T, C = this.C, V4 = (V) => ({ value: new THREE.Vector4(V.D, V.H, V.m, V.n) }), O = (n) => ({ value: new THREE.Vector3().setFromMatrixPosition(n.matrixWorld) });
     Object.assign(this.uPeau, { uToileT: { value: this.toile('tete', T, c.fond, c.peindreT, true) }, uToileC: { value: c.tronc ? this.toile('tronc', C, c.fond, c.peindreC, true) : null }, uVT: V4(T), uVC: V4(C), uOT: O(this.tete), uOC: O(this.corps) });
@@ -226,7 +234,8 @@ export class Perso {
       for (const [k, g] of Object.entries(o.etats)) g.visible = k === etat;
     }
   }
-  oeil({ rx, ry, s }, etat) {
+  oeil(o, etat) {
+    const { rx, ry, s } = o, propre = this.c.oeil?.(this, o, etat); if (propre) return propre; // certains corps dessinent leurs propres yeux
     const g = new THREE.Group(), rz = rx * 0.5, plat = (x, y) => rz * Math.sqrt(Math.max(0, 1 - (x / rx) ** 2 - (y / ry) ** 2));
     const trait = (pts, k = 0.17) => g.add(this.piece(fuseau(pts.map(([x, y]) => [x * rx, y * ry, plat(x * rx * 0.7, 0) * 0.75 + 0.012]), rx * k, rx * k, { seg: 14, cotes: 8 }), MARINE, { ombre: false }));
     const bouchon = (x, y, k = 0.17) => g.add(this.piece(geo.boule(8), MARINE, { p: [x * rx, y * ry, plat(x * rx * 0.7, 0) * 0.75 + 0.012], s: rx * k, ombre: false }));
@@ -258,8 +267,8 @@ export class Perso {
   // geste : une petite scène unique (salut, tic, joie…) qui prend le dessus puis s'efface
   faire(nom, d) { const f = this.car.gestes[nom] || GENERIQUES[nom]; if (!f) return this; this.geste = { nom, f: f[1], d: d ?? f[0], t: 0 }; this.faits = new Set(); this.vol = null; return this; }
   // mood : des éléments apparaissent autour du personnage pendant qu'il joue l'émotion, puis s'en vont
-  mood(id, { elements = true, d = HUMEUR } = {}) {
-    const m = MOODS[id]; if (!m) return this; this.finirMood();
+  mood(id, { elements = true, d = HUMEUR, fort = false } = {}) {
+    if (Object.hasOwn(SUPERS, id)) return this.superMood(id, elements, fort); const m = MOODS[id]; if (!m) return this; this.finirMood();
     if (elements) { // on les pose comme un accessoire « autour », mais dans un groupe à part
       const garde = [this.dehors, this.tics, this.ballants]; this.dehors = null; this.tics = []; this.ballants = [];
       finesse(this.fin, () => ACCESSOIRES.aura[m.a].poser(this)); const g = this.dehors; souder(g);
@@ -267,9 +276,18 @@ export class Perso {
     }
     if (m.cri) this.dire('cri', m.cri); this.geste = { nom: `mood ${id}`, f: HUMEURS[id], d, t: 0 }; this.faits = new Set(); this.vol = null; return this;
   }
-  finirMood() { const h = this.humeur; if (!h) return; this.humeur = null; jeterPerso(h.g); if (this.dehors) this.dehors.visible = true; }
+  superMood(id, plein, fort) {
+    if (!JEUX) { chargerSupers().then(() => JEUX && !this.jete && this.superMood(id, plein, fort)); return this; }
+    const m = SUPERS[id]; this.finirMood(); this.humeur = { g: this.groupe(this.objet), objets: new Map(), tics: [], ballants: [], t: 0, d: m.d, plein, fort, scene: true }; if (this.dehors) this.dehors.visible = false; if (this.objetMain) this.objetMain.visible = false;
+    if (m.cri) this.dire('cri', m.cri); this.geste = { nom: `super ${id}`, f: JEUX[id], d: m.d, t: 0 }; this.faits = new Set(); this.vol = null; return this;
+  }
+  bruit(nom) { this.dire('bruit', nom); }
+  coup(type) { this.surCoup?.(type); }
+  // Écrasé par la masse d'un barbare, puis regonflé
+  aplatir(retard = 0) { this.plat = { t: -retard, d: 2.4 }; }
+  finirMood() { const h = this.humeur; if (!h) return; this.humeur = null; if (h.scene) { h.objets.forEach(jeterPerso); h.teint?.forEach(([m, c, e]) => { m.color.copy(c); if (e) m.emissive.copy(e); }); if (this.objetMain) this.objetMain.visible = true; if (this.geste?.nom.startsWith('super ')) this.geste = null; } jeterPerso(h.g); if (this.dehors) this.dehors.visible = true; }
   ticMood(dt, p) {
-    const h = this.humeur; h.t += dt; if (h.t >= h.d) return this.finirMood();
+    const h = this.humeur; h.t += dt; if (h.t >= h.d) return this.finirMood(); if (h.scene) return;
     const a = Math.min(1, h.t / 0.38), z = Math.min(1, (h.d - h.t) / 0.3), k = Math.max(0.001, (1 + 2.2 * (a - 1) ** 3 + 1.2 * (a - 1) ** 2) * z * z * (3 - 2 * z)), y = this.hauteur * 0.52; // ils jaillissent du ventre
     h.g.scale.setScalar(k); h.g.position.y = y * (1 - k); for (const f of h.tics) f(this.t, dt, p); for (const b of h.ballants) b.tic(dt);
   }
@@ -306,13 +324,14 @@ export class Perso {
       this.prochain -= dt; if (this.prochain < 0) { this.prochain = (car.rythme || 6) * (0.6 + Math.random() * 0.9); this.faire(car.gestes.bis && Math.random() < 0.45 ? 'bis' : 'tic'); }
 
     }
+    if (this.plat) { const P = this.plat; P.t += dt; if (P.t > 0) { const k = P.t < 0.09 ? P.t / 0.09 : P.t < P.d - 0.25 ? 1 : Math.max(0, (P.d - P.t) / 0.25); p.sy *= 1 - 0.8 * k; p.sx *= 1 + 0.45 * k; p.yeux = 'croix'; p.bouche = 'langue'; p.dy = 0; if (P.t < 0.09 + dt) this.emettre('etoile', 3); if (P.t >= P.d) { this.plat = null; d.elan(1.1); this.dire('pop'); } } }
     // Vol : trajectoire du saut, écrasement à l'arrivée
     let dy = p.dy;
     if (this.vol) { const v = this.vol; v.t += dt; const k = v.t / v.d; if (k >= 1) { this.vol = null; d.choc(0.9 + v.h * 0.5); this.surSol?.(); } else { dy += 4 * v.h * k * (1 - k); p.jg = [0.3, -0.7, 0.35, 1.1]; p.jd = [0.3, -0.7, -0.2, 1.1]; } }
     d.etire.cible = p.e; d.pliX.cible = p.px; d.pliZ.cible = p.pz; d.torsion.cible = p.to;
     this.racine.position.y += (dy - this.racine.position.y) * (this.vol || dy === 0 ? 1 : Math.min(1, dt * 14)); this.racine.position.x = p.dx; this.racine.position.z = 0;
     if (p.pivot) { const h = p.pivot * this.hauteur; this.racine.position.x += h * Math.sin(p.rz); this.racine.position.y = dy + h * (1 - Math.cos(p.rz) * Math.cos(p.rx)); this.racine.position.z = -h * Math.sin(p.rx); } // pirouette autour du ventre, pas des pieds
-    this.racine.rotation.set(p.rx, p.ry, p.rz); this.racine.scale.setScalar(Math.max(0.02, (R.z.cible = p.z, R.z.tic(dt))));
+    this.racine.rotation.set(p.rx, p.ry, p.rz); { const z = Math.max(0.02, (R.z.cible = p.z, R.z.tic(dt))); this.racine.scale.set(z * p.sx, z * p.sy, z * p.sx); }
     R.tx.cible = p.tx; R.ty.cible = p.ty; R.tz.cible = p.tz;
     if (this.c.tronc) this.tete.rotation.set(R.tx.tic(dt), R.ty.tic(dt), R.tz.tic(dt)); else this.tete.rotation.set(R.tx.tic(dt) * 0.6, R.ty.tic(dt) * 0.8, R.tz.tic(dt) * 0.6);
     if (this.bras) { this.ecarter(p.g); this.ecarter(p.d); this.brasG.viser(p.g[0], p.g[1], -p.g[2], p.g[3]); this.brasD.viser(p.d[0], p.d[1], -p.d[2], p.d[3]); }
@@ -343,7 +362,7 @@ export class Perso {
     for (const m of [...(this.bras || []), ...(this.jambes || []), ...this.ballants]) m.tic(dt);
     this.bouffees?.tic(dt); d.tic(dt);
   }
-  detruire() { this.bouffees?.detruire(); this.def.detruire(); jeterPerso(this.objet); this.mats.forEach((m) => { if (m.map && !m.map.userData.commun) m.map.dispose(); m.dispose(); }); }
+  detruire() { this.jete = true; this.bouffees?.detruire(); this.def.detruire(); jeterPerso(this.objet); this.os?.dispose?.(); this.mats.forEach((m) => { if (m.map && !m.map.userData.commun) m.map.dispose(); m.dispose(); }); }
 }
 function jeterPerso(racine) { racine.traverse((o) => { if (o.geometry && !o.geometry.userData.partage) o.geometry.dispose(); }); racine.removeFromParent(); }
 

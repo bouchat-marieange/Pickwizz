@@ -8,6 +8,7 @@ racine = pathlib.Path(__file__).resolve().parent.parent
 veille = {'minutes': 0}
 
 class SansCache(http.server.SimpleHTTPRequestHandler):
+    protocol_version, timeout = 'HTTP/1.1', 30  # une même connexion sert plusieurs fichiers
     extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp'}
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -17,6 +18,7 @@ class SansCache(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 class Serveur(http.server.ThreadingHTTPServer):
+    request_queue_size = 256  # une page demande une centaine de fichiers d'un coup : avec la file par défaut (5), Windows en refusait
     allow_reuse_address = False  # sous Windows, deux programmes pourraient sinon se partager le même port
     def handle_error(self, *a): pass  # un onglet fermé en plein chargement n'est pas une erreur
 
@@ -52,7 +54,7 @@ def lancer(port, page=None, discret=False):
             continue
         break
     else: raise SystemExit('Aucun port libre : redémarre l’ordinateur, puis réessaie.')
-    print(f'Kwizz en piste : http://localhost:{p}/  (Ctrl+C pour arrêter)', flush=True)
+    print(f'Pikwizz : http://localhost:{p}/  (Ctrl+C pour arrêter)', flush=True)
     if page is not None: montrer(p, page)
     if discret:
         def surveiller():  # on compte les minutes sans visite, pas l'heure : un ordinateur en veille ne compte pas
