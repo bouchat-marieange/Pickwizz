@@ -111,7 +111,7 @@ export class Piste {
     this.cam = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.5, 120);
     this.C = { l: new Ressort(24, 26, 9.5), x: new Ressort(0, 26, 9.5), y: new Ressort(1, 26, 9.5), z: new Ressort(0, 26, 9.5), e: new Ressort(0.36, 26, 9.5), a: new Ressort(0, 26, 9.5), dx: new Ressort(0.2, 26, 9.5), dy: new Ressort(0, 26, 9.5) }; this.balance = 0.05;
     this.foule = new Foule(this); this.tambours = []; this.batir(); this.installer(DECORS[decor] ? decor : Object.keys(DECORS)[0]); /* le premier lieu doit être chargé avant (chargerDecor) */ this.lentes = 0; this.moy = 16;
-    let avant = performance.now(); const boucle = (t) => { requestAnimationFrame(boucle); if (this.voile && ++this.passe % 3) return; const vrai = Math.max(0, t - avant), dt = Math.min(0.05, vrai / 1000); avant = t; this.image(dt, vrai); }; requestAnimationFrame(boucle);
+    let avant = performance.now(); const boucle = (t) => { requestAnimationFrame(boucle); if (this.gel) { avant = t; if (++this.passe % 15 === 0) this.image(1e-4, 0); return; } /* en pause : la scène est figée, juste redessinée si la fenêtre change */ if (this.voile && ++this.passe % 3) return; const vrai = Math.max(0, t - avant), dt = Math.min(0.05, vrai / 1000); avant = t; this.image(dt, vrai); }; requestAnimationFrame(boucle);
   }
 
   // ---------- le lieu ----------

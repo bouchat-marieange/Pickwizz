@@ -1,17 +1,17 @@
 // Le grand écran : accueil, salon, questions, verdict, classement, podium et chrono d'atelier.
-import { h, ico, bouton, pastille, feuillet, confirmer, avis, ajuster, interrupteur, choix, curseur, compter, confettis, secouer, minutes, pluriel, typo, calme, $ } from './ui.js';
+import { h, ico, bouton, pastille, feuillet, confirmer, avis, ajuster, interrupteur, choix, curseur, compter, confettis, secouer, minutes, minuterie, pluriel, typo, calme, $ } from './ui.js';
 import { icone } from './icones.js';
-import { Partie, REPONSES, MAX_JOUEURS, EMOTES, verifierQuiz, nouveauCode } from './partie.js';
+import { Partie, REPONSES, MAX_JOUEURS, EMOTES, DU_LIEU, verifierQuiz, nouveauCode } from './partie.js';
 import { Central, LOCAL } from './reseau.js';
 import { Piste, chargerDecor } from './scene.js';
 import { portrait } from './avatar/studio.js';
 import { PERSONNAGES, hasard, valider } from './avatar/catalogue.js';
 import { chargerSupers } from './avatar/perso.js';
 import { Robot } from './robots.js';
-import { jouer, effet, ambiance, preparer, prechauffer, voix, reveiller, eveille, son, regler, lancerMusique, arreterMusique, tendreMusique, attenuer, silence, pisteEnCours, surReglage, PISTES } from './son.js';
+import { jouer, effet, bruitages, manieres, ambiance, preparer, prechauffer, voix, reveiller, eveille, son, regler, lancerMusique, arreterMusique, tendreMusique, attenuer, silence, pisteEnCours, surReglage, PISTES } from './son.js';
 import { tension, fenetre } from './musique.js';
 import { panneauSon, boutonSon } from './reglages.js';
-import { lit, dire, taire, duree as dureeVoix, panneauVoix } from './voix.js';
+import { lit, dire, taire, duree as dureeVoix, marge as margeVoix, reponse as direReponse, avancerVoix, preparerQuiz, panneauVoix } from './voix.js';
 import { image, video, prevoir, illustrer, panneauIllustrations } from './medias.js';
 import { LIEUX, NOMS_DECORS } from './decors-liste.js';
 import { chargerPacks, charge, pack, famille, nomDe } from './packs/charger.js';
@@ -37,8 +37,8 @@ const plusTard = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, 
 const photo = (fiche, o = {}) => { o.hd ??= !jeu.partie || jeu.partie.joueurs.size <= 10; const i = h('img', { alt: '' }); plusTard(() => { i.src = portrait(fiche, o); }); return i; };
 
 // ================= barre d'outils =================
-const bSon = boutonSon(), bVue = pastille('affichage', 'Affichage', () => menuVue.togglePopover?.()), bMaison = pastille('maison', 'Retour à l’accueil', quitter);
-barre.append(bMaison, bSon, bVue);
+const bSon = boutonSon({ exemple: () => piste.lieu?.D.bruits.juste }), bVue = pastille('affichage', 'Affichage', () => menuVue.togglePopover?.()), bMaison = pastille('maison', 'Retour à l’accueil', quitter), bPause = pastille('pause', 'Mettre en pause (touche P)', () => jeu.partie?.pauser()), bQR = pastille('qr', 'Afficher le code QR (touche Q)', () => montrerCarton(carton.hidden));
+bPause.hidden = bQR.hidden = true; barre.append(bPause, bQR, bMaison, bSon, bVue);
 
 // ================= affichage =================
 // Trois façons de voir le jeu : plein écran, piste et GSM côte à côte, piste seule. Le GSM du volet est un vrai GSM : il joue avec les autres.
@@ -65,18 +65,24 @@ async function quitter() {
   const p = jeu.partie; if (!p) return accueil(); if (p.joueurs.size && p.phase !== 'podium' && !(await confirmer('Quitter la partie ?', 'Les GSM seront déconnectés et les points effacés.', 'Quitter'))) return;
   fermerPartie(); accueil();
 }
-function fermerPartie() { rangerMedia(); prevoir(null); jeu.robots.forEach((r) => r.fermer()); jeu.robots = []; jeu.central?.fermer(); jeu.central = jeu.partie = null; majVolet(); piste.oublier(); piste.ranger(); piste.vider(); arreterMusique(); piste.tendre(0); document.body.classList.remove('tendu'); }
+function fermerPartie() { bruitages(true); rangerMedia(); prevoir(null); jeu.robots.forEach((r) => r.fermer()); jeu.robots = []; jeu.central?.fermer(); jeu.central = jeu.partie = null; majVolet(); piste.oublier(); piste.ranger(); piste.vider(); arreterMusique(); piste.tendre(0); document.body.classList.remove('tendu'); montrerCarton(false); majPause(); }
 
 // ================= accueil =================
+// Sept figurants attendent sur la piste. Au cinéma et à la bibliothèque, ce sont des humains.
+let casting = 0;
+async function figurants() {
+  const moi = ++casting, K = DU_LIEU[lieuActuel || lieu(null)]; if (K) await chargerPacks(K); if (moi !== casting || jeu.partie || etape !== 'accueil') return;
+  piste.vider(); (K ? K.flatMap((k) => pack(k).ids) : Object.keys(PERSONNAGES)).sort(() => Math.random() - 0.5).slice(0, 7).forEach((p, i) => { piste.ajouter(`v${i}`, hasard(p)); }); piste.ronde(undefined, { r: 4.9, max: 1.35 });
+}
 async function accueil() {
+  if (!lieuActuel) allerAu(lieu(null)); // dès l'accueil, le décor retenu a son fond sonore, ses musiques et ses manières
   piste.oublier(); piste.vider(); piste.annoncer('Pikwizz !'); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.noms(false); piste.vue('accueil'); bMaison.hidden = true;
-  const tri = Object.keys(PERSONNAGES).sort(() => Math.random() - 0.5).slice(0, 7); tri.forEach((p, i) => { piste.ajouter(`v${i}`, hasard(p)); }); piste.ronde(undefined, { r: 4.9, max: 1.35 });
   const vedette = (f) => (charge(famille(f.p)) ? photo(f, { taille: 200, cadre: 'buste', mode: 'repondu' }) : h('img', { src: `img/persos/${f.p}.webp`, alt: '' })); // un pack n'est chargé qu'une fois le quiz choisi : d'ici là, son portrait tout prêt suffit
   const L = h('div.affiches'), affiche = (q) => h('div.affiche-boite', {}, h('button.affiche', { type: 'button', class: q.mien ? 'mienne' : '', style: { '--c': q.couleur }, onclick: () => choisir(q) }, h('span.affiche-p', {}, vedette(q.vedette || hasard())), h('span.affiche-t', {}, h('b', {}, typo(q.titre)), h('small', {}, typo(q.sujet || (q.mien ? 'Créé sur cet ordinateur' : 'Questionnaire ouvert depuis un fichier'))), h('small.affiche-n', {}, q.manque ? 'À compléter' : `${pluriel(q.n, 'question')}, ${Math.max(1, Math.round((q.duree + q.n * 17) / 60))} min`))),
     h('div.affiche-outils', {}, pastille('ecrire', q.mien ? `Modifier « ${q.titre} »` : `Faire ma version de « ${q.titre} »`, () => modifier(q)), q.mien && pastille('poubelle', `Supprimer « ${q.titre} »`, async () => { if (await confirmer('Supprimer ce questionnaire ?', `« ${q.titre} » sera effacé de cet ordinateur, avec ses illustrations. C’est définitif, sauf si tu en as gardé le fichier.`, 'Supprimer')) { await jeterMien(q.id); accueil(); } })));
   let miens = []; const dessiner = () => L.replaceChildren(...[...miens, ...liste].map(affiche));
   montrer('accueil', h('div.panneau-accueil', {}, h('header', {}, h('h1', {}, 'Choisis un questionnaire'), h('p', {}, 'Les joueurs rejoignent la piste avec leur GSM, sans compte ni application.')), L, h('footer', {}, bouton('Nouveau quiz', () => editer(neuf()), { icone: 'plus' }), bouton('Chrono d’atelier', ouvrirAtelier, { icone: 'sablier', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Ouvrir un fichier', () => fichier.click(), { icone: 'dossier', classe: 'discret clair' }))));
-  miens = await mesQuestionnaires();
+  figurants(); miens = await mesQuestionnaires();
   if (!liste.length) { try { const r = await fetch('quiz/index.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); liste = await r.json(); if (ICI) try { const m = await fetch('quiz/perso.json', { cache: 'no-cache' }); if (m.ok) liste.push(...await m.json()); } catch { /* pas de questionnaires personnels */ } } catch { L.replaceChildren(h('p.vide', {}, 'La liste des questionnaires est introuvable. Vérifie que le dossier « quiz » accompagne bien cette page, ou ouvre un fichier.')); return; } } dessiner();
 }
 const fichier = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
@@ -84,7 +90,7 @@ const fichier = h('input', { type: 'file', accept: '.json,application/json', hid
   const { erreurs, quiz } = verifierQuiz(q); if (!quiz) return feuillet('Ce questionnaire a besoin d’un coup de main', [h('ul', {}, erreurs.slice(0, 12).map((e) => h('li', {}, e)))]); demarrer(await preparerPacks(await illustrer(quiz)));
 } }); document.body.append(fichier);
 const lireQuiz = async (q) => { if (q.mien) return ouvrirMien(q.id); const r = await fetch(q.fichier ? encodeURI(q.fichier) : `quiz/${q.id}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
-const entrer = async (quiz) => { await preparerPacks(quiz); if (jeu.partie) { jeu.partie.recommencer(quiz); tirage = null; allerAu(lieu()); offrir(); salon(); } else demarrer(quiz); };
+const entrer = async (quiz) => { await preparerPacks(quiz); if (jeu.partie) { jeu.partie.recommencer(quiz); allerAu(lieu()); offrir(); salon(); } else demarrer(quiz); };
 // Écrire ou modifier un questionnaire. Depuis le salon, les GSM restent en ligne et retrouvent la version à jour.
 async function editer(z) { bMaison.hidden = true; piste.oublier(); piste.ranger(); piste.noms(false); await ecrire(z, { montrer, surFin: async (quiz, lancer) => { if (jeu.partie && !lancer) { if (quiz) return entrer(quiz); avis('Il reste des questions à compléter : la partie garde la version d’avant.', { icone: 'questions', duree: 6 }); return salon(); } if (lancer) return entrer(quiz); accueil(); } }); }
 async function modifier(q) {
@@ -103,20 +109,22 @@ const adresse = (sceau = '') => { const u = new URL('joueur.html', ailleurs ? EN
 if (ICI) setInterval(() => fetch('icone.svg', { method: 'HEAD' }).catch(() => {}), 60000); // le petit serveur sait ainsi que le jeu est encore ouvert
 
 // Seuls les packs choisis pour ce quiz sont chargés, ici comme sur les GSM
-async function preparerPacks(quiz) { retrouver(quiz); if (!quiz.packs.every(charge)) { const t = setTimeout(() => avis('Les personnages se préparent…', { icone: 'corps' }), 700); await chargerPacks(quiz.packs); clearTimeout(t); } return quiz; }
+async function preparerPacks(quiz) { tirage = null; retrouver(quiz, lieu(quiz)); if (!quiz.packs.every(charge)) { const t = setTimeout(() => avis('Les personnages se préparent…', { icone: 'corps' }), 700); await chargerPacks(quiz.packs); clearTimeout(t); } return quiz; }
 const offrir = (pid) => { const m = { t: 'offre', ...jeu.partie.offre() }; if (pid) jeu.central?.envoyer(pid, m); else jeu.central?.tous(m); };
 async function changerPacks(quiz) { await chargerPacks(quiz.packs); if (jeu.partie?.quiz !== quiz) return; jeu.partie.reviser(); offrir(); diffuser(); }
+// Le décor vient de changer : les personnages proposés suivent, sauf si on les a choisis soi-même
+function suivreLieu() { const q = jeu.partie?.quiz; if (!q) return figurants(); const avant = JSON.stringify([q.packs, q.parmi, q.verrous]); retrouver(q, lieuActuel); if (JSON.stringify([q.packs, q.parmi, q.verrous]) !== avant) changerPacks(q); }
 
 function demarrer(quiz) {
-  const code = params.get('code') || nouveauCode(), p = (jeu.partie = new Partie({ quiz, code, reglages })); piste.vider(); tirage = null; allerAu(lieu());
-  p.surChange = (phase) => { if (!['pause', 'temps', 'extrait'].includes(phase)) couperVoix(); else if (phase === 'pause' && parle && !p.lu) couperVoix(); ({ salon, intro, question, resultat, classement, podium })[phase]?.(); if (phase !== 'question') rangerMedia(phase); if (['pause', 'temps'].includes(phase)) majChrono(true); if (phase === 'extrait') majExtrait(); diffuser(); };
+  const code = params.get('code') || nouveauCode(), p = (jeu.partie = new Partie({ quiz, code, reglages })); piste.vider(); allerAu(lieu());
+  p.surChange = (phase) => { bruitages(!['intro', 'question'].includes(p.phase)); /* une question à l'écran : seule la musique reste */ if (!['pause', 'temps', 'extrait', 'gel', 'reprise'].includes(phase)) couperVoix(); majPause(phase); ({ salon, intro, question, resultat, classement, podium })[phase]?.(); if (phase !== 'question') rangerMedia(phase); if (['pause', 'temps', 'gel', 'reprise'].includes(phase)) majChrono(true); if (phase === 'extrait') majExtrait(); diffuser(); };
   p.surJoueur = (quoi, j) => {
     if (quoi === 'arrive') { piste.ajouter(j.pid, j.avatar, j.nom); preparer(j.avatar.p); regrouper(); jouer('arrive'); if (etape !== 'salon') avis(`${j.nom} rejoint la piste`, { icone: 'personnes' }); }
     if (quoi === 'change') piste.changer(j.pid, j.avatar, j.nom); if (quoi === 'part') { piste.retirer(j.pid); regrouper(); jouer('part'); }
-    if (quoi === 'change') preparer(j.avatar.p); if (quoi === 'repond') { piste.mode(j.pid, 'repondu'); jouer('repondu', p.nRepondu); } majCompteurs();
+    if (quoi === 'change') preparer(j.avatar.p); if (quoi === 'repond') { piste.mode(j.pid, 'repondu'); jouer('repondu', p.nRepondu); } majCompteurs(); majPresents();
   };
   p.surSuper = () => chargerSupers();
-  p.surGain = (j, l) => { gains.push({ j, l }); if (!p.quiz.suit) return; const x = l.find((y) => !y.includes(':')), d = x && pack(famille(x))?.decors.filter((k) => LIEUX.includes(k)); if (d?.length) { demenage = d[Math.floor(Math.random() * d.length)]; chargerDecor(demenage); } };
+  p.surGain = (j, l) => { gains.push({ j, l }); };
   jeu.central = new Central(code, { surMessage: recevoir, surPresence: (pid, oui) => { p.presence(pid, oui); }, surEtat: (e) => { jeu.etat = e; majReseau(); } });
   salon(); prevoir(quiz.questions[0]); majVolet(); if (params.has('robots')) ajouterRobots(+params.get('robots') || 5);
 }
@@ -129,22 +137,46 @@ function recevoir(pid, m) {
   if (m.t === 'mood' && p.mood(pid, m.q)) piste.mood(pid, m.q, p.fort(pid));
   if (m.t === 'rep') { p.repondre(pid, m.r); envoyer(pid); }
 }
-const envoyer = (pid) => jeu.central?.envoyer(pid, { t: 'vue', v: jeu.partie.vue(pid) });
+const envoyer = (pid) => jeu.central?.envoyer(pid, { t: 'vue', v: { ...jeu.partie.vue(pid), ...(tenueDuLieu && { ton: tenueDuLieu }) } }); // ton : les GSM aussi se font discrets à la bibliothèque
 let tour = 0; // le rappel régulier : à cent joueurs, un quart de la salle à la fois, pour ne pas inonder le relais
 function diffuser(rappel = false) { const p = jeu.partie; if (!p) return; const l = p.presents, k = rappel ? Math.max(1, Math.ceil(l.length / 25)) : 1; if (rappel) tour++; l.forEach((j, i) => { if (i % k === tour % k || k === 1) envoyer(j.pid); }); jeu.robots.forEach((r) => r.voir(p)); }
 setInterval(() => diffuser(true), 3000); // filet de sécurité : le relais de secours peut perdre un message
 function ajouterRobots(n) { for (let i = 0; i < n; i++) setTimeout(() => { if (!jeu.partie) return; const r = new Robot(recevoir); jeu.robots.push(r); r.voir(jeu.partie); }, i * 260); }
 let regroupe; function regrouper() { clearTimeout(regroupe); regroupe = setTimeout(() => { if (['salon', 'question', 'intro', 'classement'].includes(etape)) { const p = jeu.partie, l = p ? [...p.joueurs.keys()] : undefined; piste.ronde(l, { max: 1.35, mode: etape === 'question' ? 'pense' : 'repos' }); if (etape === 'question') p.joueurs.forEach((j) => j.rep && piste.mode(j.pid, 'repondu')); } }, 120); }
 
+// ================= revenir dans la partie, et pause =================
+// Le bouton « code QR » affiche un carton à la demande : qui a fermé la page par erreur rescanne et retrouve ses points.
+function codeQR() {
+  const qr = h('div.qr', { role: 'img', 'aria-label': 'Code QR pour rejoindre la partie' }); Promise.all([import('qrcode'), jeu.central?.sceau]).then(([{ default: Q }, sceau]) => { const q = Q(0, 'M'); q.addData(adresse(sceau).href); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { qr.textContent = 'Code QR indisponible : utilise l’adresse.'; }); return qr;
+}
+const adresseCourte = () => { const u = adresse(); return h('p.adresse', {}, h('span', {}, `${u.host}/`), h('wbr'), h('span', {}, new URL('j', u).pathname.slice(1))); }, epele = (c) => h('p.code', { 'aria-label': [...c].join(' ') }, c);
+const carton = h('aside.carton', { hidden: true, 'aria-label': 'Pour rejoindre la partie ou y revenir' }); document.body.append(carton);
+function montrerCarton(oui) { const p = jeu.partie; oui &&= !!p && p.phase !== 'salon' && !p.gel; carton.hidden = !oui; bQR.setAttribute('aria-pressed', String(oui)); bQR.title = oui ? 'Cacher le code QR (touche Q)' : 'Afficher le code QR (touche Q)'; bQR.setAttribute('aria-label', bQR.title); if (oui) carton.replaceChildren(codeQR(), h('p', {}, 'Scanne, ou va sur'), adresseCourte(), h('p', {}, 'et tape'), epele(p.code)); else carton.replaceChildren(); }
+// En pause, le code passe en grand et tout s'arrête : chrono, piste, musique, voix, extrait et GSM
+let ecranPause = null, voixCoupee = false; const patienter = minuterie(() => jeu.partie?.gel);
+function majPresents() { const e = ecranPause && $('.pause-n', ecranPause); if (!e) return; const L = [...jeu.partie.joueurs.values()], A = L.filter((j) => !j.present).map((j) => j.nom); e.textContent = `${pluriel(L.length - A.length, 'joueur en piste', 'joueurs en piste')}${A.length ? `. À reconnecter : ${A.slice(0, 5).join(', ')}${A.length > 5 ? ` et ${A.length - 5} de plus` : ''}` : ''}.`; }
+function majPause(phase) {
+  const p = jeu.partie, oui = !!p?.gel; bPause.hidden = bQR.hidden = !p || p.phase === 'salon'; if (bQR.hidden || oui) montrerCarton(false); if (oui === !!ecranPause) return;
+  piste.gel = oui; document.body.classList.toggle('gel', oui); bPause.replaceChildren(ico(oui ? 'lecture' : 'pause')); bPause.title = oui ? 'Reprendre (touche P)' : 'Mettre en pause (touche P)'; bPause.setAttribute('aria-label', bPause.title);
+  if (oui) {
+    voixCoupee = parle; couperVoix(); if (p.extrait) media?.l?.arreter?.(); silence(true); const b = bouton('Reprendre', () => p.pauser(), { icone: 'lecture', classe: 'grand', son: null });
+    ecranPause = h('section.pause-piste', { role: 'dialog', 'aria-label': 'Partie en pause' }, h('div.pause-c.ticket', {}, codeQR(), h('div.pause-t', {}, h('h1', {}, 'Pause'), h('p', {}, 'Pour revenir dans la partie, scanne le code ou va sur'), adresseCourte(), h('p', {}, 'et tape'), epele(p.code), h('p.pause-n', { 'aria-live': 'polite' }), b))); document.body.append(ecranPause); majPresents(); b.focus({ preventScroll: true }); return;
+  }
+  ecranPause.remove(); ecranPause = null; silence(!!p?.extrait); if (phase !== 'reprise') return;
+  // Ce qui a été coupé reprend : l'extrait où il en était, la lecture à voix haute depuis le début
+  if (p.extrait) media?.l?.lire(); else if (p.phase === 'intro' && voixCoupee) { lireQuestion(p, p.q); p.lecture = parle ? p.lecture + (p.t() - p.quand) / 1000 : 0; } else if (p.phase === 'question' && p.lu) { lues = null; if (!lireReponses(p, p.q)) p.lire(false); }
+}
+
 // ================= salon =================
 async function salon() {
-  const p = jeu.partie, u = adresse(); bMaison.hidden = false; piste.oublier(); piste.ranger(); piste.annoncer(p.code); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.tendre(0); piste.vue('salon'); piste.noms(true); piste.ronde([...p.joueurs.keys()], { max: 1.35 });
-  const qr = h('div.qr', { role: 'img', 'aria-label': 'Code QR pour rejoindre la partie' }); Promise.all([import('qrcode'), jeu.central?.sceau]).then(([{ default: Q }, sceau]) => { const q = Q(0, 'M'); q.addData(adresse(sceau).href); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }).catch(() => { qr.textContent = 'Code QR indisponible : utilise l’adresse.'; });
-  gains.length = 0; demenage = null;
-  montrer('salon', h('div.invitation.ticket', {}, qr, h('div.invitation-t', {}, h('p', {}, 'Scanne le code, ou va sur'), h('p.adresse', {}, h('span', {}, `${u.host}/`), h('wbr'), h('span', {}, new URL('j', u).pathname.slice(1))), h('p', {}, 'et tape'), h('p.code', { 'aria-label': [...p.code].join(' ') }, p.code), h('p.reseau', {}))),
-    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), bouton('Modifier les questions', modifierCelui, { icone: 'ecrire', classe: 'discret clair' })), h('div.salon-boutons', {}, h('div.salon-outils', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Personnages', () => panneauPacks(p.quiz, changerPacks), { icone: 'corps', classe: 'papier' }), bouton('Illustrations', () => panneauIllustrations(p.quiz), { icone: 'image', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Lecture', () => panneauVoix(), { icone: 'voix', classe: 'papier', titre: 'Lecture à voix haute' }), bouton('Réglages', panneauReglages, { icone: 'reglages', classe: 'papier' })), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }))));
-  majCompteurs(); majReseau(); attenuer(0.8); if (eveille()) lancerMusique('cuistax');
+  const p = jeu.partie; bMaison.hidden = false; piste.oublier(); piste.ranger(); piste.annoncer(p.code); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.tendre(0); piste.vue('salon'); piste.noms(true); piste.ronde([...p.joueurs.keys()], { max: 1.35 });
+  gains.length = 0;
+  montrer('salon', h('div.invitation.ticket', {}, codeQR(), h('div.invitation-t', {}, h('p', {}, 'Scanne le code, ou va sur'), adresseCourte(), h('p', {}, 'et tape'), epele(p.code), h('p.reseau', {}))),
+    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' }), bouton('Modifier les questions', modifierCelui, { icone: 'ecrire', classe: 'discret clair' })), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Personnages', () => panneauPacks(p.quiz, changerPacks, lieuActuel), { icone: 'corps', classe: 'papier' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }), bouton('Illustrations', () => panneauIllustrations(p.quiz), { icone: 'image', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Lecture', () => panneauVoix({ question: p.quiz.questions[0], surFermer: enregistrerVoix }), { icone: 'voix', classe: 'papier', titre: 'Lecture à voix haute' }), bouton('Réglages', panneauReglages, { icone: 'reglages', classe: 'papier' }))));
+  majCompteurs(); majReseau(); enregistrerVoix(); attenuer(0.8); if (eveille()) lancerMusique('cuistax');
 }
+// Dès le salon, les questions et les réponses s'enregistrent avec la voix choisie : en jeu, elles partent sans attendre
+const enregistrerVoix = () => { const p = jeu.partie; if (p?.phase === 'salon') preparerQuiz(p.quiz.questions, (t) => { const e = $('.voix-etat'); if (e && jeu.partie === p) e.textContent = t; }); };
 function majReseau() { const e = $('.reseau'); if (!e) return; const x = jeu.etat || {}, clos = jeu.partie?.reglages.verrou, ok = x.direct || x.relais || x.local; e.classList.toggle('ok', !!ok && !clos); e.textContent = clos ? 'La piste est fermée aux nouveaux' : ok ? (x.direct || x.local ? 'La piste est ouverte' : 'La piste est ouverte (liaison de secours)') : 'Connexion en cours…'; }
 function majCompteurs() {
   const p = jeu.partie; if (!p) return; const c = $('.salon .compte'), n = p.presents.length; if (c) c.textContent = n ? `${pluriel(n, 'joueur')} en piste` : 'La piste est vide. Les premiers GSM peuvent se connecter.'; const b = $('.lancer'); if (b) b.disabled = !n;
@@ -162,10 +194,9 @@ function panneauJoueurs() {
   maj(); feuillet('Joueurs', [L, verrou, h('div.rang', {}, bouton('Ajouter 5 robots', () => { ajouterRobots(5); setTimeout(maj, 1700); }, { icone: 'plus', classe: 'papier' })), h('p.aide', {}, 'Les robots servent à répéter seul·e : ils répondent plus ou moins bien, comme une vraie classe.')]);
 }
 // ================= décor =================
-function allerAu(id) { piste.decorer(id); ambiance(id); lieuActuel = id; }
-// Le décor suit les victoires : la piste déménage entre deux questions, jamais pendant
-let lieuActuel = '', demenage = null; const gains = [];
-function demenager() { const d = demenage; demenage = null; if (!d || d === lieuActuel) return; allerAu(d); setTimeout(() => avis(`La piste déménage : ${NOMS_DECORS[d].nom}`, { icone: 'decor', duree: 5 }), 500); }
+let tenueDuLieu = null; function allerAu(id) { piste.decorer(id); ambiance(id); lieuActuel = id; tenueDuLieu = manieres(id); }
+// Un quiz se joue du début à la fin dans le même décor : il ne change que si on en choisit un autre
+let lieuActuel = ''; const gains = [];
 // ================= ce qui vient d'être gagné =================
 const nomGain = (x) => (x.includes(':') ? ACCESSOIRES[x.split(':')[0]][x.split(':')[1]]?.nom : nomDe(x));
 function annoncerGains() {
@@ -177,13 +208,13 @@ function annoncerGains() {
 }
 function panneauDecor() {
   const choisi = LIEUX.includes(reglages.decor) || reglages.decor === 'surprise' ? reglages.decor : '', prevu = jeu.partie?.quiz.decor;
-  const carte = (id, nom, phrase, vue) => h('button.lieu', { type: 'button', role: 'radio', 'aria-checked': String(id === choisi), style: { '--c': NOMS_DECORS[id]?.c || 'var(--roi)' }, onclick: () => { jouer('choix'); reglages.decor = id; params.delete('decor'); tirage = null; garder(); allerAu(lieu()); f.fermer(); } }, h('span.lieu-vue', {}, vue), h('b', {}, nom), h('small', {}, phrase));
+  const carte = (id, nom, phrase, vue) => h('button.lieu', { type: 'button', role: 'radio', 'aria-checked': String(id === choisi), style: { '--c': NOMS_DECORS[id]?.c || 'var(--roi)' }, onclick: () => { jouer('choix'); reglages.decor = id; params.delete('decor'); tirage = null; garder(); allerAu(lieu()); suivreLieu(); f.fermer(); } }, h('span.lieu-vue', {}, vue), h('b', {}, nom), h('small', {}, phrase));
   const f = feuillet('Décor', [h('div.lieux', { role: 'radiogroup', 'aria-label': 'Décor' }, LIEUX.map((id) => carte(id, NOMS_DECORS[id].nom, NOMS_DECORS[id].phrase, h('img', { src: `img/decors/${id}.webp`, alt: '', loading: 'lazy' }))), carte('surprise', 'Surprise', 'Un lieu tiré au sort à chaque partie', ico('de')), LIEUX.includes(prevu) && carte('', 'Celui du questionnaire', NOMS_DECORS[prevu].nom, h('img', { src: `img/decors/${prevu}.webp`, alt: '' })))], { classe: 'large' });
 }
 function panneauReglages() {
   const r = reglages, p = jeu.partie, poser = (k, v) => { r[k] = v; if (p) p.reglages[k] = v; garder(); };
   feuillet('Réglages de la partie', [h('div.ligne', {}, h('h3', {}, 'Temps de réflexion'), choix([{ v: 1, t: 'Comme prévu' }, { v: 1.5, t: 'Une fois et demie' }, { v: 2, t: 'Le double' }, { v: 3, t: 'Le triple' }], r.temps, (v) => poser('temps', v), { nom: 'Temps de réflexion' })),
-    h('div.ligne', {}, h('h3', {}, 'Moods des joueurs'), choix([{ v: 'toujours', t: 'Toujours' }, { v: 'hors', t: 'Entre les questions' }, { v: 'jamais', t: 'Jamais' }], p?.reglages.moods || r.moods || 'toujours', (v) => { poser('moods', v); diffuser(); }, { nom: 'Moods des joueurs' }), h('p.aide', {}, 'Pendant une question, seules les personnes qui ont déjà répondu peuvent en envoyer. Chacun attend six secondes entre deux moods.')),
+    h('div.ligne', {}, h('h3', {}, 'Moods des joueurs'), choix([{ v: 'hors', t: 'Entre les questions' }, { v: 'toujours', t: 'Toujours' }, { v: 'jamais', t: 'Jamais' }], p?.reglages.moods || r.moods || 'hors', (v) => { poser('moods', v); diffuser(); }, { nom: 'Moods des joueurs' }), h('p.aide', {}, 'Avec « Toujours », on peut aussi en envoyer pendant une question, en silence, une fois sa réponse donnée. Chacun attend six secondes entre deux moods.')),
     interrupteur('Super moods à débloquer', (p?.reglages || r).supers !== false, (v) => { poser('supers', v); diffuser(); }, 'De petites scènes à gagner en relevant des défis : elles restent sur le GSM de qui les a gagnées'),
     interrupteur('La vitesse rapporte des points', r.vitesse, (v) => poser('vitesse', v), 'Sinon, une bonne réponse vaut 1 000 points, rapide ou non'), interrupteur('Mélanger les réponses', r.melange, (v) => poser('melange', v), 'Vrai ou faux garde toujours le même ordre'), interrupteur('Enchaîner tout seul', r.auto, (v) => poser('auto', v), 'La suite arrive sans appuyer sur le bouton')]);
 }
@@ -199,7 +230,7 @@ function affiche(nom, ...suite) {
   const p = jeu.partie, q = p.q, M = media, v = M && (M.l || M.creer()).el;
   montrer(`${nom} ${M ? 'avec-media' : 'sans-media'}`, h('div.entete-q', {}, h('p.chrono', { role: 'timer' }, h('b', {}, p.duree)), h('p.num', {}, `Question ${p.i + 1} sur ${p.quiz.questions.length}`), h('div.commandes')),
     h('div.lumiere.ticket', {}, h('div.cadre-texte', {}, h('h1', {}, typo(q.texte))), h('p.consigne', {}, genre(q), q.x === 2 && h('span.double', {}, 'Points doublés')), h('div.guirlande', { 'aria-hidden': 'true', style: { '--pas': `${p.lecture / N_AMPOULES}s` } }, Array.from({ length: N_AMPOULES }, (_, i) => h('i', { style: { '--i': i } })))),
-    M && h('figure.media', {}, h('div.media-cadre', { onclick: () => (p.extrait ? M.l.pause() : agrandir()) }, v, h('div.media-outils', {}, q.video && pastille('rejouer', 'Revoir l’extrait', (e) => { e.stopPropagation(); if (p.extrait) M.l.rejouer(); else p.revoir(); }), pastille('loupe', 'Agrandir ou réduire (touche I)', (e) => { e.stopPropagation(); agrandir(); })), q.video && h('button.btn.grand.media-lancer', { type: 'button', onclick: (e) => { e.stopPropagation(); e.target.closest('.media').classList.remove('a-lancer'); M.l.lire(); } }, ico('lecture'), h('span', {}, q.video.son ? 'Écouter l’extrait' : 'Lire l’extrait')))), ...suite);
+    M && h('figure.media', {}, h('div.media-cadre', { onclick: () => (p.gel ? 0 : p.extrait ? M.l.pause() : agrandir()) }, v, h('div.media-outils', {}, q.video && pastille('rejouer', 'Revoir l’extrait', (e) => { e.stopPropagation(); if (p.extrait) M.l.rejouer(); else p.revoir(); }), pastille('loupe', 'Agrandir ou réduire (touche I)', (e) => { e.stopPropagation(); agrandir(); })), q.video && h('button.btn.grand.media-lancer', { type: 'button', onclick: (e) => { e.stopPropagation(); e.target.closest('.media').classList.remove('a-lancer'); M.l.lire(); } }, ico('lecture'), h('span', {}, q.video.son ? 'Écouter l’extrait' : 'Lire l’extrait')))), ...suite);
   // En bas, il n'y a que les dalles : sur une seule rangée quand les réponses sont courtes, pour laisser toute la hauteur à l'image
   scene.style.setProperty('--dalles', `${enFile(q) ? (long(q) > 45 ? 10 : 7.2) + (M ? 0 : 1.6) : M ? 11.4 : 13.4}rem`);
   scene.style.setProperty('--part', Math.max(44, Math.min(66, 72 - q.texte.length / 7))); placerMedia(); // une longue question prend un peu de place à l'image
@@ -208,10 +239,10 @@ const long = (q) => Math.max(...q.choix.map((c) => c.length)), enFile = (q) => q
 const dalles = (q, o, l) => h('div.reponses', { class: enFile(q) ? 'en-file' : '', 'data-n': q.choix.length, ...o }, l), reponsesVides = (q) => dalles(q, { class: `a-venir ${enFile(q) ? 'en-file' : ''}`, 'aria-hidden': 'true' }, q.choix.map(() => h('div.rep')));
 const commander = (...c) => $('.commandes')?.replaceChildren(...c);
 function intro() {
-  demenager(); gains.length = 0;
-  const p = jeu.partie, q = p.q; piste.oublier(); piste.ranger(); piste.noms(false); piste.chrono(1, { regime: 'fete' }); piste.tendre(0); piste.feux.cible = 0.7; piste.vue('large'); piste.ronde([...p.joueurs.keys()], { max: 1.35, etale: 0.35 }); arreterMusique(0.5); if (!q.video) { piste.annoncer(`Question ${p.i + 1}`); jouer('question'); }
+  gains.length = 0;
+  const p = jeu.partie, q = p.q; piste.oublier(); piste.ranger(); piste.noms(false); piste.chrono(1, { regime: 'fete' }); piste.tendre(0); piste.feux.cible = 0.7; piste.vue('large'); piste.ronde([...p.joueurs.keys()], { max: 1.35, etale: 0.35 }); if (q.video || son.piste === 'melange') arreterMusique(0.5); if (!q.video) { lancerMusique(); piste.annoncer(`Question ${p.i + 1}`); jouer('question'); }
   lues = null; if (!q.video && aLire('question')) p.lecture = dureeVoix(q.texte) + 0.8; // le rythme de la guirlande
-  preparerMedia(q); affiche('intro', reponsesVides(q)); commander(bSuite('Ouvrir les réponses')); lireQuestion(p, q);
+  preparerMedia(q); affiche('intro', reponsesVides(q)); commander(bSuite('Ouvrir les réponses')); lireQuestion(p, q); attenuer(parle ? 0.4 : 0.8); // la musique accompagne la question dès qu'elle s'affiche, et baisse si une voix la lit
 }
 
 // ================= lecture à voix haute =================
@@ -219,12 +250,12 @@ function intro() {
 let parle = false;
 const aLire = (x) => !son.muet && lit(x), couperVoix = () => { if (!parle) return; parle = false; taire(); $('.rep.lue')?.classList.remove('lue'); };
 function lireQuestion(p, q) {
-  if (q.video || !aLire('question')) return; parle = true; p.lecture = dureeVoix(q.texte) * 2.2 + 6; // large : la fin de la phrase le ramène à la bonne durée
+  if (aLire('question')) avancerVoix(q, p.quiz.questions[p.i + 1]); if (q.video || !aLire('question')) return; parle = true; p.lecture = dureeVoix(q.texte) * 2.2 + 6 + margeVoix(); // large : la fin de la phrase le ramène à la bonne durée
   dire([q.texte], { surFin: () => { parle = false; if (jeu.partie === p && p.q === q && p.phase === 'intro') p.lecture = (p.t() - p.quand) / 1000 + 0.6; } });
 }
 let lues = null;
 function lireReponses(p, q) {
-  const debut = q.video && aLire('question') ? [q.texte] : [], reps = aLire('tout') ? p.ordre.map((k, i) => `${REPONSES[i].l}. ${q.choix[k].replace(/[.!?…]*$/, '')}.`) : []; if (lues === q || !(debut.length + reps.length)) return false;
+  const debut = q.video && aLire('question') ? [q.texte] : [], reps = aLire('tout') ? p.ordre.map((k, i) => [`${REPONSES[i].l}.`, direReponse(q.choix[k])]) : []; if (lues === q || !(debut.length + reps.length)) return false;
   lues = q; parle = true; p.lire(true); const n = debut.length, D = [...scene.querySelectorAll('.reponses .rep')];
   dire([...debut, ...reps], { surMorceau: (i) => D.forEach((d, k) => d.classList.toggle('lue', k === i - n)), surFin: () => { couperVoix(); if (jeu.partie === p && p.q === q) p.lire(false); } }); return true;
 }
@@ -237,7 +268,7 @@ function preparerMedia(q) {
   const o = { surRatio: (r) => { if (media !== M) return; M.ratio = Math.min(3.2, Math.max(0.6, r)); placerMedia(); }, surRate: rate, surFin: () => media === M && jeu.partie?.finExtrait(), surGeste: () => media === M && $('.media')?.classList.add('a-lancer') };
   if (q.image) M.l = image(q.image, o); else M.creer = () => { M.l ||= video(q.video, o); M.ratio = M.l.ratio; return M.l; };
 }
-function rangerMedia(phase) { if (['extrait', 'pause', 'temps'].includes(phase) || (phase === 'intro' && media?.q === jeu.partie?.q)) return; media?.l?.fermer(); media = null; silence(false); }
+function rangerMedia(phase) { if (['extrait', 'pause', 'temps', 'gel', 'reprise'].includes(phase) || (phase === 'intro' && media?.q === jeu.partie?.q)) return; media?.l?.fermer(); media = null; silence(false); }
 // L'illustration prend la forme de l'image, la question toute la place qui reste à côté
 function placerMedia() { if (!SOUS_VOILE.includes(etape)) return; if (media) scene.style.setProperty('--ra', media.ratio); ajusterTextes(); }
 // Toutes les réponses à la même taille : aucune n'attire l'œil plus qu'une autre
@@ -256,16 +287,16 @@ function question() {
   const bas = dalles(q, {}, reps);
   // La question est déjà là depuis la lecture : on n'y touche pas, une vidéo repartirait de zéro
   if (etape === 'intro' && $('.lumiere')) { scene.querySelector('.reponses')?.remove(); etape = document.body.dataset.etape = 'question'; scene.classList.replace('intro', 'question'); scene.append(bas); ajusterTextes(); } else affiche('question', bas);
-  commander(h('div.recu-boite', {}, h('span.recu', {}, '0'), h('small', {}, 'ont répondu')), pastille('pause', 'Mettre en pause', () => p.pauser(), 'p-pause'), bouton('10 s', () => p.ajouter(10), { icone: 'plus', classe: 'papier', titre: 'Ajouter 10 secondes' }), bSuite('Voir la réponse'));
+  commander(h('div.recu-boite', {}, h('span.recu', {}, '0'), h('small', {}, 'ont répondu')), bouton('10 s', () => p.ajouter(10), { icone: 'plus', classe: 'papier', titre: 'Ajouter 10 secondes' }), bSuite('Voir la réponse'));
   scene.classList.toggle('extrait', p.extrait); majCompteurs(); majSuite();
   if (p.extrait) { silence(true); M.l.lire(); majChrono(true); } else { majChrono(true); attenuer(1); lancerMusique(); lireReponses(p, q); }
 }
 function majChrono(force) {
-  const p = jeu.partie; if (!p || p.phase !== 'question') return; const r = p.reste(), s = Math.ceil(r), k = p.pause ? 0 : tension(r, p.duree), e = $('.chrono b'); if (e && (force || e.textContent !== String(s))) { e.textContent = s; $('.chrono').classList.toggle('presse', s <= 5); $('.chrono').classList.toggle('pause', !!p.pause); }
-  if (force) { const b = $('.p-pause'); b?.replaceChildren(ico(p.pause ? 'lecture' : 'pause')); b?.setAttribute('aria-label', p.pause ? 'Reprendre' : 'Mettre en pause'); if (b) b.disabled = p.extrait; attenuer(p.pause && !p.extrait ? 0.25 : 1); }
-  const G = $('.guirlande'), n = Math.ceil((r / p.duree) * N_AMPOULES); if (G && (force || G.n !== n)) { G.n = n; [...G.children].forEach((x, i) => x.classList.toggle('la', i < n)); G.classList.toggle('presse', s <= 5 && !p.pause); }
-  tendreMusique(k); piste.tendre(k); piste.chrono(r / p.duree, { alerte: s <= 5 && !p.pause }); document.body.classList.toggle('tendu', k > 0.6);
-  if (s <= 5 && s > 0 && s !== tacDit && !p.pause) { tacDit = s; jouer('decompte', s); }
+  const p = jeu.partie; if (!p || p.phase !== 'question') return; const r = p.reste(), s = Math.ceil(r), arret = p.pause || p.gel, k = arret ? 0 : tension(r, p.duree), e = $('.chrono b'); if (e && (force || e.textContent !== String(s))) { e.textContent = s; $('.chrono').classList.toggle('presse', s <= 5); $('.chrono').classList.toggle('pause', !!arret); }
+  if (force) attenuer(p.pause && !p.extrait ? 0.25 : 1);
+  const G = $('.guirlande'), n = Math.ceil((r / p.duree) * N_AMPOULES); if (G && (force || G.n !== n)) { G.n = n; [...G.children].forEach((x, i) => x.classList.toggle('la', i < n)); G.classList.toggle('presse', s <= 5 && !arret); }
+  tendreMusique(k); piste.tendre(k); piste.chrono(r / p.duree, { alerte: s <= 5 && !arret }); document.body.classList.toggle('tendu', k > 0.6);
+  if (s <= 5 && s > 0 && s !== tacDit && !arret) { tacDit = s; jouer('decompte', s); }
 }
 function resultat() {
   const p = jeu.partie, q = p.q, J = [...p.joueurs.values()]; prevoir(p.quiz.questions[p.i + 1]); arreterMusique(0.35); piste.tendre(0); piste.chrono(0, {}); document.body.classList.remove('tendu'); jouer('gong'); piste.annoncer(q.type === 'sondage' ? 'Vos avis' : 'Verdict…');
@@ -280,13 +311,13 @@ function resultat() {
   piste.verdict(groupes, absents, {
     plafond,
     surTrappe: () => { if (groupes.some((g) => g.bon === false && g.ids.length)) jouer('trappe'); },
-    surBon: () => { scene.classList.remove('attend'); if (q.type === 'sondage') { jouer('bonne'); return; } jouer(juste ? 'bonne' : 'perdu'); piste.annoncer(juste === J.length ? 'Sans-faute !' : juste ? `${juste} sur ${J.length}` : 'Aïe !'); if (juste) { if (gains.length) setTimeout(() => etape === 'resultat' && annoncerGains(), 1300); confettis({ n: 40 + 100 * (juste / J.length), y: 0.5, couleurs: ['#2EBD6B', '#FFC233', '#FFF4E0'] }); if (juste >= 3) jouer('bravo'); } },
+    surBon: () => { scene.classList.remove('attend'); if (q.type === 'sondage') { jouer('bonne'); return; } jouer(juste ? 'bonne' : 'perdu'); piste.annoncer(juste === J.length ? 'Sans-faute !' : juste ? `${juste} sur ${J.length}` : 'Aïe !'); if (juste) { if (gains.length) patienter(() => etape === 'resultat' && annoncerGains(), 1300); confettis({ n: 40 + 100 * (juste / J.length), y: 0.5, couleurs: ['#2EBD6B', '#FFC233', '#FFF4E0'] }); if (juste >= 3) jouer('bravo'); } },
   });
 }
 
 // ================= classement et podium =================
 function classement() {
-  demenager(); gains.length = 0;
+  gains.length = 0;
   const p = jeu.partie, L = p.classement(), haut = L.slice(0, 7); piste.oublier(); piste.ranger(); piste.annoncer('Classement'); piste.vue('classement'); piste.noms(p.joueurs.size <= 24); piste.chrono(1, { regime: 'veille' }); piste.feux.cible = 0.9; piste.ronde(L.map((j) => j.pid), { max: 1.3, etale: 0.7 }); piste.apres(1.8, () => L.slice(0, 3).forEach((j) => piste.mode(j.pid, 'joie')));
   const li = haut.map((j, i) => { const s = h('b.pts', {}, ''), d = j.avant ? j.avant - (i + 1) : 0; const e = h('li', { style: { '--i': i } }, h('span.rang-n', {}, i + 1), photo(j.avatar, { taille: 128, cadre: 'tete' }), h('span.qui', {}, h('b', {}, j.nom), j.serie > 1 && h('small', {}, ico('flamme'), `${j.serie} de suite`)), d !== 0 && h('span.delta', { class: d > 0 ? 'monte' : 'descend' }, ico(d > 0 ? 'haut' : 'bas'), Math.abs(d)), s); setTimeout(() => compter(s, j.score - j.gain, j.score, 1.1), 350 + i * 60); return e; });
   montrer('classement', h('div.classement-l.ticket', {}, h('h1', {}, 'Classement'), h('ol', {}, li), L.length > 7 && h('p.reste', {}, `Et ${pluriel(L.length - 7, 'autre joueur', 'autres joueurs')} : chacun voit sa place sur son GSM.`)), pied(bSuite('Question suivante')));
@@ -297,8 +328,8 @@ function podium() {
   const p = jeu.partie, L = p.classement(), trois = L.slice(0, 3).filter((j) => j.score > 0 || L.length <= 3); arreterMusique(0.4); piste.annoncer('Et sur le podium…'); piste.chrono(1, { regime: 'veille' }); jouer('roulement', 1.2);
   const titre = h('h1.cache-visuel', { 'aria-live': 'polite' }, 'Et sur le podium…'); montrer('podium attend', titre, h('div.podium-noms', {}, [1, 0, 2].map((i) => { const j = trois[i]; return j ? h('div.marche', { 'data-i': i }, h('b', {}, j.nom), h('span', {}, pluriel(j.score, 'point')), h('small', {}, `${pluriel(j.bonnes, 'bonne réponse', 'bonnes réponses')} sur ${p.quiz.questions.filter((q) => q.type !== 'sondage').length}`)) : h('div.marche'); })), pied(bouton('Télécharger les résultats', telecharger, { icone: 'telecharger', classe: 'papier' }), bouton('Rejouer', () => p.recommencer(), { icone: 'annuler', classe: 'papier' }), bouton('Autre questionnaire', autre, { icone: 'suite' })));
   piste.podium(trois.map((j) => j.pid), L.filter((j) => !trois.includes(j)).map((j) => j.pid), {
-    surMontee: (i) => { jouer('roulement', 1); setTimeout(() => { if (etape !== 'podium') return; jouer('cymbale'); $(`.marche[data-i="${i}"]`)?.classList.add('la'); }, 1450); },
-    surFin: () => { titre.textContent = `Bravo ${trois[0]?.nom || 'à tout le monde'} !`; scene.classList.remove('attend'); piste.annoncer(titre.textContent); piste.chrono(1, { regime: 'fete' }); jouer('podium'); jouer('canon'); confettis({ n: 220, x: 0.12, y: 0.95, force: 1.15 }); confettis({ n: 220, x: 0.88, y: 0.95, force: 1.15 }); setTimeout(() => { if (etape === 'podium') { attenuer(0.8); lancerMusique('cuistax'); } }, 4200); if (gains.length) setTimeout(() => etape === 'podium' && annoncerGains(), 2600); },
+    surMontee: (i) => { jouer('roulement', 1); patienter(() => { if (etape !== 'podium') return; jouer('cymbale'); $(`.marche[data-i="${i}"]`)?.classList.add('la'); }, 1450); },
+    surFin: () => { titre.textContent = `Bravo ${trois[0]?.nom || 'à tout le monde'} !`; scene.classList.remove('attend'); piste.annoncer(titre.textContent); piste.chrono(1, { regime: 'fete' }); jouer('podium'); jouer('canon'); confettis({ n: 220, x: 0.12, y: 0.95, force: 1.15 }); confettis({ n: 220, x: 0.88, y: 0.95, force: 1.15 }); patienter(() => { if (etape === 'podium') { attenuer(0.8); lancerMusique('cuistax'); } }, 4200); if (gains.length) patienter(() => etape === 'podium' && annoncerGains(), 2600); },
   });
   if (!trois.length) scene.classList.remove('attend');
 }
@@ -338,8 +369,8 @@ let avant = Date.now(); function battre() { const t = Date.now(); if (t - avant 
 setInterval(battre, 60);
 addEventListener('keydown', (e) => {
   if (etape === 'editeur' || e.target.closest?.('input, textarea, dialog') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase();
-  if ([' ', 'arrowright', 'enter', 'pagedown'].includes(k)) { if (e.target.closest?.('button') && k !== 'arrowright' && k !== 'pagedown') return; e.preventDefault(); if (jeu.partie) { if (!e.repeat) suite(); } else if (atelier?.lance && k === ' ') pauseAtelier(); }
-  if (k === 'm') { regler({ muet: !son.muet }); avis(son.muet ? 'Son coupé' : 'Son rétabli', { icone: son.muet ? 'muet' : 'son', duree: 1.6 }); } if (k === 'f') plein(); if (k === 'g') partager(!racine.classList.contains('partage')); if (k === 'd') partager(false); if (k === 'i' || (k === 'escape' && $('.media.grand'))) agrandir(); if (k === 'p') { if (jeu.partie?.extrait) media?.l?.pause(); else if (jeu.partie) jeu.partie.pauser(); else pauseAtelier(); }
+  if ([' ', 'arrowright', 'enter', 'pagedown'].includes(k)) { if (e.target.closest?.('button') && k !== 'arrowright' && k !== 'pagedown') return; e.preventDefault(); if (jeu.partie) { if (!e.repeat) (jeu.partie.gel ? jeu.partie.pauser() : suite()); } else if (atelier?.lance && k === ' ') pauseAtelier(); }
+  if (k === 'm') { regler({ muet: !son.muet }); avis(son.muet ? 'Son coupé' : 'Son rétabli', { icone: son.muet ? 'muet' : 'son', duree: 1.6 }); } if (k === 'f') plein(); if (k === 'g') partager(!racine.classList.contains('partage')); if (k === 'd') partager(false); if ((k === 'q' && jeu.partie) || (k === 'escape' && !carton.hidden)) montrerCarton(k === 'q' && carton.hidden); if (k === 'i' || (k === 'escape' && $('.media.grand'))) agrandir(); if (k === 'p') { if (jeu.partie) jeu.partie.pauser(); else pauseAtelier(); }
 });
 // Les navigateurs exigent un geste avant de laisser sortir le moindre son
 const premier = () => { reveiller(); prechauffer(); if (!eveille()) setTimeout(() => (etape === 'accueil' || etape === 'salon') && !pisteEnCours() && lancerMusique('cuistax'), 120); else if (['accueil', 'salon'].includes(etape) && !pisteEnCours()) lancerMusique('cuistax'); };

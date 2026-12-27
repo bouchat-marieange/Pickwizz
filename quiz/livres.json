@@ -3,7 +3,7 @@
  "titre": "Entre les lignes",
  "sujet": "Littérature : premières phrases, manies d’écrivain·es et héros célèbres",
  "decor": "bibliotheque",
- "packs": ["ecrivains","lettres","alice","humain"],
+ "packs": ["ecrivains","lettres","humain"],
  "verrous": ["kafka","christie"],
  "deblocage": "defi",
  "gagnants": "trois",

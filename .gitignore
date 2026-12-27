@@ -17,6 +17,7 @@
 !/js/
 !/outils/
 /outils/convertir.py
+/outils/voix-microsoft.txt
 !/quiz/
 /quiz/*
 !/quiz/index.json

@@ -56,6 +56,8 @@ export function ajuster(el, { max = 200, min = 14 } = {}) {
   const b = el.parentElement; let a = min, z = max; for (let i = 0; i < 9; i++) { const m = (a + z) / 2; el.style.fontSize = `${m}px`; if (el.scrollWidth <= b.clientWidth + 1 && el.offsetHeight <= b.clientHeight + 1) a = m; else z = m; } el.style.fontSize = `${Math.floor(a * 2) / 2}px`;
 }
 export function secouer(el) { if (!calme()) el.animate([{ translate: '0 0' }, { translate: '-1vw .6vw' }, { translate: '.9vw -.5vw' }, { translate: '-.5vw -.4vw' }, { translate: '.3vw .3vw' }, { translate: '0 0' }], { duration: 420 }); }
+// Comme setTimeout, mais le compte à rebours s'arrête tant que le jeu est en pause
+export const minuterie = (gele) => (f, ms) => { let r = ms, t = performance.now(); const m = setInterval(() => { const n = performance.now(); if (!gele()) r -= n - t; t = n; if (r <= 0) { clearInterval(m); f(); } }, 60); };
 export function compter(el, de, a, d = 0.9) { if (calme() || de === a) { el.textContent = a.toLocaleString('fr-BE'); return; } const t0 = performance.now(), pas = (t) => { const k = Math.min(1, (t - t0) / (d * 1000)), q = 1 - (1 - k) ** 3; el.textContent = Math.round(de + (a - de) * q).toLocaleString('fr-BE'); if (k < 1 && el.isConnected) requestAnimationFrame(pas); }; el.textContent = de.toLocaleString('fr-BE'); requestAnimationFrame(pas); setTimeout(() => { el.textContent = a.toLocaleString('fr-BE'); }, d * 1000 + 120); }
 
 // ---------- confettis ----------

@@ -109,10 +109,16 @@ export function valider(f) {
   return r;
 }
 const un = (l) => l[Math.floor(Math.random() * l.length)];
-// Au hasard, mais portable : deux à quatre accessoires, pas une avalanche.
-export function hasard(p = un(Object.keys(PERSONNAGES))) {
-  const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }, melange = EMPLACEMENTS.map((e) => e.id).sort(() => Math.random() - 0.5), n = 2 + Math.floor(Math.random() * 3);
-  for (const id of melange) r[id] = '';
-  for (const id of melange.slice(0, n)) r[id] = un(listeDe(p, id)); for (const t of TRAITS[p] || []) r[t.id] = t.choix[0].id === '' && Math.random() < 0.62 ? '' : un(t.choix).id; // barbe, fard et particularités : un peu, pas toujours
+// Le personnage de départ : une couleur, et rien d'autre. Chacun ajoute ce qui lui plaît, sans rien devoir enlever.
+export function simple(p = un(Object.keys(PERSONNAGES))) {
+  const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }; for (const t of TRAITS[p] || []) r[t.id] = t.choix[0].id === '' ? '' : un(t.choix).id;
+  return valider(r);
+}
+// Le dé : deux à quatre accessoires, pas une avalanche, et une fois sur trois quelque chose autour. « ouvert » écarte ce qui reste à gagner.
+export function hasard(p = un(Object.keys(PERSONNAGES)), ouvert = () => true) {
+  const r = simple(p), n = 2 + Math.floor(Math.random() * 3), libres = (id) => listeDe(p, id).filter((v) => ouvert(`${id}:${v}`));
+  for (const id of EMPLACEMENTS.map((e) => e.id).filter((id) => id !== 'aura' && libres(id).length).sort(() => Math.random() - 0.5).slice(0, n)) r[id] = un(libres(id));
+  if (Math.random() < 1 / 3) r.aura = un(libres('aura'));
+  for (const t of TRAITS[p] || []) if (t.choix[0].id === '' && Math.random() > 0.62) r[t.id] = un(t.choix).id; // barbe, fard et particularités : un peu, pas toujours
   return valider(r);
 }

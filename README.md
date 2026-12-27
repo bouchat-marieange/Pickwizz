@@ -67,7 +67,7 @@ Pour un film récent, ajoute toi-même un extrait avec « Illustrations » ou da
 
 ## Personnages et moods
 
-Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent : palette, vêtements, chaussures et accessoires. Deux joueurs peuvent prendre le même et se distinguer.
+Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent : palette, vêtements, chaussures et accessoires. Au départ, ils n'ont ni accessoire ni décor autour d'eux ; le dé en propose un déjà habillé. Deux joueurs peuvent prendre le même et se distinguer.
 
 **Humains sur mesure** : coiffure, maquillage, faux cils, yeux, peau, silhouette et taille, vêtements, chaussures et objets à tenir.
 
@@ -75,15 +75,17 @@ Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent 
 
 Les packs d'écrivains, d'acteurs et de chanteurs montrent des personnes réelles, sous forme de figurines affectueuses. Pour les personnes vivantes, le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique) : à vérifier avant une diffusion publique.
 
-« Personnages », au salon, choisit les packs du quiz. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence. Dans chaque pack, un cadenas réserve un personnage à qui le gagnera, à chaque question ou au podium. On peut aussi verrouiller des accessoires, et laisser le décor suivre les victoires. Le personnage gagné reste acquis sur le GSM pour les parties suivantes.
+« Personnages », au salon, choisit les packs du quiz. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence. « Ouvrir le pack » montre tous les personnages d'un pack à thème : on les prend tous, ou on touche seulement ceux qu'on veut garder. Les familles de base et les humains sur mesure s'ajoutent toujours en entier. Dans chaque pack, un cadenas réserve un personnage à qui le gagnera, à chaque question ou au podium. On peut aussi verrouiller des accessoires. Le personnage gagné reste acquis sur le GSM pour les parties suivantes.
 
-Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son numéro et son salut. Pendant une question, il faut d'abord avoir répondu, et chaque mood envoyé met les suivants en pause pendant 6 secondes. « Réglages » permet de les garder pour l'entre-deux ou de les couper.
+Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son numéro et son salut. Par défaut, les moods s'ouvrent entre les questions, et chaque mood envoyé met les suivants en pause pendant 6 secondes. « Réglages » permet de les laisser aussi pendant les questions, une fois la réponse envoyée, ou de les couper.
 
 Les **super moods** (35 : lévitation, sabre de lumière, ninja, téléportation, moonwalk…) se gagnent en jouant, un par question au plus. Ils n'apparaissent que sur le GSM de la personne qui les a gagnés, et y restent.
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, propose 37 lieux et fêtes, une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses et ses animations de bonne et de mauvaise réponse.
+« Décor », à l'accueil ou au salon, propose 37 lieux et fêtes, une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+
+Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
 
 ## Écrire ou modifier un questionnaire
 
@@ -93,7 +95,13 @@ Quatre sortes de questions : une seule bonne réponse, plusieurs bonnes réponse
 
 ## Lecture à voix haute
 
-« Lecture », au salon, fait lire la question, ou la question et ses réponses, ou rien. Les voix viennent du navigateur. Edge en propose treize en français, naturelles, de femmes et d'hommes (Belgique, France, Suisse, Québec) ; elles demandent une connexion Internet, et le texte lu est alors traité en ligne par Microsoft. Chrome a surtout celles de l'ordinateur, plus robotiques.
+« Lecture », au salon, fait lire la question, ou la question et ses réponses, ou rien. Un clic sur une voix la fait écouter tout de suite, avec la première question du quiz. Trois familles de voix :
+
+- **Microsoft, naturelles** : quinze voix françaises, belges, suisses et québécoises. Elles demandent de lancer Pikwizz depuis l'ordinateur, avec la bibliothèque Python `edge-tts` (`pip install edge-tts`, ou le dossier `site-packages` d'un programme qui l'a déjà, noté dans `outils/voix-microsoft.txt`, jamais publié).
+- **Google Gemini, expressives** : trente voix, six façons de lire ou une consigne libre. Il faut une clé API, à créer dans [Google AI Studio](https://aistudio.google.com/apikey) et à coller dans le panneau. L'usage est facturé par Google, à part de l'abonnement Google AI Pro : quelques centimes pour dix questions. La clé reste dans le navigateur ; elle n'entre dans aucun fichier.
+- **Celles du navigateur** : elles marchent partout. Edge en a de naturelles, Chrome surtout celles de l'ordinateur, plus robotiques.
+
+Dès le salon, les questions et les réponses s'enregistrent avec la voix choisie, puis restent dans le navigateur : rejouer un quiz ne redemande rien. Si une voix manque ou tarde plus de sept secondes, celle du navigateur prend le relais. Les émojis ne sont pas lus. Le texte des questions part chez Microsoft ou chez Google pour être prononcé.
 
 ## Images, vidéos et sons
 
@@ -108,7 +116,8 @@ Le bouton en forme d'écran passe du plein écran (sans les menus du navigateur)
 | Touche | Effet |
 |---|---|
 | Espace ou flèche droite | suite, ou passer l'extrait |
-| P | pause |
+| P | pause et reprise, à tout moment |
+| Q | afficher ou cacher le code QR, pendant la partie |
 | M | couper ou remettre le son |
 | F | plein écran |
 | G | vue partagée avec un GSM |
@@ -117,13 +126,21 @@ Le bouton en forme d'écran passe du plein écran (sans les menus du navigateur)
 
 ## Répondre
 
-Chaque question s'affiche en grand, puis les réponses s'ouvrent. Sur le GSM, on touche une dalle (elle s'enfonce et prend un bord épais), puis « Envoyer ma réponse ». Une réponse choisie mais pas envoyée part toute seule à la dernière seconde. Un GSM rechargé revient droit sur la piste.
+Chaque question s'affiche en grand, puis les réponses s'ouvrent. Sur le GSM, on touche une dalle (elle s'enfonce et prend un bord épais), puis « Envoyer ma réponse ». Une réponse choisie mais pas envoyée part toute seule à la dernière seconde.
+
+## Pause et reconnexion
+
+Le bouton pause, en haut à droite, arrête tout à n'importe quel moment de la partie : chrono, piste, musique, voix, vidéo et GSM. Le code QR et le code de la partie passent alors en grand, à côté du mot « Pause ». À la reprise, chaque chrono repart où il en était.
+
+Le bouton « code QR », juste à côté (touche Q), affiche le code à la demande dans un coin, puis le range. Une page fermée par erreur ? On rescanne avec le même GSM et le même navigateur, et on retrouve son personnage et ses points.
 
 ## Grandes classes
 
 Au-delà de 22 joueurs (ou de 12 si l'ordinateur peine), la piste passe en **mode foule** : la plupart des personnages deviennent des images animées, et ceux qui jouent un mood ou sont tout près restent en 3D. Au-delà de 30, les prénoms s'affichent à tour de rôle. Essayé avec 100 robots sur un portable ordinaire, pas encore avec 100 vrais GSM.
 
 ## Sons, musique et tension
+
+« Son et musique » règle séparément quatre volumes : la musique, les joueurs (moods et bruitages des personnages), le décor et le jeu (gong, roulement, boutons). Pendant une question, tous les bruitages se taisent et la musique continue ; ils reviennent avec la réponse.
 
 Les cris des personnages, les bruitages et les fonds sonores sont de vrais enregistrements, réglés au même volume. Seul le robot garde une voix fabriquée. Un fond ou un cri déplaît ? Coupe « Fond sonore du lieu » dans « Son et musique », ou retire la ligne dans `js/cris.js` ou `js/ambiances.js`.
 
@@ -133,7 +150,7 @@ Les morceaux sont lus en direct depuis [Wikimedia Commons](https://commons.wikim
 
 Pour ajouter un morceau, complète `PISTES` dans `js/musique.js`, puis ouvre `outils/sons.html?quoi=mus` : la page calcule le réglage de volume à recopier.
 
-La tension vient d'une vraie horloge, puis d'un vrai battement de cœur, pendant que la musique accélère un peu. Elle monte pendant les **5 dernières minutes** d'un chrono d'au moins 15 minutes. Pour un temps plus court, elle occupe environ le dernier tiers (7 secondes au minimum). Le réglage se trouve dans `fenetre()`, dans `js/musique.js`.
+La tension vient de la musique, qui accélère un peu. Au chrono d'atelier s'ajoutent une vraie horloge, puis un vrai battement de cœur. Elle monte pendant les **5 dernières minutes** d'un chrono d'au moins 15 minutes. Pour un temps plus court, elle occupe environ le dernier tiers (7 secondes au minimum). Le réglage se trouve dans `fenetre()`, dans `js/musique.js`.
 
 Le **chrono d'atelier** (1 à 120 minutes) sert à un travail en groupe, sans questions : durée, consigne à l'écran, musique, pause, une minute de plus ou de moins.
 
@@ -159,7 +176,7 @@ Le plus simple : le bouton d'ouverture de fichier, sur l'accueil, avec un fichie
 - `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo.
 - `info` : l'anecdote affichée avec la réponse, 300 signes au plus (facultatif).
 - `credit` : l'auteur et la licence de l'illustration (facultatif).
-- `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).
+- `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `parmi` : pour un pack à thème pris en partie, les personnages gardés (`{"stars": ["dicaprio", "jolie"]}`). `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).
 - `decor`, au même niveau que `titre` : le lieu conseillé, parmi ceux de `js/decors-liste.js` (facultatif).
 
 Pour le publier avec le site, place le fichier dans `quiz/`, ajoute son entrée dans `quiz/index.json` et une ligne dans `.gitignore`.
@@ -177,7 +194,7 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
 - `js/decors/` : les 37 lieux, un fichier chacun ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
-- `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute
+- `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
 - `js/medias.js` : images, vidéos et sons d'illustration
 - `js/partie.js` : règles et points, testés par `npm test`
 - `outils/planche.html`, `outils/scene.html` et `outils/sons.html` : voir les avatars, voir les décors, mesurer le volume des sons

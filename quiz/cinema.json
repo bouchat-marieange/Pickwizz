@@ -3,7 +3,7 @@
  "titre": "Silence, ça tourne !",
  "sujet": "Cinéma : sept vrais extraits de film à reconnaître, du train des frères Lumière aux zombies",
  "decor": "cinema",
- "packs": ["stars","acteurs","horreur","humain"],
+ "packs": ["stars","acteurs","humain"],
  "verrous": ["chaplin","murphy"],
  "deblocage": "defi",
  "gagnants": "trois",

@@ -8,6 +8,7 @@ export const brancher = (ctx) => { decodeur = ctx; avancer(); };
 // Une clé : un personnage du catalogue, une famille de cris (« rire », « clochette »…) ou, avec un #, un bruitage
 export const connu = (cle) => (cle[0] === '#' ? cle.slice(1) in BRUITAGES : !!CRIS[VOIX[cle] ?? cle]);
 const fiches = (cle) => { if (cle[0] === '#') { const b = BRUITAGES[cle.slice(1)]; return b ? [{ ...b, appel: [b.d] }] : []; } return [CRIS[VOIX[cle] ?? cle]].flat().filter(Boolean); };
+export const humaine = (id) => /^voix_/.test(VOIX[id] || '');
 export const aHumeur = (cle, h) => fiches(cle).some((f) => f[h]);
 // Combien de personnages partagent cette voix : ceux-là prennent chacun leur hauteur
 const partage = {}; for (const v of Object.values(VOIX)) partage[v] = (partage[v] || 0) + 1; export const partagee = (id) => partage[VOIX[id]] > 1;

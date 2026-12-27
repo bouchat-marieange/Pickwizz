@@ -5,7 +5,7 @@ import { MOODS } from './moods.js';
 const NOMS = ['Zoé', 'Bilal', 'Margaux', 'Tom', 'Inès', 'Lucas', 'Yasmine', 'Jef', 'Chloé', 'Karim', 'Emma', 'Noah', 'Lina', 'Hugo', 'Aya', 'Nathan', 'Sofia', 'Milan', 'Jade', 'Adam', 'Léa', 'Ilyas', 'Nina', 'Arthur', 'Salma', 'Victor', 'Élise', 'Amir', 'Louise', 'Oscar'];
 const un = (l) => l[Math.floor(Math.random() * l.length)], entre = (a, b) => a + Math.random() * (b - a); let n = 0;
 export class Robot {
-  constructor(parler) { this.i = n++; this.pid = `robot${String(this.i).padStart(4, '0')}`; this.parler = (m) => parler(this.pid, m); this.niveau = entre(0.35, 0.9); this.m = []; this.parler({ t: 'bonjour', nom: `${NOMS[this.i % NOMS.length]}${this.i >= NOMS.length ? ` ${1 + Math.floor(this.i / NOMS.length)}` : ''}`, avatar: null }); }
+  constructor(parler) { this.i = n++; this.pid = `robot${String(this.i).padStart(4, '0')}`; this.parler = (m) => parler(this.pid, m); this.niveau = entre(0.35, 0.9); this.m = []; this.parler({ t: 'bonjour', nom: `${NOMS[this.i % NOMS.length]}${this.i >= NOMS.length ? ` ${1 + Math.floor(this.i / NOMS.length)}` : ''}`, avatar: { de: true } }); }
   dans(s, f) { this.m.push(setTimeout(f, s * 1000)); }
   // La partie lui souffle la bonne réponse ; il s'en sert selon son niveau.
   voir(partie) {
@@ -15,7 +15,7 @@ export class Robot {
     if (partie.phase === 'salon') { const danser = () => { this.parler(Math.random() < 0.35 ? { t: 'emote', q: un(EMOTES) } : { t: 'mood', q: un(Object.keys(MOODS)) }); this.dans(entre(8, 30), danser); }; this.dans(entre(4, 25), danser); }
     if (partie.phase === 'question') { const q = partie.q, sait = Math.random() < this.niveau, tout = partie.ordre.map((_, k) => k), pos = (l) => l.map((k) => partie.ordre.indexOf(k)); if (Math.random() < 0.04) return;
       const rep = q.type === 'sondage' ? [un(tout)] : q.type === 'ordre' ? (sait ? pos(q.choix.map((_, k) => k)) : [...tout].sort(() => Math.random() - 0.5)) : sait ? (q.type === 'multi' ? pos(q.bonnes) : pos([un(q.bonnes)])) : q.type === 'multi' ? tout.filter(() => Math.random() < 0.5) : [un(tout)];
-      const repondre = () => { if (partie.pause) return this.dans(1, repondre); this.parler({ t: 'rep', r: rep.length ? rep : [0] }); this.humeur(sait ? ['fierte', 'zen', 'chance', 'musique', 'idee'] : ['stress', 'question', 'peur', 'reflexion', 'tournis'], 0.3, 1.5, 6); };
+      const repondre = () => { if (partie.pause || partie.gel) return this.dans(1, repondre); this.parler({ t: 'rep', r: rep.length ? rep : [0] }); this.humeur(sait ? ['fierte', 'zen', 'chance', 'musique', 'idee'] : ['stress', 'question', 'peur', 'reflexion', 'tournis'], 0.3, 1.5, 6); };
       this.dans(Math.min(partie.duree * 0.93, entre(0.12, 0.7) * partie.duree + entre(0, 2)), repondre); }
     if (partie.phase === 'resultat') { const j = partie.joueurs.get(this.pid); this.humeur(j?.part === 1 ? ['joie', 'fete', 'fierte', 'jackpot', 'bravo'] : ['tristesse', 'colere', 'honte', 'surprise', 'rire', 'brise'], 0.4, 6.5, 11); }
     if (['classement', 'podium'].includes(partie.phase)) this.humeur(['bravo', 'joie', 'fete', 'rire', 'surprise', 'amour'], 0.4, 3, 12);
