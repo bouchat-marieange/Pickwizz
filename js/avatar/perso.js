@@ -10,6 +10,11 @@ import { CORPS as ANCIENS } from './corps.js';
 import { CORPS2 } from './corps2.js';
 import { ACCESSOIRES } from './accessoires.js';
 import './accessoires2.js';
+import './sport.js';
+import './sport2.js';
+import './cours.js';
+import './bas.js';
+import './chaussures2.js';
 import { CARACTERES } from './caractere.js';
 import { HUMEURS } from './humeurs.js';
 import { MOODS, SUPERS, HUMEUR } from '../moods.js';
@@ -30,6 +35,7 @@ const toiles = new Map(); // les textures sont communes à tous les exemplaires 
 const peaux = new Map(), reliefs = new Map(); // la peau et le relief du visage aussi : on ne les taille qu'une fois
 // On garde en réserve les dernières formes taillées, pas toutes : un humain a des milliers de variantes
 const ranger = (m, k, v, n) => { m.set(k, v); if (m.size > n) { const [c, x] = m.entries().next().value; m.delete(c); for (const g of [x, x.g, x.i]) g?.dispose?.(); } return v; };
+const JAMBE = 0.36, JOUR = 0.06; // hauteur minimale des jambes ; demi-écart garanti entre les deux pieds, pour qu'ils ne se collent jamais
 const BRAS0 = 1.0; // angle des bras au moment où la peau est taillée
 // Trois niveaux de détail : 0 de près, 1 en petite troupe, 2 dans la foule
 const NIVEAUX = [{ pas: 0.04, couches: 11, fin: 1 }, { pas: 0.052, couches: 5, fin: 0.7 }, { pas: 0.07, couches: 3, fin: 0.45 }];
@@ -44,7 +50,7 @@ export class Perso {
     const teintes = teinteur(robe.t); this.teinte = this.teintes = teintes; this.robe = robe; this.fond = this.teinte(this.c.fond); this.matiere = robe.matiere || this.c.matiere || 'fourrure';
     this.objet = new THREE.Group();   // placé par le décor
     this.racine = new THREE.Group();  // sauts et pirouettes ; repère de la déformation
-    this.corps = new THREE.Group(); this.jambe = this.c.pattes === null ? this.c.jambe : Math.max(0.25, (this.c.jambe ?? 0.2) + 0.06); this.corps.position.y = this.jambe; // assez de jambe pour rester visible d'en haut
+    this.corps = new THREE.Group(); this.jambe = this.c.pattes === null ? this.c.jambe : Math.max(JAMBE, (this.c.jambe ?? 0.2) + 0.1); this.corps.position.y = this.jambe; // assez de jambe pour rester visible d'en haut
     this.socle = new THREE.Group(); this.objet.add(this.socle); this.socle.add(this.racine); this.racine.add(this.corps); // socle : la hauteur des semelles
     this.mats = new Map(); this.yeux = []; this.ballants = []; this.tics = []; this.p = poseNeutre();
     const c = this.c;
@@ -57,8 +63,8 @@ export class Perso {
     this.hauteur = this.corps.position.y + this.tete.position.y + this.T.H;
     this.batirCorps(); this.batirMembres(); c.batir?.(this); this.coudre(); this.batirVisage(); c.habiller?.(this); // habiller : cheveux, vêtements et chaussures qui font partie du personnage
     this.teinte = (x) => x; // les accessoires gardent leurs couleurs, quelle que soit la robe
-    for (const s of ['habit', 'pieds', 'tete', 'yeux', 'visage', 'cou', 'main', 'aura']) if (this.f[s]) ACCESSOIRES[s][this.f[s]].poser(this);
-    souder(this.racine);
+    for (const s of ['bas', 'habit', 'pieds', 'tete', 'yeux', 'visage', 'cou', 'main', 'aura']) if (this.f[s]) ACCESSOIRES[s][this.f[s]].poser(this);
+    this.degager(); souder(this.racine);
     this.def = new Deformeur(this.racine, this.hauteur - this.socle.position.y, this.jambes ? this.jambe : 0); this.def.habiller(this.racine);
     if (this.dehors) souder(this.dehors);
     this.R = { tx: new Ressort(0, 150, 11), ty: new Ressort(0, 130, 12), tz: new Ressort(0, 140, 9), o: new Ressort(1, 260, 9), b: new Ressort(1, 260, 9), gx: new Ressort(0, 120, 13), gy: new Ressort(0, 120, 13), z: new Ressort(1, 160, 10) };
@@ -159,20 +165,34 @@ export class Perso {
       [this.brasG, this.brasD] = this.bras;
     }
     if (c.pattes !== null) {
-      const j = this.corps.position.y, r = J.r ?? 0.17, cj = J.c || c.fond, pied = J.pied || cj, h = J.h ?? r * 0.66;
+      const j = this.corps.position.y, r = J.r ?? 0.155, cj = J.c || c.fond, pied = J.pied || cj, h = J.h ?? r * 0.66;
       this.jambes = this.paire((s) => {
         const x = J.x ?? C.a(C.H * 0.18) * 0.52, y = j + 0.1, b = new Boudin({ long: y - h - 0.012, nb: 2 }), att = this.groupe(this.racine, s * x, y, J.z ?? 0); att.scale.x = s; att.add(b.groupe); // plante des pieds au ras du sol
         b.figer(0); b.pli.k = 160; b.pli.c = 10; b.br = chair.branche();
         chair.tube(b.groupe, [[0, 0.04, 0], [0, -b.long, 0]], r, r * 0.94, () => cj, { os: b.os, br: b.br, k: J.k ?? 0.1, poil: 0.7, seg: 3 }).membre = s < 0 ? 3 : 4;
         if (J.batir) J.batir(this, b.bout, s, b.br); else chair.boule(b.bout, pied, { p: [0, 0, r * 0.36], s: [r * 1.08, h, r * 1.42], br: b.br, k: 0.07, poil: 0.5 });
-        return b;
+        this.separer(b, att, x, s); return b;
       });
     }
+  }
+  // Mesure ce qui dépasse vers l'intérieur (jambe, pied, orteils, griffes) et écarte la jambe juste assez pour laisser un jour entre les deux
+  separer(b, att, x, s) {
+    att.updateMatrixWorld(true); const v = new THREE.Vector3(), I = att.matrixWorld.clone().invert(), M = new THREE.Matrix4(); let d = 0;
+    for (const q of this.chair.prims) if (q.br === b.br) { M.copy(I).multiply(q.noeud.matrixWorld).multiply(q.L); if (q.pts) for (let i = 0; i < q.ray.length; i++) d = Math.max(d, q.ray[i] - v.set(q.pts[i * 3], q.pts[i * 3 + 1], q.pts[i * 3 + 2]).applyMatrix4(M).x); else if (q.r) { const e = M.elements; d = Math.max(d, Math.hypot(e[0] * q.r[0], e[4] * q.r[1], e[8] * q.r[2]) - e[12]); } }
+    b.bout.traverse((o) => { if (!o.isMesh) return; const P = o.geometry.attributes.position; M.copy(I).multiply(o.matrixWorld); for (let i = 0; i < P.count; i += 2) d = Math.max(d, -v.fromBufferAttribute(P, i).applyMatrix4(M).x); });
+    att.position.x = s * Math.max(x, d + JOUR + (this.f.pieds || this.c.humain ? 0.03 : 0)); /* chaussé, le pied prend plus de place */ att.updateMatrixWorld(true);
+  }
+  // Une fois les chaussures, les bottes ou les volants posés, s'il ne reste qu'un fil entre les deux pieds, les jambes s'écartent encore un peu
+  degager() {
+    if (!this.jambes) return; const v = new THREE.Vector3(), M = new THREE.Matrix4(); this.racine.updateMatrixWorld(true); let manque = 0;
+    for (const b of this.jambes) { const att = b.groupe.parent, I = att.matrixWorld.clone().invert(); let d = 0; b.groupe.traverse((o) => { if (!o.isMesh || o.isSkinnedMesh) return; const P = o.geometry.attributes.position; M.copy(I).multiply(o.matrixWorld); for (let i = 0; i < P.count; i++) d = Math.max(d, -v.fromBufferAttribute(P, i).applyMatrix4(M).x); }); manque = Math.max(manque, d + JOUR - Math.abs(att.position.x)); }
+    for (const o of this.racine.children) { if (!o.isSkinnedMesh || o === this.peau || o === this.poils) continue; const P = o.geometry.attributes.position; let x = 9; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y > 0.03 && y < this.jambe * 0.5) x = Math.min(x, Math.abs(P.getX(i))); } manque = Math.max(manque, 0.045 - x); } // pantalon large
+    if (manque > 0) for (const b of this.jambes) { const x = b.groupe.parent.position; x.x += Math.sign(x.x) * Math.min(manque, 0.08); }
   }
   // Taille la peau (ou la reprend si un autre exemplaire l'a déjà taillée), puis la coud sur les os
   coudre() {
     const { c, chair, hd, f } = this; this.racine.updateMatrixWorld(true);
-    const S = MATIERES[this.matiere], N = NIVEAUX[this.niveau], cle = [this.cle, f.robe, f.tete ? 1 : 0, this.niveau].join('.');
+    const S = MATIERES[this.matiere], N = NIVEAUX[this.niveau], cle = [this.cle, f.robe, f.tete ? 1 : 0, f.pieds ? 1 : 0, this.niveau].join('.');
     if (!peaux.has(cle)) {
       chair.figer(); const t = this.tete.matrixWorld.elements, masque = (x, y, z) => this.rase(x - t[12], y - t[13], z - t[14]);
       const g = chair.habiller(chair.tailler(N.pas), { teinte: this.teinte, masque }), n = N.couches, i = new THREE.InstancedBufferGeometry();
@@ -277,7 +297,7 @@ export class Perso {
     if (m.cri) this.dire('cri', m.cri); this.geste = { nom: `mood ${id}`, f: HUMEURS[id], d, t: 0 }; this.faits = new Set(); this.vol = null; return this;
   }
   superMood(id, plein, fort) {
-    if (!JEUX) { chargerSupers().then(() => JEUX && !this.jete && this.superMood(id, plein, fort)); return this; }
+    if (!JEUX) { this.finirMood(); const n = this.demande; chargerSupers().then(() => JEUX && !this.jete && n === this.demande && this.superMood(id, plein, fort)); return this; } // (un autre mood demandé entre-temps passe devant)
     const m = SUPERS[id]; this.finirMood(); this.humeur = { g: this.groupe(this.objet), objets: new Map(), tics: [], ballants: [], t: 0, d: m.d, plein, fort, scene: true }; if (this.dehors) this.dehors.visible = false; if (this.objetMain) this.objetMain.visible = false;
     if (m.cri) this.dire('cri', m.cri); this.geste = { nom: `super ${id}`, f: JEUX[id], d: m.d, t: 0 }; this.faits = new Set(); this.vol = null; return this;
   }
@@ -285,7 +305,7 @@ export class Perso {
   coup(type) { this.surCoup?.(type); }
   // Écrasé par la masse d'un barbare, puis regonflé
   aplatir(retard = 0) { this.plat = { t: -retard, d: 2.4 }; }
-  finirMood() { const h = this.humeur; if (!h) return; this.humeur = null; if (h.scene) { h.objets.forEach(jeterPerso); h.teint?.forEach(([m, c, e]) => { m.color.copy(c); if (e) m.emissive.copy(e); }); if (this.objetMain) this.objetMain.visible = true; if (this.geste?.nom.startsWith('super ')) this.geste = null; } jeterPerso(h.g); if (this.dehors) this.dehors.visible = true; }
+  finirMood() { const h = this.humeur; this.demande = (this.demande || 0) + 1; if (!h) return; this.humeur = null; if (h.scene) { h.objets.forEach(jeterPerso); h.teint?.forEach(([m, c, e]) => { m.color.copy(c); if (e) m.emissive.copy(e); }); if (this.objetMain) this.objetMain.visible = true; if (this.geste?.nom.startsWith('super ')) this.geste = null; } jeterPerso(h.g); if (this.dehors) this.dehors.visible = true; }
   ticMood(dt, p) {
     const h = this.humeur; h.t += dt; if (h.t >= h.d) return this.finirMood(); if (h.scene) return;
     const a = Math.min(1, h.t / 0.38), z = Math.min(1, (h.d - h.t) / 0.3), k = Math.max(0.001, (1 + 2.2 * (a - 1) ** 3 + 1.2 * (a - 1) ** 2) * z * z * (3 - 2 * z)), y = this.hauteur * 0.52; // ils jaillissent du ventre

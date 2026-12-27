@@ -98,7 +98,7 @@ Quatre sortes de questions : une seule bonne réponse, plusieurs bonnes réponse
 « Lecture », au salon, fait lire la question, ou la question et ses réponses, ou rien. Un clic sur une voix la fait écouter tout de suite, avec la première question du quiz. Trois familles de voix :
 
 - **Microsoft, naturelles** : quinze voix françaises, belges, suisses et québécoises. Elles demandent de lancer Pickwizz depuis l'ordinateur, avec la bibliothèque Python `edge-tts` (`pip install edge-tts`, ou le dossier `site-packages` d'un programme qui l'a déjà, noté dans `outils/voix-microsoft.txt`, jamais publié).
-- **Google Gemini, expressives** : trente voix, six façons de lire ou une consigne libre. Il faut une clé API, à créer dans [Google AI Studio](https://aistudio.google.com/apikey) et à coller dans le panneau. L'usage est facturé par Google, à part de l'abonnement Google AI Pro : quelques centimes pour dix questions. La clé reste dans le navigateur ; elle n'entre dans aucun fichier.
+- **Google Gemini, payantes** : trente voix, six façons de lire ou une consigne libre. Il faut une clé API, à créer dans [Google AI Studio](https://aistudio.google.com/apikey) et à coller dans le panneau. L'usage est facturé par Google, à part de l'abonnement Google AI Pro : le panneau affiche une estimation en dollars pour le quiz ouvert (environ 0,04 $ pour dix questions et leurs réponses, le double à partir du 1er janvier 2027). La clé reste dans le navigateur ; elle n'entre dans aucun fichier.
 - **Celles du navigateur** : elles marchent partout. Edge en a de naturelles, Chrome surtout celles de l'ordinateur, plus robotiques.
 
 Dès le salon, les questions et les réponses s'enregistrent avec la voix choisie, puis restent dans le navigateur : rejouer un quiz ne redemande rien. Si une voix manque ou tarde plus de sept secondes, celle du navigateur prend le relais. Les émojis ne sont pas lus. Le texte des questions part chez Microsoft ou chez Google pour être prononcé.
@@ -126,7 +126,7 @@ Le bouton en forme d'écran passe du plein écran (sans les menus du navigateur)
 
 ## Répondre
 
-Chaque question s'affiche en grand, puis les réponses s'ouvrent. Sur le GSM, on touche une dalle (elle s'enfonce et prend un bord épais), puis « Envoyer ma réponse ». Une réponse choisie mais pas envoyée part toute seule à la dernière seconde.
+Chaque question s'affiche en grand, puis les réponses s'ouvrent. Sur le GSM, on touche une dalle (elle s'enfonce et prend un bord épais), puis « Envoyer ma réponse ». Une réponse choisie mais pas envoyée part toute seule à la dernière seconde. Une réponse envoyée se change encore avec « Changer ma réponse », tant que tout le monde n'a pas répondu et qu'il reste du temps ; l'ancienne compte jusqu'à l'envoi de la nouvelle, et la rapidité se mesure alors sur la nouvelle.
 
 ## Pause et reconnexion
 

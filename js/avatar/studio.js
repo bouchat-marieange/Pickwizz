@@ -30,9 +30,9 @@ export class Vitrine {
     this.cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
 const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }), sol = new THREE.Mesh(new THREE.CylinderGeometry(0.94, 0.98, 0.16, 64), [mat('#E8384F'), mat('#F7C98A'), mat('#E8384F')]), bord = new THREE.Mesh(new THREE.TorusGeometry(0.925, 0.032, 10, 72), mat('#FFF4E0')); sol.position.y = -0.085; sol.receiveShadow = true; bord.rotation.x = Math.PI / 2; bord.position.y = -0.005; this.scene.add(sol, bord);
     this.pivot = new THREE.Group(); this.scene.add(this.pivot);
-    this.angle = 0; this.vAngle = 0; let x0 = null, bouge = 0;
+    this.angle = 0; this.vAngle = 0; this.but = null; this.recul = 1; let x0 = null, bouge = 0;
     canvas.addEventListener('pointerdown', (e) => { x0 = e.clientX; bouge = 0; try { canvas.setPointerCapture(e.pointerId); } catch { /* */ } });
-    canvas.addEventListener('pointermove', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = e.clientX; bouge += Math.abs(d); this.angle += d * 0.012; this.vAngle = d * 0.4; this.perso?.def.torsion.pousser(d * 0.12); });
+    canvas.addEventListener('pointermove', (e) => { if (x0 === null) return; const d = e.clientX - x0; x0 = e.clientX; bouge += Math.abs(d); this.but = null; this.angle += d * 0.012; this.vAngle = d * 0.4; this.perso?.def.torsion.pousser(d * 0.12); });
     canvas.addEventListener('pointerup', () => { if (x0 !== null && bouge < 6 && this.perso) { this.perso.def.choc(1); this.perso.faire('touche'); this.surTape?.(this.perso); } x0 = null; });
     canvas.addEventListener('pointercancel', () => { x0 = null; });
     let avant = performance.now();
@@ -45,12 +45,14 @@ const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }),
     if (geste) p.faire(geste);
     return p;
   }
+  // Un quart de tour à gauche (-1) ou à droite (1), ou retour de face (0). Rend le côté montré : 0 de face, 1 et 3 de profil, 2 de dos.
+  tourner(sens) { const q = Math.PI / 2, tour = Math.PI * 2; if (!sens) { this.angle -= Math.round(this.angle / tour) * tour; this.but = 0; } else { this.but = (Math.round((this.but ?? this.angle) / q) + sens) * q; this.perso?.def.torsion.pousser(sens * 2.4); } this.vAngle = 0; return ((Math.round(this.but / q) % 4) + 4) % 4; }
   image(dt) {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h || !this.perso) return;
     if (this.w !== w || this.h !== h) { this.w = w; this.h = h; this.rendu.setSize(w, h, false); this.cam.aspect = w / h; }
-    this.vAngle *= Math.exp(-dt * 4); this.angle += this.vAngle * dt; this.pivot.rotation.y = this.angle;
+    this.vAngle *= Math.exp(-dt * 4); this.angle += this.vAngle * dt; if (this.but !== null) this.angle += (this.but - this.angle) * Math.min(1, dt * 7); this.pivot.rotation.y = this.angle;
     const f = this.perso.f, H = this.perso.hauteur + (f.tete || f.aura ? 0.72 : 0.42), large = f.aura || f.main ? 1.25 : 1.05;
-    const dist = Math.max(H / 2 + 0.14, large / this.cam.aspect) / Math.tan((14 * Math.PI) / 180) * 1.05;
+    const dist = Math.max(H / 2 + 0.14, large / this.cam.aspect) / Math.tan((14 * Math.PI) / 180) * 1.05 * this.recul;
     this.dist = this.dist ? this.dist + (dist - this.dist) * Math.min(1, dt * 6) : dist;
     this.cam.position.set(0, H * 0.52 + 0.45, this.dist); this.cam.lookAt(0, H * 0.48 - 0.12, 0); this.cam.updateProjectionMatrix();
     this.perso.tic(dt); this.rendu.render(this.scene, this.cam);

@@ -146,5 +146,5 @@ export function coiffer(p, { coupe, couleur, c2 = null, pilosite = '', poil = nu
   poser('coupe', COUPES[coupe], couleur); if (pilosite) poser('barbe', PILOSITES[pilosite], poil || (couleur === 'arcenciel' ? '#B24FE0' : couleur), { y: p.yb, z: (x, y) => p.T.z(x, y) });
 }
 // Ces coiffures-là se posent sur les cheveux sans les cacher
-const OUVERTS = new Set(['couronne', 'cornes', 'lapin', 'hache', 'fleurs', 'helice', 'fete', 'diademe', 'bandeau', 'casqueaudio', 'serretete', 'aureole']);
+const OUVERTS = new Set(['couronne', 'cornes', 'lapin', 'hache', 'fleurs', 'helice', 'fete', 'diademe', 'bandeau', 'casqueaudio', 'serretete', 'aureole', 'visiere', 'bandeausport']);
 export { OUVERTS, mele, eclat };

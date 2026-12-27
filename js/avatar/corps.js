@@ -244,7 +244,7 @@ export const CORPS = {
   },
   nuage: {
     matiere: 'nuage', fond: '#DDF3FE', tete: { A: 0.66, H: 1.06, D: 0.76, m: 2.1, n: 2 }, cou: 0.28,
- jambe: 0.2, sansTete: false,
+ jambe: 0.4, sansTete: false,
     yeux: [[0.21, 0.55, 0.095, 0.135]], bouche: { y: 0.4, l: 0.4, style: 'sourire' }, joues: { x: 0.36, y: 0.4, l: 0.2, c: '#F98CA0' },
     bras: { y: 0.42, l: 0.24, r: 0.125, r1: 0.11, rentre: -0.14, rm: 0.12 }, pattes: { r: 0.14, x: 0.26 }, chapeau: { r: 0.62, incl: -0.05 }, haut: 0.98, sousChapeau: { A: 0.42, H: 0.9, D: 0.9, m: 2.1, y0: 0.4, r: 0.95 },
     batir(p) { [[-0.62, 0.42, 0.3], [0.62, 0.42, 0.3], [-0.52, 0.72, 0.28], [0.52, 0.72, 0.28], [0.02, 0.98, 0.42, -0.04], [-0.33, 0.88, 0.27, -0.05], [0.36, 0.86, 0.27, -0.05], [-0.44, 0.17, 0.26], [0.44, 0.17, 0.26], [0, 0.13, 0.3], [0, 0.6, 0.5, -0.24], [-0.35, 0.5, 0.36, -0.3], [0.35, 0.5, 0.36, -0.3]].forEach(([x, y, r, z = 0], i) => { const g = p.groupe(p.tete, x, y, z); p.chair.boule(g, y < 0.25 ? '#B9E2F8' : '#DDF3FE', { s: [r, r, r * 0.92], k: 0.06 }); p.anime((t) => g.scale.setScalar(1 + 0.045 * S(t * 1.6 + i * 1.3))); }); },

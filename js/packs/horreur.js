@@ -1,5 +1,5 @@
-// Pack « Méchants de cinéma » : huit archétypes de films d'horreur, repeints en jouets. Peur pour rire, promis.
-// En tête de fichier, l'établi commun à horreur, noel, halloween et survivants : poses calculées, drapés, coutures, souliers, objets tenus.
+// Pack « Les affreux du vieux manoir » : six frayeurs de contes et de foire, repeintes en jouets. Peur pour rire, promis.
+// En tête de fichier, l'établi commun à horreur, noel et halloween : poses calculées, drapés, coutures, souliers, objets tenus.
 import { THREE, geo, fuseau, relief, forme, etoile, coeur, toileTexture, maille } from '../avatar/outils.js';
 import { personne, eclat, mele } from '../avatar/humain.js';
 import { enfiler } from '../avatar/garderobe.js';
@@ -168,32 +168,6 @@ export const CORPS = {
       if (!p.f.main) corbeau(p);
     },
   },
-  // Elle sort de tout ce qui est carré et humide : puits, écran, machine à laver. Elle s'excuse chaque fois
-  puits: personne((v) => ({
-    peau: v.peau || '#C6D9DC', corpulence: 'menue', taille: 2.75, coupe: 'long', cheveux: v.cheveux || '#1A1D28', regard: 'grands', iris: v.iris || '#6FA9B8', sourcils: 'fins', nez: 'petit', cils: 'bas', joues: v.joues || '#8FC0CC', bouche: { style: 'mince', l: 0.3, y: 0.2 }, jambes: v.peau || '#C6D9DC',
-    vetements: [['robe', { c: v.robe || '#EEF1EA', c2: v.lisere || '#CFD9D3', long: 0.66, evase: 0.12, plis: 7, manche: 0.82 }]],
-    plus(p) {
-      const T = p.T, H = p.c.tronc.H, c = v.cheveux || '#1A1D28', r = p.groupe(p.tete, 0.12, T.H * 0.97, 0.1), i = p.groupe(r); // le rideau de cheveux, une moitié de visage derrière
-      const n = 6; for (let k = 0; k < n; k++) { const x = 0.05 + k * 0.088, l = -0.3 - 0.16 * bat(k * 1.7), z = (y, X = x) => T.z(min(X, T.a(max(0.06, y)) * 0.93), max(0.06, y)) + 0.05; i.add(p.piece(fuseau([[0.02 - 0.12 + k * 0.03, 0.0, 0], [x - 0.12, -0.06 - T.H * 0.12, z(T.H * 0.78) - 0.1], [x - 0.11, T.H * (0.5 - 0.97), z(T.H * 0.5) - 0.08], [x - 0.13, T.H * (0.2 - 0.97), z(T.H * 0.2) - 0.07], [x - 0.15, l - T.H * 0.97 + 0.2, z(0.06) - 0.1]], 0.07, 0.02, { milieu: 0.075, seg: 18, cotes: 9 }), k % 2 ? c : eclat(c, 1.35), { s: [1, 1, 1] }, 'cheveux')); } p.ballant(i, { raideur: 40, amorti: 3, force: 0.5 });
-      p.anime((t, dt, q) => { const k = max(0, q.ai); r.rotation.z += (0.42 * k + 0.015 * S(t * 1.4) - r.rotation.z) * min(1, dt * 8); r.position.x += (0.12 + 0.14 * k - r.position.x) * min(1, dt * 8); });
-      if (!p.f.tete) { const o = p.groupe(p.tete, -0.12, T.H + 0.055, -0.02); o.rotation.set(0.1, 0.5, 0.16); const s = courbe((q) => { q.moveTo(0.05, 0.05); q.absarc(0, 0, 0.29, 0.35, TAU - 0.05); q.lineTo(0.05, 0.05); }); const g = relief(s, 0.016, 0.012); o.add(p.piece(g, (x, y) => (abs(S(atan2(y, x) * 5)) < 0.1 ? '#8CCB6E' : v.feuille || '#4E9A57'), { r: [-PI / 2, 0, 0] }, 'feuille')); for (const [m, R, h, cf] of [[7, 0.085, 0.03, '#FFE3EE'], [5, 0.05, 0.06, '#FFFFFF']]) for (let q = 0; q < m; q++) { const a = (q / m) * TAU + R * 9; o.add(p.piece(geo.boule(10), cf, { p: [-0.06 + C(a) * R, h + 0.015, 0.05 + S(a) * R], r: [0, -a, 0.55], s: [0.062, 0.02, 0.036] })); } o.add(p.piece(geo.boule(10), '#FFD23F', { p: [-0.06, 0.085, 0.05], s: 0.03 })); p.ballant(o, { raideur: 70, amorti: 4, force: 0.5 }); }
-      const e = p.groupe(p.socle, 0, 0.012, 0.03); verre(p, e, geo.cyl(1, 1, 36), v.eau || '#7FC4E0', { s: [0.5, 0.008, 0.4] }); const o2 = [0, 1].map(() => { const m = p.piece(geo.tore(0.035), '#D9F2FF', { p: [0, 0.008, 0], r: [PI / 2, 0, 0], s: 0.2, ombre: false }); m.userData.libre = true; e.add(m); return m; }); p.anime((t) => o2.forEach((m, k) => { const q = (t * 0.35 + k * 0.5) % 1; m.scale.set(0.12 + 0.34 * q, 0.1 + 0.27 * q, 0.2 * (1 - q) + 0.01); }));
-      parfois(p, 'goutte', 1.1, () => ({ x: (Math.random() - 0.5) * 0.7, y: p.jambe + H * 0.4, z: 0.25, large: 0.05, force: 0.25 })); surBras(p, 3, (os, s, R) => { for (let k = 0; k < combien(p, 7); k++) { const a = (k / 7) * TAU; os.add(p.piece(geo.cone(5), v.robe || '#EEF1EA', { p: [S(a) * R * 1.25, 0.0, C(a) * R * 1.25], r: [PI, 0, 0], s: [0.04, 0.1 + 0.04 * (k % 2), 0.02] }, 'tissu')); } });
-    },
-  })),
-  // Un masque découpé dans un carton de déménagement, une perceuse à rendre, et un sens du moment déplorable
-  masque: personne((v) => ({
-    peau: v.peau || '#8E5638', corpulence: 'athletique', taille: 3.85, coupe: 'rase', cheveux: '#2A1C18', regard: 'ronds', iris: 'noisette', sourcils: 'aucun', nez: 'petit', bouche: { style: 'sourire', l: 0.36, y: 0.2 }, gants: v.gants || '#E0B04A',
-    vetements: [['chemise', { c: v.chemise || '#B8442F', c2: '#2A2230', c3: '#F2D9A8', motif: 'carreaux', manche: 0.62 }], ['salopette', { c: v.bleu || '#4A5F78' }]],
-    plus(p) {
-      const T = p.T, H = p.c.tronc.H, L = p.lentilles.find((l) => l.s > 0), oeil = (s) => tour(12, (k) => [s * L.x + C(k * TAU) * L.rx * 1.35, L.y - 0.45 * T.H + S(k * TAU) * L.ry * 1.28]), y0 = 0.45 * T.H, yb = p.yb - y0, c = v.carton || '#E2BC86';
-      feuille(p, T, p.tete, { cy: y0, rond: false, pts: [[-0.4, 0.4], [-0.1, 0.43], [0.2, 0.4], [0.43, 0.41], [0.46, 0.05], [0.44, -0.2], [0.36, -0.4], [0.05, -0.38], [-0.33, -0.4], [-0.45, -0.18], [-0.46, 0.1]], trous: [oeil(1), oeil(-1), [[-0.2, yb + 0.05], [-0.1, yb + 0.075], [0, yb + 0.05], [0.1, yb + 0.075], [0.2, yb + 0.05], [0.17, yb - 0.075], [0, yb - 0.095], [-0.17, yb - 0.075]]], couleur: c, lisere: eclat(c, 0.62), off: 0.085, ep: 0.02, dessiner(g, W, Q, X, Y) { g.fillStyle = eclat(c, 0.9); for (let i = 0; i < 26; i++) g.fillRect(0, (i / 26) * Q, W, Q * 0.012); g.fillStyle = '#7A4A2A'; g.font = `700 ${Q * 0.1}px Gabarito, sans-serif`; g.save(); g.translate(X(-0.06), Y(0.24)); g.fillText('HAUT', 0, 0); g.restore(); const u = X(0.31) , w = Y(0.2); g.beginPath(); g.moveTo(u, w - Q * 0.1); g.lineTo(u + W * 0.045, w - Q * 0.03); g.lineTo(u + W * 0.016, w - Q * 0.03); g.lineTo(u + W * 0.016, w + Q * 0.04); g.lineTo(u - W * 0.016, w + Q * 0.04); g.lineTo(u - W * 0.016, w - Q * 0.03); g.lineTo(u - W * 0.045, w - Q * 0.03); g.fill(); g.strokeStyle = '#3A2A24'; g.lineWidth = W * 0.022; g.lineCap = 'round'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(X(s * 0.34), Y(L.y - y0 + 0.21)); g.lineTo(X(s * 0.1), Y(L.y - y0 + 0.145)); g.stroke(); } } });
-      sangle(p, y0 + 0.1, '#8E97A6', 0.03, 0.7, 1.3, 2.2, 0.05); for (const [x, y, r, w] of [[-0.36, y0 + 0.12, 0.5, 0.2], [0.37, y0 + 0.1, -0.4, 0.2], [0.05, y0 - 0.33, 0.08, 0.2]]) { const g = p.surFace(new THREE.Group(), x, y, 0.075); g.rotateZ(r); g.add(p.piece(geo.boite(0.1), '#A9B2C0', { s: [w, 0.075, 0.012] }, 'vernis')); }
-      if (p.niveau < 2) { const cr = p.groupe(p.tete, T.a(T.H * 0.55) + 0.07, T.H * 0.62, 0.05); cr.rotation.set(1.35, 0, 0.12); cr.add(p.piece(geo.cyl(1, 1, 6), '#D8323A', { s: [0.024, 0.3, 0.024] }), p.piece(geo.cone(6), '#F2CF9E', { p: [0, 0.18, 0], s: [0.024, 0.06, 0.024] }), p.piece(geo.cone(6), '#2A2230', { p: [0, 0.2, 0], s: [0.01, 0.024, 0.01] })); }
-      const y = H * 0.26, ce = v.ceinture || '#8A5230'; p.corps.add(p.piece(p.C.anneau(y, 0.034, 0.01, { haut: 1.5 }), ce, {}, 'cuir'), p.piece(geo.boite(0.2), '#D5DBE8', { p: surHabit(p, 0, 0.26, 0.05), s: [0.1, 0.085, 0.03] }, 'metal')); const po = p.groupe(p.corps, -(p.C.a(y) * 0.72), y - 0.06, p.C.z(p.C.a(y) * 0.72, y) + 0.05); po.rotation.y = -0.7; po.add(p.piece(geo.bloc(0.17, 0.19, 0.08, 0.03), ce, {}, 'cuir'), p.piece(geo.boite(0.2), '#2A2230', { p: [0.045, 0.16, 0], r: [0, 0, -0.12], s: [0.035, 0.18, 0.03] }), p.piece(geo.boite(0.2), '#C9D0DE', { p: [0.06, 0.26, 0], r: [0, 0, -0.12], s: [0.13, 0.05, 0.04] }, 'metal'), p.piece(geo.cyl(1, 1, 10), '#F2A51D', { p: [-0.045, 0.14, 0], s: [0.022, 0.13, 0.022] })); p.ballant(po, { raideur: 90, amorti: 5, force: 0.5 });
-      if (!p.f.main) perceuse(p, v);
-    }, chaussures: ['chantier', { '#C6952F': v.semelle || '#E0B04A' }],
-  })),
   // Énorme, voûté, tout en griffes ; bas de pyjama à étoiles et éphéméride à la main
   loupgarou: {
     matiere: 'soie', fond: '#6B4A34', tete: { A: 0.55, H: 0.92, D: 0.92, m: 2.3, n: 2.05, k: -0.02, bosses: [{ x: 0, y: 0.25, z: 0.36, rx: 0.24, ry: 0.17, rz: 0.4, c: '#C9A27C', k: 0.12, poil: 0.25 }] }, tronc: { A: 0.47, H: 1.02, D: 0.86, m: 2.3, n: 2, k: 0.24 }, avance: 0.14, pivot: 0.84, cou: 0.78, jambe: 0.34,
@@ -239,16 +213,6 @@ export const ROBES = {
     T3('moisson', 'Moisson', '#C79A4B'),
     T3('tournesol', 'Tournesol', '#4F7FB8', { '#A83E2E': '#3F6FA8', '#C9573A': '#FFFFFF', '#5E4636': '#C9973E', '#A8552E': '#5E9A4E', '#4E7A8A': '#D8503A', '#D9B778': '#EBD3A0', '#B98E4E': '#D9A84E', '#6B4A32': '#8A5A34' }, { iris: '#3FA8C8' }),
     T3('novembre', 'Novembre', '#5B5468', { '#A83E2E': '#5B4A78', '#C9573A': '#8E7AB0', '#F2CB62': '#D9C27E', '#5E4636': '#2A2636', '#D9B778': '#B8AC98', '#B98E4E': '#857A6A', '#A8552E': '#6B8A5A', '#4E7A8A': '#C97A3A', '#6B4A32': '#3A3444', '#E07A4A': '#B8708A' }, { iris: '#9ADF5A' }),
-  ],
-  puits: [
-    R('margelle', 'Eau de puits', '#DDE5E8', {}),
-    R('nenuphar', 'Vase et nénuphar', '#6FA88A', { peau: '#B4D3B8', joues: '#7FBF98', robe: '#DCE8C8', lisere: '#A9C49A', cheveux: '#1F3A30', iris: 'vert', eau: '#7FC48E', feuille: '#7DB84A' }),
-    R('neon', 'Écran cathodique', '#6E7BE8', { peau: '#C4C6F2', joues: '#9A9CEB', robe: '#D9D6FF', lisere: '#8E8AF0', cheveux: '#2A2370', iris: 'violet', eau: '#8E9CFF', feuille: '#3FA8A0' }),
-  ],
-  masque: [
-    R('atelier', 'Bleu de travail', '#4A5F78', {}),
-    R('chantier', 'Fluo de chantier', '#F28A22', { bleu: '#E8782A', chemise: '#F2E84A', outil: '#2FA3C8', gants: '#4A4F5E', ceinture: '#3A3444', carton: '#C9DCE8', peau: '#C98A62', semelle: '#F2E84A' }),
-    R('jardin', 'Dimanche au jardin', '#5E8A4E', { bleu: '#5E8A4E', chemise: '#E9DDBF', outil: '#D8323A', gants: '#8A5230', ceinture: '#6B3F24', carton: '#F2E6CC', peau: '#5E3826' }),
   ],
   loupgarou: [
     T3('brun', 'Brun des bois', '#6B4A34'),
@@ -328,34 +292,6 @@ export const CARACTERES = {
       tic: [2.6, (k, p, x, s) => { const e = cloche(k, 0.14, 0.45), f = doux((k - 0.5) / 0.1) * (1 - doux((k - 0.88) / 0.12)); p.ty = -0.5 * (e + f); p.yeux = f > 0.5 ? 'triste' : 'fache'; p.bouche = f > 0.5 ? 'plat' : 'rire'; p.e = 1 + 0.12 * e; p.g = va(p.g, [1.75, 0.3 + 0.3 * S(s * 22), 0, 1.15], e); p.d = va(p.d, [2.0, 0.4 + 0.3 * S(s * 22), 0, 1.15], e); p.ai = f; p.tz = 0.22 * f; x.une('b', k > 0.1, () => x.dire('bouh')); x.une('c', k > 0.55, () => x.dire('ricane')); }], // BOUH ! le corbeau est mort… de rire
       bis: [2, (k, p, x) => { p.ry = TAU * 2 * doux(k); const e = cloche(k, 0.2, 0.8); p.g = [1.55, 0.1, 0, 1.1]; p.d = [1.55, 0.1, 0, 1.1]; p.yeux = 'ouvert'; p.o = 1 + 0.3 * e; p.bouche = 'oh'; p.rz = 0.06 * S(k * 30) * e; x.une('v', k > 0.15, () => x.dire('oh')); x.une('p', k > 0.4, () => x.emettre('sable', 6, { y: x.hauteur * 0.5 })); }], // girouette
       salut: [2, (k, p, x, s) => { const e = cloche(k); p.d = va(p.d, [1.5, 1.35 + 0.35 * S(s * 10), 0.1, 1.1], e); p.tz = -0.24 * e; p.yeux = 'joie'; p.bouche = 'rire'; p.dy = 0.08 * bat(s * 6) * e; x.une('v', k > 0.15, () => x.dire('parle', 3)); }],
-    },
-  },
-  // Goutte-à-Goutte : surgit, dégouline, s'excuse
-  puits: {
-    voix: { f: 260, w: 'sine', v: 'ouou', vit: 0.6, chute: -0.08, vib: 0.05 }, rythme: 6.5,
-    repos(t, p) { p.tx = 0.1; p.tz = 0.12 + 0.05 * S(t * 0.8); p.g = [0.16, 0.05, 0.2 + 0.05 * S(t * 0.9), 1.08]; p.d = [0.16, 0.05, 0.2 - 0.05 * S(t * 0.9), 1.08]; p.px = 0.06 * S(t * 0.7); p.pz = 0.05; p.e = 1 + 0.012 * S(t * 1.2); p.gx = -0.3 + 0.3 * S(t * 0.6); p.o = 1.05; },
-    pense(t, p, x) { const e = 0.5 + 0.5 * S(t * 0.9 - 1.2); p.ai = e; p.d = va([0.2, -0.4, 0.5, 1], vise(x, 0.42, pivot(x) + x.fy(0.5), x.T.A * 0.75, -1.1), e); p.g = [0.18, 0.05, 0.2, 1.05]; p.gx = 0.7; p.gy = 0.4; p.tz = 0.1 - 0.16 * e; p.o = 1 + 0.15 * e; x.une('g' + floor(t / 3), t > 1, () => x.dire('glou')); },
-    repondu(t, p, x) { p.yeux = 'ferme'; p.bouche = 'repos'; p.g = vise(x, -0.02, Hc(x) * 0.7, ventre(x) + 0.2, -1.4); p.d = vise(x, -0.02, Hc(x) * 0.62, ventre(x) + 0.24, -1.4); p.tx = 0.16; p.px = 0.05 * S(t * 1.2); p.dx = 0.006 * S(t * 40) * (t % 2.4 < 0.7 ? 1 : 0); }, // elle grelotte poliment
-    joie(t, p, x) { const s = bat(t * 4.4); p.yeux = 'joie'; p.bouche = 'rire'; p.ai = 0.9; p.dy = 0.38 * s; p.e = 0.88 + 0.2 * s; p.g = [2.35 + 0.3 * S(t * 8.8), 0.3, 0.1, 1.15]; p.d = [2.35 - 0.3 * S(t * 8.8), 0.3, 0.1, 1.15]; p.jg = [0.2, -0.6 * s, 0.4 * s, 1]; p.jd = [0.2, -0.6 * s, -0.3 * s, 1]; p.tz = 0.14 * S(t * 4.4); x.une('p' + floor(t * 1.4), true, () => { x.dire('plouf'); x.emettre('goutte', 6, { y: 0.15, force: 1.6 }); }); }, // elle saute dans sa flaque
-    peine(t, p, x) { const e = doux(t / 1.6); p.yeux = 'triste'; p.bouche = 'triste'; p.e = 1 - 0.32 * e; p.pz = 0.12 * e; p.tx = 0.24 * e; p.g = [0.5 + 0.5 * e, -0.2, 0.3, 1.1]; p.d = [0.5 + 0.5 * e, -0.2, 0.3, 1.1]; p.px = 0.1 * S(t * 1.8); x.une('l' + floor(t / 0.5), true, () => x.emettre('goutte', 3, { y: x.hauteur * 0.6, force: 0.6 })); x.une('f', t > 0.2, () => x.dire('fond')); },
-    gestes: {
-      tic: [2, (k, p, x, s) => { const e = cloche(k, 0.12, 0.7); p.to = 0.7 * S(s * 27) * e; p.ty = 0.5 * S(s * 27 + 0.6) * e; p.yeux = 'ferme'; p.g = va(p.g, [0.9 + 0.2 * S(s * 27), 0.1, 0, 1.05], e); p.d = va(p.d, [0.9 - 0.2 * S(s * 27), 0.1, 0, 1.05], e); p.ai = 0.5 * e; x.une('g', k > 0.1, () => { x.dire('pschit'); x.emettre('goutte', 9, { large: 0.4 }); }); x.une('g2', k > 0.4, () => x.emettre('goutte', 9, { large: 0.4 })); }], // s'ébroue comme un chien mouillé
-      bis: [3.2, (k, p, x, s) => { const e = cloche(k, 0.22, 0.55), r = doux((k - 0.6) / 0.08) * (1 - doux((k - 0.9) / 0.1)); p.pz = 0.62 * e; p.tx = -0.3 * e + 0.28 * r; p.g = va(p.g, [0.2, -0.1, 1.45 + 0.3 * S(s * 5), 1.4], e); p.d = va(p.d, [0.2, -0.1, 1.45 - 0.3 * S(s * 5), 1.4], e); p.dy = 0; p.ai = 0.5 * e; p.o = 1 + 0.25 * e; p.yeux = r > 0.5 ? 'ferme' : 'ouvert'; p.bouche = r > 0.5 ? 'parle' : e > 0.5 ? 'oh' : 'repos'; p.pz += 0.3 * r; x.une('f', k > 0.05, () => x.dire('friture')); x.une('p', k > 0.62, () => x.dire('parle', 2)); }], // sort de l'écran… « pardon »
-      salut: [2.2, (k, p, x, s) => { const e = cloche(k); p.ai = e; p.g = va(p.g, [1.9, -0.7 + 0.35 * S(s * 7), 0.5, 1.05], e); p.d = va(p.d, vise(x, 0.44, pivot(x) + x.fy(0.55), x.T.A * 0.7, -1.1), e); p.tz = -0.14 * e; p.yeux = 'joie'; x.une('v', k > 0.2, () => x.dire('hou')); }],
-    },
-  },
-  // Le Bricoleur : apparaît là où on ne l'attend pas, une perceuse à la main
-  masque: {
-    voix: { f: 118, w: 'square', v: 'aoue', vit: 0.95, chute: -0.1 }, rythme: 5.5,
-    repos(t, p, x) { p.d = vise(x, Ac(x) + 0.26, Hc(x) * 0.42, 0.34, -0.7); p.g = hanche(x); p.px = 0.04 * S(t * 0.9); p.e = 1 + 0.01 * S(t * 1.6); p.ty = 0.2 * S(t * 0.5); p.tz = 0.05 * S(t * 0.9); p.jg = [0.12, 0, 0, 1]; p.jd = [0.12, 0, 0, 1]; p.ai = t % 5.5 > 5.2 ? 1 : 0; },
-    pense(t, p, x) { const a = t % 3 < 1.5 ? 0 : 1; p.d = vise(x, 0.12, pivot(x) + 0.02, 0.62, -0.9); p.g = a ? menton(x) : hanche(x); p.gx = 0.35; p.gy = -0.7; p.tz = 0.2 * (a ? 1 : -1); p.tx = 0.14; p.ai = t % 3 > 2.5 ? 1 : 0; p.yeux = p.ai ? 'ferme' : 'ouvert'; x.une('b' + floor(t / 3), t % 3 > 2.5, () => x.dire('bzz')); }, // il regarde dans la mèche : mauvaise idée
-    repondu(t, p, x) { p.g = vise(x, 0.44, Hc(x) * 0.95, 0.5, -1.0); p.d = vise(x, Ac(x) + 0.22, Hc(x) * 0.3, 0.2, -0.6); p.tz = -0.12; p.yeux = 'joie'; p.tx = 0.05 * S(t * 3); p.px = -0.06; }, // pouce levé, c'est du solide
-    joie(t, p, x) { const q = floor(t * 2.4), l = q % 2 ? 1 : -1; p.yeux = 'joie'; p.bouche = 'rire'; p.ai = 1; p.d = [2.35, 0.3 + 0.1 * S(t * 12), 0.25, 1.15]; p.g = [2.35, 0.3, 0.1, 1.1 + 0.1 * S(t * 12)]; p.px = 0.2 * l; p.dx = 0.09 * l; p.rz = -0.06 * l; p.jg = [l < 0 ? 0.45 : 0.1, 0, 0, 1]; p.jd = [l > 0 ? 0.45 : 0.1, 0, 0, 1]; p.dy = 0.07 * bat(t * 7.5); x.une('z' + floor(t / 1.2), true, () => { x.dire('bzz'); x.emettre('eclat', 4); }); },
-    peine(t, p, x) { const e = doux(t / 0.5); p.d = va(p.d, vise(x, 0.2, Hc(x) * 0.95, 0.62, -0.9), e); p.ai = t < 1.1 && S(t * 30) > 0.4 ? 1 : 0; p.gx = 0.4; p.gy = -0.8; p.tx = 0.2 * e; p.yeux = t < 1.2 ? 'ouvert' : 'triste'; p.bouche = t < 1.2 ? 'plat' : 'triste'; if (t > 1.2) { const f = doux((t - 1.2) / 0.5); p.d = va(p.d, [0.2, 0.05, 0.15, 1.05], f); p.g = [0.2, 0.05, 0.15, 1.05]; p.e = 1 - 0.09 * f; p.pz = 0.16 * f; p.tx = 0.32 * f; } x.une('p', t > 0.1, () => x.dire('panne')); x.une('s', t > 1.4, () => { x.dire('soupir'); x.emettre('fumee', 2, { x: 0.4, y: x.hauteur * 0.4 }); }); }, // batterie à plat
-    gestes: {
-      tic: [2.2, (k, p, x) => { const b = k < 0.36, e = doux(k / 0.16), s = cloche((k - 0.36) / 0.64, 0.1, 0.55); if (b) { p.e = 1 - 0.2 * e; p.yeux = 'mi'; p.gx = 0; p.gy = 0.6; p.g = va(p.g, [0.4, -0.4, 0.7, 0.9], e); p.d = va(p.d, [0.5, -0.4, 0.5, 0.9], e); } else { p.e = 1 + 0.16 * s; p.g = va(p.g, [2.4, 0.5, 0.2, 1.2], s); p.d = va(p.d, [2.1, 0.5, 0.4, 1.15], s); p.o = 1 + 0.3 * s; p.bouche = s > 0.4 ? 'rire' : 'repos'; p.ai = s; } x.une('b', !b, () => { x.bondir(0.4, 0.42); x.dire('bouh'); }); }], // surgit de nulle part
-      bis: [2.2, (k, p, x, s) => { const e = cloche(k); p.g = va(p.g, vise(x, 0.3, pivot(x) + 0.16, x.T.A + 0.1, -1.2), e); p.tz = 0.16 * S(s * 9) * e; p.ty = 0.1 * S(s * 9 + 1) * e; p.yeux = 'ferme'; p.bouche = 'grimace'; x.une('t', k > 0.2, () => x.dire('froufrou')); }], // le carton gratte
-      salut: [2.4, (k, p, x) => { const e = cloche(k, 0.2, 0.8); p.d = va(p.d, vise(x, 0.24, Hc(x) * 0.8, 0.85, -0.35), e); p.g = va(p.g, vise(x, 0.4, pivot(x) + x.T.H * 0.95, 0.05, -1.6), e); p.pz = 0.14 * e; p.tz = 0.2 * e; p.bouche = k > 0.2 && k < 0.7 ? 'parle' : 'repos'; p.yeux = 'triste'; p.ai = k > 0.72 && k < 0.8 ? 1 : 0; x.une('v', k > 0.2, () => x.dire('parle', 5)); }], // « je venais juste la rendre »
     },
   },
   // Pleine-Lune : énorme peluche inquiète, surveille son calendrier

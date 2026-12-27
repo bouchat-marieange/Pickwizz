@@ -2,7 +2,8 @@
 import { h, ico, bouton, confirmer, avis, choix, pluriel, typo } from './ui.js';
 import { jouer } from './son.js';
 import { REPONSES, verifierQuiz, choixPacks } from './partie.js';
-import { tiroir, emporter, illustrer, blocIllustration, retenir, recevoir } from './medias.js';
+import { tiroir, emporter, illustrer, blocIllustration, retenir, recevoir, jumelle } from './medias.js';
+import { ficheNue, blocNu, mediasDe, avecFiches, plein } from './fiches/modele.js';
 import { hasard } from './avatar/catalogue.js';
 
 const CASIER = 'mien:', COULEURS = ['#E8384F', '#2446B8', '#178247', '#6C3FC5', '#C98605', '#C23A86'], cle = () => Math.random().toString(36).slice(2, 10);
@@ -21,20 +22,21 @@ function manque(q) {
 }
 
 // ================= la réserve de cet ordinateur =================
-const origine = (q) => q.origine || q, nue = (q) => ({ k: q.k, type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.info?.trim() && { info: q.info }), ...(q.credit && { credit: q.credit }), image: origine(q).image || null, video: origine(q).video || null });
-const fiche = (z) => ({ id: z.id, titre: z.titre, sujet: z.sujet, decor: z.decor || null, ...choixPacks(z), couleur: z.couleur, vedette: z.vedette, mien: true, modifie: Date.now(), questions: z.questions.map(nue) });
+const origine = (q) => q.origine || q, nue = (q) => ({ k: q.k, type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.info?.trim() && { info: q.info }), ...(q.credit && { credit: q.credit }), image: origine(q).image || null, video: origine(q).video || null, ...(ficheNue(q.fiche) && { fiche: ficheNue(q.fiche) }) }), libres = (z) => z.fiches?.length > 0 && { fiches: z.fiches.map((f) => ({ k: f.k, titre: f.titre || '', longue: (f.longue || []).map(blocNu) })) };
+const fiche = (z) => ({ id: z.id, titre: z.titre, sujet: z.sujet, decor: z.decor || null, ...choixPacks(z), couleur: z.couleur, vedette: z.vedette, mien: true, modifie: Date.now(), questions: z.questions.map(nue), ...libres(z) });
 export async function mesQuestionnaires() {
   let l; try { l = await tiroir.tout(CASIER); } catch { return []; } // navigation privée
   return l.sort((a, b) => b.modifie - a.modifie).map((z) => ({ id: z.id, mien: true, titre: z.titre || 'Sans titre', sujet: z.sujet, couleur: z.couleur, vedette: z.vedette, n: z.questions.length, duree: z.questions.reduce((s, q) => s + q.duree, 0), manque: z.questions.filter(manque).length || (z.questions.length ? 0 : 1) }));
 }
 export const ouvrirMien = async (id) => { const z = await tiroir.lire(CASIER + id); if (!z) throw new Error('il n’est plus sur cet ordinateur'); return z; };
-export async function jeterMien(id) { const z = await tiroir.lire(CASIER + id); for (const q of z?.questions || []) await tiroir.oter(`${id}|#${q.k}`); await tiroir.oter(CASIER + id); }
+export async function jeterMien(id) { const z = await tiroir.lire(CASIER + id); for (const q of [...(z?.questions || []), ...mediasDe(z)]) await tiroir.oter(`${id}|#${q.k}`); await tiroir.oter(CASIER + id); }
 export const neuf = () => ({ id: `q${cle()}`, mien: true, titre: '', sujet: '', couleur: COULEURS[Math.floor(Math.random() * COULEURS.length)], vedette: hasard(), questions: [vierge()] });
 // Un questionnaire du jeu ou d'un fichier ne se modifie jamais sur place : on en travaille une copie, illustrations comprises
 export async function copier(quiz) {
   const z = { ...neuf(), titre: `${quiz.titre.slice(0, 64)} (ma version)`, sujet: quiz.sujet, decor: quiz.decor, ...choixPacks(quiz), questions: quiz.questions.map((q) => ({ ...nue({ ...q, k: cle() }), choix: quatre(q.choix) })) };
-  if (quiz.vedette) z.vedette = quiz.vedette; if (quiz.couleur) z.couleur = quiz.couleur;
-  for (const [i, q] of quiz.questions.entries()) if (q.reserve) try { await tiroir.poser(`${z.id}|#${z.questions[i].k}`, q.reserve); } catch { /* l'illustration d'origine reste */ } return z;
+  Object.assign(z, libres(quiz)); if (quiz.vedette) z.vedette = quiz.vedette; if (quiz.couleur) z.couleur = quiz.couleur;
+  for (const [i, q] of quiz.questions.entries()) if (q.reserve) try { await tiroir.poser(`${z.id}|#${z.questions[i].k}`, q.reserve); } catch { /* l'illustration d'origine reste */ }
+  for (const b of mediasDe(quiz)) if (b.reserve) try { await tiroir.poser(`${z.id}|#${b.k}`, b.reserve); } catch { /* le média d'origine reste */ } return z;
 }
 
 // ================= l'atelier =================
@@ -85,12 +87,16 @@ export async function atelier(z, { montrer, surFin }) {
       h('h3', {}, 'Temps pour répondre'), choix(temps.map((v) => ({ v, t: dire(v) })), q.duree, (v) => { q.duree = v; toucher(); }, { nom: 'Temps pour répondre' }),
       ...(s === 'sondage' ? [] : [h('h3', {}, 'Points'), choix([{ v: 1, t: 'Normaux' }, { v: 2, t: 'Doublés' }, { v: 0, t: 'Aucun' }], q.x, (v) => { q.x = v; toucher(); }, { nom: 'Points' })]),
       h('h3', {}, 'Après la réponse'), info,
+      h('h3', {}, 'Fiche de matière'), h('button.ed-fiche', { type: 'button', class: etatFiche(q) ? 'faite' : '', onclick: () => { jouer('clic'); fiches(); } }, ico('fiche'), h('span', {}, etatFiche(q) || 'Aucune fiche', h('small', {}, etatFiche(q) ? 'Modifier' : 'À lire après la réponse ou dans le PDF'))), avecFiches(z) && bouton('Fiches en PDF', async () => (await import('./fiches/pdf.js')).panneauFiches(z), { icone: 'pdf', classe: 'discret' }),
       h('div.ed-gestes', {}, bouton('Monter', () => deplacer(i, i - 1), { icone: 'haut', classe: 'papier', disabled: i === 0 }), bouton('Descendre', () => deplacer(i, i + 1), { icone: 'bas', classe: 'papier', disabled: i === z.questions.length - 1 }), bouton('Dupliquer', dupliquer, { icone: 'dupliquer', classe: 'papier' }), bouton('Supprimer', supprimer, { icone: 'poubelle', classe: 'papier' })));
   }
-  async function dupliquer() { const q = Q(), r = q.reserve, n = { ...nue(q), k: cle(), choix: [...q.choix], bonnes: [...q.bonnes] }; if (r) await retenir(z, n, r); ajouter(n); }
+  const etatFiche = (q) => { const c = plein(q.fiche?.courte).length, l = plein(q.fiche?.longue).length; return c && l ? 'Courte et longue' : c ? 'Fiche courte' : l ? 'Fiche longue' : ''; };
+  // L'atelier des fiches prend la place de l'éditeur, puis la lui rend
+  async function fiches() { const { ouvrirFiches } = await import('./fiches/atelier.js'); racine.hidden = true; ouvrirFiches(z, { i, hote: racine.parentElement, toucher, surFin: (n) => { racine.hidden = false; aller(n); cote.querySelector('.ed-fiche')?.focus(); } }); }
+  async function dupliquer() { const q = Q(), r = q.reserve, n = { ...nue(q), k: cle(), choix: [...q.choix], bonnes: [...q.bonnes], fiche: await jumelle(z, q.fiche) }; if (r) await retenir(z, n, r); ajouter(n); }
   async function supprimer() {
     const q = Q(); if ((q.texte.trim() || q.image || q.video) && !(await confirmer('Supprimer cette question ?', q.texte.trim() ? `« ${typo(q.texte)} » sera effacée, avec son illustration.` : 'La question et son illustration seront effacées.', 'Supprimer'))) return;
-    if (q.reserve) await retenir(z, q, null); z.questions.splice(i, 1); if (!z.questions.length) z.questions.push(vierge()); i = Math.min(i, z.questions.length - 1); majRail(); toucher(); dessiner();
+    if (q.reserve) await retenir(z, q, null); for (const b of mediasDe({ questions: [q] })) await tiroir.oter(`${z.id}|#${b.k}`).catch(() => {}); z.questions.splice(i, 1); if (!z.questions.length) z.questions.push(vierge()); i = Math.min(i, z.questions.length - 1); majRail(); toucher(); dessiner();
   }
   function dessiner() { dessinerCarte(); dessinerDalles(); dessinerCote(); }
 

@@ -1,5 +1,5 @@
 // Pack « Années 80 » : quatre stars de la piste et deux objets qui ont très bien vécu cette époque.
-import { S, C, PI, TAU, abs, max, min, floor, sqrt, doux, cloche, va, bat, tour, vise, hanche, menton, bouche, coeurMain, croise, PEND, THREE, geo, fuseau, relief, forme, etoile, courbe, plaque, parts, boudin, image, luit, verre, ruban, surHabit, surBras, coupe, personne, enMain } from './cafe.js';
+import { S, C, PI, TAU, abs, max, min, floor, sqrt, doux, cloche, va, bat, tour, vise, hanche, menton, bouche, coeurMain, croise, PEND, THREE, geo, fuseau, relief, forme, etoile, courbe, plaque, parts, boudin, image, luit, verre, ruban, surHabit, surBras, coupe, personne, enMain } from './etabli.js';
 
 const ventre = (x) => x.c.tronc.A * (x.c.tronc.D ?? 0.86);
 
@@ -108,17 +108,6 @@ export const CORPS = {
       p.anime((t, dt, q) => { const v = 0.35 + max(0, q.ai), k = abs(S(t * 5.2)); p.cones.forEach((m, j) => m.scale.setScalar((0.14 + 0.035 * (j % 2)) * (1 + 0.1 * v * k * (j % 2 ? 1 : -0.6)))); p.bobines.forEach((b) => { b.rotation.z -= dt * (q.qu < 0 ? 0.4 : 2.6 + 6 * max(0, q.ai)); }); p.barres.forEach((b, j) => { const a = 0.02 + 0.075 * min(1, v) * abs(S(t * (5 + j * 0.9) + j * 1.7)); b.scale.y = a; b.position.y = -0.045 + a / 2; }); n.rotation.z += (-0.35 - 0.9 * max(0, q.or) - n.rotation.z) * min(1, dt * 8); });
     },
   },
-  // Six-Faces : trois étages, l'étage du haut tourne pour de bon
-  cassetete: {
-    matiere: 'vernis', fond: '#23242F', sansTete: true, tete: { A: 0.588, H: 1.1, D: 1, m: 14, n: 14 }, cou: 0.12, jambe: 0.22, haut: 1, sousChapeau: { A: 0.42, H: 0.9, D: 0.95, m: 2.3, y0: 0.44, r: 0.92 },
-    yeux: [[0.255, 0.5, 0.105, 0.14]], bouche: { y: 0.17, l: 0.27, style: 'mince' },
-    bras: { y: 0.42, l: 0.34, r: 0.085, r1: 0.08, rm: 0.125, c: () => '#33354A', main: '#FFF8E8', k: 0.03, rentre: 0.04 }, pattes: { r: 0.1, x: 0.25, c: '#33354A', pied: '#F2762E', k: 0.03 }, chapeau: { incl: -0.05 },
-    batir(p) {
-      const G = p.tete, bas = p.groupe(G, 0, PAS / 2, 0), mil = p.groupe(G, 0, PAS * 1.5, 0), haut = p.groupe(G, 0, PAS * 2.5, 0); etage(p, bas, 2); etage(p, mil, 1); etage(p, haut, 0); chapeauDePastilles(p, haut, PAS / 2 - 0.004, -PI / 2); chapeauDePastilles(p, bas, -PAS / 2 + 0.004, PI / 2); p.etageHaut = haut;
-      G.add(p.piece(geo.cyl(1, 1, 24), '#3A3C50', { p: [0, PAS * 2, 0], s: [0.3, 0.3, 0.3] })); let a = 0, h = 0, guide = false; // l'axe, visible quand le haut se soulève
-      p.anime((t, dt, k) => { const n = floor(t / 3.4), q = doux(((t % 3.4) - 2.7) / 0.5), but = k.or || repere(n, q); if (!!k.or !== guide) { guide = !guide; a -= TAU * Math.round((a - but) / TAU); } a += (but - a) * min(1, dt * 16); haut.rotation.y = a; h += (max(0, k.qu) - h) * min(1, dt * 12); haut.position.y = PAS * 2.5 + 0.34 * h; haut.rotation.z = -0.3 * h; });
-    },
-  },
 };
 // Où en est l'étage du haut quand personne ne le guide : un quart de tour toutes les 3,4 s, tantôt à gauche, tantôt à droite
 const SENS = [1, 1, -1, 1, -1, -1], repere = (n, q) => { let a = 0; for (let i = 0; i < n % 6; i++) a += SENS[i]; return (a + SENS[n % 6] * q) * (PI / 2); };
@@ -148,11 +137,6 @@ export const ROBES = {
     { id: 'chrome', nom: 'Chrome de salon', c: '#C9CED8', t: {} },
     { id: 'gomme', nom: 'Rose bubble-gum', c: '#FF7AB8', t: { '#C9CED8': '#FF7AB8', '#8A93A8': '#D84A92', '#2B2D42': '#4A2A6E', '#E8384F': '#2EC8D8', '#4A5068': '#6E3A9A' } },
     { id: 'nuit', nom: 'Noir quartier', c: '#33354A', t: { '#C9CED8': '#33354A', '#8A93A8': '#5A5E7A', '#2B2D42': '#17182A', '#E8384F': '#F2B22E', '#FFC233': '#E8384F', '#4A5068': '#22243A' } },
-  ],
-  cassetete: [
-    { id: 'melange', nom: 'Bien mélangé', c: '#F2762E', t: {} },
-    { id: 'bonbon', nom: 'Bonbons pastel', c: '#FF9EC8', t: { '#E8384F': '#FF8FB0', '#2FB36A': '#8FE0B8', '#2D6CDF': '#8FB8FF', '#FFD23E': '#FFEFA0', '#F2762E': '#FFB88A', '#23242F': '#F6F0FF', '#33354A': '#C9B8F0', '#3A3C50': '#D8CCF6' } },
-    { id: 'neon', nom: 'Salle d’arcade', c: '#8A4FFF', t: { '#E8384F': '#FF2E88', '#2FB36A': '#3AF0A0', '#2D6CDF': '#4A5AFF', '#FFD23E': '#F4FF5A', '#F2762E': '#B44FFF', '#23242F': '#1A1236', '#33354A': '#4A2E9A', '#3A3C50': '#2E1F66' } },
   ],
 };
 
@@ -233,21 +217,6 @@ export const CARACTERES = {
       tic: [2.4, (k, p, x) => { const d = doux((k - 0.3) / 0.35); p.ry = PI * 2 * d; p.dy = 0.18 * S(d * PI); p.g = va(p.g, [1.4, 1.2, 0.3, 1.05], cloche(k)); p.d = va(p.d, [1.4, 1.2, 0.3, 1.05], cloche(k)); p.yeux = k < 0.3 ? 'malin' : k > 0.7 ? 'joie' : 'ouvert'; p.rz = k < 0.3 ? 0.14 : 0; x.une('a', k > 0.12, () => x.dire('clac')); x.une('b', k > 0.68, () => { x.dire('clac'); x.dire('boum'); x.emettre('note', 3, { y: x.hauteur }); }); }], // face A… face B
       bis: [2.4, (k, p, x, s) => { const e = cloche(k, 0.08, 0.9), q = floor(s * 5) % 8, h = cloche((s * 5) % 1, 0.15, 0.4); p.ai = 1.2 * h; p.bouche = [0, 3, 6].includes(q) ? 'oh' : 'grimace'; p.e = 1 + 0.12 * h * e; p.g = va(p.g, [1.0, 1.9, 0.6, 1], e); p.d = va(p.d, q % 2 ? [1.9, 0.2, 0.4, 1.15] : [1.1, 0.9, 0.5, 1], e); p.tz = 0; p.rz = 0.08 * (q % 2 ? 1 : -1) * e; [0.06, 0.24, 0.32, 0.5, 0.66, 0.74].forEach((c, i) => x.une('b' + c, k > c, () => x.dire(['boum', 'clac', 'boum', 'clac', 'boum', 'cymbale'][i]))); }], // boîte à rythmes
       salut: [1.9, (k, p, x, s) => { const e = cloche(k); p.d = va(p.d, [2.4, 0.4 + 0.35 * S(s * 15), 0.1, 1.2], e); p.rz = -0.12 * e; p.or = 0.5 * S(s * 15) * e; p.yeux = 'joie'; p.bouche = 'rire'; p.jg = [0.35 * e, 0, 0, 1]; x.une('c', k > 0.1, () => x.dire('bip', 3)); }],
-    },
-  },
-  // ---------------------------------------------------------------- Six-Faces : obstiné, à un quart de tour de la réussite
-  cassetete: {
-    voix: { f: 230, w: 'square', v: 'iaui', vit: 1.3, chute: 0.08 }, rythme: 4.8,
-    repos(t, p, x) { const T = t % 3.4, v = cloche((T - 2.4) / 1, 0.2, 0.75); p.gy = 1.2 * v; p.gx = 0.4 * S(t * 0.8) * (1 - v); p.g = va([0.5, 0.5, 0.1, 1], [1.75, 1.3, 0.1, 1.15], v); p.d = va([0.5, 0.5, 0.1, 1], [1.75, 1.3, 0.1, 1.15], v); p.e = 1 + 0.012 * S(t * 2.2); p.rz = 0.03 * S(t * 1.1); p.bouche = v > 0.5 ? 'plat' : 'repos'; x.une('c' + floor(t / 3.4), T > 2.75, () => x.dire('clic')); }, // se tourne le haut du crâne, machinalement
-    pense(t, p, x) { const q = floor(t / 0.8), a = doux(((t % 0.8) - 0.25) / 0.35), P = [0, 1, 0, -1, 1, 2, 1, 0], u = P[q % 8], v = P[(q + 1) % 8]; p.or = (u + (v - u) * a) * (PI / 2) + 0.0001; p.g = [1.8 + 0.12 * S(t * 7.8), 1.35, 0.15, 1.15]; p.d = [1.8 - 0.12 * S(t * 7.8), 1.35, 0.15, 1.15]; p.gy = 1.1; p.gx = 0.7 * S(t * 3.9); p.yeux = q % 5 === 4 ? 'mi' : 'ouvert'; p.bouche = 'plat'; p.rz = 0.04 * S(t * 3.9); x.une('c' + q, true, () => x.dire('clic')); },
-    repondu(t, p) { p.g = [1.25, -2.0, 0.1, 1.05]; p.d = [1.25, -2.0, 0.1, 1.05]; p.yeux = t % 3 > 2.2 ? 'mi' : 'malin'; p.rz = 0.05 * S(t * 2); p.dy = 0.02 * bat(t * 2.6); p.e = 1.03; },
-    joie(t, p, x) { // tout tourne en même temps, dans tous les sens
-      const T = t % 3.2, k = doux(T / 2.2); p.or = 0.0001 + TAU * 4 * k; p.ry = -TAU * 2 * k; p.dy = 0.32 * bat(T * 4.3) * (T < 2.2 ? 1 : 0.4); p.qu = T > 2.2 ? 0.9 * bat((T - 2.2) * 6) : 0; p.g = [2.3 + 0.2 * S(T * 12), 0.3, 0.1, 1.2]; p.d = [2.3 - 0.2 * S(T * 12), 0.3, 0.1, 1.2]; p.yeux = T < 2.2 ? 'joie' : 'etoile'; p.bouche = 'rire'; p.rz = 0.1 * S(T * 8.6); p.jg = [0.35 * bat(T * 4.3), 0, 0, 1]; p.jd = [...p.jg]; x.une('t' + floor(t / 3.2), true, () => x.dire('toupie')); x.une('f' + floor(t / 3.2), T > 2.2, () => { x.dire('fanfare'); x.emettre('confetti', 12, { y: x.hauteur, large: 0.6 }); }); x.une('c', t > 0.1, () => x.dire('cri', 'content')); },
-    peine(t, p, x) { const c = doux((t - 1.5) / 0.4), f = t < 1.5 ? S(t * 24) : 0; p.or = PI / 4 + 0.07 * f + 0.0001; p.g = va([1.8, 1.35, 0.15, 1.15], [0.35, 0.3, 0.2, 1.05], c); p.d = va([1.8, 1.35, 0.15, 1.15], [0.35, 0.3, 0.2, 1.05], c); p.rz = 0.03 * f + 0.1 * c; p.yeux = t < 1.5 ? 'fache' : 'triste'; p.bouche = t < 1.5 ? 'grimace' : 'triste'; p.dy = -0.12 * c; p.jg = [0.2 * c, 0, 1.2 * c, 1]; p.jd = [0.2 * c, 0, 1.2 * c, 1]; p.pz = -0.06 * c; p.e = 1 - 0.05 * c; x.une('g', t > 0.1, () => x.dire('grogne')); x.une('k', t > 0.7, () => x.dire('clac')); x.une('b', t > 1.6, () => { x.dire('pouf'); x.emettre('fumee', 3, { y: 0.15 }); }); x.une('s', t > 2.1, () => x.dire('soupir')); }, // coincé en travers
-    gestes: {
-      tic: [3, (k, p, x) => { const q = k * 5, n = min(3, floor(q)), a = n < 3 ? doux((q - n) / 0.5) : 1; p.or = 0.0001 + (PI / 2) * (n < 3 ? n + a : 3); const e = cloche(k, 0.08, 0.6); p.g = va(p.g, [1.8, 1.3, 0.15, 1.15], e); p.d = va(p.d, [1.8, 1.3, 0.15, 1.15], e); p.gy = k < 0.62 ? 1.1 : 0; if (k > 0.62) { const z = k > 0.8; p.yeux = z ? 'mi' : 'etoile'; p.bouche = z ? 'plat' : 'rire'; p.gy = z ? -0.8 : 0; if (!z) { p.g = [2.2, 0.3, 0.1, 1.15]; p.d = [2.2, 0.3, 0.1, 1.15]; p.dy = 0.08 * bat(k * 40); } } [0.04, 0.24, 0.44].forEach((c) => x.une('c' + c, k > c, () => x.dire('clic'))); x.une('w', k > 0.62, () => x.dire('wahou')); x.une('r', k > 0.82, () => x.dire('gloup')); }], // presque fini. Ah non.
-      bis: [2.8, (k, p, x, s) => { const e = cloche(k, 0.22, 0.72); p.ry = PI * e; p.dy = 0.04 * bat(s * 7); p.ty = 0; p.g = va(p.g, [1.3, 1.6, -0.5, 1], e); p.d = va(p.d, [1.3, 1.6, -0.5, 1], e); p.rz = 0.1 * S(s * 6) * e; p.yeux = k > 0.75 ? 'mi' : 'ouvert'; p.bouche = k > 0.75 ? 'grimace' : 'repos'; x.une('h', k > 0.35, () => x.emettre('hein', 1, { y: x.hauteur + 0.2 })); x.une('v', k > 0.3, () => x.dire('parle', 3)); }], // montre l'autre côté : pas mieux
-      salut: [2, (k, p, x) => { const e = cloche(k, 0.22, 0.74); p.qu = e; p.or = 0.0001 + 0.5 * e; p.d = va(p.d, [2.3, 0.9, 0.1, 1.2], e); p.g = va(p.g, [0.7, 1.4, 0.2, 1], e); p.pz = 0.14 * e; p.yeux = 'joie'; p.bouche = 'rire'; x.une('p', k > 0.2, () => x.dire('pop')); x.une('c', k > 0.8, () => x.dire('clic')); }], // soulève l'étage du haut comme un chapeau
     },
   },
 };

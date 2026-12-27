@@ -30,9 +30,6 @@
 !/quiz/bonbons.json
 !/quiz/ocean.json
 !/quiz/animaux.json
-!/quiz/images/
-/quiz/images/*
-!/quiz/images/ombre-*.webp
 !/tests/
 __pycache__/
 *.csv

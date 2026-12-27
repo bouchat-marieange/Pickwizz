@@ -13,10 +13,14 @@ import { tension, fenetre } from './musique.js';
 import { panneauSon, boutonSon } from './reglages.js';
 import { lit, dire, taire, duree as dureeVoix, marge as margeVoix, reponse as direReponse, avancerVoix, preparerQuiz, panneauVoix } from './voix.js';
 import { image, video, prevoir, illustrer, panneauIllustrations } from './medias.js';
-import { LIEUX, NOMS_DECORS } from './decors-liste.js';
+import { LIEUX } from './decors-liste.js';
+import { panneauDecors } from './decors-choix.js';
 import { chargerPacks, charge, pack, famille, nomDe } from './packs/charger.js';
 import { panneauPacks, retrouver, photo as photoPerso } from './packs/panneau.js';
 import { ACCESSOIRES } from './avatar/accessoires.js';
+import { TENUES_LIEU } from './packs/tenues-lieu.js';
+import { rendreFiche, titreDe } from './fiches/rendu.js';
+import { avecFiches, plein as remplis, dit, media as estMedia } from './fiches/modele.js';
 import { atelier as ecrire, neuf, copier, ouvrirMien, jeterMien, mesQuestionnaires } from './editeur.js';
 
 const ICI = ['localhost', '127.0.0.1'].includes(location.hostname); // sur l'ordinateur même, sans publication
@@ -30,7 +34,7 @@ await chargerDecor(lieu(null)) || await chargerDecor('chapiteau');
 const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: voix, surBruit: effet, decor: lieu(null) }));
 const garder = () => { try { localStorage.setItem('kwizz-reglages', JSON.stringify({ ...reglages, auto: false })); } catch { /* idem */ } };
 
-const SOUS_VOILE = ['intro', 'question', 'editeur'];
+const SOUS_VOILE = ['intro', 'question', 'fiche', 'editeur'];
 function montrer(nom, ...contenu) { etape = nom.split(' ')[0]; piste.voiler(SOUS_VOILE.includes(etape)); document.body.dataset.etape = etape; scene.className = nom; scene.replaceChildren(...contenu.flat().filter(Boolean)); scene.scrollTop = 0; }
 const plusTard = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 900 }) : (f) => setTimeout(f, 60);
 // Un portrait se fabrique quand la machine respire, pour ne jamais bloquer l'écran
@@ -65,14 +69,14 @@ async function quitter() {
   const p = jeu.partie; if (!p) return accueil(); if (p.joueurs.size && p.phase !== 'podium' && !(await confirmer('Quitter la partie ?', 'Les GSM seront déconnectés et les points effacés.', 'Quitter'))) return;
   fermerPartie(); accueil();
 }
-function fermerPartie() { bruitages(true); rangerMedia(); prevoir(null); jeu.robots.forEach((r) => r.fermer()); jeu.robots = []; jeu.central?.fermer(); jeu.central = jeu.partie = null; majVolet(); piste.oublier(); piste.ranger(); piste.vider(); arreterMusique(); piste.tendre(0); document.body.classList.remove('tendu'); montrerCarton(false); majPause(); }
+function fermerPartie() { bruitages(true); fermerFiche(); rangerMedia(); prevoir(null); jeu.robots.forEach((r) => r.fermer()); jeu.robots = []; jeu.central?.fermer(); jeu.central = jeu.partie = null; majVolet(); piste.oublier(); piste.ranger(); piste.vider(); arreterMusique(); piste.tendre(0); document.body.classList.remove('tendu'); montrerCarton(false); majPause(); }
 
 // ================= accueil =================
 // Sept figurants attendent sur la piste. Au cinéma et à la bibliothèque, ce sont des humains.
 let casting = 0;
 async function figurants() {
   const moi = ++casting, K = DU_LIEU[lieuActuel || lieu(null)]; if (K) await chargerPacks(K); if (moi !== casting || jeu.partie || etape !== 'accueil') return;
-  piste.vider(); (K ? K.flatMap((k) => pack(k).ids) : Object.keys(PERSONNAGES)).sort(() => Math.random() - 0.5).slice(0, 7).forEach((p, i) => { piste.ajouter(`v${i}`, hasard(p)); }); piste.ronde(undefined, { r: 4.9, max: 1.35 });
+  piste.vider(); (K ? K.flatMap((k) => pack(k).ids) : Object.keys(PERSONNAGES)).sort(() => Math.random() - 0.5).slice(0, 7).forEach((p, i) => { piste.ajouter(`v${i}`, hasard(p, undefined, TENUES_LIEU[lieuActuel])); }); piste.ronde(undefined, { r: 4.9, max: 1.35 });
 }
 async function accueil() {
   if (!lieuActuel) allerAu(lieu(null)); // dès l'accueil, le décor retenu a son fond sonore, ses musiques et ses manières
@@ -81,8 +85,8 @@ async function accueil() {
   const L = h('div.affiches'), affiche = (q) => h('div.affiche-boite', {}, h('button.affiche', { type: 'button', class: q.mien ? 'mienne' : '', style: { '--c': q.couleur }, onclick: () => choisir(q) }, h('span.affiche-p', {}, vedette(q.vedette || hasard())), h('span.affiche-t', {}, h('b', {}, typo(q.titre)), h('small', {}, typo(q.sujet || (q.mien ? 'Créé sur cet ordinateur' : 'Questionnaire ouvert depuis un fichier'))), h('small.affiche-n', {}, q.manque ? 'À compléter' : `${pluriel(q.n, 'question')}, ${Math.max(1, Math.round((q.duree + q.n * 17) / 60))} min`))),
     h('div.affiche-outils', {}, pastille('ecrire', q.mien ? `Modifier « ${q.titre} »` : `Faire ma version de « ${q.titre} »`, () => modifier(q)), q.mien && pastille('poubelle', `Supprimer « ${q.titre} »`, async () => { if (await confirmer('Supprimer ce questionnaire ?', `« ${q.titre} » sera effacé de cet ordinateur, avec ses illustrations. C’est définitif, sauf si tu en as gardé le fichier.`, 'Supprimer')) { await jeterMien(q.id); accueil(); } })));
   let miens = []; const dessiner = () => L.replaceChildren(...[...miens, ...liste].map(affiche));
-  montrer('accueil', h('div.panneau-accueil', {}, h('header', {}, h('h1', {}, 'Choisis un questionnaire'), h('p', {}, 'Les joueurs rejoignent la piste avec leur GSM, sans compte ni application.')), L, h('footer', {}, bouton('Nouveau quiz', () => editer(neuf()), { icone: 'plus' }), bouton('Chrono d’atelier', ouvrirAtelier, { icone: 'sablier', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Ouvrir un fichier', () => fichier.click(), { icone: 'dossier', classe: 'discret clair' }))));
-  figurants(); miens = await mesQuestionnaires();
+  montrer('accueil', h('div.panneau-accueil', {}, h('header', {}, h('img.logo', { src: 'img/logo.svg', alt: 'Pickwizz !' }), h('h1', {}, 'Choisis un questionnaire'), h('p', {}, 'Les joueurs rejoignent la piste avec leur GSM, sans compte ni application.')), L, h('footer', {}, bouton('Nouveau quiz', () => editer(neuf()), { icone: 'plus' }), bouton('Chrono d’atelier', ouvrirAtelier, { icone: 'sablier', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Ouvrir un fichier', () => fichier.click(), { icone: 'dossier', classe: 'discret clair' }))));
+  figurants(); dispatchEvent(new Event('accueil-pret')); miens = await mesQuestionnaires();
   if (!liste.length) { try { const r = await fetch('quiz/index.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); liste = await r.json(); if (ICI) try { const m = await fetch('quiz/perso.json', { cache: 'no-cache' }); if (m.ok) liste.push(...await m.json()); } catch { /* pas de questionnaires personnels */ } } catch { L.replaceChildren(h('p.vide', {}, 'La liste des questionnaires est introuvable. Vérifie que le dossier « quiz » accompagne bien cette page, ou ouvre un fichier.')); return; } } dessiner();
 }
 const fichier = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => {
@@ -110,18 +114,18 @@ if (ICI) setInterval(() => fetch('icone.svg', { method: 'HEAD' }).catch(() => {}
 
 // Seuls les packs choisis pour ce quiz sont chargés, ici comme sur les GSM
 async function preparerPacks(quiz) { tirage = null; retrouver(quiz, lieu(quiz)); if (!quiz.packs.every(charge)) { const t = setTimeout(() => avis('Les personnages se préparent…', { icone: 'corps' }), 700); await chargerPacks(quiz.packs); clearTimeout(t); } return quiz; }
-const offrir = (pid) => { const m = { t: 'offre', ...jeu.partie.offre() }; if (pid) jeu.central?.envoyer(pid, m); else jeu.central?.tous(m); };
+const offrir = (pid) => { const m = { t: 'offre', ...jeu.partie.offre(), lieu: lieuActuel }; if (pid) jeu.central?.envoyer(pid, m); else jeu.central?.tous(m); };
 async function changerPacks(quiz) { await chargerPacks(quiz.packs); if (jeu.partie?.quiz !== quiz) return; jeu.partie.reviser(); offrir(); diffuser(); }
 // Le décor vient de changer : les personnages proposés suivent, sauf si on les a choisis soi-même
 function suivreLieu() { const q = jeu.partie?.quiz; if (!q) return figurants(); const avant = JSON.stringify([q.packs, q.parmi, q.verrous]); retrouver(q, lieuActuel); if (JSON.stringify([q.packs, q.parmi, q.verrous]) !== avant) changerPacks(q); }
 
 function demarrer(quiz) {
   const code = params.get('code') || nouveauCode(), p = (jeu.partie = new Partie({ quiz, code, reglages })); piste.vider(); allerAu(lieu());
-  p.surChange = (phase) => { bruitages(!['intro', 'question'].includes(p.phase)); /* une question à l'écran : seule la musique reste */ if (!['pause', 'temps', 'extrait', 'gel', 'reprise'].includes(phase)) couperVoix(); majPause(phase); ({ salon, intro, question, resultat, classement, podium })[phase]?.(); if (phase !== 'question') rangerMedia(phase); if (['pause', 'temps', 'gel', 'reprise'].includes(phase)) majChrono(true); if (phase === 'extrait') majExtrait(); diffuser(); };
+  p.surChange = (phase) => { bruitages(!['intro', 'question', 'fiche'].includes(p.phase)); /* une question à l'écran : seule la musique reste */ if (!['pause', 'temps', 'extrait', 'gel', 'reprise'].includes(phase)) couperVoix(); majPause(phase); if (['salon', 'intro', 'classement', 'podium', 'fiche'].includes(phase)) fermerFiche(); ({ salon, intro, question, resultat, fiche: ficheEnJeu, classement, podium })[phase]?.(); if (phase !== 'question') rangerMedia(phase); if (['pause', 'temps', 'gel', 'reprise'].includes(phase)) majChrono(true); if (phase === 'extrait') majExtrait(); diffuser(); };
   p.surJoueur = (quoi, j) => {
     if (quoi === 'arrive') { piste.ajouter(j.pid, j.avatar, j.nom); preparer(j.avatar.p); regrouper(); jouer('arrive'); if (etape !== 'salon') avis(`${j.nom} rejoint la piste`, { icone: 'personnes' }); }
     if (quoi === 'change') piste.changer(j.pid, j.avatar, j.nom); if (quoi === 'part') { piste.retirer(j.pid); regrouper(); jouer('part'); }
-    if (quoi === 'change') preparer(j.avatar.p); if (quoi === 'repond') { piste.mode(j.pid, 'repondu'); jouer('repondu', p.nRepondu); } majCompteurs(); majPresents();
+    if (quoi === 'change') preparer(j.avatar.p); if (quoi === 'repond') { piste.mode(j.pid, 'repondu'); jouer('repondu', p.nRepondu); } if (quoi === 'corrige') return; majCompteurs(); majPresents();
   };
   p.surSuper = () => chargerSupers();
   p.surGain = (j, l) => { gains.push({ j, l }); };
@@ -133,11 +137,11 @@ function recevoir(pid, m) {
   if (m.t === 'coucou') { if (p.exclus.has(pid)) return jeu.central?.envoyer(pid, { t: 'non', pourquoi: 'exclu' }); if (!j && (p.reglages.verrou || p.joueurs.size >= MAX_JOUEURS)) return jeu.central?.envoyer(pid, { t: 'non', pourquoi: p.reglages.verrou ? 'verrou' : 'plein' }); return offrir(pid); }
   if (m.t === 'bonjour') { const r = p.rejoindre(pid, m.nom, m.avatar, m.acquis); if (m.acquis?.some?.((x) => String(x).startsWith('mood:'))) chargerSupers(); if (r.erreur) return jeu.central?.envoyer(pid, { t: 'non', pourquoi: r.erreur }); return envoyer(pid); }
   if (!j) return envoyer(pid); if (m.t === 'avatar') { p.tenue(pid, m.avatar); return envoyer(pid); }
-  if (m.t === 'emote' && EMOTES.includes(m.q) && ['salon', 'podium', 'classement'].includes(p.phase)) { if (p.souffle(pid)) piste.geste(pid, m.q); }
+  if (m.t === 'emote' && EMOTES.includes(m.q) && (['salon', 'podium'].includes(p.phase) || (p.moodsOuverts && p.phase !== 'intro' && (p.phase !== 'question' || j.rep)))) { if (p.souffle(pid)) piste.geste(pid, m.q); }
   if (m.t === 'mood' && p.mood(pid, m.q)) piste.mood(pid, m.q, p.fort(pid));
-  if (m.t === 'rep') { p.repondre(pid, m.r); envoyer(pid); }
+  if (m.t === 'rep') { p.repondre(pid, m.r, m.n); envoyer(pid); }
 }
-const envoyer = (pid) => jeu.central?.envoyer(pid, { t: 'vue', v: { ...jeu.partie.vue(pid), ...(tenueDuLieu && { ton: tenueDuLieu }) } }); // ton : les GSM aussi se font discrets à la bibliothèque
+const envoyer = (pid) => jeu.central?.envoyer(pid, { t: 'vue', v: { ...jeu.partie.vue(pid), lieu: lieuActuel, ...(tenueDuLieu && { ton: tenueDuLieu }) } }); // ton : les GSM aussi se font discrets à la bibliothèque
 let tour = 0; // le rappel régulier : à cent joueurs, un quart de la salle à la fois, pour ne pas inonder le relais
 function diffuser(rappel = false) { const p = jeu.partie; if (!p) return; const l = p.presents, k = rappel ? Math.max(1, Math.ceil(l.length / 25)) : 1; if (rappel) tour++; l.forEach((j, i) => { if (i % k === tour % k || k === 1) envoyer(j.pid); }); jeu.robots.forEach((r) => r.voir(p)); }
 setInterval(() => diffuser(true), 3000); // filet de sécurité : le relais de secours peut perdre un message
@@ -159,12 +163,12 @@ function majPause(phase) {
   const p = jeu.partie, oui = !!p?.gel; bPause.hidden = bQR.hidden = !p || p.phase === 'salon'; if (bQR.hidden || oui) montrerCarton(false); if (oui === !!ecranPause) return;
   piste.gel = oui; document.body.classList.toggle('gel', oui); bPause.replaceChildren(ico(oui ? 'lecture' : 'pause')); bPause.title = oui ? 'Reprendre (touche P)' : 'Mettre en pause (touche P)'; bPause.setAttribute('aria-label', bPause.title);
   if (oui) {
-    voixCoupee = parle; couperVoix(); if (p.extrait) media?.l?.arreter?.(); silence(true); const b = bouton('Reprendre', () => p.pauser(), { icone: 'lecture', classe: 'grand', son: null });
+    voixCoupee = parle; couperVoix(); ficheOuverte?.arreter(); if (p.extrait) media?.l?.arreter?.(); silence(true); const b = bouton('Reprendre', () => p.pauser(), { icone: 'lecture', classe: 'grand', son: null });
     ecranPause = h('section.pause-piste', { role: 'dialog', 'aria-label': 'Partie en pause' }, h('div.pause-c.ticket', {}, codeQR(), h('div.pause-t', {}, h('h1', {}, 'Pause'), h('p', {}, 'Pour revenir dans la partie, scanne le code ou va sur'), adresseCourte(), h('p', {}, 'et tape'), epele(p.code), h('p.pause-n', { 'aria-live': 'polite' }), b))); document.body.append(ecranPause); majPresents(); b.focus({ preventScroll: true }); return;
   }
   ecranPause.remove(); ecranPause = null; silence(!!p?.extrait); if (phase !== 'reprise') return;
   // Ce qui a été coupé reprend : l'extrait où il en était, la lecture à voix haute depuis le début
-  if (p.extrait) media?.l?.lire(); else if (p.phase === 'intro' && voixCoupee) { lireQuestion(p, p.q); p.lecture = parle ? p.lecture + (p.t() - p.quand) / 1000 : 0; } else if (p.phase === 'question' && p.lu) { lues = null; if (!lireReponses(p, p.q)) p.lire(false); }
+  if (p.extrait) media?.l?.lire(); else if (p.phase === 'intro' && voixCoupee) { lireQuestion(p, p.q); p.lecture = parle ? p.lecture + (p.t() - p.quand) / 1000 : 0; } else if (p.phase === 'fiche' && voixCoupee) lireFiche(p); else if (p.phase === 'question' && p.lu) { lues = null; if (!lireReponses(p, p.q)) p.lire(false); }
 }
 
 // ================= salon =================
@@ -172,7 +176,7 @@ async function salon() {
   const p = jeu.partie; bMaison.hidden = false; piste.oublier(); piste.ranger(); piste.annoncer(p.code); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.tendre(0); piste.vue('salon'); piste.noms(true); piste.ronde([...p.joueurs.keys()], { max: 1.35 });
   gains.length = 0;
   montrer('salon', h('div.invitation.ticket', {}, codeQR(), h('div.invitation-t', {}, h('p', {}, 'Scanne le code, ou va sur'), adresseCourte(), h('p', {}, 'et tape'), epele(p.code), h('p.reseau', {}))),
-    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' }), bouton('Modifier les questions', modifierCelui, { icone: 'ecrire', classe: 'discret clair' })), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Personnages', () => panneauPacks(p.quiz, changerPacks, lieuActuel), { icone: 'corps', classe: 'papier' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }), bouton('Illustrations', () => panneauIllustrations(p.quiz), { icone: 'image', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Lecture', () => panneauVoix({ question: p.quiz.questions[0], surFermer: enregistrerVoix }), { icone: 'voix', classe: 'papier', titre: 'Lecture à voix haute' }), bouton('Réglages', panneauReglages, { icone: 'reglages', classe: 'papier' }))));
+    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' }), h('div.salon-liens', {}, bouton('Modifier les questions', modifierCelui, { icone: 'ecrire', classe: 'discret clair' }), avecFiches(p.quiz) && bouton('Fiches en PDF', fichesPDF, { icone: 'fiche', classe: 'discret clair' }))), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Personnages', () => panneauPacks(p.quiz, changerPacks, lieuActuel), { icone: 'corps', classe: 'papier' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }), bouton('Illustrations', () => panneauIllustrations(p.quiz), { icone: 'image', classe: 'papier' }), bouton('Décor', panneauDecor, { icone: 'decor', classe: 'papier' }), bouton('Lecture', () => panneauVoix({ question: p.quiz.questions[0], questions: p.quiz.questions, surFermer: enregistrerVoix }), { icone: 'voix', classe: 'papier', titre: 'Lecture à voix haute' }), bouton('Réglages', panneauReglages, { icone: 'reglages', classe: 'papier' }))));
   majCompteurs(); majReseau(); enregistrerVoix(); attenuer(0.8); if (eveille()) lancerMusique('cuistax');
 }
 // Dès le salon, les questions et les réponses s'enregistrent avec la voix choisie : en jeu, elles partent sans attendre
@@ -194,7 +198,7 @@ function panneauJoueurs() {
   maj(); feuillet('Joueurs', [L, verrou, h('div.rang', {}, bouton('Ajouter 5 robots', () => { ajouterRobots(5); setTimeout(maj, 1700); }, { icone: 'plus', classe: 'papier' })), h('p.aide', {}, 'Les robots servent à répéter seul·e : ils répondent plus ou moins bien, comme une vraie classe.')]);
 }
 // ================= décor =================
-let tenueDuLieu = null; function allerAu(id) { piste.decorer(id); ambiance(id); lieuActuel = id; tenueDuLieu = manieres(id); }
+let tenueDuLieu = null; function allerAu(id) { piste.decorer(id); ambiance(id); lieuActuel = id; tenueDuLieu = manieres(id); if (jeu.partie) jeu.partie.lieu = id; }
 // Un quiz se joue du début à la fin dans le même décor : il ne change que si on en choisit un autre
 let lieuActuel = ''; const gains = [];
 // ================= ce qui vient d'être gagné =================
@@ -207,14 +211,13 @@ function annoncerGains() {
   const e = h('div.gains-piste', { role: 'status', class: droite ? 'a-droite' : '', style: T && !droite ? { top: `${T.offsetTop + T.offsetHeight + 0.7 * rem()}px` } : {} }, l.slice(0, n).map(carte), l.length > n && h('p.gain-reste', {}, `et ${pluriel(l.length - n, 'autre surprise', 'autres surprises')} sur les GSM`)); scene.append(e);
 }
 function panneauDecor() {
-  const choisi = LIEUX.includes(reglages.decor) || reglages.decor === 'surprise' ? reglages.decor : '', prevu = jeu.partie?.quiz.decor;
-  const carte = (id, nom, phrase, vue) => h('button.lieu', { type: 'button', role: 'radio', 'aria-checked': String(id === choisi), style: { '--c': NOMS_DECORS[id]?.c || 'var(--roi)' }, onclick: () => { jouer('choix'); reglages.decor = id; params.delete('decor'); tirage = null; garder(); allerAu(lieu()); suivreLieu(); f.fermer(); } }, h('span.lieu-vue', {}, vue), h('b', {}, nom), h('small', {}, phrase));
-  const f = feuillet('Décor', [h('div.lieux', { role: 'radiogroup', 'aria-label': 'Décor' }, LIEUX.map((id) => carte(id, NOMS_DECORS[id].nom, NOMS_DECORS[id].phrase, h('img', { src: `img/decors/${id}.webp`, alt: '', loading: 'lazy' }))), carte('surprise', 'Surprise', 'Un lieu tiré au sort à chaque partie', ico('de')), LIEUX.includes(prevu) && carte('', 'Celui du questionnaire', NOMS_DECORS[prevu].nom, h('img', { src: `img/decors/${prevu}.webp`, alt: '' })))], { classe: 'large' });
+  panneauDecors({ choisi: LIEUX.includes(reglages.decor) || reglages.decor === 'surprise' ? reglages.decor : '', prevu: jeu.partie?.quiz.decor, choisir: (id) => { reglages.decor = id; params.delete('decor'); tirage = null; garder(); allerAu(lieu()); suivreLieu(); } });
 }
 function panneauReglages() {
   const r = reglages, p = jeu.partie, poser = (k, v) => { r[k] = v; if (p) p.reglages[k] = v; garder(); };
   feuillet('Réglages de la partie', [h('div.ligne', {}, h('h3', {}, 'Temps de réflexion'), choix([{ v: 1, t: 'Comme prévu' }, { v: 1.5, t: 'Une fois et demie' }, { v: 2, t: 'Le double' }, { v: 3, t: 'Le triple' }], r.temps, (v) => poser('temps', v), { nom: 'Temps de réflexion' })),
     h('div.ligne', {}, h('h3', {}, 'Moods des joueurs'), choix([{ v: 'hors', t: 'Entre les questions' }, { v: 'toujours', t: 'Toujours' }, { v: 'jamais', t: 'Jamais' }], p?.reglages.moods || r.moods || 'hors', (v) => { poser('moods', v); diffuser(); }, { nom: 'Moods des joueurs' }), h('p.aide', {}, 'Avec « Toujours », on peut aussi en envoyer pendant une question, en silence, une fois sa réponse donnée. Chacun attend six secondes entre deux moods.')),
+    p?.quiz.questions.some((q) => remplis(q.fiche?.courte).length > 0) && h('div.ligne', {}, h('h3', {}, 'Fiches de matière'), choix([{ v: 'toujours', t: 'Après chaque question' }, { v: 'erreur', t: 'Si quelqu’un s’est trompé' }, { v: 'jamais', t: 'Jamais' }], p.reglages.fiches, (v) => poser('fiches', v), { nom: 'Fiches de matière' }), h('p.aide', {}, 'Une fiche s’affiche entre la bonne réponse et le classement. Dans tous les cas, elle reste dans le PDF.')),
     interrupteur('Super moods à débloquer', (p?.reglages || r).supers !== false, (v) => { poser('supers', v); diffuser(); }, 'De petites scènes à gagner en relevant des défis : elles restent sur le GSM de qui les a gagnées'),
     interrupteur('La vitesse rapporte des points', r.vitesse, (v) => poser('vitesse', v), 'Sinon, une bonne réponse vaut 1 000 points, rapide ou non'), interrupteur('Mélanger les réponses', r.melange, (v) => poser('melange', v), 'Vrai ou faux garde toujours le même ordre'), interrupteur('Enchaîner tout seul', r.auto, (v) => poser('auto', v), 'La suite arrive sans appuyer sur le bouton')]);
 }
@@ -280,7 +283,7 @@ function majExtrait() {
   const p = jeu.partie, oui = !!p?.extrait; scene.classList.toggle('extrait', oui); $('.media')?.classList.remove('a-lancer'); silence(oui); if (oui) media?.l?.rejouer(); else { media?.l?.arreter?.(); $('.media')?.classList.remove('grand'); attenuer(1); if (!pisteEnCours()) lancerMusique(); jouer('question'); lireReponses(p, p.q); } majSuite(); majChrono(true);
 }
 const majSuite = () => { const b = $('.question .suite span:last-child'); if (b) b.textContent = jeu.partie?.extrait ? 'Passer l’extrait' : 'Voir la réponse'; };
-const agrandir = () => { const f = $('.media'); if (!f) return; f.classList.toggle('grand'); jouer('pop'); };
+const agrandir = () => { const f = $('.media, .fi-media[data-genre=image]'); if (!f) return; f.classList.toggle('grand'); jouer('pop'); };
 function question() {
   const p = jeu.partie, q = p.q, M = media; tacDit = 0; piste.feux.cible = 0.55; piste.joueursPensent = true; p.joueurs.forEach((j) => piste.mode(j.pid, 'pense'));
   const reps = p.ordre.map((k, i) => { const r = REPONSES[i], x = h('span', {}, typo(q.choix[k])); return h('div.rep', { style: { '--c': r.c, '--o': r.o } }, h('b.rep-l', {}, r.l), h('div.rep-t', {}, x)); });
@@ -305,7 +308,7 @@ function resultat() {
   if (['quiz', 'sondage'].includes(q.type)) groupes = p.ordre.map((k, i) => ({ ids: J.filter((j) => j.rep?.[0] === k).map((j) => j.pid), bon: q.type === 'sondage' ? null : q.bonnes.includes(k), c: REPONSES[i].c, marque: REPONSES[i].l }));
   else { titres = ['Tout juste', 'En partie', 'Raté']; groupes = [[1, 1.01, '#2EBD6B', '!'], [0.001, 1, '#FFC233', '~'], [0, 0.001, '#6C3FC5', '?']].map(([a, b, c, m], i) => ({ ids: J.filter((j) => j.rep && j.part >= a && j.part < b).map((j) => j.pid), bon: i === 0 ? true : i === 1 ? null : false, c, marque: m })); }
   const absents = J.filter((j) => !j.rep).map((j) => j.pid), n = groupes.length;
-  montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.info && h('p.savais', {}, h('b', {}, 'Le savais-tu ?'), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(bSuite(p.derniere ? 'Voir le podium' : 'Suite')));
+  montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.info && h('p.savais', {}, h('b', {}, 'Le savais-tu ?'), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(bSuite(p.fiche ? 'Voir la fiche' : p.derniere ? 'Voir le podium' : 'Suite')));
   scene.classList.remove('attend'); ajuster(t, { max: haut() * (q.info ? 0.042 : 0.05) }); egaliser(0.044); const rem = haut() / 45, plafond = Math.min(0.16, Math.max(0, ($('.question-haut').offsetTop + $('.question-haut').offsetHeight) / rem - 7.4) / 45); scene.classList.add('attend'); // le ticket est mesuré déplié : l'anecdote n'arrive qu'avec la réponse
   if (q.type !== 'sondage') jouer('roulement', 2.4); const juste = J.filter((j) => j.part === 1).length;
   piste.verdict(groupes, absents, {
@@ -315,18 +318,31 @@ function resultat() {
   });
 }
 
+// ================= la fiche de matière =================
+// Entre le verdict et le classement : une carte bristol, un temps calme. Sa voix, ses vidéos et ses sons retiennent « Enchaîner tout seul ».
+let ficheOuverte = null; const fermerFiche = () => { ficheOuverte?.fermer(); ficheOuverte = null; }, fichesPDF = async () => (await import('./fiches/pdf.js')).panneauFiches(jeu.partie.quiz);
+function ficheEnJeu() {
+  const p = jeu.partie, q = p.q, depuis = () => (p.t() - p.quand) / 1000; gains.length = 0; arreterMusique(0.6); piste.oublier(); piste.annoncer('La fiche');
+  const F = (ficheOuverte = rendreFiche(q.fiche, { titre: titreDe(q, p.i), surLecture: (oui) => { if (oui) { couperVoix(); F.el.querySelectorAll('.lue').forEach((e) => e.classList.remove('lue')); } p.tempsFiche = oui ? 1e6 : depuis() + 3; }, surFin: () => { p.tempsFiche = depuis() + 3; } }));
+  montrer('fiche', h('div.entete-q', {}, h('p.num', {}, `Question ${p.i + 1} sur ${p.quiz.questions.length}`), h('div.commandes', {}, bSuite(p.derniere ? 'Voir le podium' : 'Suite'))), h('div.fiche-zone', {}, F.el)); F.regler(); jouer('pschit'); lireFiche(p);
+}
+function lireFiche(p) {
+  const F = ficheOuverte, L = F && p.q.fiche.courte.filter((b) => !estMedia(b) || b.image).map((b) => ({ b, t: dit(b) })).filter((x) => x.t); if (!L?.length || !aLire('question')) return; parle = true; p.tempsFiche = Math.max(p.tempsFiche, (p.t() - p.quand) / 1000 + margeVoix() + 6 + 1.6 * dureeVoix(L.map((x) => x.t).join(' '))); const eteindre = () => F.el.querySelectorAll('.lue').forEach((e) => e.classList.remove('lue')); // large : la fin de la lecture le ramène à la bonne durée
+  dire([titreDe(p.q, p.i), ...L.map((x) => x.t)], { surMorceau: (i) => { eteindre(); F.blocs.get(L[i - 1]?.b)?.classList.add('lue'); }, surFin: () => { parle = false; eteindre(); if (jeu.partie === p && ficheOuverte === F) p.tempsFiche = Math.min(p.tempsFiche, (p.t() - p.quand) / 1000 + 2.5); } });
+}
+
 // ================= classement et podium =================
 function classement() {
   gains.length = 0;
   const p = jeu.partie, L = p.classement(), haut = L.slice(0, 7); piste.oublier(); piste.ranger(); piste.annoncer('Classement'); piste.vue('classement'); piste.noms(p.joueurs.size <= 24); piste.chrono(1, { regime: 'veille' }); piste.feux.cible = 0.9; piste.ronde(L.map((j) => j.pid), { max: 1.3, etale: 0.7 }); piste.apres(1.8, () => L.slice(0, 3).forEach((j) => piste.mode(j.pid, 'joie')));
   const li = haut.map((j, i) => { const s = h('b.pts', {}, ''), d = j.avant ? j.avant - (i + 1) : 0; const e = h('li', { style: { '--i': i } }, h('span.rang-n', {}, i + 1), photo(j.avatar, { taille: 128, cadre: 'tete' }), h('span.qui', {}, h('b', {}, j.nom), j.serie > 1 && h('small', {}, ico('flamme'), `${j.serie} de suite`)), d !== 0 && h('span.delta', { class: d > 0 ? 'monte' : 'descend' }, ico(d > 0 ? 'haut' : 'bas'), Math.abs(d)), s); setTimeout(() => compter(s, j.score - j.gain, j.score, 1.1), 350 + i * 60); return e; });
-  montrer('classement', h('div.classement-l.ticket', {}, h('h1', {}, 'Classement'), h('ol', {}, li), L.length > 7 && h('p.reste', {}, `Et ${pluriel(L.length - 7, 'autre joueur', 'autres joueurs')} : chacun voit sa place sur son GSM.`)), pied(bSuite('Question suivante')));
+  montrer('classement', h('div.classement-l.ticket', {}, h('h1', {}, 'Classement'), h('ol', {}, li), L.length > 7 && h('p.reste', {}, `Et ${pluriel(L.length - 7, 'autre joueur', 'autres joueurs')} : chacun voit sa place sur son GSM.`)), pied(remplis(p.q.fiche?.courte).length > 0 && bouton('Revoir la fiche', () => p.montrerFiche(), { icone: 'fiche', classe: 'papier' }), bSuite('Question suivante')));
   if (!calme()) { const avant = new Map(haut.map((j) => [j.pid, j.avant ? Math.min(8, j.avant - 1) : 8])); li.forEach((e, i) => { const de = avant.get(haut[i].pid) - i; if (de) e.animate([{ transform: `translateY(${de * 100}%)`, opacity: de > 6 ? 0 : 1 }, { transform: 'none', opacity: 1 }], { duration: 850, delay: 250, easing: 'cubic-bezier(.3,1.25,.5,1)', fill: 'backwards' }); }); }
   haut.forEach((_, i) => setTimeout(() => etape === 'classement' && jouer('rang', haut.length - i), 250 + i * 70)); attenuer(0.45); lancerMusique('marolles');
 }
 function podium() {
   const p = jeu.partie, L = p.classement(), trois = L.slice(0, 3).filter((j) => j.score > 0 || L.length <= 3); arreterMusique(0.4); piste.annoncer('Et sur le podium…'); piste.chrono(1, { regime: 'veille' }); jouer('roulement', 1.2);
-  const titre = h('h1.cache-visuel', { 'aria-live': 'polite' }, 'Et sur le podium…'); montrer('podium attend', titre, h('div.podium-noms', {}, [1, 0, 2].map((i) => { const j = trois[i]; return j ? h('div.marche', { 'data-i': i }, h('b', {}, j.nom), h('span', {}, pluriel(j.score, 'point')), h('small', {}, `${pluriel(j.bonnes, 'bonne réponse', 'bonnes réponses')} sur ${p.quiz.questions.filter((q) => q.type !== 'sondage').length}`)) : h('div.marche'); })), pied(bouton('Télécharger les résultats', telecharger, { icone: 'telecharger', classe: 'papier' }), bouton('Rejouer', () => p.recommencer(), { icone: 'annuler', classe: 'papier' }), bouton('Autre questionnaire', autre, { icone: 'suite' })));
+  const titre = h('h1.cache-visuel', { 'aria-live': 'polite' }, 'Et sur le podium…'); montrer('podium attend', titre, h('div.podium-noms', {}, [1, 0, 2].map((i) => { const j = trois[i]; return j ? h('div.marche', { 'data-i': i }, h('b', {}, j.nom), h('span', {}, pluriel(j.score, 'point')), h('small', {}, `${pluriel(j.bonnes, 'bonne réponse', 'bonnes réponses')} sur ${p.quiz.questions.filter((q) => q.type !== 'sondage').length}`)) : h('div.marche'); })), pied(avecFiches(p.quiz) && bouton('Fiches en PDF', fichesPDF, { icone: 'fiche', classe: 'papier' }), bouton('Télécharger les résultats', telecharger, { icone: 'telecharger', classe: 'papier' }), bouton('Rejouer', () => p.recommencer(), { icone: 'annuler', classe: 'papier' }), bouton('Autre questionnaire', autre, { icone: 'suite' })));
   piste.podium(trois.map((j) => j.pid), L.filter((j) => !trois.includes(j)).map((j) => j.pid), {
     surMontee: (i) => { jouer('roulement', 1); patienter(() => { if (etape !== 'podium') return; jouer('cymbale'); $(`.marche[data-i="${i}"]`)?.classList.add('la'); }, 1450); },
     surFin: () => { titre.textContent = `Bravo ${trois[0]?.nom || 'à tout le monde'} !`; scene.classList.remove('attend'); piste.annoncer(titre.textContent); piste.chrono(1, { regime: 'fete' }); jouer('podium'); jouer('canon'); confettis({ n: 220, x: 0.12, y: 0.95, force: 1.15 }); confettis({ n: 220, x: 0.88, y: 0.95, force: 1.15 }); patienter(() => { if (etape === 'podium') { attenuer(0.8); lancerMusique('cuistax'); } }, 4200); if (gains.length) patienter(() => etape === 'podium' && annoncerGains(), 2600); },
@@ -370,7 +386,7 @@ setInterval(battre, 60);
 addEventListener('keydown', (e) => {
   if (etape === 'editeur' || e.target.closest?.('input, textarea, dialog') || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase();
   if ([' ', 'arrowright', 'enter', 'pagedown'].includes(k)) { if (e.target.closest?.('button') && k !== 'arrowright' && k !== 'pagedown') return; e.preventDefault(); if (jeu.partie) { if (!e.repeat) (jeu.partie.gel ? jeu.partie.pauser() : suite()); } else if (atelier?.lance && k === ' ') pauseAtelier(); }
-  if (k === 'm') { regler({ muet: !son.muet }); avis(son.muet ? 'Son coupé' : 'Son rétabli', { icone: son.muet ? 'muet' : 'son', duree: 1.6 }); } if (k === 'f') plein(); if (k === 'g') partager(!racine.classList.contains('partage')); if (k === 'd') partager(false); if ((k === 'q' && jeu.partie) || (k === 'escape' && !carton.hidden)) montrerCarton(k === 'q' && carton.hidden); if (k === 'i' || (k === 'escape' && $('.media.grand'))) agrandir(); if (k === 'p') { if (jeu.partie) jeu.partie.pauser(); else pauseAtelier(); }
+  if (k === 'm') { regler({ muet: !son.muet }); avis(son.muet ? 'Son coupé' : 'Son rétabli', { icone: son.muet ? 'muet' : 'son', duree: 1.6 }); } if (k === 'f') plein(); if (k === 'g') partager(!racine.classList.contains('partage')); if (k === 'd') partager(false); if ((k === 'q' && jeu.partie) || (k === 'escape' && !carton.hidden)) montrerCarton(k === 'q' && carton.hidden); if (k === 'i' || (k === 'escape' && $('.media.grand, .fi-media.grand'))) agrandir(); if (k === 'p') { if (jeu.partie) jeu.partie.pauser(); else pauseAtelier(); }
 });
 // Les navigateurs exigent un geste avant de laisser sortir le moindre son
 const premier = () => { reveiller(); prechauffer(); if (!eveille()) setTimeout(() => (etape === 'accueil' || etape === 'salon') && !pisteEnCours() && lancerMusique('cuistax'), 120); else if (['accueil', 'salon'].includes(etape) && !pisteEnCours()) lancerMusique('cuistax'); };

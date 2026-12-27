@@ -15,22 +15,27 @@
  {
   "id": "cinema",
   "titre": "Silence, ça tourne !",
-  "sujet": "Cinéma : sept vrais extraits de film à reconnaître, du train des frères Lumière aux zombies",
+  "sujet": "Cinéma : quatre extraits muets à reconnaître, et les coulisses des grands films",
   "n": 10,
   "duree": 217,
   "vedette": {
-   "p": "chaplin"
+   "p": "humain",
+   "main": "camera",
+   "habit": "",
+   "tete": "beret"
   },
   "couleur": "#E32636"
  },
  {
   "id": "acteurs",
   "titre": "Sous les projecteurs",
-  "sujet": "Actrices et acteurs : visages, records et vies cachées des stars",
+  "sujet": "Actrices et acteurs : records, coulisses et vies cachées des stars",
   "n": 10,
   "duree": 225,
   "vedette": {
-   "p": "monroe"
+   "p": "humain",
+   "main": "statuette",
+   "habit": "robesoir"
   },
   "couleur": "#D9A400"
  },
@@ -41,7 +46,7 @@
   "n": 10,
   "duree": 217,
   "vedette": {
-   "p": "mercury"
+   "p": "radiocassette"
   },
   "couleur": "#7B2FF2"
  },
@@ -63,7 +68,7 @@
   "n": 10,
   "duree": 217,
   "vedette": {
-   "p": "einstein"
+   "p": "curie"
   },
   "couleur": "#1E63E9"
  },

@@ -1,7 +1,8 @@
 // Images et extraits vidéo des questions : le lecteur du grand écran, la réserve de cet ordinateur et le panneau pour les choisir.
-import { h, ico, bouton, pastille, feuillet, avis, typo, pluriel } from './ui.js';
+import { h, ico, bouton, pastille, feuillet, avis, typo, pluriel, calme } from './ui.js';
 import { son, surReglage } from './son.js';
 import { youtube, estVideo, estSon, secondes } from './partie.js';
+import { mediasDe, media, blocNu, nouvelleCle } from './fiches/modele.js';
 
 const lien = (s) => (/^(https?:|data:|blob:)/.test(s) ? s : `quiz/images/${encodeURIComponent(s)}`);
 
@@ -11,10 +12,24 @@ export function image(src, { surRatio, surRate }) {
   const el = h('img', { src: lien(src), alt: '', draggable: 'false', onload: () => surRatio(el.naturalWidth / el.naturalHeight || 1.5), onerror: () => surRate('Cette image est introuvable.') }); return { el, ratio: 1.6, fermer() {} };
 }
 export function video(v, o) { return youtube(v.src) ? lecteurYoutube(v, o) : v.son ? lecteurSon(v, o) : lecteurFichier(v, o); }
-// Un extrait à écouter : le même lecteur, caché derrière un disque qui tourne tant que ça joue
+// Un extrait à écouter : le même lecteur, caché derrière un tourne-disque vu de haut. Le bras se lève, vient au-dessus du premier sillon et se pose : c'est là que le son part et que le disque tourne, logo compris.
+// Pendant l'écoute, le bras avance vers le centre ; il dit où on en est. Tout est dessiné dans un cadre de 600 sur 400.
+const SOCLE = `<svg viewBox="0 0 600 400" aria-hidden="true"><defs><linearGradient id="pl-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2566A"/><stop offset="1" stop-color="#C8283F"/></linearGradient><radialGradient id="pl-p" cx=".5" cy=".4" r=".6"><stop offset=".6" stop-color="#FFF4E0"/><stop offset="1" stop-color="#DCC49A"/></radialGradient></defs><rect width="600" height="400" fill="url(#pl-b)"/><rect x="9" y="9" width="582" height="382" rx="20" fill="none" stroke="#FFF4E0" stroke-opacity=".5" stroke-width="3"/><ellipse cx="203" cy="211" rx="180" ry="178" fill="#5E0E1E" opacity=".4"/><circle cx="200" cy="200" r="178" fill="url(#pl-p)"/><circle cx="200" cy="200" r="171.5" fill="none" stroke="#22223B" stroke-width="5" stroke-dasharray="5 9.96"/><circle cx="470" cy="86" r="43" fill="#5E0E1E" opacity=".35"/><circle cx="470" cy="80" r="42" fill="#A81B33"/><circle cx="470" cy="80" r="35" fill="#FFF4E0"/><circle cx="470" cy="80" r="26" fill="#E6D1A8"/><rect x="438" y="290" width="26" height="13" rx="6.5" fill="#A81B33"/><path d="M441 296v-9a10 10 0 0 1 20 0v9" fill="none" stroke="#FFF4E0" stroke-width="5" stroke-linecap="round"/><g fill="#22223B"><rect x="492" y="228" width="92" height="66" rx="12"/><circle cx="556" cy="76" r="23"/></g><circle cx="556" cy="74" r="19" fill="#FFC233"/><path d="M556 74V60" stroke="#22223B" stroke-width="5" stroke-linecap="round"/></svg>`;
+const BRAS = `<svg viewBox="-60 -60 120 370" aria-hidden="true"><rect x="-14" y="-52" width="28" height="30" rx="7" fill="#22223B"/><rect x="-14" y="-43" width="28" height="5" fill="#5B5F86"/><path d="M0 -24V214q0 22 -8 38" fill="none" stroke="#22223B" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -24V214q0 22 -8 38" fill="none" stroke="#E9EDF7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1.6 -20V212" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle r="17" fill="#22223B"/><circle r="12" fill="#C9CFE2"/><circle r="4.5" fill="#22223B"/><g transform="translate(-7 250) rotate(18)"><rect x="-13" y="-4" width="26" height="47" rx="6" fill="#22223B"/><rect x="-9" y="0" width="18" height="33" rx="3.5" fill="#FFC233"/><path d="M12 6h13" stroke="#22223B" stroke-width="5" stroke-linecap="round"/></g></svg>`;
+const DEBUT = 31.5, FIN = 44.5, POSER = 1250; // l'angle du bras sur le premier et le dernier sillon, et le temps qu'il lui faut pour arriver
 function lecteurSon(v, o) {
-  const l = lecteurFichier(v, { ...o, surRatio: () => {} }), el = h('div.ecoute', {}, h('div.disque', {}, h('i')), h('div.ondes', {}, Array.from({ length: 13 }, (_, i) => h('i', { style: { '--i': i } }))), h('p', {}, 'Ouvre grand tes oreilles'), l.el), joue = () => el.classList.toggle('joue', !l.el.paused);
-  ['play', 'playing', 'pause', 'ended'].forEach((e) => l.el.addEventListener(e, joue)); return { ...l, el, ratio: 1.5 };
+  const l = lecteurFichier(v, { ...o, surRatio: () => {} }), disque = h('div.vinyle', {}, h('img', { src: 'img/logo.svg', alt: '' })), bras = h('div.bras', { html: BRAS }); let pose = 0, elan = 0, dernier = null;
+  const el = h('div.ecoute', {}, h('div.platine', {}, h('div.socle', { html: SOCLE }), h('div.galette', {}, disque), h('p', {}, 'Ouvre grand tes oreilles'), h('div.ondes', { 'aria-hidden': 'true' }, Array.from({ length: 9 }, (_, i) => h('i', { style: { '--i': i } }))), bras), l.el);
+  // le disque prend sa vitesse et la perd doucement, comme un vrai
+  const tour = disque.animate([{ rotate: '0deg' }, { rotate: '360deg' }], { duration: 3200, iterations: Infinity }); tour.pause(); tour.currentTime = 0;
+  const tourner = (oui) => { cancelAnimationFrame(dernier); if (oui) tour.play(); const t0 = performance.now(), de = elan, a = oui ? (calme() ? 0.4 : 1) : 0, pas = (t) => { const k = Math.min(1, (t - t0) / 700); elan = de + (a - de) * k; if (elan > 0.01) tour.playbackRate = elan; if (k < 1) dernier = requestAnimationFrame(pas); else if (!oui) tour.pause(); }; dernier = requestAnimationFrame(pas); };
+  const place = () => { const a = v.debut || 0, b = v.fin || l.el.duration; return Number.isFinite(b) && b > a ? Math.min(1, Math.max(0, (l.el.currentTime - a) / (b - a))) : 0; }, viser = () => { bras.style.setProperty('--a', `${DEBUT + (FIN - DEBUT) * place()}deg`); };
+  const etat = () => { const oui = !l.el.paused; if (el.classList.contains('joue') === oui) return; el.classList.toggle('joue', oui); if (oui) el.classList.add('sorti', 'pose'); else el.classList.remove('pose'); tourner(oui); };
+  ['play', 'playing', 'pause', 'ended'].forEach((e) => l.el.addEventListener(e, etat)); l.el.addEventListener('timeupdate', () => { if (!l.el.paused) viser(); });
+  const lacher = () => { clearTimeout(pose); pose = 0; }, ranger = () => { lacher(); el.classList.remove('pose', 'sorti'); };
+  // Le bras d'abord, le son ensuite. S'il est déjà au-dessus du disque (après une pause), il n'a plus qu'à descendre.
+  const lancer = (f) => { if (pose) return; const la = el.classList.contains('sorti'); viser(); el.classList.add('sorti'); const bas = calme() ? 0 : la ? 60 : POSER - 330; pose = setTimeout(() => { el.classList.add('pose'); pose = setTimeout(() => { pose = 0; f(); }, calme() ? 0 : 330); }, bas); };
+  return { ...l, el, ratio: 1.5, lire: () => { if (l.el.paused) lancer(l.lire); }, pause: () => { if (pose) { lacher(); el.classList.remove('pose'); } else if (l.el.paused) lancer(l.lire); else l.pause(); }, rejouer: () => { l.arreter(); lacher(); l.el.currentTime = v.debut || 0; el.classList.remove('pose'); lancer(l.rejouer); }, arreter: () => { l.arreter(); ranger(); }, fermer: () => { lacher(); cancelAnimationFrame(dernier); tour.cancel(); l.fermer(); } };
 }
 // L'illustration de la question suivante se charge pendant la réponse et le classement, déjà calée au bon passage : la classe n'attend pas devant un écran noir
 let avance = null;
@@ -61,7 +76,7 @@ function poser(q, r) {
   if (r.genre === 'video') Object.assign(q, { image: null, video: { src, debut: r.debut || 0, fin: r.fin || 0, ...((r.son || estSon(src)) && { son: true }) } }); else Object.assign(q, { image: src || null, video: null });
 }
 // À l'ouverture d'un questionnaire, chaque question retrouve l'illustration choisie sur cet ordinateur
-export async function illustrer(quiz) { try { for (const q of quiz.questions) { const r = await agir('readonly', (m) => m.get(cle(quiz, q))); if (r) poser(q, r); } } catch { /* navigation privée : seules les illustrations du fichier restent */ } return quiz; }
+export async function illustrer(quiz) { try { for (const q of [...quiz.questions, ...mediasDe(quiz)]) { const r = await agir('readonly', (m) => m.get(cle(quiz, q))); if (r) poser(q, r); } } catch { /* navigation privée : seules les illustrations du fichier restent */ } return quiz; }
 export async function retenir(quiz, q, r) { poser(q, r); try { await agir('readwrite', (m) => (r ? m.put(r, cle(quiz, q)) : m.delete(cle(quiz, q)))); navigator.storage?.persist?.().catch(() => {}); } catch { avis('Pas assez de place pour retenir ce fichier : il ne servira que pour cette partie.', { icone: 'dossier', duree: 6 }); } }
 
 // Une photo de téléphone est bien plus grande que l'écran : on la ramène à 1920 points
@@ -102,14 +117,21 @@ export function panneauIllustrations(quiz) {
   feuillet('Illustrations', [h('p', {}, 'L’image s’affiche en grand, avec les réponses juste en dessous. Pour une vidéo ou un son, la musique s’efface et le chrono attend la fin de l’extrait. Tu peux aussi glisser un fichier sur une question.'), h('ol.illustrations', {}, quiz.questions.map((q, i) => blocIllustration(quiz, q, { titre: `${i + 1}. ${typo(q.texte)}`, forme: 'li' }))),
     h('p.aide', {}, 'Tes fichiers restent dans ce navigateur, sur cet ordinateur. Pour les emporter ailleurs, enregistre le questionnaire complet, puis ouvre-le avec « Ouvrir un fichier ».'), h('div.rang', {}, bouton('Enregistrer le questionnaire complet', () => emporter(quiz), { icone: 'telecharger', classe: 'papier' }))], { classe: 'large' });
 }
+// Une fiche dupliquée a ses propres fichiers : nouvelles clés, et la réserve suit
+const jumeaux = async (quiz, l) => { const r = []; for (const b of l || []) { const n = blocNu(b); if (media(b)) { n.k = nouvelleCle(); if (b.reserve) await retenir(quiz, n, b.reserve); } r.push(n); } return r; };
+export const jumelle = async (quiz, f) => (f ? { titre: f.titre || '', courte: await jumeaux(quiz, f.courte), longue: await jumeaux(quiz, f.longue) } : undefined);
 const enTexte = (f) => new Promise((r, j) => { const l = new FileReader(); l.onload = () => r(l.result); l.onerror = () => j(l.error); l.readAsDataURL(f); });
+// Un bloc de fiche part avec son fichier, comme l'illustration d'une question
+const valise = async (b) => { const x = blocNu(b); if (!media(b)) return x; const s = b.reserve?.fichier ? await enTexte(b.reserve.fichier) : b.video?.src || b.image, { t, legende, alt } = x; return s ? { t, ...(b.video ? { video: { ...b.video, src: s } } : { image: s }), ...(legende && { legende }), ...(alt && { alt }) } : null; };
+const valises = async (l) => { const r = []; for (const b of l || []) { const x = await valise(b); if (x) r.push(x); } return r; };
 export async function emporter(quiz) {
   try {
     const questions = []; for (const q of quiz.questions) {
-      const s = q.reserve?.fichier ? await enTexte(q.reserve.fichier) : q.video?.src || q.image, x = { type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.info && { info: q.info }), ...(q.credit && !q.reserve && { credit: q.credit }) };
+      const s = q.reserve?.fichier ? await enTexte(q.reserve.fichier) : q.video?.src || q.image, x = { type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.info && { info: q.info }), ...(q.credit && !q.reserve && { credit: q.credit }), ...(q.fiche && { fiche: { ...(q.fiche.titre && { titre: q.fiche.titre }), courte: await valises(q.fiche.courte), longue: await valises(q.fiche.longue) } }) };
       questions.push(!s ? x : q.video ? { ...x, video: { src: s, ...(q.video.debut && { debut: q.video.debut }), ...(q.video.fin && { fin: q.video.fin }), ...(q.video.son && { son: true }) } } : { ...x, image: s });
     }
-    const b = new Blob([JSON.stringify({ id: quiz.id, titre: quiz.titre, sujet: quiz.sujet, ...(quiz.decor && { decor: quiz.decor }), packs: quiz.packs, ...(Object.keys(quiz.parmi || {}).length && { parmi: quiz.parmi }), verrous: quiz.verrous, deblocage: quiz.deblocage, gagnants: quiz.gagnants, questions }, null, 1)], { type: 'application/json' }), a = h('a', { href: URL.createObjectURL(b), download: `${quiz.titre.replace(/[\\/:*?"<>|]/g, ' ').trim() || 'Questionnaire'}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
+    const fiches = []; for (const f of quiz.fiches || []) fiches.push({ titre: f.titre, longue: await valises(f.longue) });
+    const b = new Blob([JSON.stringify({ id: quiz.id, titre: quiz.titre, sujet: quiz.sujet, ...(quiz.decor && { decor: quiz.decor }), packs: quiz.packs, ...(Object.keys(quiz.parmi || {}).length && { parmi: quiz.parmi }), verrous: quiz.verrous, deblocage: quiz.deblocage, gagnants: quiz.gagnants, questions, ...(fiches.length && { fiches }) }, null, 1)], { type: 'application/json' }), a = h('a', { href: URL.createObjectURL(b), download: `${quiz.titre.replace(/[\\/:*?"<>|]/g, ' ').trim() || 'Questionnaire'}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000);
     avis(`${pluriel(questions.filter((x) => x.image || x.video).length, 'illustration')} dans le fichier enregistré`, { icone: 'telecharger' });
   } catch { avis('Le fichier est trop lourd pour être enregistré d’un seul bloc. Raccourcis ou allège les vidéos.', { icone: 'dossier', duree: 6 }); }
 }

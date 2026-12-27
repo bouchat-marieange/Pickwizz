@@ -1,0 +1,44 @@
+// Pack « Allemand » : les trémas, les trois articles, le bretzel, Goethe en voyage et une horloge à coucou.
+import { geo, relief, forme, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, souliers, basques, feutre, chapeau, MR, MP, MA, MJ, MT, MS, manie, deux, suivre, jailli, libre, HAUT, TON } from './disciplines.js';
+const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
+
+D.gens('de_umlaut', 'robe=p1 taille=t3 corpulence=tresronde coupe=degarni cheveux=blond regard=ronds iris=bleu pilosite=guidon sourcils=epais habit=losanges bas=velours pieds=richelieu yeux=rondes main=chope', {
+  f: 120, w: 'sawtooth', v: 'uoei', vit: 1, grave: true, repos: REPOS.calme(1, 1.2), pense: PENSE.menton('g'), repondu: ATTEND.siffle('g'), joie: JOIE.danse(4.8, 'bulle'), peine: PEINE.front('g', 'grommelle'), bis: TIC.boit('d', 2.6), salut: SALUT.main('g'),
+  tic: geste(2.6, (e, p, x, k, s) => { const n = k < 0.5 ? 0 : 1; p.g = va(p.g, [2.7, -0.25 - 0.5 * n, 0.35, 1.12 + 0.06 * bat(s * 8)], e); p.gy = 0.9; p.gx = n ? 0.5 : -0.5; p.bouche = 'oh'; p.yeux = 'ouvert'; p.o = 1.15; x.une('u', k > 0.2, () => { x.dire('pop'); x.emettre('note', 1, { x: -0.15, y: x.hauteur }); }); x.une('v', k > 0.55, () => { x.dire('pop'); x.emettre('note', 1, { x: 0.15, y: x.hauteur }); }); }), // un point, deux points : ü !
+});
+D.gens('de_greta', 'robe=p4 taille=t2 corpulence=moyenne coupe=couronne cheveux=brunfonce regard=amande iris=vert sourcils=arques fard=nude habit=chemisecravate bas=carreaux pieds=derby main=carnet', {
+  f: 255, v: 'eiau', vit: 1.15, repos: REPOS.raide(), pense: PENSE.doigt('g'), repondu: ATTEND.bras(), joie: JOIE.poing('g', 'etoile'), peine: PEINE.epaules(), bis: TIC.lunettes('g'), salut: SALUT.main('g', 1.6),
+  tic: geste(3.2, (e, p, x, k, s) => { const n = floor(k * 3.6); p.g = va(p.g, devant(x, [0.55, 0.3, 0.05, 0.05][n] ?? 0.05, 0.85 + 0.08 * bat(s * 7), 0.6, -0.5), e); p.gx = [-0.8, 0, 0.8, 0][n] ?? 0; p.bouche = S(s * 12) > 0 ? 'parle' : 'oh'; p.yeux = n > 2 ? 'joie' : 'ouvert'; chaque(x, s, 0.85, () => { x.dire('clic'); x.dire('parle', 1); }, 0.2); }), // der, die, das… au hasard
+});
+D.gens('de_jonas', 'robe=p6 taille=t1 corpulence=ronde coupe=boucle cheveux=noir regard=grands iris=noir habit=capuche bas=jogging pieds=baskets tete=toque main=bretzel', {
+  f: 300, v: 'aoau', vit: 1.1, repos: REPOS.presse(3), pense: PENSE.marche(1.3, 0.28), repondu: ATTEND.danse(4), joie: JOIE.saute('confetti', 5), peine: PEINE.larmes(), tic: TIC.objet('croque', 'graine'), bis: TIC.objet('renifle', 'coeur'), salut: SALUT.main('g'),
+});
+// ================= Goethe : le grand chapeau de voyage, le manteau clair, et une plante dans la poche =================
+D.fiche('de_goethe', (v) => ({
+  peau: '#F0C6A8', corpulence: 'moyenne', taille: 3, coupe: 'court', cheveux: '#7A5E48', regard: 'amande', iris: 'brun', sourcils: 'arques', nez: 'long', bouche: { l: 0.28, style: 'sourire' }, jambes: '#F1E8D6',
+  vetements: [['culotte', { c: '#E9DCC0' }], ['chemise', { c: '#FFFFFF', noeud: '#FFFFFF' }], ['gilet', { c: v.gilet || '#C9524A' }], ['manteau', { c: v.c, c2: eclat(v.c, 0.86) }]], porte: { main: 'livre' },
+  plus(p) { souliers(p, { c: '#4A2E22', sem: '#2A1A14', lacet: '#E8C46A' }); chapeau(p, feutre(v.chapeau || '#5E564E', '#3A342E', { l: 0.5, h: 0.8 }), 0.84); const g = p.groupe(p.corps, -0.2, p.C.H * 0.62, p.C.z(0.2, p.C.H * 0.62) + 0.06); g.add(p.piece(geo.cyl(1, 1, 8), '#4FA35A', { p: [0, 0.05, 0], s: [0.01, 0.12, 0.01] })); for (const [x, y, r] of [[-0.035, 0.1, 0.7], [0.035, 0.12, -0.7], [0, 0.15, 0]]) g.add(p.piece(geo.boule(12), '#7BC46A', { p: [x, y, 0], r: [0, 0, r], s: [0.024, 0.05, 0.012] }, 'feuille')); p.ballant(g, { force: 0.4 }); },
+}), 'Lin clair #E4D6B8 | Bleu et jaune #3F5F96 gilet=#F2C14A | Vert forêt #54705A gilet=#D9A05A chapeau=#3E3A34', {
+  f: 140, v: 'oeio', vit: 0.95, repos: REPOS.digne(), pense: PENSE.ciel('g'), repondu: ATTEND.fier(), joie: JOIE.brandit('petale', 'bravo'), peine: PEINE.epaules(), bis: TIC.cheveux('g'), salut: SALUT.reverence('g'),
+  tic: geste(3, (e, p, x, k, s) => { p.d = va(p.d, devant(x, 0.2, 0.84, 0.62, -0.6), e); p.g = va(p.g, enLair(x, 0.55, 1.5), e * bat(s * 1.6)); p.gy = 0.7; p.gx = -0.4; p.yeux = 'mi'; p.bouche = S(s * 8) > 0 ? 'parle' : 'repos'; p.px = 0.07 * S(s * 2) * e; x.une('p', k > 0.14, () => x.dire('parle', 6)); x.une('f', k > 0.5, () => x.emettre('petale', 4, { y: x.hauteur, large: 0.5 })); }), // il déclame au vent
+});
+// ================= Kuckuck : un petit chalet, un cadran, un balancier, et l'oiseau qui sort quand il est content =================
+D.chose('de_coucou', (v) => ({
+  matiere: 'cuir', fond: v.c, tete: { A: 0.55, H: 0.84, D: 0.7, m: 9, n: 8 }, yeux: [[0.21, 0.47, 0.096, 0.136]], paupiere: eclat(v.c, 0.75), bouche: { y: 0.29, l: 0.4 }, joues: { x: 0.35, y: 0.32, l: 0.16, c: '#F79A7E' }, bras: { y: 0.34, c: v.c, main: '#FFF4E0' }, pattes: { c: eclat(v.c, 0.72), x: 0.26 },
+  peindreT(t) { const b = eclat(v.c, 0.8); for (let i = 1; i < 6; i++) t.trait([[-1, i * 0.14], [1, i * 0.14]], 0.01, b, { tour: true, rond: false }); t.bande(0, 0.04, v.toit); t.ovale(0, 0.44, 0.4, 0.29, '#FFF4E0'); },
+  batir(p) {
+    const H = p.T.H, tc = v.toit; p.tete.add(p.piece(relief(forme([[-0.5, -0.04], [0.5, -0.04], [0, 0.44]]), 0.6, 0.02), v.c, { p: [0, H, 0] }, 'cuir')); // le pignon
+    p.paire((s) => { const g = p.groupe(p.tete, s * 0.31, H + 0.2, 0); g.rotation.z = -s * 0.76; g.add(p.piece(geo.boite(0.08), tc, { s: [0.86, 0.075, 0.98] }, 'cuir')); for (let i = 0; i < 5; i++) g.add(p.piece(geo.boule(12), eclat(tc, 1.25), { p: [-0.36 + i * 0.18, -0.03, 0.49], s: [0.075, 0.05, 0.03] }, 'cuir')); return g; });
+    const cad = p.groupe(p.tete, 0, H + 0.12, 0.335); cad.add(p.piece(geo.cyl(1, 1, 30), '#FFFDF4', { r: [PI / 2, 0, 0], s: [0.155, 0.03, 0.155] }, 'vernis'), p.piece(geo.tore(0.14), tc, { p: [0, 0, 0.012], s: 0.155 }, 'cuir')); for (let i = 0; i < 12; i++) cad.add(p.piece(geo.boite(0.2), i % 3 ? '#B99A74' : TON.rouge, { p: [0.12 * S((i * TAU) / 12), 0.12 * C((i * TAU) / 12), 0.022], r: [0, 0, (-i * TAU) / 12], s: [0.012, i % 3 ? 0.018 : 0.03, 0.006], ombre: false }));
+    const [m, h] = [0.1, 0.065].map((l, i) => { const g = p.groupe(cad, 0, 0, 0.03 + 0.006 * i); g.add(p.piece(geo.boite(0.2), '#2A2230', { p: [0, l / 2, 0], s: [0.018, l, 0.008] })); return g; });
+    const bal = p.groupe(p.tete, 0, 0.0, 0.18); bal.add(p.piece(geo.cyl(1, 1, 8), '#D9A84A', { p: [0, -0.1, 0], s: [0.011, 0.2, 0.011] }, 'metal'), p.piece(geo.cyl(1, 1, 22), '#E8B94A', { p: [0, -0.2, 0], r: [PI / 2, 0, 0], s: [0.06, 0.024, 0.06] }, 'metal'));
+    p.paire((s) => { const g = p.groupe(p.tete, s * 0.34, H + 0.0, 0.34); for (const [x, y, r] of [[0, 0, 0.5], [0.07, 0.03, -0.2], [-0.05, 0.06, 1.1]]) g.add(p.piece(geo.boule(12), '#5FA85E', { p: [s * x, y, 0.02], r: [0, 0, s * r], s: [0.05, 0.085, 0.02] }, 'feuille')); return g; });
+    const b = p.groupe(p.tete, 0, H + 0.42, 0.05); b.add(p.piece(geo.cyl(1, 1, 10), '#D9A84A', { p: [0, -0.14, 0], s: [0.02, 0.24, 0.02] }, 'metal'), p.piece(geo.boule(20), '#4FA3E0', { p: [0, 0.07, 0], s: [0.105, 0.11, 0.12] }, 'velours'), p.piece(geo.boule(16), '#FFF4E0', { p: [0, 0.05, 0.055], s: [0.075, 0.075, 0.075] }, 'velours'), p.piece(geo.cone(12), '#F2A23A', { p: [0, 0.09, 0.14], r: [PI / 2, 0, 0], s: [0.034, 0.08, 0.026] }, 'vernis')); p.paire((s) => { const q = p.piece(geo.boule(10), '#221A2A', { p: [s * 0.042, 0.115, 0.1], s: 0.017 }, 'vernis'); b.add(q); return q; });
+    suivre(p, 'ai', (k, t) => { const u = max(0, Math.min(1, k)); b.visible = u > 0.04; b.position.y = H + 0.3 + 0.34 * u; b.rotation.x = 0.5 * bat(t * 9) * u; m.rotation.z = -t * (0.5 + 6 * max(0, k)); h.rotation.z = -t * (0.04 + 0.5 * max(0, k)); bal.rotation.z = 0.35 * S(t * (3.1)); }, 9);
+  },
+}), 'Sapin clair #C98F56 toit=#7A3E2A | Vert de montagne #6FA377 toit=#5A3426 | Bleu alpin #6E9BC9 toit=#8E3A34', {
+  f: 250, v: 'uouo', vit: 1.05, chute: -0.2, repos: MR.balance(1.55), pense: MP.menton(), repondu: MA.sifflote(), joie: MJ.bondit('clochette', 'note'), peine: MT.fond(), salut: MS.saut('pop'),
+  tic: manie(2.8, (e, p, x, k, s) => { p.ai = 1.3 * e; p.yeux = 'joie'; p.bouche = 'oh'; p.e = 1 + 0.04 * bat(s * 6) * e; deux(p, [1.2, 0.3 * S(s * 8), 0.2, 1]); x.une('p', k > 0.12, () => x.dire('pop')); chaque(x, s, 0.75, () => { x.dire('ouhou'); x.emettre('note', 1, { y: x.hauteur }); }, 0.4); }), // coucou !
+  bis: manie(2.2, (e, p, x, k, s) => { const q = S(s * 6.2); p.rz = 0.22 * q * e; p.dx = 0.06 * q * e; p.g = va(p.g, HAUT, e * max(0, q)); p.d = va(p.d, HAUT, e * max(0, -q)); p.gx = q; p.yeux = 'mi'; chaque(x, s, 0.5, () => x.dire('clic')); }), // tic, tac
+});
+void jailli; void libre; void tour; void basques; void PEINE;

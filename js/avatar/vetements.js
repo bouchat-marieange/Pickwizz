@@ -20,11 +20,12 @@ function couper(p, h) {
   const { g } = p.tissu, P = g.attributes.position.array, N3 = g.attributes.normal.array, si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, mb = g.userData.membre, N = P.length / 3, os = p.chair.os, V = p.C;
   const iC = os.indexOf(p.gC), nus = (l) => new Set((l || []).flatMap((b) => b.os.map((o) => os.indexOf(o)))), bras = nus(p.bras), jamb = nus(p.jambes), yc = p.gC.matrixWorld.elements[13], zc = p.gC.matrixWorld.elements[14], col = yc + hautCol(p, h), bas = yc + (p.c.tronc ? V.H : hautCol(p, h) / 0.88) * (h.bas ?? 0.1), lb = p.brasG?.long || 0.4, lj = p.jambes?.[0].long || 0.2, F = new Float32Array(N), loin = 0.5;
   const versBras = (p.bras || []).map((b) => b.groupe.matrixWorld.clone().invert().elements), lelong = (e, x, y, z) => -(e[1] * x + e[5] * y + e[9] * z + e[13]) / lb; // la coupe des emmanchures est un plan net en travers du bras
+  const coton = p.matiere === 'nuage' && h.ceinture; // les boules de coton du nuage bougent toutes seules, mais elles portent aussi le pantalon
   for (let v = 0; v < N; v++) {
     const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2] - zc; let wa = 0; for (let i = v * 4; i < v * 4 + 4; i++) if (sw[i] && si[i] !== iC && !bras.has(si[i]) && !jamb.has(si[i])) wa += sw[i];
     const m = mb[v * 2], s = mb[v * 2 + 1], d = abs(Math.atan2(x, z)) / PI; // d : 0 devant, 1 derrière
-    let f = min(loin, (0.5 - wa) * 0.25, col + montee(p, d) + (h.decollete ? h.decollete(d) : 0) - y); if (m === 1 || m === 2) f = min(f, ((h.manche ?? 0) - lelong(versBras[m - 1], x, y, z + zc)) * lb);
-    if (m === 3 || m === 4) f = min(f, h.jambe ? (h.jambe - s) * lj : loin); if (!h.jambe) f = min(f, y - bas);
+    if (coton) wa = 0; let f = min(loin, (0.5 - wa) * 0.25, col + (h.droit ? 0 : montee(p, d)) + (h.decollete ? h.decollete(d) : 0) - y); if (m === 1 || m === 2) f = min(f, ((h.manche ?? 0) - lelong(versBras[m - 1], x, y, z + zc)) * lb);
+    if (m === 3 || m === 4) f = min(f, h.jambe ? (h.jambe - s) * lj : loin); if (!h.jambe) f = min(f, y - bas); else if (coton && h.jambe < 0.2 && m < 1) f = min(f, y - yc + 0.04);
     if (h.ouvert && z > 0) { const t = (y - bas) / max(0.1, col - bas); f = min(f, abs(x) - h.ouvert(t) * V.A); } F[v] = f;
   }
   // Tri des triangles : entiers, coupés au bord, ou jetés
@@ -56,15 +57,15 @@ const impressions = new Map();
 const imprimer = (cle, f) => { if (!impressions.has(cle)) { const t = toileTexture(256, 256, f, { repete: [1, 1] }); t.userData.commun = true; impressions.set(cle, t); } return impressions.get(cle); };
 
 // Enfile un vêtement : la fiche h dit la matière, la coupe et le décor
-export function vetir(p, id, h) { // ceinture : hauteur (en part du tronc) où s'arrête un pantalon ou une jupe
-  const cle = [p.cle, p.niveau, id].join('.'); if (!patrons.has(cle)) patrons.set(cle, couper(p, h)); const { G, F } = patrons.get(cle), ep = h.gonfle ?? (typeof h.ep === 'number' ? h.ep : 0.024);
+export function vetir(p, id, h) { // patron : le nom de la coupe, quand la même sert à plusieurs dessins ; droit : taille bien horizontale, même sans cou ; ceinture : hauteur (en part du tronc) où s'arrête un pantalon ou une jupe
+  const coupe = h.patron || id, cle = [p.cle, p.f.pieds ? 1 : 0, p.niveau, coupe].join('.'); if (!patrons.has(cle)) patrons.set(cle, couper(p, h)); const { G, F } = patrons.get(cle), ep = h.gonfle ?? (typeof h.ep === 'number' ? h.ep : 0.024);
   const coul = (c) => new THREE.Color(c), hx = (c, w) => { const x = coul(c); return { value: new THREE.Vector4(x.r, x.g, x.b, w) }; }, seul = !p.c.tronc, V = p.C;
   const u = { ...p.uPeau, uChapeau: { value: new THREE.Vector4(99, 0, 99, 99) } }; if (h.peindre) u[seul ? 'uToileT' : 'uToileC'] = { value: p.toileHabit(id, V, h.c, (t) => h.peindre(t, seul ? { H: hautCol(p, h) / 0.88, A: V.A * 0.86, a: (y) => V.a(y) } : V)) };
   const r = h.raies, m = draper(nouvelle(h.m || 'toile', p.hd, { side: THREE.DoubleSide }), h.m || 'toile', { chair: u, fin: p.hd, habit: { uOurlet: hx(h.ourlet || h.c, h.ourlet ? h.large ?? 0.03 : -1), uCouture: hx(h.couture || BLANC, h.couture ? h.point ?? 0.045 : 0), uRaies: { value: new THREE.Vector3(r?.n || 0, r?.l || 0.5, r?.d || 0) }, uRaieC: { value: coul(r?.c || BLANC) }, ...(h.imprime ? { uImprime: { value: imprimer(id, h.imprime) }, uImpF: { value: h.maille ?? 1.6 } } : {}) } });
   p.mats.set(p.mats.has('habit') ? 'habit' + p.mats.size : 'habit', m); const x = new THREE.SkinnedMesh(G, m); x.bind(p.os, new THREE.Matrix4()); x.frustumCulled = false; x.userData.libre = true; x.castShadow = true; p.racine.add(x); p.habit = x;
   // Sous le tissu, plus de poil : on le rase jusqu'au bord, en douceur
   if (p.poils) {
-    const k = [p.tissu.cle, id].join('.'); if (!tondus.has(k)) { const i = p.poils.geometry, g = new THREE.InstancedBufferGeometry(), a0 = i.attributes.aPoil.array, a = new Float32Array(a0.length); for (let v = 0; v < a.length; v++) a[v] = a0[v] * (1 - doux((F[v] + 0.05) / 0.05)); for (const [n, at] of Object.entries(i.attributes)) g.setAttribute(n, at); g.setAttribute('aPoil', new THREE.BufferAttribute(a, 1)); g.setIndex(i.index); g.instanceCount = i.instanceCount; g.userData.partage = true; tondus.set(k, g); }
+    const k = [p.tissu.cle, coupe].join('.'); if (!tondus.has(k)) { const i = p.poils.geometry, g = new THREE.InstancedBufferGeometry(), a0 = i.attributes.aPoil.array, a = new Float32Array(a0.length); for (let v = 0; v < a.length; v++) a[v] = a0[v] * (1 - doux((F[v] + 0.05) / 0.05)); for (const [n, at] of Object.entries(i.attributes)) g.setAttribute(n, at); g.setAttribute('aPoil', new THREE.BufferAttribute(a, 1)); g.setIndex(i.index); g.instanceCount = i.instanceCount; g.userData.partage = true; tondus.set(k, g); }
     p.poils.geometry = tondus.get(k);
   }
   const c = p.c.tronc || p.c.tete; p.C = Object.assign(new Volume({ ...c, A: c.A + ep, D: ((c.D ?? 0.9) * c.A + ep) / (c.A + ep) }), { bosses: V.bosses, z: seul ? V.z : undefined }); if (!seul) delete p.C.z; // colliers et écharpes passent par-dessus
@@ -87,13 +88,14 @@ function atelier(p, ep, h) {
     // bourrelet qui fait le tour : col, ceinture, col roulé, capuche rabattue
     anneau(y, r, c, { mat, off = 0, haut = 1, trou = 0, seg: s0 = 60 } = {}) {
       const seg = detail(s0, 22);
-      const Y = (u) => (typeof y === 'function' ? y(u) : y > o.col - 0.07 ? y + montee(p, abs(u - 0.5) * 2) : y), R = (u) => (typeof r === 'function' ? r(u) : r), pos = [], idx = [], n = detail(10, 6);
+      const Y = (u) => (typeof y === 'function' ? y(u) : y > o.col - 0.07 && !h.droit ? y + montee(p, abs(u - 0.5) * 2) : y), R = (u) => (typeof r === 'function' ? r(u) : r), pos = [], idx = [], n = detail(10, 6);
       for (let i = 0; i <= seg; i++) { const u = trou / 2 + (1 - trou) * (i / seg) + (trou ? 0.5 : 0), q = V3(...o.tour(u % 1, Y(u % 1), typeof off === 'function' ? off(u % 1) : off)), t = V3(q.x, 0, q.z).normalize(), k = R(u % 1); for (let j = 0; j <= n; j++) { const a = (j / n) * TAU; pos.push(q.x + t.x * C(a) * k, q.y + S(a) * k * haut, q.z + t.z * C(a) * k); if (i < seg && j < n) { const w = i * (n + 1) + j; idx.push(w, w + 1, w + n + 1, w + 1, w + n + 2, w + n + 1); } } }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((pos.length / 3) * 2), 2)); g.setIndex(idx); g.computeVertexNormals(); const m = p.piece(g, c, {}, mat || 'tissu'); gC.add(m); return m;
     },
     // jupe : part du tissu et s'évase, avec des plis ; elle balance avec les hanches
     jupe(y0, long, evase, c, { plis = 12, creux = 0.03, mat, dents = 0, relever = 0 } = {}) {
-      const nu = detail(96, plis * 4), nv = detail(10, 5), pos = [], idx = [], uv = [], sol = -p.corps.position.y + 0.05, L = min(long, y0 - sol); const R0 = tour(nu + 1, (_, i) => { const q = o.tour((i / nu) % 1, y0, 0.004); return Math.hypot(q[0], q[2]); });
+      const nu = detail(96, plis * 4), nv = detail(10, 5), pos = [], idx = [], uv = [], sol = -p.corps.position.y + max(0.05, p.jambes ? (p.c.pattes?.r ?? 0.155) * 1.3 : 0), L = min(long, y0 - sol); // même longue, elle laisse voir les pieds
+      const R0 = tour(nu + 1, (_, i) => { const q = o.tour((i / nu) % 1, y0, 0.004); return Math.hypot(q[0], q[2]); });
       for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, t = j / nv, a = PI * 1.5 - u * TAU, w = S(u * TAU * plis), r = R0[i] + evase * t ** 0.8 + creux * t * w, y = -L * t - dents * t * abs(w) + relever * t * t; pos.push(C(a) * r, y, S(a) * r); uv.push(u, t); if (i < nu && j < nv) { const q = j * (nu + 1) + i; idx.push(q, q + nu + 1, q + 1, q + 1, q + nu + 1, q + nu + 2); } }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
       const G = p.groupe(gC, 0, y0, 0); G.add(p.piece(g, c, {}, mat || 'tissu')); p.ballant(G, { raideur: 60, amorti: 4, force: 0.35 }); return G;
@@ -116,7 +118,7 @@ const poche = (t, x, y, w, h, k, o = {}) => t.forme([[x - w, y + h], [x + w, y +
 
 // ================= les patrons =================
 const sapin = (t, V, x, y, s, k) => surVentre(t, V, x, y, (c) => { c.fillStyle = '#7A4A2A'; c.fillRect(-0.016 * s, 0.07 * s, 0.032 * s, 0.04 * s); c.fillStyle = k; for (const [q, l] of [[0.07, 0.085], [0.02, 0.066], [-0.03, 0.045]]) { c.beginPath(); c.moveTo(-l * s, q * s); c.lineTo(l * s, q * s); c.lineTo(0, (q - 0.075) * s); c.fill(); } });
-const FICHES = {
+export const FICHES = {
   mariniere: { nom: 'Marinière', c: '#FFF6E6', manche: 0.8, bas: 0.06, ourlet: '#FFF6E6', large: 0.05, raies: { n: 5, l: 0.42, c: '#2B4C9E', d: 0.1 }, peindre(t, V) { for (let y = V.H * 0.12; y < V.H * 0.95; y += 0.085) t.bande(y, y + 0.036, '#2B4C9E'); } },
   noel: { nom: 'Pull de Noël', m: 'tricot', c: '#C22B3B', cManche: '#C22B3B', manche: 0.92, bas: 0.04, ep: 0.034, ourlet: '#1F7A54', large: 0.05, raies: { n: 3, l: 0.18, c: '#FFF1DC', d: 0.35 },
     peindre(t, V) {

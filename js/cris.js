@@ -342,7 +342,6 @@ export const CRIS = {
     { f: 'c/ce/Sleigh_bells.wav', titre: 'Sleigh bells', qui: 'The Midnite Wolf', l: 'cc0', db: 14, doux: 7000, content: [[2.92, 1.74]] },
   ],
   // un meuglement tout doux, celui d’une baleine à bosse
-  girafe: { f: '6/67/Humpback_whale_moo.ogg', titre: 'Humpback whale moo', qui: 'National Park Service (États-Unis)', l: 'dp', db: 5, ton: 1.1, doux: 1500, appel: [[8.41, 0.56], [0.45, 1.56]] },
   // un cheval au galop
   galop: [
     { f: '6/6c/Horse_chase_%28Gravity_Sound%29.wav', titre: 'Horse chase (Gravity Sound)', qui: 'Gravity Sound', l: 'by4', db: 3, doux: 4000, appel: [[0.72, 1.75], [5.43, 1.8]] },
@@ -374,17 +373,7 @@ export const CRIS = {
     { f: '8/83/Bathtub_water_splashes.ogg', titre: 'Bathtub water splashes', qui: 'gradha', l: 'dp', db: 1.5, ton: 1.4, doux: 4000, content: [[16.95, 1.44]] },
   ],
   // le cinéma muet : un piano, un projecteur Super 8, un petit klaxon, et jamais un mot
-  cinema_muet: [
-    { f: '8/88/Barroom_Ballet_%28ISRC_USUAN1100310%29.mp3', titre: 'Barroom Ballet (ISRC USUAN1100310)', qui: 'Kevin MacLeod', l: 'by3', db: -3, doux: 5000, appel: [[8.75, 2.07], [10.82, 2.1]], content: [[31.69, 2.09]], triste: [[48.4, 2.09]], rire: [[25.41, 2.12]] },
-    { f: 'c/cd/WWS_Super8MovieProjector8211Projection.ogg', titre: 'WWS Super8MovieProjector8211Projection', qui: 'Work With Sounds / La Fonderie', l: 'by4', db: -6.5, ton: 1.1, doux: 4000, appel: [[6.45, 1.51]] },
-    { f: '1/15/WWS_CITROEN2CV6Charlestonhorn.ogg', titre: 'WWS CITROEN2CV6Charlestonhorn', qui: 'Work With Sounds / Technical Museum of Slovenia', l: 'by4', db: -5, ton: 1.35, doux: 2500, surpris: [[2.67, 0.7]] },
-  ],
   // un grand souffle, des gouttes, une éclaboussure
-  eau_calme: [
-    { f: 'b/bc/Windy_breath.ogg', titre: 'Windy breath', qui: 'stilgar', l: 'dp', db: 8.5, ton: 1.05, doux: 2500, appel: [[5.93, 1.16]] },
-    { f: '5/54/Suikinkutsu-LS100128.ogg', titre: 'Suikinkutsu-LS100128', qui: 'Fg2', l: 'dp', db: -1.5, ton: 1.1, appel: [[7.84, 1.31]], content: [[15.3, 1.42]], triste: [[13.35, 1.38]] },
-    { f: '8/83/Bathtub_water_splashes.ogg', titre: 'Bathtub water splashes', qui: 'gradha', l: 'dp', db: 2, ton: 1.15, doux: 4000, surpris: [[16.95, 1.44]] },
-  ],
 
   // Les bruits des lieux
   // une vieille porte qui grince
@@ -427,38 +416,32 @@ export const VOIX = {
   alien: 'dauphin', nuage: 'soupir', champignon: 'soupir', cactus: 'etonnement', frites: 'rire', gaufre: 'rire', praline: 'rire', chou: 'bebe',
   zombie: 'baillement', momie: 'etonnement', squelette: 'rire',
   // les packs, dans l’ordre du catalogue
-  patineuse: 'voix_rieuse', laque: 'voix_claire', breakeur: 'voix_bouche', synthe: 'voix_lala', radiocassette: 'cassette', cassetete: 'cliquetis',
-  styliste: 'voix_claire', cuisiniere: 'voix_douce', guitariste: 'voix_chantante', fossiles: 'voix_savante', vanneur: 'voix_moqueuse', comedien: 'voix_gourmande',
-  theoricien: 'voix_savante', laserman: 'voix_enrhumee', astrologue: 'voix_timide', ingenieur: 'voix_siffleuse', voisine: 'voix_rieuse', neurologue: 'voix_douce',
-  comte: 'voix_grave', cousue: 'voix_lala', poupee: 'rire', clownaffreux: 'voix_farceuse', epouvantail: 'corbeau', puits: 'gouttes', masque: 'fantome', loupgarou: 'loup',
+  patineuse: 'voix_rieuse', laque: 'voix_claire', breakeur: 'voix_bouche', synthe: 'voix_lala', radiocassette: 'cassette',
+  comte: 'voix_grave', cousue: 'voix_lala', poupee: 'rire', clownaffreux: 'voix_farceuse', epouvantail: 'corbeau', loupgarou: 'loup',
   perenoel: 'voix_grave', merenoel: 'voix_rieuse', saintnicolas: 'voix_ancienne', lutin: 'voix_lutine', renne: 'renne', neige: 'pas_neige', epice: 'croustille', cassenoix: 'noix',
   citrouille: 'voix_farceuse', sorciere: 'voix_moqueuse', chauvesouris: 'chauvesouris', araignee: 'tapotis', faucheuse: 'voix_ronchonne', chatnoir: 'chat', momiebonbon: 'fantome',
   grillepain: 'ding', chaussette: 'voix_lutine', patate: 'voix_ronchonne', trone: 'chasse_eau', pouletgomme: 'pouet', bananeheros: 'voix_heroique', pigeon: 'colombe', oeilpattes: 'doop',
   meduse: 'bulles', hippocampe: 'hippocampe' /* * */, crabe: 'pinces', fugu: 'gonfleur', narval: 'orque' /* * */, loutre: 'ratonlaveur' /* * */, etoilemer: 'applaudissements',
   cornet: 'croque', pasteque: 'croque', ananas: 'voix_farceuse', flamantgonflable: 'gonfleur', surfeuse: 'voix_claire', vacancier: 'ronflement', sauveteuse: 'sifflet',
-  apprentie: 'voix_claire', gaffeur: 'voix_moqueuse', directrice: 'voix_ancienne', potions: 'voix_ronchonne', gardien: 'voix_grave', grimoire: 'pages',
-  passeur: 'voix_ronchonne', ado: 'voix_enfantine', eclaireuse: 'voix_siffleuse', sporifere: 'souffle', girafe: 'girafe' /* * */, chienguide: 'chien',
   tournesol: 'voix_chantante', carnivore: 'gloutonne', monstera: 'feuillage', bonsai: 'voix_ancienne', succulente: 'gouttes', pissenlit: 'souffle',
   ourson: 'rebond', donut: 'voix_gourmande', cupcake: 'rire', cotonsucre: 'souffle', cuberdon: 'bouchon', reglisse: 'machouille', guimauve: 'machouille',
   zeus: 'zeus', athena: 'hibou', poseidon: 'poseidon', anubis: 'loup', valkyrie: 'galop', pegase: 'cheval', quetzal: 'perroquet',
-  einstein: 'voix_savante', curie: 'voix_douce', vinci: 'voix_ancienne', lovelace: 'voix_rieuse', darwin: 'voix_savante', hypatie: 'voix_chantante', tesla: 'tesla', lemaitre: 'voix_moqueuse',
-  gille: 'grelot', manneken: 'manneken', ketje: 'voix_enfantine', zinneke: 'chien', neufboules: 'metal', cycliste: 'sonnette', sanglier: 'sanglier', supporter: 'voix_supporter',
+  curie: 'voix_douce', vinci: 'voix_ancienne', lovelace: 'voix_rieuse', darwin: 'voix_savante', hypatie: 'voix_chantante', tesla: 'tesla', lemaitre: 'voix_moqueuse',
+  gille: 'grelot', manneken: 'manneken', ketje: 'voix_enfantine', zinneke: 'chien', cycliste: 'sonnette', sanglier: 'sanglier', supporter: 'voix_supporter',
   ramen: 'gorgee', sushi: 'gorgee', spaghetti: 'spaghettis', pizza: 'voix_gourmande', taco: 'croustille', hamburger: 'croque', couscous: 'graines', croissant: 'croustille',
   alice: 'voix_enfantine', chapelier: 'voix_farceuse', lapinblanc: 'lapin', cheshire: 'chat', reine: 'voix_rieuse', carte: 'pages', chenille: 'voix_savante', loir: 'ronflement',
-  king: 'voix_farceuse', murakami: 'voix_douce', nothomb: 'voix_moqueuse', schmitt: 'voix_chantante', lovecraft: 'voix_timide', zweig: 'voix_savante', kafka: 'voix_enrhumee', dickinson: 'voix_claire', bronte: 'voix_lala',
-  balzac: 'voix_gourmande', flaubert: 'voix_supporter', camus: 'voix_siffleuse', tolstoi: 'voix_ancienne', dostoievski: 'voix_ronchonne', dickens: 'voix_heroique', rice: 'voix_chantante', proust: 'voix_enrhumee', doyle: 'voix_savante',
-  dicaprio: 'voix_heroique', pitt: 'voix_gourmande', jolie: 'voix_douce', winslet: 'voix_lala', moore: 'voix_claire', stewart: 'voix_timide', pattinson: 'voix_grave', zendaya: 'voix_rieuse',
-  chalamet: 'voix_farceuse', cruise: 'voix_supporter', kidman: 'voix_chantante', depp: 'voix_siffleuse', lawrence: 'voix_moqueuse', theron: 'voix_savante', portman: 'voix_enfantine', johansson: 'voix_chantante',
-  stone: 'voix_lala', weaver: 'voix_savante', diaz: 'voix_rieuse', watson: 'voix_claire', leto: 'voix_moqueuse', carrey: 'voix_bouche', hanks: 'voix_ancienne', williams: 'voix_farceuse',
-  marceau: 'voix_douce', efira: 'voix_rieuse', gibson: 'voix_supporter', willis: 'voix_grave', demimoore: 'voix_ancienne', swayze: 'voix_chantante', willsmith: 'voix_farceuse', murphy: 'voix_bouche',
-  madonna: 'voix_chantante', jackson: 'voix_enfantine', prince: 'voix_siffleuse', lauper: 'voix_enfantine', oconnor: 'voix_douce', amylee: 'voix_lala', mercury: 'voix_supporter', lennox: 'voix_grave',
-  eilish: 'voix_timide', tyler: 'voix_grave', adele: 'voix_rieuse', geike: 'voix_douce', axl: 'voix_ronchonne', cobain: 'voix_enrhumee', stromae: 'voix_bouche', angele: 'voix_rieuse',
-  paradis: 'voix_enfantine', jagger: 'voix_moqueuse', aretha: 'voix_chantante', elvis: 'voix_grave', lennon: 'voix_farceuse', goldman: 'voix_timide', hallyday: 'voix_ronchonne', sardou: 'voix_ronchonne',
-  mika: 'voix_lutine', brucedickinson: 'voix_heroique', bono: 'voix_heroique', sia: 'voix_lala', anouk: 'voix_moqueuse', depretto: 'voix_claire',
-  shakespeare: 'voix_heroique', austen: 'voix_claire', shelley: 'voix_lala', hugo: 'voix_grave', colette: 'voix_chantante', christie: 'voix_timide', simenon: 'machine_ecrire', yourcenar: 'voix_douce',
-  chaplin: 'cinema_muet', monroe: 'voix_claire', hepburn: 'voix_douce', defunes: 'voix_ronchonne', brucelee: 'eau_calme', baker: 'voix_chantante', dean: 'voix_siffleuse', dietrich: 'voix_savante', kelly: 'voix_timide', bourvil: 'voix_moqueuse',
+  lovecraft: 'voix_timide', zweig: 'voix_savante', kafka: 'voix_enrhumee', dickinson: 'voix_claire', bronte: 'voix_lala',
+  balzac: 'voix_gourmande', flaubert: 'voix_supporter', camus: 'voix_siffleuse', tolstoi: 'voix_ancienne', dostoievski: 'voix_ronchonne', dickens: 'voix_heroique', proust: 'voix_enrhumee', doyle: 'voix_savante',
+  shakespeare: 'voix_heroique', austen: 'voix_claire', shelley: 'voix_lala', hugo: 'voix_grave', colette: 'voix_chantante', yourcenar: 'voix_douce',
   humain: 'voix_douce',
+  // contes
+  chaperon: 'voix_enfantine', mechantloup: 'loup', meregrand: 'voix_ancienne', chatbotte: 'chat', cendrillon: 'voix_chantante', marrainefee: 'voix_rieuse', blancheneige: 'voix_douce', nainmineur: 'voix_siffleuse', boucledor: 'voix_enfantine', petitours: 'ours', cochonpaille: 'cochon', cochonbois: 'cochon', cochonbrique: 'cochon',
+  hansel: 'voix_enfantine', gretel: 'voix_enfantine', sorciereepice: 'voix_moqueuse', raiponce: 'voix_lala', princegrenouille: 'grenouille', petitesirene: 'bulles', vilaincanard: 'canards', soldatplomb: 'voix_heroique', princessepois: 'baillement', pinocchio: 'voix_lutine', peterpan: 'voix_farceuse', petitpoucet: 'voix_enfantine', ogre: 'voix_grave', genielampe: 'voix_grave',
+  // les visages de l'IA et les géants de l'informatique (les personnes d'aujourd'hui, les robots et les mèmes sont dans packs/prives.js)
+  turing: 'voix_timide', ada: 'voix_claire', mcculloch: 'voix_ancienne', pitts: 'voix_timide', rosenblatt: 'voix_claire', shannon: 'voix_farceuse', newell: 'voix_rieuse', simon: 'voix_savante', masterman: 'voix_savante',
+  babbage: 'voix_ronchonne', boole: 'voix_grave', pascal: 'voix_enrhumee', khwarizmi: 'voix_ancienne', hopper: 'voix_heroique', neumann: 'voix_rieuse', zuse: 'voix_grave', lamarr: 'voix_chantante', clarke: 'voix_timide', antonelli: 'voix_rieuse', holberton: 'voix_claire', dijkstra: 'voix_moqueuse', keller: 'voix_douce',
 };
+Object.assign(VOIX, (await import('./packs/prives.js').catch(() => ({}))).VOIX_PRIVEES); // ce fichier peut manquer
 
 // Les bruitages du jeu, en vrais sons doux (mêmes noms que dans son.js quand ils existent). d = [début, durée] dans le fichier.
 export const BRUITAGES = {

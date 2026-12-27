@@ -1,0 +1,42 @@
+// Pack « Histoire » : les dates, l'armure, la pyramide en carton, Charlemagne et une tour qui a tout vu.
+import { geo, relief, forme, eclat, va, bat, tour, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, prise, bouleA, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, HAUT, HANCHES, TON } from './disciplines.js';
+const { sin: S, cos: C, PI, max, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
+
+D.gens('hi_date', 'robe=p1 taille=t3 corpulence=ronde coupe=degarni cheveux=roux regard=tombants iris=brun pilosite=favoris sourcils=broussailleux habit=troispieces pieds=richelieu yeux=monocle main=sablier', {
+  f: 122, v: 'aeoe', vit: 0.9, grave: true, repos: REPOS.digne(), pense: PENSE.marche(0.9), repondu: ATTEND.fier(), joie: JOIE.applaudit('confetti'), peine: PEINE.front('g'), bis: TIC.lunettes('g'), salut: SALUT.reverence('g'),
+  tic: geste(3.2, (e, p, x, k, s) => { p.d = va(p.d, k > 0.35 ? devant(x, 0.26, 0.95, 0.56, -0.7) : devant(x, 0.4, 0.6, 0.4, -0.8), e); p.gx = 0.6; p.gy = k > 0.35 ? 0 : -0.5; p.yeux = k > 0.7 ? 'ferme' : 'mi'; p.tz = k > 0.7 ? 0.2 * e : 0; p.bouche = k > 0.7 ? 'oh' : 'repos'; void s; x.une('t', k > 0.35, () => x.dire('grelot')); x.une('r', k > 0.72, () => x.dire('ronfle')); x.une('h', k > 0.93, () => x.dire('oh')); }), // il retourne le sablier et s'endort au Moyen Âge
+});
+D.gens('hi_jeanne', 'robe=p2 taille=t1 corpulence=menue coupe=mulet cheveux=brunclair regard=felins iris=vert signe=cicatrice habit=armure bas=legging pieds=cavalieres tete=heaume main=drapeau', {
+  f: 295, v: 'aoia', vit: 1.2, repos: REPOS.raide(), pense: PENSE.tempe('g'), repondu: ATTEND.bras(), joie: JOIE.brandit('etoile', 'fanfare'), peine: PEINE.colere(), bis: TIC.pouce('g'), salut: SALUT.main('g', 1.6),
+  tic: geste(2.8, (e, p, x, k, s) => { const c = k > 0.4; p.g = va(p.g, c ? [2.4, 0.2, 0.3, 1.2] : devant(x, 0.1, 0.72, 0.4, -1.1), e); p.dx = c ? 0.03 * S(s * 14) * e : 0; p.jg = [0.05, 0, c ? 0.5 * max(0, S(s * 13)) * e : 0, 1]; p.jd = [0.05, 0, c ? 0.5 * max(0, -S(s * 13)) * e : 0, 1]; p.yeux = c ? 'fache' : 'ferme'; p.bouche = c ? 'rire' : 'repos'; x.une('m', k > 0.12, () => x.dire('clac')); x.une('g', c, () => { x.dire('galop'); x.dire('cri', 'content'); }); }), // à l'assaut du contrôle !
+});
+D.gens('hi_kheops', 'robe=p5 taille=t0 corpulence=ronde coupe=frange cheveux=noir regard=etires iris=brun fard=liner habit=pyjama pieds=sandales cou=medaille main=parchemin', {
+  f: 350, v: 'eoeo', vit: 1.1, repos: REPOS.curieux(1.1), pense: PENSE.menton('g'), repondu: ATTEND.siffle('g'), joie: JOIE.danse(5, 'etoile'), peine: PEINE.larmes(), bis: TIC.compte('g'), salut: SALUT.main('g'),
+  tic: geste(3, (e, p, x, k, s) => { const q = floor(s * 2.4) % 2; p.g = va(p.g, [1.55, q ? 1.35 : -1.3, 0.2, 1.05], e); p.d = va(p.d, [1.55, q ? -1.3 : 1.35, 0.2, 1.05], e); p.ty = 0.6 * (q ? 1 : -1) * e; p.dx = 0.06 * (q ? 1 : -1) * e; p.yeux = 'mi'; p.bouche = 'repos'; chaque(x, s, 0.42, () => x.dire('tapote')); void k; }), // la danse des fresques, bras à angle droit
+});
+// ================= Charlemagne : la couronne fermée, la barbe (pas si fleurie), la cape bleue et le globe =================
+D.fiche('hi_charlemagne', (v) => ({
+  peau: '#F0C4A2', corpulence: 'ronde', taille: 3.1, coupe: 'carre', cheveux: v.poil || '#E0D4B8', pilosite: 'fournie', poil: v.poil || '#EADFC6', regard: 'ronds', iris: 'bleu', sourcils: 'epais', nez: 'long', bouche: { l: 0.3 },
+  vetements: [['tunique', { c: v.c, c2: '#E8B94A', manche: 0.94, long: 0.5 }], ['legging', { c: '#8E2F3A' }]], chaussures: 'cavalieres', porte: { tete: 'couronne', aura: 'cape' },
+  plus(p) { const g = prise(p, 0, 0.12, 0.06); bouleA(p, g, '#E8B94A', [0, 0, 0], [0.12, 0.12, 0.12], {}, 'metal'); g.add(p.piece(geo.tore(0.09), '#C8323E', { r: [PI / 2, 0, 0], s: 0.121 }, 'vernis'), p.piece(geo.tore(0.09, PI), '#C8323E', { s: 0.121 }, 'vernis'), p.piece(geo.boite(0.2), '#E8B94A', { p: [0, 0.17, 0], s: [0.024, 0.11, 0.02] }, 'metal'), p.piece(geo.boite(0.2), '#E8B94A', { p: [0, 0.175, 0], s: [0.08, 0.024, 0.02] }, 'metal')); },
+}), 'Bleu impérial #2F4FA0 | Rouge de cour #A8323E | Vert d’Aix #3F7A5A poil=#B98A56', {
+  f: 104, w: 'sawtooth', v: 'oaoe', vit: 0.9, grave: true, repos: REPOS.digne(), pense: PENSE.menton('g'), repondu: ATTEND.fier(), joie: JOIE.brandit('confetti', 'fanfare'), peine: PEINE.epaules(), bis: TIC.barbe('g'), salut: SALUT.main('g', 2.3),
+  tic: geste(3.2, (e, p, x, k, s) => { p.g = va(p.g, devant(x, 0.14 + 0.18 * S(s * 9), 0.74 + 0.03 * S(s * 13), 0.6, -0.9), e); p.gy = -0.7; p.gx = -0.3; p.tx = 0.16 * e; p.yeux = k > 0.75 ? 'fache' : 'ouvert'; p.bouche = 'dents'; p.o = 1.1; chaque(x, s, 0.3, () => k < 0.72 && x.dire('tapote')); x.une('g', k > 0.76, () => x.dire('grommelle')); }), // il s'entraîne encore à écrire, le soir, sous l'oreiller
+});
+// ================= Donjon : créneaux, meurtrières, pont-levis en guise de cravate, fanion au vent =================
+D.chose('hi_tour', (v) => ({
+  matiere: 'cuir', fond: v.c, tete: { A: 0.55, H: 1.12, D: 1, m: 9, n: 2.1, k: -0.08 }, yeux: [[0.2, 0.62, 0.096, 0.138]], paupiere: eclat(v.c, 0.8), bouche: { y: 0.46, l: 0.4 }, joues: { x: 0.34, y: 0.5, l: 0.16, c: '#F79A7E' }, bras: { y: 0.4, c: v.c, main: eclat(v.c, 0.82) }, pattes: { c: eclat(v.c, 0.78), x: 0.22 },
+  peindreT(t) { const j = eclat(v.c, 0.86); for (let r = 0; r < 8; r++) for (let i = 0; i < 9; i++) if ((i * 3 + r * 5) % 4 < 2) { const d = ((i + (r % 2) * 0.5) / 9) * 2 - 1, y = 0.08 + r * 0.135; if (Math.abs(d) < 0.3 && y > 0.36 && y < 0.82) continue; t.trait([[d, y], [d + 0.1, y]], 0.07, j, { tour: true, rond: false }); } },
+  batir(p) {
+    const H = p.T.H, m = eclat(v.c, 0.94), M = 'cuir'; p.tete.add(p.piece(geo.cyl(1, 0.94, 40), m, { p: [0, H + 0.02, 0], s: [0.62, 0.15, 0.62] }, M), p.piece(geo.cyl(1, 1, 36), eclat(v.c, 0.55), { p: [0, H + 0.1, 0], s: [0.52, 0.02, 0.52] })); for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; p.tete.add(p.piece(geo.boite(0.14), m, { p: [0.555 * S(a), H + 0.17, 0.555 * C(a)], r: [0, a, 0], s: [0.21, 0.17, 0.14] }, M)); }
+    const z = p.T.z(0, 0.14); const pt = p.groupe(p.tete, 0, 0.02, z + 0.02); pt.add(p.piece(relief(forme([[-0.13, 0], [0.13, 0], [0.13, 0.18], [0.09, 0.26], [0, 0.3], [-0.09, 0.26], [-0.13, 0.18]]), 0.03, 0.008), '#8A5A34', {}, 'cuir')); for (const y of [0.07, 0.18]) pt.add(p.piece(geo.boite(0.2), '#4A4654', { p: [0, y, 0.025], s: [0.25, 0.022, 0.012] }, 'metal')); pt.add(p.piece(geo.tore(0.22), '#E0B04A', { p: [0.06, 0.125, 0.04], s: 0.026 }, 'metal'));
+    p.paire((s) => { const q = p.piece(geo.boite(0.3), '#3A3646', { p: [s * 0.515, 0.86, 0.17], r: [0, s * 1.2, 0], s: [0.045, 0.19, 0.03], ombre: false }); p.tete.add(q); return q; });
+    const f = p.groupe(p.tete, 0.1, H + 0.12, -0.1); f.add(p.piece(geo.cyl(1, 1, 10), '#8A5A34', { p: [0, 0.27, 0], s: [0.018, 0.56, 0.018] }, 'cuir'), p.piece(geo.boule(12), '#E0B04A', { p: [0, 0.56, 0], s: 0.034 }, 'metal')); const d = p.groupe(f, 0.015, 0.44, 0), pan = p.piece(relief(forme([[0, 0.09], [0.34, 0.06], [0.24, 0], [0.34, -0.06], [0, -0.09]]), 0.012, 0.004), v.fanion, {}, 'soyeux'); d.add(pan);
+    suivre(p, 'ai', (k, t) => { const u = max(0, k); d.rotation.y = 0.35 * S(t * (2.2 + 4 * u)) - 0.2; pan.scale.x = 1 + 0.06 * S(t * 6); f.position.y = H + 0.12 + 0.03 * u; pt.rotation.x = 0.9 * max(0, u - 0.8); });
+  },
+}), 'Pierre grise #B9BCC8 fanion=#E8384F | Pierre dorée #E0C08A fanion=#2446B8 | Tour rose #DDA79A fanion=#2EBD6B', {
+  f: 115, w: 'sawtooth', v: 'oaou', vit: 0.85, chute: 0.1, repos: MR.poings(1.2), pense: MP.gratte(6), repondu: MA.croise(), joie: MJ.bondit('boum', 'confetti', 0.7), peine: MT.fond(), salut: MS.main(2),
+  tic: manie(3, (e, p, x, k, s) => { p.ai = 1.5 * e; p.gy = 0.4; p.gx = 0.9 * S(s * 2.4); p.g = va(p.g, surSoi(x, 0.24, 0.78, 0.12, -1.2), e); p.pz = 0.08 * e; p.yeux = k > 0.65 ? 'joie' : 'mi'; p.bouche = k > 0.65 ? 'rire' : 'plat'; x.une('f', k > 0.66, () => { x.dire('fanfare'); jailli(x, 'confetti', 4); }); chaque(x, s, 0.7, () => k < 0.6 && x.dire('couic')); }), // qui va là ? Ah, un ami
+  bis: manie(2.4, (e, p, x, k) => { p.e = 1 + 0.07 * e; deux(p, va([0.3, 0, 0, 1], HANCHES, e)); p.yeux = 'mi'; p.gy = 0.5; p.ai = 0.3 * e; x.une('i', k > 0.12, () => x.dire('inspire')); x.une('s', k > 0.65, () => x.dire('grommelle')); }),
+});
+void HAUT; void TON; void PEINE;

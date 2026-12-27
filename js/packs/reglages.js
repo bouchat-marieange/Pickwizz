@@ -16,19 +16,18 @@ export const TRAITS_HUMAIN = [
   { id: 'signe', nom: 'Particularité', choix: L(['', 'Aucune'], ['rousseur', 'Taches de rousseur'], ['grain', 'Grain de beauté'], ['vitiligo', 'Vitiligo'], ['auditif', 'Appareil auditif'], ['pansement', 'Pansement'], ['cicatrice', 'Cicatrice'], ['paillettes', 'Paillettes'], ['etoile', 'Éclair de rock star']) },
   { id: 'corpulence', nom: 'Silhouette', choix: L(['moyenne', 'Moyenne'], ['menue', 'Menue'], ['sablier', 'En sablier'], ['athletique', 'Athlétique'], ['ronde', 'Ronde'], ['tresronde', 'Très ronde']) },
   { id: 'taille', nom: 'Taille', choix: L(['t2', 'Moyenne'], ['t0', 'Toute petite'], ['t1', 'Petite'], ['t3', 'Grande'], ['t4', 'Très grande']) },
-  { id: 'bas', nom: 'Bas', choix: L(['jean', 'Jean'], ['noir', 'Pantalon noir'], ['beige', 'Pantalon beige'], ['large', 'Pantalon large'], ['cargo', 'Baggy'], ['jogging', 'Jogging'], ['legging', 'Legging'], ['cuir', 'Pantalon de cuir'], ['short', 'Short'], ['bermuda', 'Bermuda'], ['jupe', 'Jupe plissée'], ['mini', 'Minijupe'], ['crayon', 'Jupe crayon'], ['longue', 'Jupe longue'], ['wax', 'Pantalon wax'], ['kilt', 'Kilt'], ['ecossais', 'Pantalon écossais'], ['bouffant', 'Culotte bouffante']) },
 ];
 // Les onglets de l'éditeur : chacun réunit quelques choix voisins
-export const GROUPES = [{ id: 'silhouette', nom: 'Corps', traits: ['taille', 'corpulence', 'signe'] }, { id: 'coiffure', nom: 'Cheveux', traits: ['cheveux', 'coupe', 'pilosite'] }, { id: 'regard', nom: 'Regard', traits: ['iris', 'regard', 'sourcils'] }, { id: 'fard', nom: 'Beauté', traits: ['fard', 'cils'] }, { id: 'bas', nom: 'Bas', traits: ['bas'] }];
+export const GROUPES = [{ id: 'silhouette', nom: 'Corps', traits: ['taille', 'corpulence', 'signe'] }, { id: 'coiffure', nom: 'Cheveux', traits: ['cheveux', 'coupe', 'pilosite'] }, { id: 'regard', nom: 'Regard', traits: ['iris', 'regard', 'sourcils'] }, { id: 'fard', nom: 'Beauté', traits: ['fard', 'cils'] }];
 // Vêtements, chaussures et accessoires réservés aux humains, en plus de ceux de tout le monde
 const l = (s) => s.split(' ');
 export const PROPRES_HUMAIN = {
-  habit: l('tshirtnoir tshirtraye marcel topsport polo chemisecravate chemisejean lavalliere bustier losanges colroule cardigan tailleur troispieces queuedepie trench manteau teddy bomber rock brandebourgs disco survetement maillotbasket mecano tablier toge plage robefleurie robecinquante robenoire robesoir boheme flamenca kimono hanbok qipao sari boubou djellaba'),
-  pieds: l('tennis skateshoes derbies mocassins ballerines espadrilles sandales piedsnus bottines cuissardes compensees plateformes fourrees geta'),
-  tete: l('diademe serretete bandeau fleurcheveux casqueaudio feutre bob capeline peruvien chapka casquevelo'),
+  habit: l('tshirtnoir tshirtraye marcel topsport polo chemisecravate chemisejean lavalliere bustier losanges colroule cardigan tailleur troispieces queuedepie trench manteau teddy bomber rock brandebourgs disco mecano tablier toge plage robefleurie robecinquante robenoire robesoir boheme flamenca kimono hanbok qipao sari boubou djellaba'),
+  pieds: l('tennis skateshoes derbies piedsnus bottines cuissardes compensees plateformes fourrees geta'),
+  tete: l('diademe serretete bandeau fleurcheveux casqueaudio feutre bob capeline peruvien chapka'),
   yeux: l('papillon ecaille aviateur demilunes sansmonture'),
   visage: l('creoles pendantes anneaunez masquetissu'),
   cou: l('foulard rasdecou sautoir plastron jabot stethoscope'),
-  main: l('violon violoncelle ukulele basse harpe clavier accordeon trompette saxophone flute clarinette djembe caisseclaire tambourin maracas maestro micropied microretro statuette camera instantane ordinateur carnet planchedessin palette gobelet sacamain totebag valise eventail canne plumeau tulipes planteverte haltere raquette ballonbasket'),
+  main: l('violon violoncelle ukulele basse harpe clavier accordeon trompette saxophone flute clarinette djembe caisseclaire tambourin maracas maestro micropied microretro statuette camera instantane ordinateur carnet planchedessin palette gobelet sacamain totebag valise eventail canne plumeau tulipes planteverte'),
   aura: [],
 };

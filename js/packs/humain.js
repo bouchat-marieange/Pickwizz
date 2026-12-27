@@ -3,30 +3,23 @@ import { humanoide } from '../avatar/humain.js';
 import { BAS, HAUTS, enfiler } from '../avatar/garderobe.js';
 import { ACCESSOIRES } from '../avatar/accessoires.js';
 import { TENUES } from './tenues.js';
+import { COMPLETS } from '../avatar/equipes.js';
+import { coupeDe } from '../avatar/bas.js';
 import { TRAITS_HUMAIN, PROPRES_HUMAIN, PEAUX, CHEVEUX } from './reglages.js';
 
 const { sin: S, cos: C, abs, max, min, floor, PI } = Math;
 const doux = (k) => { const t = max(0, min(1, k)); return t * t * (3 - 2 * t); }, cloche = (k, a = 0.18, b = 0.8) => doux(k / a) * (1 - doux((k - b) / (1 - b)));
 const va = (a, b, k) => (Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : a + (b - a) * k), deux = (p, a) => { p.g = [...a]; p.d = [...a]; };
-const PENDUS = { // les bas proposés dans l'éditeur
-  jean: ['jean', { c: '#3F6FB0' }], noir: ['pantalon', { c: '#26262F', ceinture: '#17171D' }], beige: ['pantalon', { c: '#C9AE86', ceinture: '#7A4B2A' }], large: ['pantalon', { c: '#5E7A6B', large: 0.06 }], cargo: ['baggy', { c: '#6B7048' }], jogging: ['jogging', { c: '#8E94A3' }], legging: ['legging', { c: '#2A2838' }], cuir: ['legging', { c: '#1C1A22' }],
-  short: ['short', { c: '#3F6FB0' }], bermuda: ['bermuda', { c: '#D8B98A' }], jupe: ['jupe', { c: '#2F3F6E' }], mini: ['jupe', { c: '#D8324F', long: 0.2, plis: 5, creux: 0.012 }], crayon: ['crayon', { c: '#33313E' }], longue: ['jupelongue', { c: '#B5542E' }], wax: ['pantalon', { c: '#E8842A', c2: '#1F4E9C', c3: '#FFE08A', motif: 'wax', large: 0.03 }], kilt: ['kilt', { c: '#B0202E', c2: '#1F4A35' }], ecossais: ['pantalon', { c: '#B0202E', c2: '#22262F', c3: '#F2D25E', motif: 'carreaux' }], bouffant: ['culotte', { c: '#6B2F4E' }],
-};
 const FARDS = { levres: { levres: '#D3203F' }, nude: { levres: '#D97F78' }, liner: { liner: true }, rose: { fard: 'rose', levres: '#E0608A' }, bleu: { fard: 'bleu' }, dore: { fard: 'dore', liner: true }, violet: { fard: 'violet', levres: '#8E3F8E' }, fume: { fard: 'fume', liner: true }, gothique: { fard: 'gothique', levres: '#2A1626', liner: true }, gala: { fard: 'dore', levres: '#B8142F', liner: true }, neon: { fard: 'neon', levres: '#FF3D9A', liner: true } };
-const COMBINES = new Set(['astro', 'armure', 'heros', 'pyjama', 'os', 'bagnard', 'jean', 'pois', 'dentelle', 'tutu', 'peignoir',
-  'troispieces', 'survetement', 'maillotbasket', 'robefleurie', 'robesoir', 'robenoire', 'robecinquante', 'boheme', 'flamenca', 'kimono', 'hanbok', 'boubou', 'sari', 'qipao', 'djellaba', 'disco', 'mecano', 'queuedepie', 'plage']); // tenues complètes : pas de pantalon par-dessous
 const RENTRES = new Set(['chemisecravate', 'lavalliere', 'marcel', 'colroule', 'losanges', 'bustier']); // hauts portés rentrés : le bas s'enfile après, ceinture visible
 
-const DEHORS = new Set(['jean', 'jogging', 'legging', 'cuir', 'short']); // le t-shirt blanc retombe par-dessus ; pour tous les autres bas, il est rentré et la ceinture se voit
-// Le même bas, porté sous un vêtement qui le recouvre : plaqué au tronc, sans ceinture ni cordon, et la jupe ne part que de l'ourlet du haut. Rien ne ressort au travers.
-BAS.couvert = ({ de, serre, ...o }) => { const h = BAS[de](o), e = h.ep; return { ...h, gonfle: 0.018, ep: (f, s, t, y) => 0.016 * t + (typeof e === 'function' ? e(f, s, t, y) : e) * (1 - t), plus: (p, q) => h.plus?.(p, Object.assign(Object.create(q), { anneau() {}, poser() {}, trait() {}, jupe: (y, l, ev, c, k) => (serre ? q.jupe(q.H * 0.1, min(0.2, max(0.1, l - (y - q.H * 0.1))), 0.004, c, { ...k, plis: 2, creux: 0.002 }) : q.jupe(q.H * 0.1, max(0.1, l - (y - q.H * 0.1)), ev, c, k)) })) }; };
+const DEHORS = new Set(['jean', 'retrousse', 'jogging', 'legging', 'cuir', 'short']); // le t-shirt blanc retombe par-dessus ; pour tous les autres bas, il est rentré et la ceinture se voit
 BAS.maillot = (o) => ({ ...HAUTS.tshirt({ c: '#FFFFFF', c2: '#E4E6EE', bas: o.bas }), ep: o.ep });
-const LONGS = new Set(['trench', 'manteau', 'toge']); // manteaux longs : la jupe se resserre dessous au lieu de les traverser
-const couvert = (b, serre = false) => ['couvert', { de: PENDUS[b][0], serre, ...PENDUS[b][1] }];
-const habiller = (f) => (COMBINES.has(f.habit) || RENTRES.has(f.habit) ? [] : f.habit ? [couvert(f.bas, LONGS.has(f.habit))] : DEHORS.has(f.bas) ? [couvert(f.bas), ['maillot', { bas: 0.02, ep: 0.03 }]] : [['maillot', { bas: 0.37, ep: 0.02 }], PENDUS[f.bas]]);
+const bas = (f) => (f.bas === 'salocourte' ? [['maillot', { bas: 0.02, ep: 0.02 }], coupeDe(f.bas, f)] : DEHORS.has(f.bas) ? [coupeDe(f.bas, f, true), ['maillot', { bas: 0.02, ep: 0.03 }]] : [['maillot', { bas: 0.37, ep: 0.02 }], coupeDe(f.bas, f)]);
+const habiller = (f) => (COMPLETS.has(f.habit) || RENTRES.has(f.habit) ? [] : f.habit ? [coupeDe(f.bas, f, true)] : bas(f));
 
 // La garde-robe et les objets de tenues.js rejoignent ceux de tout le monde, sous leurs propres noms
-for (const [ou, l] of Object.entries(TENUES)) for (const [id, x] of Object.entries(l)) ACCESSOIRES[ou][id] = ou === 'habit' && RENTRES.has(id) ? { ...x, poser(p) { x.poser(p); if (PENDUS[p.f.bas]) enfiler(p, [PENDUS[p.f.bas]]); } } : x;
+for (const [ou, l] of Object.entries(TENUES)) for (const [id, x] of Object.entries(l)) ACCESSOIRES[ou][id] = ou === 'habit' && RENTRES.has(id) ? { ...x, poser(p) { x.poser(p); enfiler(p, [coupeDe(p.f.bas === 'salocourte' ? 'short' : p.f.bas, p.f)]); } } : x;
 
 export const CORPS = {
   humain: (f, robe) => humanoide({

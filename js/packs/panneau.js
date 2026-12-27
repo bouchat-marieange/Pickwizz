@@ -2,7 +2,8 @@
 import { h, ico, bouton, feuillet, interrupteur, choix, pluriel, typo } from '../ui.js';
 import { jouer } from '../son.js';
 import { choixPacks, packsDuLieu, PACKS_DEPART, QUAND, GAGNANTS } from '../partie.js';
-import { TOUS, DE_BASE, pack, nomDe, membres, detaillable } from './charger.js';
+import { TOUS, DE_BASE, pack, nomDe, famille, membres, detaillable } from './charger.js';
+import { trouver } from './connus.js';
 import { TRESORS, PACKS } from './liste.js';
 import { NOMS_DECORS } from '../decors-liste.js';
 import { emporter } from '../medias.js';
@@ -42,21 +43,30 @@ export function panneauPacks(quiz, surChange, lieu = null) {
       h('div.rang', {}, bouton('Enregistrer le questionnaire avec ce choix', () => { appliquer(); emporter(quiz); }, { icone: 'telecharger', classe: 'papier' })));
     majGain(); compter();
   };
-  // Un pack de près. Pack à thème : on touche un personnage pour le garder ou l'écarter, son cadenas dit s'il se gagne. Famille de base : le cadenas seulement.
+  // Une carte de personnage : on la touche pour le garder ou l'écarter (pack à thème), son cadenas dit s'il se gagne. sous : le nom du pack, quand on cherche.
+  const garder = (p) => { const id = famille(p), S = M.get(id); if (!P.has(id)) { P.add(id); S.clear(); } if (S.has(p)) S.delete(p); else S.add(p); jouer(S.has(p) ? 'pop' : 'clic'); if (!S.size) { P.delete(id); pack(id).ids.forEach((y) => S.add(y)); } }; // plus personne : le pack se décoche
+  const verrou = (p) => { if (V.has(p)) V.delete(p); else V.add(p); jouer(V.has(p) ? 'clic' : 'pop'); };
+  const personne = (p, tout, sous) => {
+    const id = famille(p), S = M.get(id), b = h('button.perso-b', { type: 'button', role: S ? 'checkbox' : 'switch', onclick: () => { (S ? garder : verrou)(p); tout(); } }, photo(p), h('b', {}, nomDe(p)), sous && h('small', {}, typo(sous)), S && h('i.pack-ok', {}, ico('coche'))), c = h('button.perso-c', { type: 'button', role: 'switch', 'aria-label': `${nomDe(p)} : à gagner en jouant`, onclick: () => { verrou(p); tout(); } }), e = h('div.perso-v', {}, b, c);
+    e.maj = () => { const oui = !S || (P.has(id) && S.has(p)), f = oui && V.has(p); e.classList.toggle('pris', !!S && oui); e.classList.toggle('hors', !oui); e.classList.toggle('ferme', f); b.setAttribute('aria-checked', String(S ? oui : f)); c.setAttribute('aria-checked', String(f)); c.disabled = !oui; c.replaceChildren(ico(f ? 'cadenas' : 'ouvert'), h('span', {}, f ? 'À gagner' : 'Disponible')); }; return e;
+  };
+  // Un pack de près
   const detail = (id) => {
-    const x = pack(id), S = M.get(id), pris = (p) => !S || (P.has(id) && S.has(p)), titre = h('h3', { 'aria-live': 'polite' }), cases = [], tout = () => { cases.forEach((c) => c.maj()); compter(); if (S) titre.textContent = typo(`${x.nom} : ${P.has(id) ? pluriel(S.size, 'personnage choisi', 'personnages choisis') : 'aucun personnage choisi'} sur ${x.ids.length}`); };
-    const garder = (p) => { if (!P.has(id)) { P.add(id); S.clear(); } if (S.has(p)) S.delete(p); else S.add(p); jouer(S.has(p) ? 'pop' : 'clic'); if (!S.size) { P.delete(id); x.ids.forEach((y) => S.add(y)); } tout(); }; // plus personne : le pack se décoche
-    const verrou = (p) => { if (V.has(p)) V.delete(p); else V.add(p); jouer(V.has(p) ? 'clic' : 'pop'); tout(); };
-    for (const p of x.ids) {
-      const b = h('button.perso-b', { type: 'button', role: S ? 'checkbox' : 'switch', onclick: () => (S ? garder(p) : verrou(p)) }, photo(p), h('b', {}, nomDe(p)), S && h('i.pack-ok', {}, ico('coche'))), c = h('button.perso-c', { type: 'button', role: 'switch', 'aria-label': `${nomDe(p)} : à gagner en jouant`, onclick: () => verrou(p) }), e = h('div.perso-v', {}, b, c);
-      e.maj = () => { const oui = pris(p), f = oui && V.has(p); e.classList.toggle('pris', !!S && oui); e.classList.toggle('hors', !oui); e.classList.toggle('ferme', f); b.setAttribute('aria-checked', String(S ? oui : f)); c.setAttribute('aria-checked', String(f)); c.disabled = !oui; c.replaceChildren(ico(f ? 'cadenas' : 'ouvert'), h('span', {}, f ? 'À gagner' : 'Disponible')); }; cases.push(e);
-    }
+    const x = pack(id), S = M.get(id), titre = h('h3', { 'aria-live': 'polite' }), tout = () => { cases.forEach((c) => c.maj()); compter(); if (S) titre.textContent = typo(`${x.nom} : ${P.has(id) ? pluriel(S.size, 'personnage choisi', 'personnages choisis') : 'aucun personnage choisi'} sur ${x.ids.length}`); }, cases = x.ids.map((p) => personne(p, tout));
     const tous = (f) => () => { gardes(id).forEach((p) => (f ? V.add(p) : V.delete(p))); tout(); }, prendre = (oui) => () => { x.ids.forEach((p) => S.add(p)); if (oui) P.add(id); else P.delete(id); tout(); };
     if (!S) titre.textContent = typo(`${x.nom} : touche ceux qu’il faudra gagner`);
     zone.replaceChildren(...[h('div.rang.debut', {}, bouton('Tous les packs', () => { ensemble(); zone.closest('.feuillet-c').scrollTop = hauteur; }, { icone: 'retour', classe: 'papier' }), ...(S ? [bouton('Tout prendre', prendre(true), { icone: 'coche', classe: 'papier' }), bouton('Ne rien prendre', prendre(false), { icone: 'fermer', classe: 'papier' })] : []), bouton('Tout verrouiller', tous(true), { icone: 'cadenas', classe: 'papier' }), bouton('Tout déverrouiller', tous(false), { icone: 'ouvert', classe: 'papier' })),
       titre, S && h('p.aide', {}, 'Touche un personnage pour le garder ou l’écarter. Le cadenas décide s’il est disponible tout de suite ou à gagner en jouant.'), h('div.persos-v', {}, cases), x.decors?.length && h('p.aide', {}, `Décor assorti : ${x.decors.map((d) => NOMS_DECORS[d]?.nom).filter(Boolean).join(', ')}.`)].filter(Boolean)); tout(); zone.closest('.feuillet-c')?.scrollTo(0, 0); zone.querySelector('.btn')?.focus();
   };
+  // Chercher un personnage connu dans tous les packs, sans savoir lequel l'abrite
+  const champ = h('input', { type: 'search', placeholder: 'Chercher un nom : Curie, Hugo, Cendrillon…', 'aria-label': 'Chercher un personnage par son nom', autocomplete: 'off', spellcheck: 'false' }), combien = h('h3', { role: 'status' }); let cherchait = false;
+  const chercher = () => {
+    const t = champ.value.trim(), boite = zone.closest('.feuillet-c'); if (!t) { if (cherchait) { cherchait = false; ensemble(); boite.scrollTop = hauteur; } return; } if (!cherchait) { cherchait = true; hauteur = boite.scrollTop; }
+    const l = trouver(t, TOUS.flatMap((id) => pack(id).ids)), tout = () => { cases.forEach((c) => c.maj()); compter(); }, cases = l.map((p) => personne(p, tout, pack(famille(p)).nom)); combien.textContent = l.length ? `${pluriel(l.length, 'personnage')} pour « ${t} »` : `Personne pour « ${t} »`;
+    zone.replaceChildren(h('div.rang.debut', {}, bouton('Tous les packs', () => { champ.value = ''; chercher(); }, { icone: 'retour', classe: 'papier' })), combien, h('p.aide', {}, l.length ? 'Touche un personnage pour l’ajouter à ce quiz ou l’en retirer.' : 'La recherche porte sur les noms connus : génies, plumes, contes, mythes, informatique… Essaie juste le nom de famille, ou un métier.'), h('div.persos-v', {}, cases)); tout(); boite.scrollTop = 0;
+  };
+  champ.addEventListener('input', chercher); champ.addEventListener('keydown', (e) => { if (e.key === 'Escape' && champ.value) { e.preventDefault(); e.stopPropagation(); champ.value = ''; chercher(); } });
   const appliquer = () => { Object.assign(quiz, choixPacks({ ...etat, packs: TOUS.filter((k) => P.has(k)), parmi: Object.fromEntries([...M].map(([k, s]) => [k, [...s]])), verrous: [...V] })); };
   const f = feuillet('Personnages', [h('p', {}, 'Coche les packs utiles à ce quiz. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence.'), bilan, zone], { classe: 'large', surFermer: () => { appliquer(); if (JSON.stringify(choixPacks(quiz)) === depart) return; retenir(quiz, lieu); surChange?.(quiz); } });
-  ensemble(); return f;
+  f.querySelector('h2').after(h('label.recherche', {}, ico('loupe'), champ)); ensemble(); return f;
 }

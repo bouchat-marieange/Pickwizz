@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="css/commun.css">
 <link rel="stylesheet" href="css/ecran.css">
 <link rel="stylesheet" href="css/editeur.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="stylesheet" href="css/fiches.css">
 <script type="importmap">
 {
   "imports": {
@@ -31,22 +33,25 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous" defer></script>
 </head>
 <body class="ecran sombre">
+<div id="intro" class="intro"></div>
 <canvas id="piste" aria-hidden="true"></canvas>
 <div id="etiquettes" aria-hidden="true"></div>
 <div id="voile" aria-hidden="true"></div>
 <main id="scene"></main>
 <nav id="barre" aria-label="Réglages du jeu"></nav>
-<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:1.5rem">Active JavaScript pour jouer.</p></noscript>
+<noscript><style>#intro{display:none}</style><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff;font-size:1.5rem">Active JavaScript pour jouer.</p></noscript>
 <script>
-  if (location.protocol === 'file:') document.querySelector('main').innerHTML = '<div class="vide-titre"><h1>Presque !</h1><p>Le quiz ne peut pas tourner depuis un fichier ouvert directement. Lance-le ou publie le dossier comme expliqué dans le fichier README.</p></div>';
+  if (location.protocol === 'file:') { document.getElementById('intro').remove(); document.querySelector('main').innerHTML = '<div class="vide-titre"><h1>Presque !</h1><p>Le quiz ne peut pas tourner depuis un fichier ouvert directement. Lance-le ou publie le dossier comme expliqué dans le fichier README.</p></div>'; }
   // Un fichier n'est pas arrivé (Wi-Fi capricieux) : on réessaie deux fois, puis on le dit
   function pasArrive() {
+    var intro = document.getElementById('intro'); if (intro) intro.remove(); document.documentElement.classList.remove('intro-cache');
     if (location.protocol === 'file:') return; var n = 2; try { n = +sessionStorage.getItem('kwizz-essais') || 0; sessionStorage.setItem('kwizz-essais', n + 1); } catch (e) { /* navigation privée */ }
     if (n < 2) return setTimeout(function () { location.reload(); }, 700 * (n + 1));
     try { sessionStorage.removeItem('kwizz-essais'); } catch (e) { /* idem */ }
     document.querySelector('main').innerHTML = '<div class="vide-titre"><h1>La connexion a flanché</h1><p>Une partie du jeu n’est pas arrivée. Vérifie le Wi-Fi, puis recharge la page.</p><button class="btn" type="button" onclick="location.reload()">Recharger</button></div>';
   }
 </script>
+<script type="module" src="js/intro.js"></script>
 <script type="module" src="js/ecran.js" onerror="pasArrive()" onload="try { sessionStorage.removeItem('kwizz-essais') } catch (e) {}"></script>
 </body>
 </html>

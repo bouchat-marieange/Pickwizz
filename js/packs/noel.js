@@ -101,8 +101,7 @@ export const CORPS = {
     pattes: { r: 0.105, x: 0.17, batir(p, g, s, br) { p.paire((q) => p.chair.boule(g, '#4A2E1E', { p: [q * 0.07, -0.01, 0.06], s: [0.088, 0.1, 0.165], br, k: 0.025, poil: 0 })); } }, chapeau: { r: 0.62, incl: -0.05 },
     batir(p) {
       oreilles(p, { x: 0.4, y: 0.76, rz: 1.25, ouvre: 0.1, faire: (g) => pointue(p, g, { h: 0.36, r: 0.1, milieu: 0.125, c: '#9A623A', dedans: '#F1DFC2' }) });
-      const n = p.groupe(p.nez, 0, p.fy(0.34), p.T.z(0, p.fy(0.34)) + 0.07), b = p.piece(geo.boule(26), '#E8222E', { s: [0.15, 0.135, 0.13], ombre: false }, 'vernis'), h = p.piece(geo.boule(20), '#FF6A5E', { s: [0.153, 0.138, 0.133], ombre: false }, 'lueur'), r = p.piece(geo.boule(18), '#FF8A7A', { s: 0.2, ombre: false }, 'bulle'); for (const m of [b, h, r]) m.userData.libre = true; r.material = r.material.clone(); r.material.opacity = 0.13; r.material.depthWrite = false; r.renderOrder = 6; n.add(b, h, r, p.piece(geo.boule(10), '#FFFFFF', { p: [-0.05, 0.06, 0.1], r: [-0.4, -0.3, 0.6], s: [0.035, 0.02, 0.01], ombre: false }, 'lueur'));
-      p.anime((t, dt, q) => { const on = q.ai > 0.05 ? S(t * 14) > 0 : t % 1.5 < 0.75; h.visible = on; b.visible = !on; r.visible = on; r.scale.setScalar(0.19 + 0.012 * S(t * 9) + 0.12 * max(0, q.ai)); });
+      p.nez.add(p.piece(geo.boule(26), '#3A2A24', { p: [0, p.fy(0.34), p.T.z(0, p.fy(0.34)) + 0.06], s: [0.125, 0.1, 0.09] }, 'vernis'), p.piece(geo.boule(10), '#8A7468', { p: [-0.035, p.fy(0.34) + 0.045, p.T.z(0, p.fy(0.34)) + 0.13], s: [0.034, 0.018, 0.014], ombre: false }, 'vernis'));
       p.paire((s) => { const g = p.groupe(p.tete, s * 0.17, p.T.H * 0.95, -0.02), c = (x, y) => (y > 0.5 ? '#F6E8C8' : '#D9BC8A'), t = (a, e) => g.add(p.piece(fuseau(a.map(([x, y, z]) => [s * x, y, z]), e, 0.02, { seg: 14, cotes: 8 }), c, {}, 'pate')); g.rotation.z = p.f.tete ? -s * 0.35 : 0; t([[0, -0.08, 0], [0.16, 0.16, -0.04], [0.42, 0.32, -0.02], [0.5, 0.58, 0.04]], 0.058); t([[0.08, 0.06, 0], [0.09, 0.16, 0.14], [0.03, 0.22, 0.25]], 0.038); t([[0.26, 0.23, -0.03], [0.22, 0.4, 0], [0.26, 0.56, 0.02]], 0.036); t([[0.4, 0.31, -0.02], [0.56, 0.35, 0], [0.64, 0.48, 0.02]], 0.034);
         if (p.f.tete) return; const cs = ['#FF4B4B', '#FFD23F', '#4BE08A', '#4BB4FF', '#FF6BD0']; [[0.06, 0.08], [0.18, 0.16], [0.32, 0.24], [0.44, 0.35], [0.49, 0.5]].forEach(([x, y], i) => { g.add(p.piece(geo.cyl(1, 1, 8), '#2A5A3A', { p: [s * x, y - 0.035, 0.05], s: [0.018, 0.03, 0.018] })); const l = luit(p, g, geo.boule(10), cs[(i + (s > 0 ? 2 : 0)) % 5], { p: [s * x, y - 0.075, 0.055], s: [0.032, 0.04, 0.032] }); p.anime((k) => { l.scale.setScalar(S(k * 3.4 + i * 1.3 + s) > -0.2 ? 1.0 : 0.72); l.scale.multiplyScalar(0.036); }); }); g.add(p.piece(fuseau([[0, 0.02, 0.05], [s * 0.18, 0.13, 0.03], [s * 0.34, 0.21, 0.04], [s * 0.47, 0.36, 0.05], [s * 0.5, 0.56, 0.06]], 0.009, 0.009, { cotes: 5, seg: 20 }), '#2A5A3A')); });
       p.chair.boule(p.corps, '#F1DFC2', { p: [0, 0.3, -0.36], s: [0.1, 0.13, 0.09], k: 0.05, br: p.chair.branche() }); for (let i = -1; i <= 1; i++) p.chair.tube(p.corps, [[i * 0.09, 0.82, 0.22], [i * 0.13, 0.66, 0.36], [i * 0.1, 0.52, 0.36]], 0.09, 0.03, '#F1DFC2', { k: 0.07, seg: 5, br: p.chair.branche() });
@@ -191,8 +190,8 @@ export const ROBES = {
   ],
   renne: [
     T3('brun', 'Brun forestier', '#9A623A'),
-    T3('polaire', 'Pelage polaire', '#EDE6DA', { '#9A623A': '#EDE6DA', '#7A4826': '#C9BBA6', '#E2C39A': '#FFFFFF', '#F1DFC2': '#FFFFFF', '#4A2E1E': '#6B5A50', '#C9252F': '#2B5FA8', '#D9BC8A': '#B99868', '#E8222E': '#E8222E' }, { iris: '#3F7FC4' }),
-    T3('cacao', 'Chocolat noir', '#5A3524', { '#9A623A': '#5E3828', '#7A4826': '#3A2018', '#E2C39A': '#C08A5E', '#F1DFC2': '#D9B48C', '#4A2E1E': '#24140F', '#C9252F': '#2E9A4F', '#E8222E': '#E8222E' }, { iris: '#C98A3C' }),
+    T3('polaire', 'Pelage polaire', '#EDE6DA', { '#9A623A': '#EDE6DA', '#7A4826': '#C9BBA6', '#E2C39A': '#FFFFFF', '#F1DFC2': '#FFFFFF', '#4A2E1E': '#6B5A50', '#C9252F': '#2B5FA8', '#D9BC8A': '#B99868' }, { iris: '#3F7FC4' }),
+    T3('cacao', 'Chocolat noir', '#5A3524', { '#9A623A': '#5E3828', '#7A4826': '#3A2018', '#E2C39A': '#C08A5E', '#F1DFC2': '#D9B48C', '#4A2E1E': '#24140F', '#C9252F': '#2E9A4F' }, { iris: '#C98A3C' }),
   ],
   neige: [
     T3('poudreuse', 'Poudreuse', '#EAF3FA'),
@@ -270,7 +269,7 @@ export const CARACTERES = {
       salut: [1.6, (k, p, x, s) => { const e = cloche(k); x.une('b', k > 0.08, () => { x.bondir(0.4, 0.4); x.dire('content'); }); p.g = va(p.g, [2.4, 0.4 + 0.4 * S(s * 18), 0.2, 1.15], e); p.yeux = 'joie'; p.bouche = 'rire'; p.tz = 0.15 * S(s * 9) * e; }],
     },
   },
-  // Rouge-Nez : pilote confiant, sens de l'orientation discutable
+  // Comète : pilote confiant, sens de l'orientation discutable
   renne: {
     voix: { f: 175, w: 'sawtooth', v: 'eoea', vit: 0.9, chute: -0.1 }, rythme: 5.5,
     repos(t, p) { p.tz = 0.08 * S(t * 0.9); p.px = -0.05 * S(t * 0.9); p.e = 1 + 0.014 * S(t * 1.6); p.g = [0.3, 0.15, 0.06, 1]; p.d = [0.3, 0.15, 0.06, 1]; const g = max(0, S(t * 1.2)) * (t % 6 > 3.6 ? 1 : 0); p.jd = [0.05, -0.5 * g, 0.35 * g, 1]; p.or = [t % 3.4 > 3.1 ? 0.35 : 0, t % 4.6 > 4.3 ? 0.35 : 0]; p.gx = 0.5 * S(t * 0.7); },

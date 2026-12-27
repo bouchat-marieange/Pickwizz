@@ -4,7 +4,7 @@
  "sujet": "Littérature : premières phrases, manies d’écrivain·es et héros célèbres",
  "decor": "bibliotheque",
  "packs": ["ecrivains","lettres","humain"],
- "verrous": ["kafka","christie"],
+ "verrous": ["kafka", "shelley"],
  "deblocage": "defi",
  "gagnants": "trois",
  "questions": [
@@ -14,7 +14,7 @@
   {"type":"quiz","texte":"Quel livre se cache derrière ces émojis ? ✈️ 🏜️ 🌹 🦊 👑","duree":20,"choix":["Le Petit Prince","Alice au pays des merveilles","Les Mille et Une Nuits","Le Livre de la jungle"],"bonnes":[0],"info":"Antoine de Saint-Exupéry l’a écrit aux États-Unis, où il est paru en 1943. C’est l’un des livres les plus traduits au monde."},
   {"type":"quiz","texte":"Quel sport Agatha Christie a-t-elle pratiqué à Hawaï en 1922 ?","duree":20,"choix":["Le surf","L’escrime","Le ski nautique","La boxe"],"bonnes":[0],"info":"À Waikiki, elle a été l’une des premières Britanniques à surfer debout. Et elle a adoré."},
   {"type":"quiz","texte":"Où habite ce célèbre détective ?","duree":20,"choix":["221B Baker Street","10 Downing Street","4 Privet Drive","3 Abbey Road"],"bonnes":[0],"image":"https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg","credit":"Sidney Paget, 1904, domaine public, via Wikimedia Commons","info":"Lassé de Sherlock Holmes, Conan Doyle l’a fait mourir en 1893. Le public a tant protesté qu’il a fini par le ressusciter."},
-  {"type":"quiz","texte":"Né à Liège, il ne quitte pas sa pipe. Qui se cache dans l’ombre ?","duree":20,"choix":["Georges Simenon","Léon Tolstoï","Victor Hugo","Edgar Allan Poe"],"bonnes":[0],"image":"ombre-simenon.webp","info":"Simenon a publié 75 romans avec le commissaire Maigret. Il lui fallait souvent moins de deux semaines pour en écrire un."},
+  {"type": "quiz", "texte": "Quel écrivain né à Liège a inventé le commissaire Maigret ?", "duree": 20, "choix": ["Georges Simenon", "Maurice Maeterlinck", "Charles De Coster", "Émile Verhaeren"], "bonnes": [0], "info": "Il a publié 75 romans avec Maigret. Il lui fallait souvent moins de deux semaines pour en écrire un."},
   {"type":"quiz","texte":"Quelle boisson aidait Balzac à écrire toute la nuit ?","duree":20,"choix":["Le café","Le thé","L’absinthe","Le chocolat chaud"],"bonnes":[0],"info":"Il en buvait trop, et il a même décrit ses effets dans un Traité des excitants modernes."},
   {"type":"ordre","texte":"Qui est né en premier ? Remets-les dans l’ordre.","duree":40,"choix":["William Shakespeare","Victor Hugo","Marcel Proust","Amélie Nothomb"],"info":"Shakespeare en 1564, Victor Hugo en 1802, Marcel Proust en 1871 et Amélie Nothomb dans les années 1960."},
   {"type":"multi","texte":"Quels personnages Charles Dickens a-t-il inventés ?","duree":25,"choix":["Oliver Twist","Ebenezer Scrooge","David Copperfield","Jean Valjean"],"bonnes":[0,1,2],"x":2,"info":"Jean Valjean vient des Misérables, de Victor Hugo. Et le magicien David Copperfield a emprunté son nom de scène au roman de Dickens !"}

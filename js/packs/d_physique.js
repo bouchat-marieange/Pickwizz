@@ -1,0 +1,44 @@
+// Pack « Physique » : l'apesanteur, la vitesse, le pendule, Newton (et sa pomme) et une ampoule pleine d'idées.
+import { geo, fuseau, eclat, va, bat, tour, doux, discipline, PENSE, ATTEND, PEINE, SALUT, REPOS, JOIE, TIC, geste, devant, enLair, chaque, souliers, basques, luit, MR, MP, MA, MJ, MT, MS, manie, deux, surSoi, suivre, jailli, libre, HAUT } from './disciplines.js';
+const { sin: S, cos: C, PI, max, min, floor } = Math, TAU = PI * 2, D = discipline(); export const { CORPS, ROBES, CARACTERES, DEPARTS, TRAITS, PROPRES } = D;
+
+D.gens('ph_anna', 'robe=p3 taille=t3 corpulence=menue coupe=pixie cheveux=gris regard=ronds iris=bleu sourcils=fins habit=labo bas=pinces pieds=baskets cou=atome main=aimant aura=planetes', {
+  f: 240, v: 'aoei', vit: 1, repos: (t, p) => { p.dy = 0.06 + 0.05 * S(t * 1.1); p.rz = 0.05 * S(t * 0.8); p.g = [1.1 + 0.2 * S(t * 0.9), -0.3, 0.2, 1]; p.jg = [0.12, 0, 0.12 * S(t * 1.1), 1]; p.jd = [0.12, 0, -0.12 * S(t * 1.1), 1]; p.gx = 0.5 * S(t * 0.5); p.gy = 0.3; }, pense: PENSE.ciel('g'), repondu: ATTEND.siffle('g'), joie: JOIE.tourne('eclat'), peine: PEINE.epaules(), bis: TIC.lunettes('g'), salut: SALUT.main('g'),
+  tic: geste(3, (e, p, x, k, s) => { p.dy = 0.32 * e + 0.03 * S(s * 5); p.rz = 0.35 * S(s * 1.8) * e; p.g = va(p.g, [1.7, 0.3 * S(s * 5), 0, 1.1], e); p.jg = [0.3 * e, 0, 0.3 * S(s * 5) * e, 1]; p.jd = [0.3 * e, 0, -0.3 * S(s * 5) * e, 1]; p.yeux = k < 0.75 ? 'joie' : 'ouvert'; p.bouche = 'oh'; x.une('w', k > 0.12, () => x.dire('teleporte')); x.une('b', k > 0.85, () => x.dire('pouf')); }), // tiens, ça flotte
+});
+D.gens('ph_luc', 'robe=p7 taille=t2 corpulence=athletique coupe=banane cheveux=noir regard=felins iris=brun habit=athlete pieds=course yeux=velo cou=chrono main=skateboard equipe=citron motif=eclair', {
+  f: 190, v: 'iaei', vit: 1.6, repos: REPOS.presse(6), pense: PENSE.marche(2.2, 0.36), repondu: ATTEND.danse(6.4), joie: JOIE.saute('eclair', 7), peine: PEINE.dos(), bis: TIC.montre('g'), salut: SALUT.main('g', 1.2),
+  tic: geste(2.4, (e, p, x, k, s) => { const a = S(s * 22); p.jg = [0.05, 0, 0.75 * max(0, a) * e, 1]; p.jd = [0.05, 0, 0.75 * max(0, -a) * e, 1]; p.pz = 0.28 * e; p.dx = 0.02 * a; p.g = va(p.g, [0.25, -0.9, 0.7 * a + 0.5, 1], e); p.yeux = 'fache'; p.bouche = 'dents'; chaque(x, s, 0.25, () => x.emettre('fumee', 1, { x: -0.25, y: 0.1 })); x.une('v', k > 0.12, () => x.dire('galop')); x.une('f', k > 0.8, () => x.dire('couic')); }), // cent mètres sur place
+});
+D.gens('ph_lou', 'robe=p1 taille=t0 corpulence=ronde coupe=pixie cheveux=mauve regard=grands iris=vert signe=pansement habit=pyjama bas=legging pieds=chaussons tete=casquevelo main=pendule equipe=lilas', {
+  f: 345, v: 'uiuo', vit: 1.1, repos: REPOS.curieux(1.4), pense: PENSE.menton('g'), repondu: ATTEND.bras(), joie: JOIE.saute('etoile', 5.2), peine: PEINE.larmes(), bis: TIC.cligne(), salut: SALUT.main('g'),
+  tic: geste(3.4, (e, p, x, k, s) => { const q = S(s * 3); p.d = va(p.d, devant(x, 0.2, 0.95, 0.6, -0.5), e); p.gx = q; p.ty = 0.35 * q * e; p.tz = -0.06 * q * e; p.yeux = k > 0.6 ? 'mi' : 'ouvert'; p.px = k > 0.6 ? 0.12 * q * e : 0; p.bouche = 'oh'; chaque(x, s, 1.05, () => x.dire('clic')); x.une('h', k > 0.62, () => x.dire('hum')); }), // le pendule l'endort un peu
+});
+// ================= Isaac Newton : la grande crinière grise… et la pomme qui n'arrête pas de tomber =================
+D.fiche('ph_newton', (v) => ({
+  peau: '#F0CBB2', corpulence: 'menue', taille: 2.9, coupe: 'boucleslongues', cheveux: v.poil || '#B9B4AE', regard: 'amande', iris: 'gris', sourcils: 'fins', nez: 'long', bouche: { l: 0.26 }, jambes: '#EFE6D6',
+  vetements: [['culotte', { c: eclat(v.c, 0.78) }], ['chemise', { c: '#FFFFFF' }], ['redingote', { c: v.c, c2: v.or || '#D9A84A' }]], porte: { cou: 'jabot', main: 'livre' },
+  plus(p) {
+    souliers(p, { c: '#2A2024', sem: '#8E2336', lacet: '#E8C46A' }); const H = p.T.H, g = p.groupe(p.tete), m = p.piece(geo.boule(22), (x, y) => (y > 0.75 ? '#C8323E' : x > 0.3 ? '#F2784A' : '#E0384A'), { s: [0.1, 0.092, 0.1] }, 'vernis'); g.add(m, p.piece(fuseau([[0, 0.07, 0], [0.012, 0.13, 0]], 0.009, 0.007, { seg: 6, cotes: 6 }), '#6A4428'), p.piece(geo.boule(10), '#6FBF5A', { p: [0.05, 0.125, 0], r: [0, 0, -0.9], s: [0.02, 0.045, 0.012] }, 'feuille')); let T = 0, vu = 0;
+    p.anime((t, dt, q) => { const a = q.ai || 0; if (a > 0.5 && !vu) { vu = 1; T = 0; } if (a < 0.1) vu = 0; T += dt; const h = 1.05, y0 = H + 0.13, chute = Math.sqrt((2 * h) / 5.2); let y = y0 + h - 2.6 * T * T, x = 0; if (T > chute) { const u = T - chute; y = y0 + 1.5 * u - 2.6 * u * u; x = 0.55 * u; } const fini = T > chute + 0.95; g.visible = T < chute + 0.95 || !fini; if (fini) { y = y0; x = 0; g.visible = false; } g.position.set(0.05 + x, y, 0.12); g.rotation.z = -x * 6; }); // elle tombe, rebondit sur la tête, et s'en va
+  },
+}), 'Brun #7A5440 | Rouge sombre #8E3A42 | Bleu nuit #34466E poil=#D9D4CC', {
+  f: 150, v: 'eoea', vit: 0.95, repos: REPOS.calme(), pense: PENSE.tempe('g'), repondu: ATTEND.fier(), joie: JOIE.brandit('eclat', 'eclair'), peine: PEINE.front('g'), bis: TIC.ecrit('g', 2.6), salut: SALUT.reverence('g'),
+  tic: geste(3.2, (e, p, x, k) => { p.ai = k > 0.08 && k < 0.5 ? 1 : 0; const c = k > 0.31 && k < 0.5; p.e = c ? 0.9 : 1; p.yeux = c ? 'croix' : k >= 0.5 ? 'etoile' : 'ouvert'; p.gy = k < 0.31 ? 0.9 : 0.4; p.bouche = c ? 'grimace' : k >= 0.5 ? 'rire' : 'repos'; if (k >= 0.5) p.g = va(p.g, enLair(x, 0.45, 1.6), e); x.une('p', k > 0.31, () => { x.dire('pop'); x.emettre('etoile', 4, { y: x.hauteur }); }); x.une('i', k > 0.55, () => { x.dire('eclat'); x.dire('cri', 'content'); }); }), // poc… et l'idée arrive
+});
+// ================= Filou l'Ampoule : le verre, le filament, le culot, et la lumière qui monte avec l'idée =================
+D.chose('ph_ampoule', (v) => ({
+  fond: v.c, tete: { A: 0.56, H: 1.1, D: 1, m: 2, n: 2.2, k: 0.42 }, yeux: [[0.2, 0.62, 0.096, 0.138]], paupiere: eclat(v.c, 0.85), bouche: { y: 0.43, l: 0.38 }, joues: { x: 0.34, y: 0.47, l: 0.16, c: '#FF9A6A' }, bras: { y: 0.4, c: v.c, main: '#C9D0DE' }, pattes: { c: '#8E95A6', x: 0.17 }, jambe: 0.3,
+  peindreT(t) { t.ovale(0, 1.0, 0.3, 0.14, eclat(v.c, 1.15)); t.ovale(-0.36, 0.86, 0.06, 0.12, '#FFFFFF'); },
+  batir(p) {
+    const H = p.T.H; for (let i = 0; i < 4; i++) p.tete.add(p.piece(geo.tore(0.16), i % 2 ? '#AEB6C6' : '#D5DAE4', { p: [0, 0.16 - i * 0.062, 0], r: [PI / 2, 0, 0], s: [0.285 - i * 0.012, 0.285 - i * 0.012, 0.3] }, 'metal')); p.tete.add(p.piece(geo.cyl(1, 0.9, 26), '#B9C0CE', { p: [0, 0.06, 0], s: [0.27, 0.26, 0.27] }, 'metal'));
+    const f = libre(p.piece(fuseau(tour(22, (u) => [-0.2 + 0.4 * u, 0.13 + 0.05 * S(u * TAU * 3.5) + 0.06 * S(u * PI), 0.0]), 0.012, 0.012, { seg: 60, cotes: 6 }), '#FF8A3A', { p: [0, H + 0.0, 0.02] }, 'lueur')); const g = p.groupe(p.tete, 0, 0, 0); g.add(f, ...[-1, 1].map((s) => p.piece(fuseau([[s * 0.2, 0.13, 0.02], [s * 0.17, 0.03, 0.02], [s * 0.1, -0.05, 0.02]], 0.01, 0.01, { seg: 8, cotes: 6 }), '#9AA2B4', { p: [0, H, 0] }, 'metal')));
+    const h1 = libre(p.piece(geo.boule(24), v.lum || '#FFE27A', { p: [0, H * 0.62, -0.5], ombre: false }, 'halo')), rais = tour(9, (u) => { const r = p.groupe(p.tete, 0, H * 0.62, -0.45), q = libre(p.piece(geo.capsule(0.022, 0.12), v.lum || '#FFD23A', { p: [0, 0.86, 0] }, 'lueur')); r.rotation.z = (u - 0.5 + 0.055) * 3.9; r.add(q); return q; }); p.tete.add(h1);
+    suivre(p, 'ai', (k, t) => { const u = max(0, min(1.3, k + 0.15 * S(t * 2))); { const r = 0.62 + 0.28 * u; h1.scale.set(r, r, 0.03); } h1.visible = u > 0.12; rais.forEach((q, i) => { const a = max(0.001, min(1, u * 1.4 - 0.25)) * (0.8 + 0.2 * S(t * 9 + i)); q.visible = u > 0.2; q.scale.setScalar(a); q.position.y = 0.76 + 0.12 * a; }); }, 10);
+  },
+}), 'Lumière chaude #FFE9A0 | Lumière rose #FFC9DC lum=#FF9AC4 | Lumière bleue #BFE4FF lum=#7AC8FF', {
+  f: 310, v: 'iieo', vit: 1.2, chute: -0.25, repos: MR.respire(1.3), pense: MP.gratte(8), repondu: MA.danse(4.4), joie: MJ.bondit('eclair', 'eclat'), peine: MT.fond(), salut: MS.main(),
+  tic: manie(2.8, (e, p, x, k, s) => { const c = k < 0.45; p.ai = c ? (S(s * 21) > 0.2 ? 0.6 : -0.2) : 1.5 * e; p.d = va(p.d, c ? surSoi(x, 0.16, 0.36, 0.1, -1) : HAUT, e); p.gy = c ? 0.9 : 0; p.yeux = c ? 'mi' : 'etoile'; p.bouche = c ? 'plat' : 'rire'; p.dy = c ? 0 : 0.12 * bat(s * 6) * e; chaque(x, s, 0.3, () => c && x.dire('friture')); x.une('i', !c, () => { x.dire('clic'); x.dire('cri', 'content'); jailli(x, 'eclat', 6); }); }), // ça clignote, ça clignote… idée !
+  bis: manie(1.8, (e, p, x, k) => { p.ai = k > 0.3 && k < 0.7 ? -1 : 0.4; p.yeux = k > 0.3 && k < 0.7 ? 'ferme' : 'ouvert'; p.e = k > 0.3 && k < 0.7 ? 0.97 : 1; deux(p, [0.3, 0.1, 0.05, 1]); x.une('a', k > 0.3, () => x.dire('clac')); x.une('b', k > 0.7, () => x.dire('clac')); void e; }), // éteint, allumé
+});
+void basques; void doux; void floor; void MJ;

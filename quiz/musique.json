@@ -3,8 +3,8 @@
  "titre": "Oreilles grandes ouvertes",
  "sujet": "Musique : quatre extraits à reconnaître à l’oreille, des stars et des instruments étranges",
  "decor": "concert",
- "packs": ["chanteurs","annees80","humain"],
- "verrous": ["mercury","elvis"],
+ "packs": ["annees80", "humain"],
+ "verrous": ["radiocassette", "tete:helice"],
  "deblocage": "defi",
  "gagnants": "trois",
  "questions": [
@@ -15,7 +15,7 @@
   {"type":"quiz","texte":"Cet inventeur belge a donné son nom à un instrument. Où est-il né ?","duree":20,"choix":["À Dinant","À Liège","À Gand","À Tournai"],"bonnes":[0],"image":"https://upload.wikimedia.org/wikipedia/commons/1/13/Adolphe_Sax_4a.jpg","credit":"Photographe inconnu, domaine public, via Wikimedia Commons","info":"Adolphe Sax, né en 1814, a breveté le saxophone en 1846. À Dinant, des saxophones géants décorent le pont."},
   {"type":"multi","texte":"Quels instruments se jouent d’habitude avec un archet ?","duree":25,"choix":["Le violon","Le violoncelle","La contrebasse","La harpe"],"bonnes":[0,1,2],"info":"La harpe se joue avec les doigts. La grande harpe de concert a 47 cordes et sept pédales !"},
   {"type":"quiz","texte":"Dans ce morceau, des trolls poursuivent un garçon. Quel est son titre ?","duree":20,"choix":["Dans l’antre du roi de la montagne","La Danse macabre","L’Apprenti sorcier","Une nuit sur le mont Chauve"],"bonnes":[0],"video":{"src":"https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg/Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg.mp3","debut":62,"fin":84},"credit":"Edvard Grieg, Musopen Symphony Orchestra, domaine public, via Wikimedia Commons","info":"Le Norvégien Edvard Grieg l’a composé pour Peer Gynt, une pièce d’Henrik Ibsen. Plus les trolls approchent, plus la musique accélère."},
-  {"type":"quiz","texte":"Quelle légende de la chanson se cache dans l’ombre ?","duree":20,"choix":["Elvis Presley","Johnny Hallyday","Michael Jackson","Prince"],"bonnes":[0],"image":"ombre-elvis.webp","info":"Le « King » n’a presque jamais chanté hors des États-Unis : seulement quelques concerts au Canada, en 1957."},
+  {"type": "quiz", "texte": "Quelle légende de la chanson n’a presque jamais chanté hors des États-Unis ?", "duree": 20, "choix": ["Elvis Presley", "Michael Jackson", "Freddie Mercury", "David Bowie"], "bonnes": [0], "info": "Ses seuls concerts à l’étranger : trois villes du Canada, en 1957."},
   {"type":"ordre","texte":"Remets-les dans l’ordre, du plus ancien au plus récent.","duree":40,"choix":["Le disque vinyle","La cassette audio","Le CD","Le MP3"],"info":"Le 33 tours en vinyle arrive en 1948, la cassette en 1963, le CD en 1982 et le MP3 dans les années 1990."},
   {"type":"quiz","texte":"Pour finir, debout ! Quel hymne national entends-tu ?","duree":20,"choix":["La Brabançonne","La Marseillaise","Le Wilhelmus","Le God Save the King"],"bonnes":[0],"video":{"src":"https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/La_Braban%C3%A7onne.oga/La_Braban%C3%A7onne.oga.mp3","debut":0,"fin":22},"credit":"François Van Campenhout, domaine public, via Wikimedia Commons","x":2,"info":"L’hymne belge est né en 1830, pendant la révolution. Il existe en français, en néerlandais et en allemand."}
  ]

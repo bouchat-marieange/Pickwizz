@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube, choixPacks, packsDuLieu, DU_LIEU, PACKS_DEPART } from '../js/partie.js';
 import { pack, TOUS, membres, detaillable, DE_BASE } from '../js/packs/charger.js';
 import { fenetre, tension, TEMPO, PISTES, BRUITS, LICENCES, adresses, fiche, gainDe } from '../js/musique.js';
@@ -124,9 +127,19 @@ test('décors : trente-sept lieux, chacun avec son fichier, sa vignette, son fon
 });
 
 test('cris : chaque personnage a une voix enregistrée, sauf le robot ; auteurs et licences connus', async () => {
-  const { CRIS, VOIX, BRUITAGES } = await import('../js/cris.js'), persos = readdirSync(new URL('../img/persos/', import.meta.url)).map((f) => f.replace('.webp', '')); assert.equal(persos.length, 283); assert.equal(CRIS.robot, null);
+  const { CRIS, VOIX, BRUITAGES } = await import('../js/cris.js'), connus = new Set(TOUS.flatMap((k) => pack(k).ids)), persos = readdirSync(new URL('../img/persos/', import.meta.url)).map((f) => f.replace('.webp', '')).filter((p) => connus.has(p)); assert.ok(persos.length >= 175, `${persos.length} vignettes`); assert.equal(CRIS.robot, null);
+  for (const k of ['contes', 'ia', 'informatique', 'robots', 'memes']) for (const p of pack(k)?.ids || []) assert.ok(persos.includes(p), `vignette ${p}`); // robots et memes peuvent manquer (voir js/packs/prives.js)
   for (const p of persos) { assert.ok(VOIX[p] in CRIS, p); if (p !== 'robot') assert.ok([CRIS[VOIX[p]]].flat().some((f) => f.appel?.length), p); }
   for (const f of [...Object.values(CRIS).flat(), ...Object.values(BRUITAGES)].filter(Boolean)) assert.ok(f.f && f.titre && f.qui && LICENCES[f.l], f.f);
+});
+
+test('packs à part : sans les vivants, les robots et les mèmes, il reste un jeu complet', async () => {
+  const D = mkdtempSync(join(tmpdir(), 'pickwizz-')); // une copie des seules listes, sans packs/prives.js
+  try {
+    for (const f of ['packs/liste', 'packs/charger', 'cris', 'avatar/catalogue', 'avatar/robes', 'avatar/equipes']) cpSync(new URL(`../js/${f}.js`, import.meta.url), join(D, 'js', `${f}.js`)); writeFileSync(join(D, 'package.json'), '{"type":"module"}');
+    const m = await import(pathToFileURL(join(D, 'js/packs/charger.js'))), { VOIX, CRIS } = await import(pathToFileURL(join(D, 'js/cris.js')));
+    assert.ok(!m.TOUS.includes('robots') && !m.TOUS.includes('memes')); for (const k of ['ia', 'informatique']) { const l = m.pack(k).ids; assert.ok(l.length >= 9 && l.length <= pack(k).ids.length, k); for (const p of l) assert.ok(VOIX[p] in CRIS, p); }
+  } finally { rmSync(D, { recursive: true, force: true }); }
 });
 
 test('packs : un choix fautif revient au départ, et il reste toujours quelqu’un à jouer', () => {
@@ -137,7 +150,7 @@ test('packs : un choix fautif revient au départ, et il reste toujours quelqu’
 test('lieux humains : au cinéma et à la bibliothèque, ni animal ni cri d’animal', async () => {
   const { VOIX } = await import('../js/cris.js'), { LIEUX } = await import('../js/decors-liste.js'), BETE = /chat|chien|loup|corbeau|hibou|renard|merle|perroquet|poule|cochon|cheval|grenouille/;
   for (const [lieu, l] of Object.entries(DU_LIEU)) { assert.ok(LIEUX.includes(lieu)); const k = packsDuLieu(PACKS_DEPART, lieu); assert.deepEqual(k, [...l, 'humain']); for (const p of k.flatMap((x) => pack(x).ids)) assert.ok(!BETE.test(VOIX[p]), p); }
-  assert.deepEqual(packsDuLieu(['mer', 'alice', 'genies'], 'bibliotheque'), ['ecrivains', 'lettres', 'genies', 'humain']); assert.equal(packsDuLieu(PACKS_DEPART, 'jungle'), PACKS_DEPART); assert.equal(packsDuLieu(PACKS_DEPART, null), PACKS_DEPART);
+  assert.deepEqual(packsDuLieu(['mer', 'alice', 'genies'], 'bibliotheque'), ['ecrivains', 'lettres', 'genies', 'humain']); assert.deepEqual(packsDuLieu(['mer', 'plantes'], 'cinema'), ['humain']); assert.equal(packsDuLieu(PACKS_DEPART, 'jungle'), PACKS_DEPART); assert.equal(packsDuLieu(PACKS_DEPART, null), PACKS_DEPART);
   for (const id of ['cinema', 'livres']) { const q = JSON.parse(readFileSync(`quiz/${id}.json`, 'utf8')); assert.deepEqual([...packsDuLieu(q.packs, q.decor)].sort(), [...q.packs].sort(), id); }
 });
 
@@ -199,8 +212,16 @@ test('pause : l’extrait et la lecture à voix haute gardent leur attente', () 
   p.lire(true); t += 2000; p.pauser(); t += 5000; p.lire(false); t += 5000; p.pauser(); assert.equal(Math.round(p.reste()), 20); t += 5000; assert.equal(Math.round(p.reste()), 15);
 });
 test('Un pack à thème peut n’entrer qu’en partie ; une famille de base entre toujours entière', () => {
-  const [a, b, c] = pack('stars').ids, q = { ...Q, packs: ['stars', DE_BASE[0]], parmi: { stars: [c, a, 'inconnu'], [DE_BASE[0]]: [pack(DE_BASE[0]).ids[0]], acteurs: ['chaplin'] }, verrous: [c, b], deblocage: 'choix' }, { quiz } = verifierQuiz(q);
-  assert.deepEqual(quiz.parmi, { stars: [a, c] }); assert.deepEqual(membres(quiz, 'stars'), [a, c]); assert.deepEqual(membres(quiz, DE_BASE[0]), pack(DE_BASE[0]).ids); assert.ok(!quiz.verrous.includes(b)); assert.ok(!detaillable(DE_BASE[0]));
+  const [a, b, c] = pack('belges').ids, q = { ...Q, packs: ['belges', DE_BASE[0]], parmi: { belges: [c, a, 'inconnu'], [DE_BASE[0]]: [pack(DE_BASE[0]).ids[0]], plats: ['ramen'] }, verrous: [c, b], deblocage: 'choix' }, { quiz } = verifierQuiz(q);
+  assert.deepEqual(quiz.parmi, { belges: [a, c] }); assert.deepEqual(membres(quiz, 'belges'), [a, c]); assert.deepEqual(membres(quiz, DE_BASE[0]), pack(DE_BASE[0]).ids); assert.ok(!quiz.verrous.includes(b)); assert.ok(!detaillable(DE_BASE[0]));
   assert.deepEqual(new Partie({ quiz, reglages: {} }).offre().parmi, quiz.parmi); assert.deepEqual(verifierQuiz(JSON.parse(JSON.stringify(quiz))).quiz.parmi, quiz.parmi);
 });
-test('Un choix vide ou complet revient au pack entier', () => { for (const l of [[], ['inconnu'], pack('stars').ids]) assert.deepEqual(choixPacks({ packs: ['stars'], parmi: { stars: l } }).parmi, {}); });
+test('Un choix vide ou complet revient au pack entier', () => { for (const l of [[], ['inconnu'], pack('belges').ids]) assert.deepEqual(choixPacks({ packs: ['belges'], parmi: { belges: l } }).parmi, {}); });
+
+test('une réponse envoyée se change tant que tout le monde n’a pas répondu', () => {
+  const { p, avancer } = monter(), dits = []; p.rejoindre(pid(1), 'Ada', {}); p.rejoindre(pid(2), 'Bob', {}); p.suite(); p.suite(); avancer(1); p.surJoueur = (q) => dits.push(q);
+  const a = p.joueurs.get(pid(1)); assert.equal(p.repondre(pid(1), vise(p, [0]), 1), true); const d = a.delai; assert.equal(p.vue(pid(1)).envoi, 1);
+  avancer(3); assert.equal(p.repondre(pid(1), vise(p, [0]), 2), true); assert.equal(a.delai, d, 'la même réponse garde son temps'); assert.equal(p.repondre(pid(1), vise(p, [2]), 3), true); assert.deepEqual(a.rep, [2]); assert.ok(a.delai > d, 'la rapidité se mesure sur la dernière réponse');
+  assert.equal(p.repondre(pid(1), vise(p, [0]), 1), false, 'un message en retard ne défait rien'); assert.deepEqual(a.rep, [2]); assert.equal(p.nRepondu, 1);
+  p.repondre(pid(2), vise(p, [0]), 1); assert.equal(p.repondre(pid(1), vise(p, [0]), 4), false, 'tout le monde a répondu'); avancer(1); assert.equal(p.phase, 'resultat'); assert.equal(a.part, 1); assert.deepEqual(dits.filter((x) => ['repond', 'corrige'].includes(x)), ['repond', 'corrige', 'repond']);
+});

@@ -1,6 +1,6 @@
 // Pack « Les génies » : huit petites figurines affectueuses de personnes bien réelles, reconnaissables à leur coiffure, leur habit et leur objet.
 import { paire, semelle, tige, bourrelet, lacets } from '../avatar/chaussures.js';
-import { S, C, PI, TAU, abs, max, min, floor, doux, cloche, va, bat, tour, vise, hanche, menton, coeurMain, PEND, parts, boudin, THREE, geo, fuseau, relief, forme, etoile, plaque, pan, image, luit, verre, ruban, surHabit, boutonne, coupe, barbe, personne, enMain, PILOSITES } from './cafe.js';
+import { S, C, PI, TAU, abs, max, min, floor, doux, cloche, va, bat, tour, vise, hanche, menton, coeurMain, PEND, parts, boudin, THREE, geo, fuseau, relief, forme, etoile, plaque, pan, image, luit, verre, ruban, surHabit, boutonne, coupe, barbe, personne, enMain, PILOSITES } from './etabli.js';
 
 const ventre = (x) => x.c.tronc.A * (x.c.tronc.D ?? 0.86), OR = '#E0B04A', LAITON = '#C8923E';
 
@@ -70,11 +70,6 @@ function medailles(p) { // les deux Nobel, qui sortent avec « or »
 }
 
 export const CORPS = {
-  einstein: personne((v) => ({
-    peau: '#F3CDB0', corpulence: 'moyenne', taille: 2.2, coupe: 'equation', cheveux: '#EFEDEA', pilosite: 'moustache', poil: '#C9C4BE', sourcil: '#B8B2AC', regard: 'tombants', iris: 'brun', sourcils: 'broussailleux', nez: 'large', rides: true, bouche: { l: 0.34 },
-    vetements: [['pantalon', { c: v.pantalon || '#5E574C', large: 0.03 }], ['chemise', { c: '#F6F1E4' }], [v.haut || 'cardigan', { c: v.c || '#8A7A66', c2: v.c2 || '#6E604E', c3: '#E8DCC0' }]],
-    plus(p) { souliers(p, '#6B4A32', { lacet: '#2A1E16' }); ardoise(p, v); craie(p); for (const [x, k, r] of [[-0.16, 0.4, 0.022], [-0.2, 0.5, 0.014], [0.2, 0.3, 0.016]]) p.corps.add(p.piece(geo.boule(8), '#FFFFFF', { p: surHabit(p, x, k, 0.036), s: [r * 1.6, r, 0.004], ombre: false })); }, // de la craie partout
-  })),
   curie: personne((v) => ({
     peau: '#F8E0D0', corpulence: 'menue', taille: 2.5, coupe: 'danseuse', cheveux: v.cheveux || '#7A6A58', regard: 'amande', iris: 'gris', cils: 'naturels', sourcils: 'naturels', levres: '#C48078', nez: 'petit', joues: '#E8A8A0', bouche: { l: 0.24, style: 'mince' },
     vetements: [['robe', { c: v.c || '#3A3F4F', c2: v.c2 || '#23262F', long: 0.66, evase: 0.16, plis: 9, manche: 0.95, m: 'toile' }]],
@@ -128,11 +123,6 @@ export const CORPS = {
 };
 
 export const ROBES = {
-  einstein: [
-    { id: 'laine', nom: 'Laine de Princeton', c: '#8A7A66', v: {} },
-    { id: 'bleu', nom: 'Bleu du dimanche', c: '#4A6890', v: { c: '#4A6890', c2: '#34507A', pantalon: '#6E6A60', haut: 'cardigan' } },
-    { id: 'bordeaux', nom: 'Bordeaux relatif', c: '#7E3440', v: { c: '#7E3440', c2: '#5E2430', pantalon: '#4A4640', cadre: '#7A5230' } },
-  ],
   curie: [
     { id: 'labo', nom: 'Robe de laboratoire', c: '#3A3F4F', v: {} },
     { id: 'radium', nom: 'Bleu radium', c: '#2E5A78', v: { c: '#2E5470', c2: '#1E3A50', lueur: '#8CE8FF' } },
@@ -171,21 +161,6 @@ export const ROBES = {
 };
 
 export const CARACTERES = {
-  // ---------------------------------------------------------------- Einstein : rêveur, joueur, plein de craie
-  einstein: {
-    voix: { f: 155, w: 'triangle', v: 'ouao', vit: 0.95, vib: 0.03 }, rythme: 5.5,
-    repos(t, p, x) { const s = S(t * 0.8), r = t % 7 < 3.6; p.px = 0.05 * s; p.pz = 0.04 + 0.03 * S(t * 1.1); p.tz = 0.1 * s; p.gx = r ? 0.3 : 0.8; p.gy = r ? 0.9 : -0.2; p.tx = r ? -0.1 : 0.06; p.ty = r ? -0.1 : 0.3; p.g = [0.4 + 0.12 * S(t * 2.3), 0.4, 0.2, 1]; p.d = [1.15, 0.5, 0.6, 1.15]; p.jd = [0.05, 0, 0.06 * s, 1]; void x; },
-    pense(t, p, x) { const e = t % 3.4 < 2.2; p.d = vise(x, 0.34, x.c.tronc.H * 0.3, 0.6, -1); p.g = e ? vise(x, -0.14 + 0.08 * S(t * 7), x.c.tronc.H * 0.6 + 0.04 * S(t * 15), 0.74, -0.9) : menton(x); p.tx = e ? 0.16 : -0.14; p.tz = e ? 0.1 : -0.14; p.gx = e ? 0.4 : 0; p.gy = e ? -0.8 : 1; p.yeux = e ? 'ouvert' : 'mi'; p.bouche = e ? 'plat' : 'repos'; x.une('t' + floor(t / 0.8), e, () => x.dire('tapote')); }, // il écrit, il doute, il réécrit
-    repondu(t, p, x) { p.d = vise(x, 0.62, x.c.tronc.H * 0.62 + 0.03 * S(t * 3), 0.6, -0.3); p.g = hanche(x); p.tz = 0.14 + 0.05 * S(t * 1.5); p.yeux = 'joie'; p.pz = 0.06; },
-    joie(t, p, x) { // à vélo dans le vide, puis la langue
-      const T = t % 3.4, v = T < 2.3, a = T * 9; if (v) { p.dy = 0.18 + 0.05 * S(a * 2) * doux(T / 0.3); p.pz = 0.2; p.jg = [0.05, -0.2, 0.75 * S(a), 0.92 + 0.12 * C(a)]; p.jd = [0.05, -0.2, -0.75 * S(a), 0.92 - 0.12 * C(a)]; p.g = vise(x, 0.24, x.c.tronc.H * 0.6, 0.72, -0.5); p.d = vise(x, 0.44, x.c.tronc.H * 0.34, 0.62, -0.5); p.rz = 0.09 * S(T * 3.2); p.dx = 0.16 * S(T * 2.7); p.ry = 0.35 * S(T * 2.7 + 0.6); p.tx = -0.1; p.yeux = 'joie'; p.bouche = 'rire'; } else { const k = doux((T - 2.3) / 0.2); p.bouche = 'langue'; p.b = 1.35; p.yeux = 'ouvert'; p.o = 1.3; p.pz = 0.16 * k; p.tz = -0.14 * k; p.g = [1.6, 1.1, 0.3, 1.05]; p.d = [1.5, 0.6, 0.4, 1.15]; } x.une('d' + floor(t / 3.4), true, () => x.dire('cri', 'content')); x.une('b' + floor(t / 0.8), v, () => x.dire('clic')); x.une('l' + floor(t / 3.4), !v, () => { x.dire('blague'); x.emettre('etoile', 6, { y: x.hauteur }); }); },
-    peine(t, p, x) { const f = t > 0.5 && t < 1.7, k = doux((t - 1.7) / 0.4); p.d = vise(x, 0.34, x.c.tronc.H * 0.3, 0.6, -1); p.g = f ? vise(x, -0.14 + 0.13 * S(t * 17), x.c.tronc.H * 0.58, 0.72, -0.9) : t < 0.5 ? joueTriste(x) : [0.9, 1.1, 0.4, 1]; p.tx = 0.16 - 0.2 * k; p.tz = 0.18 * k; p.yeux = k > 0.5 ? 'mi' : 'triste'; p.bouche = k > 0.5 ? 'plat' : 'triste'; p.e = 1 - 0.04 * doux(t) + 0.05 * k; x.une('o', t > 0.1, () => x.dire('oh')); x.une('f', t > 0.6, () => { x.dire('froufrou'); x.emettre('sable', 8, { y: x.hauteur * 0.45, z: 0.6, large: 0.2 }); }); x.une('s', t > 1.8, () => x.dire('soupir')); }, // efface à la manche : tout est à refaire, tant mieux
-    gestes: {
-      tic: [2.3, (k, p, x) => { const e = cloche(k, 0.16, 0.8); p.bouche = e > 0.4 ? 'langue' : 'rire'; p.b = 1.3; p.o = 1 + 0.3 * e; p.pz = 0.2 * e; p.tz = 0.12 * e; p.tx = -0.06 * e; p.g = va(p.g, [1.2, 1.3, 0.4, 1], e); x.une('l', k > 0.14, () => x.dire('pop')); x.une('r', k > 0.72, () => x.dire('ricane')); }],
-      bis: [2.8, (k, p, x, s) => { const a = k < 0.35, e = cloche(k, 0.1, 0.86); p.gy = a ? -0.6 : 1; p.g = va(p.g, a ? vise(x, x.w * 0.6, x.c.pivot + x.yb + 0.5 + 0.03 * S(s * 16), 0.4, -1.2) : [2.75, 0.05, 0.25, 1.25], e); p.tx = a ? 0.18 : -0.18; p.e = a ? 0.97 : 1.07; p.yeux = a ? 'mi' : 'etoile'; p.bouche = a ? 'plat' : 'oh'; p.dy = a ? 0 : 0.12 * cloche((k - 0.35) / 0.2); x.une('g', k > 0.08, () => x.dire('tapote')); x.une('i', k > 0.36, () => { x.dire('eclat'); x.emettre('eclair', 5, { y: x.hauteur + 0.2, large: 0.4 }); }); }], // se gratte la tête : l'idée tombe
-      salut: [2, (k, p, x, s) => { const e = cloche(k); p.g = va(p.g, [2.2, 0.4 + 0.3 * S(s * 9), 0.2, 1.1], e); p.pz = 0.12 * e; p.tz = -0.14 * e; p.yeux = 'joie'; p.bouche = 'rire'; x.une('c', k > 0.12, () => x.dire('cri', 'appel')); }],
-    },
-  },
   // ---------------------------------------------------------------- Curie : calme, tenace, éclairée de l'intérieur
   curie: {
     voix: { f: 255, w: 'sine', v: 'eiea', vit: 0.95, chute: -0.04 }, rythme: 6.5,

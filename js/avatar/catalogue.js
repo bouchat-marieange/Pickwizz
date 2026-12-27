@@ -1,13 +1,17 @@
 // Qui est qui : l'identité des personnages et la liste des accessoires.
 // Ce fichier ne contient que des données (pas de 3D), pour que les règles et les tests puissent le lire partout.
 import { ROBES } from './robes.js';
-export { ROBES };
+import { EQUIPES, MOTIFS_SPORT, SPORT, COURS, COMPLETS, deSport, colorable } from './equipes.js';
+export { ROBES, EQUIPES, MOTIFS_SPORT, SPORT, COURS, COMPLETS, deSport, colorable };
 // Remplis par les packs (js/packs/charger.js) : choix supplémentaires d'un personnage, et accessoires qui lui sont réservés
 export const TRAITS = {}, PROPRES = {};
+export const DEPARTS = {}; // les humains déjà costumés (packs par discipline) : leur fiche de départ, que l’on peut ensuite changer
 export const listeDe = (p, e) => (PROPRES[p]?.[e]?.length ? [...PROPRES[p][e], ...LISTES[e]] : LISTES[e]);
+// Tout ce que ce personnage peut porter : sa liste habituelle, puis le vestiaire de sport
+export const toutDe = (p, e) => [...new Set([...listeDe(p, e), ...(SPORT[e] || []), ...(COURS[e] || [])])];
 export const habillable = (p) => !PERSONNAGES[p]?.fini; // les personnages des packs arrivent tout faits : ni accessoire ni vêtement à choisir
 export const EMPLACEMENTS = [
-  { id: 'habit', nom: 'Vêtement' }, { id: 'pieds', nom: 'Chaussures' }, { id: 'tete', nom: 'Chapeau' }, { id: 'yeux', nom: 'Lunettes' },
+  { id: 'habit', nom: 'Vêtement' }, { id: 'bas', nom: 'Pantalon ou jupe' }, { id: 'pieds', nom: 'Chaussures' }, { id: 'tete', nom: 'Chapeau' }, { id: 'yeux', nom: 'Lunettes' },
   { id: 'visage', nom: 'Visage' }, { id: 'cou', nom: 'Cou' }, { id: 'main', nom: 'Dans la main' }, { id: 'aura', nom: 'Autour' },
 ];
 
@@ -74,8 +78,9 @@ export const PERSONNAGES = {
 };
 
 export const LISTES = {
-  habit: ['mariniere', 'capuche', 'noel', 'cuir', 'jean', 'smoking', 'hawai', 'carreaux', 'pois', 'dentelle', 'tutu', 'peignoir', 'foot', 'cire', 'doudoune', 'heros', 'astro', 'armure', 'labo', 'gilet', 'pyjama', 'os', 'bagnard'],
-  pieds: ['baskets', 'toile', 'lumineuses', 'bottes', 'rangers', 'chantier', 'santiags', 'chaussons', 'chaussettes', 'sabots', 'escarpins', 'tongs', 'palmes', 'clown', 'roulettes', 'glace', 'lunaires', 'ressorts'],
+  habit: ['mariniere', 'capuche', 'noel', 'cuir', 'jean', 'smoking', 'hawai', 'carreaux', 'pois', 'dentelle', 'tutu', 'peignoir', 'foot', 'survetement', 'cire', 'doudoune', 'heros', 'astro', 'armure', 'labo', 'gilet', 'pyjama', 'os', 'bagnard'],
+  bas: ['jean', 'retrousse', 'pattes', 'noir', 'beige', 'pinces', 'velours', 'large', 'carreaux', 'ecossais', 'wax', 'cargo', 'jogging', 'legging', 'cuir', 'short', 'salocourte', 'bermuda', 'bermudafleurs', 'bouffant', 'jupe', 'mini', 'jupejean', 'volants', 'crayon', 'longue', 'tutu', 'kilt'],
+  pieds: ['baskets', 'toile', 'lumineuses', 'richelieu', 'derby', 'mocassins', 'chelsea', 'bottes', 'bottesjaunes', 'cavalieres', 'rangers', 'chantier', 'santiags', 'escarpins', 'talons', 'talonsnoirs', 'babies', 'ballerines', 'sandalestalon', 'sandales', 'espadrilles', 'claquettes', 'chaussons', 'charentaises', 'chaussettes', 'sabots', 'sabotscuir', 'tongs', 'palmes', 'clown', 'roulettes', 'glace', 'lunaires', 'ressorts'],
   tete: ['couronne', 'casquette', 'bonnet', 'sorcier', 'beret', 'chantier', 'pirate', 'viking', 'hautdeforme', 'melon', 'cornet',
     'casque', 'iroquois', 'cornes', 'noel', 'renne', 'lapin', 'cowboy', 'paille', 'toque', 'fete', 'diplome', 'helice', 'hache', 'fleurs', 'scaphandre'],
   yeux: ['rondes', 'soleil', 'monocle', 'heros', 'troisd', 'coeurs', 'plongee', 'scotch', 'etoiles', 'hypnose',
@@ -103,22 +108,30 @@ export const FAMILLES = [
 // Une fiche venue du réseau n'est jamais crue sur parole : on ne garde que ce qui existe.
 export function valider(f) {
   const r = { p: Object.hasOwn(PERSONNAGES, f?.p) ? f.p : 'renard' }; if (f?.visage === 'sucette' && !f.main) f = { ...f, main: 'sucette' }; // les anciens avatars l'avaient à la bouche
-  const libre = habillable(r.p); for (const { id } of EMPLACEMENTS) r[id] = libre && listeDe(r.p, id).includes(f?.[id]) ? f[id] : '';
-  for (const t of TRAITS[r.p] || []) r[t.id] = t.choix.some((x) => x.id === f?.[t.id]) ? f[t.id] : t.choix[0].id;
+  const libre = habillable(r.p); for (const { id } of EMPLACEMENTS) r[id] = libre && toutDe(r.p, id).includes(f?.[id]) ? f[id] : '';
+  for (const t of TRAITS[r.p] || []) r[t.id] = t.choix.some((x) => x.id === f?.[t.id]) ? f[t.id] : DEPARTS[r.p]?.[t.id] ?? t.choix[0].id;
+  if (TRAITS[r.p]?.length && !r.bas) r.bas = DEPARTS[r.p]?.bas || 'jean'; // l’humain ne sort pas sans pantalon
   const robes = ROBES[r.p] || []; r.robe = (robes.find((x) => x.id === f?.robe) || robes[0])?.id || '';
+  if (libre) { if (Object.hasOwn(EQUIPES, f?.equipe ?? '')) r.equipe = f.equipe; if (Object.hasOwn(MOTIFS_SPORT, f?.motif ?? '')) r.motif = f.motif; if (/^(\d{1,2}|non)$/.test(f?.numero ?? '')) r.numero = `${f.numero}`; } // les couleurs du vestiaire, si on les a choisies
   return r;
 }
 const un = (l) => l[Math.floor(Math.random() * l.length)];
 // Le personnage de départ : une couleur, et rien d'autre. Chacun ajoute ce qui lui plaît, sans rien devoir enlever.
 export function simple(p = un(Object.keys(PERSONNAGES))) {
-  const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }; for (const t of TRAITS[p] || []) r[t.id] = t.choix[0].id === '' ? '' : un(t.choix).id;
+  if (DEPARTS[p]) return valider({ p, ...DEPARTS[p] }); // déjà en tenue
+  const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }; for (const t of TRAITS[p] || []) r[t.id] = t.choix[0].id === '' ? '' : un(t.choix).id; if (TRAITS[p]?.length) r.bas = un(LISTES.bas);
   return valider(r);
 }
 // Le dé : deux à quatre accessoires, pas une avalanche, et une fois sur trois quelque chose autour. « ouvert » écarte ce qui reste à gagner.
-export function hasard(p = un(Object.keys(PERSONNAGES)), ouvert = () => true) {
-  const r = simple(p), n = 2 + Math.floor(Math.random() * 3), libres = (id) => listeDe(p, id).filter((v) => ouvert(`${id}:${v}`));
-  for (const id of EMPLACEMENTS.map((e) => e.id).filter((id) => id !== 'aura' && libres(id).length).sort(() => Math.random() - 0.5).slice(0, n)) r[id] = un(libres(id));
-  if (Math.random() < 1 / 3) r.aura = un(libres('aura'));
+// « ici » : les tenues du lieu (tenues-lieu.js). Là, deux tiers des trouvailles viennent du vestiaire, avec des couleurs au hasard.
+export function hasard(p = un(Object.keys(PERSONNAGES)), ouvert = () => true, ici = null) {
+  const sport = (id) => (ici?.[id] || []).filter((v) => toutDe(p, id).includes(v) && ouvert(`${id}:${v}`)), habitue = (id) => listeDe(p, id).filter((v) => ouvert(`${id}:${v}`));
+  const r = simple(p), n = DEPARTS[p] ? 1 + Math.floor(Math.random() * 2) : 2 + Math.floor(Math.random() * 3), libres = (id) => { const s = sport(id); return s.length && Math.random() < 0.67 ? s : habitue(id); };
+  if (ici && habillable(p)) { r.equipe = un(Object.keys(EQUIPES)); r.motif = un(Object.keys(MOTIFS_SPORT)); r.numero = `${1 + Math.floor(Math.random() * 99)}`; }
+  const places = EMPLACEMENTS.map((e) => e.id).filter((id) => id !== 'aura' && habitue(id).length).sort(() => Math.random() - 0.5); for (const id of places.slice(0, n)) r[id] = un(libres(id));
+  if (r.bas && COMPLETS.has(r.habit) && !TRAITS[p]) { r.bas = ''; if (places[n]) r[places[n]] = un(libres(places[n])); } // la tenue couvre déjà les jambes : on met autre chose à la place
+  if (Math.random() < 1 / 3) r.aura = un(habitue('aura'));
+  if (DEPARTS[p]) { r.robe = un(ROBES[p]).id; for (const k of ['coupe', 'cheveux', 'regard']) r[k] = un(TRAITS[p].find((t) => t.id === k).choix).id; return valider(r); } // le rôle reste, la tête change
   for (const t of TRAITS[p] || []) if (t.choix[0].id === '' && Math.random() > 0.62) r[t.id] = un(t.choix).id; // barbe, fard et particularités : un peu, pas toujours
   return valider(r);
 }

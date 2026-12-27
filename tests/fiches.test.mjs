@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { Partie, verifierQuiz } from '../js/partie.js';
+import { LIMITES, avecFiches, blocsDe, mediasDe, ficheNue, blocNu, vide, plein, enLigne, enBlocs, dit, direBlocs, dureeLecture, couperTexte } from '../js/fiches/modele.js';
+import { lireFormule, enXML, direFormule, estChimie } from '../js/fiches/formules.js';
+import { PALETTE, signes, chercher } from '../js/fiches/symboles.js';
+
+const q = (plus = {}) => ({ type: 'quiz', texte: 'Un ?', duree: 20, choix: ['a', 'b'], bonnes: [0], ...plus }), T = (texte) => ({ t: 'texte', texte }), F = { titre: 'Ma fiche', courte: [T('Court.')], longue: [T('Long.')] };
+const ouvrir = (questions, plus) => verifierQuiz({ titre: 'T', questions, ...plus }).quiz, xml = (s) => enXML(lireFormule(s).arbre).replace(/ (?:mathvariant|form|lspace|rspace|stretchy)="[^"]*"/g, '');
+const monter = (reglages = {}, questions = [q({ fiche: F }), q()]) => { let t = 1e6; const p = new Partie({ quiz: ouvrir(questions), reglages, horloge: () => t }); p.rejoindre('joueur0001', 'Ada', {}); return { p, avancer: (s) => { t += s * 1000; p.tic(); } }; };
+const jusquAuVerdict = (p, bon = true) => { p.lancer(); p.ouvrir(); p.repondre('joueur0001', [p.ordre.indexOf(bon ? 0 : 1)]); p.resultat(); };
+
+// ---------- le modèle ----------
+test('fiches : un quiz sans fiche s’ouvre comme avant, sans champ en plus', () => {
+  const z = ouvrir([q()]); assert.ok(!('fiche' in z.questions[0]) && !('fiches' in z)); assert.equal(avecFiches(z), false); for (const f of [null, 3, 'x', [], {}, { courte: 'non' }, { courte: [null, 7, { t: 'texte' }] }]) assert.ok(!('fiche' in ouvrir([q({ fiche: f })]).questions[0]));
+});
+test('fiches : tous les quiz publics s’ouvrent, et les fiches d’exemple n’ont ni bloc perdu ni formule à corriger', () => {
+  let n = 0; for (const f of readdirSync(new URL('../quiz/', import.meta.url)).filter((x) => x.endsWith('.json') && !['index.json', 'perso.json'].includes(x))) {
+    const brut = JSON.parse(readFileSync(new URL(`../quiz/${f}`, import.meta.url), 'utf8')), { quiz, erreurs } = verifierQuiz(brut); assert.deepEqual(erreurs, [], f); assert.equal(blocsDe(quiz).length, blocsDe({ questions: brut.questions.map((x) => ({ fiche: x.fiche })), fiches: brut.fiches }).length, f);
+    for (const b of blocsDe(quiz)) { n++; assert.ok(!vide(b), f); for (const s of b.t === 'formule' ? [b.texte] : [...String(b.texte || '').matchAll(/\$([^$\n]+)\$/g)].map((m) => m[1])) assert.equal(lireFormule(s).souci, '' || lireFormule('x').souci, `${f} : ${s}`); } for (const x of quiz.questions) if (x.fiche) assert.ok(dureeLecture(x.fiche.courte) < 40, `${f} : ${x.fiche.titre} est trop longue à lire`);
+  } assert.ok(n > 30);
+});
+test('fiches : la validation borne tout et ne garde que des blocs connus', () => {
+  const z = ouvrir([q({ fiche: { titre: '  Un\ntitre ', courte: Array(40).fill(T('x')), longue: [{ t: 'script', texte: 'inconnu' }, T('a'.repeat(9999)), { t: 'tableau', lignes: [['a'], ['b', 'c', 3]] }, { t: 'tableau', lignes: [['', '']] }, 'un simple texte', { t: 'formule', texte: 'x^2\n+1' }] } })], { fiches: [{ titre: 'Libre', courte: [T('jamais')], longue: [T('oui')] }, { titre: 'Vide' }, null] }), f = z.questions[0].fiche;
+  assert.equal(f.titre, 'Un titre'); assert.equal(f.courte.length, LIMITES.courte.blocs); assert.deepEqual(f.longue.map((b) => b.t), ['texte', 'texte', 'tableau', 'texte', 'formule']); assert.equal(f.longue[1].texte.length, LIMITES.longue.texte); assert.deepEqual(f.longue[2].lignes, [['a', '', ''], ['b', 'c', '3']]); assert.equal(f.longue[4].texte, 'x^2 +1');
+  assert.equal(z.fiches.length, 1); assert.deepEqual(Object.keys(z.fiches[0]).sort(), ['k', 'longue', 'titre']);
+});
+test('fiches : images, vidéos et sons suivent les règles des illustrations', () => {
+  const z = ouvrir([q({ fiche: { courte: [{ t: 'image', image: 'https://exemple.be/a.jpg', legende: 'L' }, { t: 'image', image: 42 }, { t: 'video', video: { src: 'https://youtu.be/dQw4w9WgXcQ', debut: 5 } }, { t: 'son', src: 'https://exemple.be/a.mp3' }, { t: 'image', k: 'fabcd1234' }] } })]), L = z.questions[0].fiche.courte;
+  assert.deepEqual(L.map((b) => b.t), ['image', 'video', 'son', 'image']); assert.equal(L[1].video.debut, 5); assert.ok(L.every((b) => typeof b.k === 'string' && /^[a-z0-9]{4,12}$/.test(b.k))); assert.equal(new Set(L.map((b) => b.k)).size, L.length, 'chaque média a sa clé'); assert.equal(L[3].k, 'fabcd1234', 'un fichier gardé sur l’ordinateur se retrouve par sa clé'); assert.equal(plein(L).length, 3); assert.equal(mediasDe(z).length, 4);
+});
+test('fiches : ce qu’on enregistre se rouvre à l’identique, et une adresse fabriquée par le navigateur ne s’enregistre pas', () => {
+  const z = ouvrir([q({ fiche: { ...F, courte: [T('**a**'), { t: 'image', image: 'https://exemple.be/a.jpg' }] } })]), f = z.questions[0].fiche, nu = JSON.parse(JSON.stringify(ficheNue(f))); assert.deepEqual(ficheNue(ouvrir([q({ fiche: nu })]).questions[0].fiche), ficheNue(f));
+  assert.equal(blocNu({ t: 'image', k: 'fabcd1234', image: 'blob:x', origine: { image: null, video: null } }).image, null); assert.equal(ficheNue({ titre: ' ', courte: [], longue: [] }), null);
+});
+
+test('fiches : un média en ligne donne son adresse au PDF, un fichier de l’ordinateur jamais', async () => {
+  const { lienPublic } = await import('../js/fiches/pdf.js'), ici = 'http://localhost:8651/'; assert.equal(lienPublic({ src: 'https://a.be/x.mp4', debut: 5, fin: 9 }, ici), 'https://a.be/x.mp4#t=5,9'); assert.equal(lienPublic({ src: 'https://youtu.be/dQw4w9WgXcQ', debut: 5 }, ici), 'https://youtu.be/dQw4w9WgXcQ?t=5'); for (const src of ['data:video/mp4;base64,A', 'blob:http://localhost/x', 'local.mp4']) assert.equal(lienPublic({ src }, ici), '', src);
+});
+
+// ---------- le déroulé ----------
+test('fiches : elle vient après le verdict, puis le classement, et on peut y revenir', () => {
+  const { p } = monter(); jusquAuVerdict(p); assert.equal(p.fiche.titre, 'Ma fiche'); p.suite(); assert.equal(p.phase, 'fiche'); assert.equal(p.vue('joueur0001').phase, 'fiche'); assert.ok(!JSON.stringify(p.vue('joueur0001')).includes('Court.')); assert.equal(p.mood('joueur0001', 0), false);
+  p.suite(); assert.equal(p.phase, 'classement'); assert.equal(p.montrerFiche(), true); assert.equal(p.phase, 'fiche'); p.suite(); assert.equal(p.phase, 'classement'); p.suite(); assert.equal(p.phase, 'intro'); p.ouvrir(); p.resultat(); assert.equal(p.fiche, null); assert.equal(p.montrerFiche(), false); p.suite(); assert.equal(p.phase, 'podium');
+});
+test('fiches : après la dernière question, le podium', () => { const { p } = monter({}, [q({ fiche: F })]); jusquAuVerdict(p); p.suite(); assert.equal(p.phase, 'fiche'); p.suite(); assert.equal(p.phase, 'podium'); });
+test('fiches : jamais, ou seulement si quelqu’un s’est trompé', () => {
+  for (const [fiches, bon, phase] of [['jamais', false, 'classement'], ['erreur', true, 'classement'], ['erreur', false, 'fiche'], ['toujours', true, 'fiche']]) { const { p } = monter({ fiches }); jusquAuVerdict(p, bon); p.suite(); assert.equal(p.phase, phase, `${fiches}, ${bon}`); }
+  const { p } = monter({ fiches: 'erreur' }); p.lancer(); p.ouvrir(); p.resultat(); assert.ok(p.fiche, 'ne pas répondre compte comme une erreur');
+});
+test('fiches : une fiche longue seule, ou vide, ne passe jamais pendant le jeu', () => { for (const fiche of [{ longue: [T('x')] }, { courte: [{ t: 'image', k: 'fabcd1234' }] }]) { const { p } = monter({}, [q({ fiche }), q()]); jusquAuVerdict(p); assert.equal(p.fiche, null); p.suite(); assert.equal(p.phase, 'classement'); } });
+test('fiches : « Enchaîner tout seul » laisse le temps de lire, et la pause arrête ce temps', () => {
+  const { p, avancer } = monter({ auto: true }, [q({ fiche: { courte: [T('mot '.repeat(75))] } }), q()]); jusquAuVerdict(p); p.suite(); assert.ok(p.tempsFiche > 20 && p.tempsFiche < 26, String(p.tempsFiche)); avancer(10); p.pauser(); avancer(600); assert.equal(p.phase, 'fiche'); p.pauser(); avancer(8); assert.equal(p.phase, 'fiche'); avancer(9); assert.equal(p.phase, 'classement');
+});
+
+// ---------- l'écriture ----------
+test('écriture : gras, italique, surligné, couleur, puissance, indice, formule et phonétique', () => {
+  assert.deepEqual(enLigne('**a** et *b*'), [{ g: 'gras', c: ['a'] }, ' et ', { g: 'italique', c: ['b'] }]); assert.deepEqual(enLigne('{rouge|x} ==y=='), [{ g: 'couleur', teinte: 'rouge', c: ['x'] }, ' ', { g: 'marque', c: ['y'] }]); assert.deepEqual(enLigne('m^2, H_2O'), ['m', { g: 'haut', c: ['2'] }, ', H', { g: 'bas', c: ['2'] }, 'O']);
+  assert.deepEqual(enLigne('on a $a/b$.'), ['on a ', { g: 'formule', t: 'a/b' }, '.']); assert.deepEqual(enLigne('dit [ʁoz]'), ['dit ', { g: 'api', t: '[ʁoz]' }]); assert.deepEqual(enLigne('**P**feff**E**rmin**Z**').filter((x) => x.g).length, 3);
+});
+test('écriture : ce qui n’est pas du balisage reste tel quel', () => { for (const s of ['2 * 3 * 4', 'il coûte 5 $ et 6 $', 'a == b', '[voir page 3]', 'et/ou ceci/cela', 'nom_de_fichier', '<b>non</b> & <script>alert(1)</script>', '**pas fermé', '{autre|x}']) assert.deepEqual(enLigne(s).filter((x) => x.g), [], s); assert.deepEqual(enLigne('\\*a\\*'), ['*a*']); });
+test('écriture : paragraphes et listes', () => { assert.deepEqual(enBlocs('a\nb\n\nc\n- d\n- e\n3. f').map((x) => x.p?.length || [x.l, x.debut, x.items.length]), [2, 1, ['ul', 1, 2], ['ol', 3, 1]]); });
+test('voix : on lit le sens, jamais le balisage', () => {
+  assert.equal(dit(T('**L’aire** vaut $c^2$ en m^2')), 'L’aire vaut c au carré en m au carré.'); assert.equal(dit({ t: 'retenir', texte: '- un\n- deux' }), 'À retenir. un. deux.'); assert.ok(!/[*={}$ʁ[\]]/.test(direBlocs([T('==a== {bleu|b} [ʁoz] *c*'), { t: 'tableau', lignes: [['X', 'Y'], ['**1**', '2']] }]).join(' '))); assert.equal(dit({ t: 'tableau', lignes: [['X', 'Y'], ['1', '2']] }), '1, 2.');
+});
+test('temps de lecture : entre 7 secondes et 2 minutes', () => { assert.equal(dureeLecture([T('Oui.')]), 7); assert.equal(dureeLecture([T('a'.repeat(9000))]), 120); assert.equal(dureeLecture([{ t: 'video', video: { src: 'x', debut: 10, fin: 40 } }]), 36); });
+test('surplus : le texte se coupe à la dernière ligne, sinon à la dernière phrase', () => { assert.deepEqual(couperTexte('- a\n- b\n- c'), ['- a\n- b', '- c']); assert.deepEqual(couperTexte('Un. Deux ! Trois.'), ['Un. Deux !', 'Trois.']); assert.equal(couperTexte('Une seule phrase'), null); });
+
+// ---------- les formules ----------
+test('formules : l’écriture simple', () => {
+  assert.equal(xml('x^2'), '<mrow><msup><mi>x</mi><mn>2</mn></msup></mrow>'); assert.match(xml('(a+b)/(c+d)'), /<mfrac><mrow><mi>a<\/mi><mo>\+<\/mo><mi>b<\/mi><\/mrow><mrow><mi>c/); assert.match(xml('racine(3; x)'), /<mroot><mi>x<\/mi><mn>3<\/mn><\/mroot>/); assert.match(xml('racine((2h)/g)'), /<msqrt><mfrac>/); assert.match(xml('somme(i=1; n; i^2)'), /<munderover><mo>∑/); assert.match(xml('a >= b'), /≥/);
+  assert.match(xml('(1/2)^(t/T)'), /<msup><mrow><mo>\(<\/mo><mfrac>.*<mi>t<\/mi><mo>\/<\/mo><mi>T<\/mi>/, 'dans un exposant, la fraction se couche');
+});
+test('formules : la même chose en LaTeX', () => { for (const [a, b] of [['a/b', '\\frac{a}{b}'], ['racine(x)', '\\sqrt{x}'], ['pi', '\\pi'], ['x <= 3', 'x \\leq 3'], ['x^(n+1)', 'x^{n+1}']]) assert.equal(xml(a), xml(b), `${a} et ${b}`); });
+test('formules : la chimie se reconnaît, indices, charges, flèches et isotopes', () => {
+  assert.ok(estChimie('2 H_2 + O_2 -> 2 H_2O') && !estChimie('PV = nRT') && !estChimie('a/b')); assert.match(xml('HCO_3^- + H^+ -> H_2O + CO_2'), /<msubsup><mi>O<\/mi><mn>3<\/mn><mo>−<\/mo><\/msubsup>.*⟶/);
+  assert.equal(xml('^{226}_{88}Ra -> ^{222}_{86}Rn + ^{4}_{2}He'), '<mrow><mmultiscripts><mi>Ra</mi><mprescripts/><mn>88</mn><mn>226</mn></mmultiscripts><mo>⟶</mo><mmultiscripts><mi>Rn</mi><mprescripts/><mn>86</mn><mn>222</mn></mmultiscripts><mo>+</mo><mmultiscripts><mi>He</mi><mprescripts/><mn>2</mn><mn>4</mn></mmultiscripts></mrow>', 'le numéro va à l’élément, pas au signe qui précède');
+});
+test('formules : rien ne casse pendant qu’on écrit, et rien ne passe en HTML', () => {
+  for (const s of ['', '(', '((', 'a/', '^', 'x^', '_', '\\frac', '\\frac{a', 'racine(', '}', ')', '|x', '\\begin{pmatrix}', '\\inconnu', 'somme(', '->', '$', '\\', 'x^^2']) assert.doesNotThrow(() => { lireFormule(s); enXML(lireFormule(s).arbre); direFormule(s); }, s);
+  for (const s of ['(a+b', 'a/', 'x^']) assert.ok(lireFormule(s).souci, s); const x = enXML(lireFormule('"<img src=x onerror=alert(1)>" <script>').arbre); assert.ok(!/<(?!\/?(?:m[a-z]+)\b)/.test(x), x);
+});
+test('formules : lues à voix haute', () => { assert.equal(direFormule('x^2'), 'x au carré'); assert.equal(direFormule('v = d/t'), 'v égale d sur t'); assert.match(direFormule('racine(x) >= 0'), /^racine de x .*0$/); });
+
+// ---------- la palette ----------
+test('symboles : chaque signe a un nom, et se retrouve en cherchant', () => {
+  assert.ok(signes().length > 400); for (const s of signes()) assert.ok(s.v && s.nom && s.i, JSON.stringify(s)); assert.deepEqual(PALETTE.map((o) => o.id), ['maths', 'chimie', 'api', 'lettres', 'physique', 'musique', 'divers']);
+  for (const [mot, signe] of [['delta', 'Δ'], ['environ', '≈'], ['integrale', '∫'], ['ʃ', 'ʃ'], ['accent aigu', 'É'], ['degre', '°']]) assert.ok(chercher(mot).some((s) => s.v === signe), mot); assert.deepEqual(chercher('zzzz'), []); assert.deepEqual(chercher('  '), []);
+});
+test('symboles : ce que la palette insère se lit sans souci une fois rempli', () => { for (const s of signes().filter((x) => /^\$.*\$$/.test(x.i))) { const f = s.i.slice(1, -1).replace('¦', 'x').replace('()', '(y)'); assert.ok(!lireFormule(f).souci, `${s.nom} : ${f} : ${lireFormule(f).souci}`); } });
+test('symboles : la phonétique de cinq langues est là', () => { const g = PALETTE.find((o) => o.id === 'api').groupes.map((x) => x.nom).join(); for (const l of ['Français', 'Anglais', 'Néerlandais', 'Allemand', 'Espagnol']) assert.ok(g.includes(l), l); });

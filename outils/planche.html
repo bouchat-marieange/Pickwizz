@@ -26,14 +26,14 @@
 import { THREE } from '../js/avatar/outils.js';
 import { creerRendu, eclairer } from '../js/avatar/studio.js';
 import { Perso } from '../js/avatar/perso.js';
-import { PERSONNAGES, LISTES, ROBES, hasard } from '../js/avatar/catalogue.js';
+import { PERSONNAGES, LISTES, ROBES, SPORT, COURS, EQUIPES, MOTIFS_SPORT, hasard, DEPARTS, simple } from '../js/avatar/catalogue.js';
 import { MOODS, SUPERS } from '../js/moods.js';
 import { chargerSupers } from '../js/avatar/perso.js';
 import { chargerPacks, pack } from '../js/packs/charger.js';
 const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) ? +q.get(k) : d);
 if (q.get('packs')) await chargerPacks(q.get('packs').split(',')); // ?packs=humain,noel : les charge ; ?pack=noel : montre tous ses personnages ; ?humains=coupe : un humain par choix
 if (q.get('pack')) { await chargerPacks([q.get('pack')]); q.set('p', pack(q.get('pack')).ids.join(',')); }
-const acc = Object.fromEntries(Object.keys(LISTES).filter((k) => q.get(k)).map((k) => [k, q.get(k)]));
+const acc = Object.fromEntries([...Object.keys(LISTES), 'equipe', 'motif', 'numero'].filter((k) => q.get(k)).map((k) => [k, q.get(k)]));
 let fiches, noms, film = q.get('film');
 const SCENES = [['tic', 0.3], ['tic', 0.6], ['bis', 0.5], ['salut', 0.5], ['pense', 2.2], ['repondu', 1.5], ['joie', 1.3], ['peine', 1.8]], revue = q.get('revue');
 // ?croise=habit:jean,cuir&p=ours,chat : chaque accessoire sur chaque personnage (une ligne par accessoire)
@@ -45,15 +45,17 @@ else if (q.get('moods')) { const moods = q.get('moods'), l = moods === 'vu' ? Ob
 else if (q.get('humains')) { const { TRAITS } = await import('../js/avatar/catalogue.js'), base = JSON.parse(q.get('base') || '{}'), T = TRAITS.humain.find((t) => t.id === q.get('humains')); fiches = T ? T.choix.map((x) => ({ p: 'humain', ...acc, ...base, [T.id]: x.id })) : Array.from({ length: num('n', 12) }, () => hasard('humain')); noms = T ? T.choix.map((x) => x.nom) : fiches.map((f, i) => i); }
 else if (revue) { fiches = revue.split(',').flatMap((p) => SCENES.map(() => ({ p, ...acc }))); noms = fiches.map((f, i) => SCENES[i % 8][0]); }
 else if (film) { const n = num('n', 8); fiches = Array.from({ length: n }, () => ({ p: film, ...acc })); noms = fiches.map((_, i) => `${q.get('geste') || q.get('mode')} ${i}`); }
-else if (q.get('tous')) { const s = q.get('tous'), p = (q.get('p') || 'renard').split(','); fiches = p.flatMap((x) => LISTES[s].map((a) => ({ p: x, ...acc, [s]: a }))); noms = fiches.map((f) => f[s] + ' / ' + f.p); }
+else if (q.get('tous')) { const s = q.get('tous'), p = (q.get('p') || 'renard').split(','); fiches = p.flatMap((x) => (q.has('sport') ? SPORT : q.has('cours') ? COURS : LISTES)[s].map((a) => ({ p: x, ...acc, [s]: a }))); noms = fiches.map((f) => f[s] + ' / ' + f.p); }
 else { fiches = (q.get('p') || Object.keys(PERSONNAGES).join(',')).split(',').map((p) => ({ p, ...acc })); noms = fiches.map((f) => PERSONNAGES[f.p].nom); }
+if (q.has('varie')) { const E = Object.keys(EQUIPES), M = Object.keys(MOTIFS_SPORT); fiches = fiches.map((f, i) => ({ ...f, equipe: E[(i * 5) % E.length], motif: M[i % M.length], numero: `${(i * 7) % 100}` })); } // ?tous=habit&sport&varie : le vestiaire, dans d'autres couleurs
 if (q.has('hasard')) fiches = fiches.map((f) => ({ ...hasard(f.p), ...acc }));
+fiches = fiches.map((f) => (DEPARTS[f.p] && !q.has('hasard') ? { ...simple(f.p), ...f } : f)); // les humains des disciplines arrivent en tenue
 if (q.has('robes')) { const l = fiches; fiches = l.flatMap((f) => (ROBES[f.p] || [{ id: '' }]).map((r) => ({ ...f, robe: r.id }))); noms = fiches.map((f) => PERSONNAGES[f.p].nom + ' ' + f.robe); }
 const col = num('col', Math.min(8, fiches.length)), lig = Math.ceil(fiches.length / col), W = innerWidth, H = innerHeight, c = document.getElementById('c');
 const r = creerRendu(c, { ratio: 2 }); r.setSize(W, H); r.setScissorTest(true);
 const w = W / col, h = H / lig, scene = new THREE.Scene(); eclairer(scene, r, { taille: 2.4, carte: 1024 });
 const sol = new THREE.Mesh(new THREE.CircleGeometry(4, 40), new THREE.ShadowMaterial({ opacity: 0.25 })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
-const zoom = num('zoom', 1), cy = num('cy', 0.95), cam = new THREE.PerspectiveCamera(24, w / h, 0.1, 60), d = 1.32 / zoom / Math.tan((12 * Math.PI) / 180) * Math.max(1, (h / w) * 0.95); cam.position.set(0, cy + num('haut', 0.55), d); cam.lookAt(0, cy, 0);
+const zoom = num('zoom', 1), cy = num('cy', 0.95), cam = new THREE.PerspectiveCamera(24, w / h, 0.1, 60), d = 1.32 / zoom / Math.tan((12 * Math.PI) / 180) * Math.max(1, (h / w) * 0.95); cam.position.set(num('cx', 0), cy + num('haut', 0.55), d); cam.lookAt(num('cx', 0), cy, 0);
 const T = document.getElementById('t'); noms.forEach((n, i) => { const s = document.createElement('span'); s.textContent = n; s.style.left = (i % col + 0.5) * w + 'px'; s.style.top = (Math.floor(i / col) + 1) * h - 17 + 'px'; T.append(s); });
 await chargerSupers(); const ps = fiches.map((f, i) => { let p; try { p = new Perso(f, { niveau: num('niveau', q.get('hd') === '0' ? 1 : 0) }); } catch (e) { document.getElementById('e').textContent += JSON.stringify(f) + ' ' + e.stack.split('\n').slice(0, 3).join(' | ') + '\n'; return null; } p.calme = !q.has('vif'); p.objet.rotation.y = num('angle', -0.25); p.t = 3; return p; });
 const mode = q.get('mode'), geste = q.get('geste'), t0 = num('t', 0.8);

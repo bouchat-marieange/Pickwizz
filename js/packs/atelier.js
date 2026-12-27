@@ -19,7 +19,8 @@ export function vise(x, X, Y, Z, q = -0.9) {
   const b = x.brasD, o = b.groupe.parent.position, dx = X - abs(o.x), dy = Y - o.y, dz = Z - o.z, R = 1 / q, u = R * (1 - C(q)), v = -R * S(q), w = -hypot(dy, dz);
   let a = atan2(w, dx) - atan2(v, u); if (a < -PI) a += TAU; return [a, q, atan2(dz, -dy), min(2.05, max(0.5, hypot(dx, dy, dz) / (b.long * hypot(u, v))))];
 }
-export const H = (x) => x.c.tronc.H, A = (x) => x.c.tronc.A, ventre = (x) => x.c.tronc.A * (x.c.tronc.D ?? 0.86);
+const tronc = (x) => x.c.tronc || { A: x.c.tete.A, H: x.c.tete.H * 0.5, D: x.c.tete.D }; // les corps d'une seule pièce (banane, bûche, requin) : la moitié basse fait office de tronc
+export const H = (x) => tronc(x).H, A = (x) => tronc(x).A, ventre = (x) => tronc(x).A * (tronc(x).D ?? 0.86);
 export const hanche = (x) => vise(x, A(x) + 0.05, H(x) * 0.34, 0.06, -2.2), menton = (x) => vise(x, 0.13, x.c.pivot + 0.03, 0.5, -1.1), joue = (x, X = 0.72, dy = 0.02) => vise(x, x.w * X, x.c.pivot + x.yb + dy, 0.44, -1.2);
 export const bouche = (x, dy = -0.1, dz = 0.62, X = 0.08) => vise(x, X, x.c.pivot + x.yb + dy, dz, -1), coeurMain = (x) => vise(x, -0.02, H(x) * 0.62, ventre(x) + 0.12, -1.5), devant = (x, X, Y, Z, q = -0.6) => vise(x, X, H(x) * Y, ventre(x) + Z, q);
 export const enLair = (x, k = 0, X = 1.24, h = 0.62, z = 0.3) => vise(x, x.w * (X - 0.16 * abs(k)), x.c.pivot + x.T.H * (h + 0.2 * k), z, -0.35 - 0.25 * k); // bras levé, bien à côté de la tête

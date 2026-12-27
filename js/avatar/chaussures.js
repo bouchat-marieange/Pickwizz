@@ -12,22 +12,25 @@ function mesurer(p) {
   if (!p.jambes) return { w: 0.17, h: 0.11, a: 0.12, z0: -0.12, z1: 0.26, r: 0.12, haut: 0.24 };
   const b = p.jambes[1], { g } = p.tissu, P = g.attributes.position.array, si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, k = p.chair.os.indexOf(b.bout), M = b.bout.matrixWorld.clone().invert(), v = new THREE.Vector3(), B = new THREE.Box3();
   for (let i = 0; i < P.length / 3; i++) { let w = 0; for (let j = i * 4; j < i * 4 + 4; j++) if (si[j] === k) w += sw[j]; if (w > 0.55) B.expandByPoint(v.set(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).applyMatrix4(M)); }
-  const X = new THREE.Box3(); b.bout.children.forEach((o) => o.traverse((x) => { if (!x.isMesh) return; const q = x.geometry.attributes.position; for (let i = 0; i < q.count; i++) X.expandByPoint(v.fromBufferAttribute(q, i).applyMatrix4(x.matrixWorld).applyMatrix4(M)); })); if (!X.isEmpty()) B.union(X); // pattes en métal du robot, serres du perroquet…
-  const r = p.c.pattes?.r ?? 0.17; if (B.isEmpty()) return { w: r * 1.1, h: r * 0.66, a: r * 0.5, z0: -r, z1: r * 1.8, r, haut: b.long };
-  return { w: max(abs(B.min.x), abs(B.max.x)), h: -B.min.y, a: max(0.045, B.max.y * 0.8), z0: B.min.z, z1: B.max.z, r, haut: b.long };
+  const X = new THREE.Box3(); b.bout.children.forEach((o) => o.userData.revers || o.traverse((x) => { if (!x.isMesh) return; const q = x.geometry.attributes.position; for (let i = 0; i < q.count; i++) X.expandByPoint(v.fromBufferAttribute(q, i).applyMatrix4(x.matrixWorld).applyMatrix4(M)); })); if (!X.isEmpty()) B.union(X); // pattes en métal du robot, serres du perroquet…
+  const r = p.c.pattes?.r ?? 0.155; if (B.isEmpty()) return { w: r * 1.1, h: r * 0.66, a: r * 0.5, z0: -r, z1: r * 1.8, r, haut: b.long };
+  return { w: max(abs(B.min.x), abs(B.max.x)), wi: abs(B.min.x), h: -B.min.y, a: max(0.045, B.max.y * 0.8), z0: B.min.z, z1: B.max.z, r, haut: b.long };
 }
 // Dans une chaussure fermée, le pied ne se voit plus : on retire ces morceaux de peau pour qu'aucun orteil ne traverse
-const sansPieds = new WeakMap();
-function dechausser(p) {
-  const pieds = new Set(p.jambes.map((b) => p.chair.os.indexOf(b.bout)));
+// ras (les mesures du pied) : pour un soulier décolleté, la peau se resserre autour de la cheville et descend jusque dans la chaussure
+const sansPieds = new WeakMap(), sansPiedsRas = new WeakMap();
+// Rayon de la cheville à la hauteur y : celui de la jambe, plus fin vers le bas pour entrer dans le soulier
+const fin = (m, y) => { const t = min(1, max(0, (m.a * 0.7 - y) / (m.a * 0.7 + m.h * 0.45))); return m.r * (1 - 0.3 * t * t * (3 - 2 * t)); };
+function dechausser(p, ras = null) {
+  const pieds = new Map(p.jambes.map((b) => [p.chair.os.indexOf(b.bout), b.bout.matrixWorld.clone().invert()])), vus = ras ? sansPiedsRas : sansPieds, a = new THREE.Vector3(), M = new THREE.Matrix4();
   for (const m of [p.peau, p.poils]) {
     if (!m) continue; const g = m.geometry;
-    if (!sansPieds.has(g)) {
-      const si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, n = si.length / 4, dedans = new Uint8Array(n); for (let v = 0; v < n; v++) { let w = 0; for (let i = v * 4; i < v * 4 + 4; i++) if (pieds.has(si[i])) w += sw[i]; dedans[v] = w > 0.5 ? 1 : 0; }
-      const I = g.index.array, idx = []; for (let i = 0; i < I.length; i += 3) if (!(dedans[I[i]] && dedans[I[i + 1]] && dedans[I[i + 2]])) idx.push(I[i], I[i + 1], I[i + 2]);
-      const q = g.isInstancedBufferGeometry ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry(); for (const [k, a] of Object.entries(g.attributes)) q.setAttribute(k, a); q.setIndex(idx); if (g.isInstancedBufferGeometry) q.instanceCount = g.instanceCount; q.userData.partage = true; sansPieds.set(g, q);
+    if (!vus.has(g)) {
+      const si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array, n = si.length / 4, dedans = new Uint8Array(n), pos = ras ? g.attributes.position.clone() : g.attributes.position, nor = ras ? g.attributes.normal.clone() : g.attributes.normal; for (let v = 0; v < n; v++) { let w = 0, I = null; for (let i = v * 4; i < v * 4 + 4; i++) if (pieds.has(si[i])) { w += sw[i]; if (sw[i] > 0) I = pieds.get(si[i]); } dedans[v] = w > 0.5 ? 1 : 0; if (!ras || !I || w < 0.02) continue; a.fromBufferAttribute(pos, v).applyMatrix4(I); if (a.y < -ras.h * 0.75) continue; dedans[v] = 0; const d = Math.hypot(a.x, a.z), l = fin(ras, a.y) + 0.6 * max(0, a.y - ras.a * 1.3); if (d <= l) continue; const k = l / d; a.x *= k; a.z *= k; M.copy(I).invert(); a.applyMatrix4(M); pos.setXYZ(v, a.x, a.y, a.z); a.fromBufferAttribute(nor, v).transformDirection(I); a.y *= 0.2; a.normalize().transformDirection(M); nor.setXYZ(v, a.x, a.y, a.z); }
+      const I = g.index.array, idx = []; for (let i = 0; i < I.length; i += 3) if (dedans[I[i]] + dedans[I[i + 1]] + dedans[I[i + 2]] < (ras ? 1 : 3)) idx.push(I[i], I[i + 1], I[i + 2]);
+      const q = g.isInstancedBufferGeometry ? new THREE.InstancedBufferGeometry() : new THREE.BufferGeometry(); for (const [k, a] of Object.entries(g.attributes)) q.setAttribute(k, k === 'position' ? pos : k === 'normal' ? nor : a); q.setIndex(idx); if (g.isInstancedBufferGeometry) q.instanceCount = g.instanceCount; q.userData.partage = true; vus.set(g, q);
     }
-    m.geometry = sansPieds.get(g);
+    m.geometry = vus.get(g);
   }
 }
 // Dessus de chaussure : un galet à fond plat, plus bas vers la pointe
@@ -51,10 +54,15 @@ const bourrelet = (p, r, y, e, c, mat, o = {}) => p.piece(geo.tore(e / r), c, { 
 const cou = (m, k, off = 0.022, pointe = 0.35) => { const L = (m.z1 - m.z0) / 2 + 0.022, zc = (m.z1 + m.z0) / 2, z = 0.72 - 0.72 * k, y = -m.h + (m.h + m.a) * ((sqrt(max(0, 1 - z * z)) + 0.45) / 1.45) * (1 - pointe * ((z + 1) / 2) ** 1.5); return [0, y + off * 0.45, zc + z * L]; };
 const lacets = (p, g, m, c, n = 3) => { for (let i = 0; i < n; i++) { const [, y, z] = cou(m, 0.35 + (i / n) * 0.62), w = m.w * 0.42; g.add(p.piece(fuseau([[-w, y - 0.012, z], [0, y + 0.014, z + 0.006], [w, y - 0.012, z]], 0.012, 0.012, { seg: 10, cotes: 6 }), c, { ombre: false })); } };
 
+// Vers l'intérieur, une chaussure ne dépasse jamais le pied de plus de 4,5 cm : chaque morceau trop large est resserré de ce côté-là
+function serrer(g, m) {
+  const lim = (m.wi ?? m.w) + 0.045, M = new THREE.Matrix4(), I = new THREE.Matrix4(), v = new THREE.Vector3(); g.updateMatrixWorld(true); const G = g.matrixWorld.clone().invert();
+  g.traverse((o) => { if (!o.isMesh) return; const P = o.geometry.attributes.position; M.copy(G).multiply(o.matrixWorld); let x = 0; for (let i = 0; i < P.count; i++) x = max(x, -v.fromBufferAttribute(P, i).applyMatrix4(M).x); if (x <= lim) return; I.copy(M).invert(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(M); if (v.x < 0) { v.x *= lim / x; v.applyMatrix4(I); P.setXYZ(i, v.x, v.y, v.z); } } P.needsUpdate = true; });
+}
 // f(p, groupe, mesures, côté) fabrique une chaussure ; talon : épaisseur de la semelle
-export const paire = (nom, talon, f, nu = false) => ({ nom, poser(p) {
-  const m = mesurer(p), t = typeof talon === 'function' ? talon(m) : talon;
-  if (p.jambes) { p.jambes.forEach((b, i) => { if (!nu) b.bout.clear(); const g = p.groupe(b.bout); f(p, g, m, i ? 1 : -1, t); }); if (!nu) dechausser(p); p.rehausse(t); return; }
+export const paire = (nom, talon, f, mode = false) => ({ nom, poser(p) {
+  const nu = mode === true, m = mesurer(p), t = typeof talon === 'function' ? talon(m) : talon;
+  if (p.jambes) { p.jambes.forEach((b, i) => { if (!nu) b.bout.remove(...b.bout.children.filter((o) => !o.userData.revers)); const g = p.groupe(b.bout); f(p, g, m, i ? 1 : -1, t); serrer(g, m); }); if (!nu) dechausser(p, mode === 'ras' ? m : null); p.rehausse(t); return; }
   // Sans jambes : les chaussures sont là, et elles marchent toutes seules
   const vole = p.corps.position.y > 0.42; [-1, 1].forEach((s) => { const g = p.groupe(p.racine, s * 0.23, vole ? p.jambe - 0.22 : m.h + t, p.f.p === 'pieuvre' ? 0.7 : 0.12); g.scale.setScalar(vole ? 0.82 : 1); f(p, g, m, s, t); const y0 = g.position.y; p.anime((h) => { g.position.y = y0 + 0.05 * max(0, S(h * 3 + (s > 0 ? PI : 0))); g.rotation.x = -0.25 * max(0, S(h * 3 + (s > 0 ? PI : 0))) + (vole ? 0.35 : 0); }); });
 } });
@@ -103,10 +111,6 @@ export const pieds = {
     g.add(p.piece(geo.boule(10), '#E4567E', { p: [0, y - 0.085, z + 0.1], s: [0.022, 0.016, 0.014] }), p.piece(geo.boule(14), '#FFF6F8', { p: [0, -m.h * 0.2, m.z0 - 0.06], s: 0.05 }, 'velours'));
   }),
   sabots: paire('Sabots de bois', 0.05, (p, g, m) => { const b = (x, y, z) => (S(z * 60 + y * 25 + x * 8) > 0.55 ? '#D49B5A' : '#E6B477'); g.add(coque(p, m, b, { g: 0.035, long: 0.05, bec: 0.07, pointe: 0.3 }), semelle(p, m, '#C98A48', 0.055, { long: 0.05, bec: 0.07 }), bourrelet(p, m.r + 0.02, m.a * 0.45, 0.02, '#F3CC96')); const [, y, z] = cou(m, 0.1, 0.05); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; g.add(p.piece(geo.boule(8), '#E23B4E', { p: [S(a) * 0.026, y, z + C(a) * 0.026], s: [0.02, 0.012, 0.02] })); } g.add(p.piece(geo.boule(8), OR, { p: [0, y + 0.008, z], s: 0.015 })); }),
-  escarpins: paire('Escarpins à nœud', 0.05, (p, g, m) => {
-    const c = '#D3203F'; g.add(coque(p, m, c, { mat: 'vernis', g: 0.016, pointe: 0.45, haut: -m.a * 0.4 }), semelle(p, m, '#1F1626', 0.02, { cambre: 0.22 }), p.piece(geo.cyl(1, 0.6, 14), c, { p: [0, -m.h - 0.022, m.z0 + 0.05], s: [0.05, 0.06, 0.05] }, 'vernis')); const [, y, z] = cou(m, 0.1, 0.02); p.paire((s) => g.add(p.piece(geo.cone(10), '#FFD25E', { p: [s * 0.036, y + 0.012, z], r: [0, 0, s * PI / 2], s: [0.034, 0.07, 0.022] }, 'vernis'))); g.add(p.piece(geo.boule(10), '#F2A81D', { p: [0, y + 0.012, z + 0.006], s: 0.018 }, 'vernis'));
-  }, true),
-  tongs: paire('Tongs', 0.04, (p, g, m) => { g.add(semelle(p, m, '#FFD23F', 0.022, { g: 0.045 }), semelle(p, m, '#F2559B', 0.04, { g: 0.05 })); const [, y, z] = cou(m, 0.18, 0.012, 0.3); p.paire((s) => g.add(p.piece(fuseau([[0, y - 0.01, z + 0.03], [s * m.w * 0.62, y - 0.0, z - (m.z1 - m.z0) * 0.22], [s * (m.w + 0.02), -m.h + 0.01, m.z0 * 0.3]], 0.02, 0.02), '#2FA9C4', {}, 'vernis'))); for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU; g.add(p.piece(geo.boule(8), BLANC, { p: [S(a) * 0.03, y + 0.022, z + 0.03 + C(a) * 0.03], s: [0.022, 0.012, 0.022] })); } g.add(p.piece(geo.boule(8), OR, { p: [0, y + 0.03, z + 0.03], s: 0.017 })); }, true),
   palmes: paire('Palmes', 0.03, (p, g, m) => {
     const L = 0.34, w = m.w, s = new THREE.Shape(); s.moveTo(-w * 0.95, 0); s.lineTo(-w * 1.9, L); s.quadraticCurveTo(-w * 1.2, L * 0.94, -w * 0.95, L * 1.12); s.quadraticCurveTo(-w * 0.45, L * 0.98, 0, L * 1.18); s.quadraticCurveTo(w * 0.45, L * 0.98, w * 0.95, L * 1.12); s.quadraticCurveTo(w * 1.2, L * 0.94, w * 1.9, L); s.lineTo(w * 0.95, 0);
     const q = relief(s, 0.012, 0.01); q.rotateX(PI / 2); const z0 = (m.z1 + m.z0) / 2 + 0.05, f = p.groupe(g, 0, -m.h + 0.006, z0); f.add(p.piece(q, '#F2822E')); for (const x of [-0.95, 0, 0.95]) f.add(p.piece(fuseau([[x * w * 0.7, 0.02, 0.05], [x * w * 1.0, 0.02, L * 1.02]], 0.02, 0.01), '#C95E14')); g.add(coque(p, m, '#1F2A4D', { mat: 'vernis' }), semelle(p, m, '#C95E14', 0.03)); p.ballant(f, { raideur: 70, amorti: 3, force: 0.5 });
@@ -124,4 +128,4 @@ export const pieds = {
   chaussettes: paire('Chaussettes dépareillées', 0.006, (p, g, m, s) => { const [a, b] = s > 0 ? ['#F2559B', '#FFE27A'] : ['#2FA9C4', '#FFF3E0'], f = (x, y, z) => (s > 0 ? S(y * 95 + z * 30) > 0 : S(x * 55) * S(z * 48 + y * 30) > 0.15) ? a : b; g.add(coque(p, m, (x, y, z) => (z > m.z1 - 0.05 ? a : f(x, y, z)), { mat: 'tricot', g: 0.018, pointe: 0.25 })); const t = tige(p, m, (x, y, z) => f(x, y, z), 0.2, { g: 0.02, mat: 'tricot' }); g.add(t, bourrelet(p, t.r, t.haut, 0.018, a, 'tricot')); if (s < 0) g.add(p.piece(geo.boule(12), '#F9C9B6', { p: [m.w * 0.3, -m.h * 0.2, m.z1 + 0.012], s: [0.035, 0.035, 0.022] })); }),
   ressorts: paire('Chaussures à ressort', 0.17, (p, g, m, s) => { g.add(coque(p, m, '#7B4FE0', { mat: 'vernis' }), semelle(p, m, '#FFC933', 0.026)); lacets(p, g, m, '#FFC933', 2); const r = min(m.w, 0.14) * 0.85, q = p.groupe(g, 0, -m.h - 0.02, (m.z0 + m.z1) / 2 * 0.7); q.add(p.piece(fuseau(tour(41, (k) => { const a = k * TAU * 3.6; return [C(a) * r, -0.13 * k, S(a) * r]; }), 0.014, 0.014, { seg: 110, cotes: 7 }), '#C9D0DE', {}, 'metal'), p.piece(geo.cyl(1, 1, 24), '#E8384F', { p: [0, -0.14, 0], s: [r * 1.25, 0.022, r * 1.25] })); p.anime((t) => { q.scale.y = 1 + 0.03 * S(t * 9 + s); }); }),
 };
-export { CREME, NUIT, coque, semelle, tige, bourrelet, cou, lacets, mesurer };
+export { fin, CREME, NUIT, coque, semelle, tige, bourrelet, cou, lacets, mesurer };
