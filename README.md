@@ -1,10 +1,10 @@
-# Pikwizz
+# Pickwizz
 
 Un quiz de classe en 3D. Le grand écran affiche les questions, chaque joueur répond sur son GSM et incarne un personnage qu'il habille lui-même. La piste change de décor : chapiteau, Noël, Halloween, cinéma, plage, salle de concert…
 
 ## Lancer le jeu
 
-Double-clique sur l'icône **Pikwizz** (un renard sous un chapiteau), sur le Bureau ou dans ce dossier. Le jeu s'ouvre dans sa propre fenêtre, avec tes questionnaires du dossier `Mes questionnaires`. Il s'arrête tout seul une dizaine de minutes après sa fermeture.
+Double-clique sur l'icône **Pickwizz** (un renard sous un chapiteau), sur le Bureau ou dans ce dossier. Le jeu s'ouvre dans sa propre fenêtre, avec tes questionnaires du dossier `Mes questionnaires`. Il s'arrête tout seul une dizaine de minutes après sa fermeture.
 
 Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/raccourcis.ps1`, puis « Exécuter avec PowerShell ». Aucun droit administrateur n'est nécessaire. Il faut Python, et Chrome ou Edge.
 
@@ -97,7 +97,7 @@ Quatre sortes de questions : une seule bonne réponse, plusieurs bonnes réponse
 
 « Lecture », au salon, fait lire la question, ou la question et ses réponses, ou rien. Un clic sur une voix la fait écouter tout de suite, avec la première question du quiz. Trois familles de voix :
 
-- **Microsoft, naturelles** : quinze voix françaises, belges, suisses et québécoises. Elles demandent de lancer Pikwizz depuis l'ordinateur, avec la bibliothèque Python `edge-tts` (`pip install edge-tts`, ou le dossier `site-packages` d'un programme qui l'a déjà, noté dans `outils/voix-microsoft.txt`, jamais publié).
+- **Microsoft, naturelles** : quinze voix françaises, belges, suisses et québécoises. Elles demandent de lancer Pickwizz depuis l'ordinateur, avec la bibliothèque Python `edge-tts` (`pip install edge-tts`, ou le dossier `site-packages` d'un programme qui l'a déjà, noté dans `outils/voix-microsoft.txt`, jamais publié).
 - **Google Gemini, expressives** : trente voix, six façons de lire ou une consigne libre. Il faut une clé API, à créer dans [Google AI Studio](https://aistudio.google.com/apikey) et à coller dans le panneau. L'usage est facturé par Google, à part de l'abonnement Google AI Pro : quelques centimes pour dix questions. La clé reste dans le navigateur ; elle n'entre dans aucun fichier.
 - **Celles du navigateur** : elles marchent partout. Edge en a de naturelles, Chrome surtout celles de l'ordinateur, plus robotiques.
 

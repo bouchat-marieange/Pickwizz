@@ -42,7 +42,7 @@ function entree(message) {
   const c = h('input.champ.code', { type: 'text', value: code, maxlength: 5, autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', 'aria-label': 'Code de la partie', placeholder: 'CODE', oninput: () => { c.value = c.value.toUpperCase().replace(/[^A-Z]/g, ''); } });
   const n = h('input.champ', { type: 'text', value: nom, maxlength: 15, autocomplete: 'nickname', 'aria-label': 'Ton pseudo', placeholder: 'Ton pseudo', enterkeyhint: 'go' }), e = h('p.erreur', { role: 'alert' }, message || '');
   montrer('entree', h('form', { onsubmit: (ev) => { ev.preventDefault(); reveiller(); if (c.value.length !== 5) { e.textContent = 'Le code compte 5 lettres : il est affiché sur le grand écran.'; c.focus(); return; } if (!pseudo(n.value)) { e.textContent = 'Choisis un pseudo pour entrer en piste.'; n.focus(); return; } if (c.value !== code) sceau = ''; code = c.value; nom = pseudo(n.value); ecrire('kwizz-nom', nom); jouer('lever'); loges(deja()); } },
-    h('h1', {}, 'Pikwizz !'), h('div.scene3d', {}, scene3d()), h('label', {}, 'Code de la partie', c), h('label', {}, 'Ton pseudo', n), h('p.aide', {}, 'Un surnom suffit : tout le monde le verra à l’écran.'), e, h('button.btn.grand', { type: 'submit' }, h('span', {}, 'Choisir mon personnage'))));
+    h('h1', {}, 'Pickwizz !'), h('div.scene3d', {}, scene3d()), h('label', {}, 'Code de la partie', c), h('label', {}, 'Ton pseudo', n), h('p.aide', {}, 'Un surnom suffit : tout le monde le verra à l’écran.'), e, h('button.btn.grand', { type: 'submit' }, h('span', {}, 'Choisir mon personnage'))));
 }
 // Avant de choisir son personnage : demander au grand écran quels packs sont de la partie. S'il tarde, on commence avec ceux de base.
 let attendue = null;

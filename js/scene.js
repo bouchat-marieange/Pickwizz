@@ -118,7 +118,7 @@ export class Piste {
   batir() {
     // ce qui ne change pas d'un lieu à l'autre : l'état des soixante lumières et les ombres « taches » sous les personnages
     this.A = Array.from({ length: N_AMPOULES }, (_, i) => { const a = -PI / 2 + ((i + 0.5) / N_AMPOULES) * TAU; return { a, x: Math.cos(a) * (RAYON + 0.2), z: S(a) * (RAYON + 0.2), v: 1, r: new Ressort(1, 300, 8) }; }); this.allumees = N_AMPOULES; this.regime = 'fete';
-    this.ouverture = new Ressort(0, 60, 11); this.feux = new Ressort(1, 12, 7); this.titre = 'Pikwizz !';
+    this.ouverture = new Ressort(0, 60, 11); this.feux = new Ressort(1, 12, 7); this.titre = 'Pickwizz !';
     const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 4, 32, 32, 31); g.addColorStop(0, 'rgba(45,20,45,.55)'); g.addColorStop(1, 'rgba(45,20,45,0)'); k.fillStyle = g; k.fillRect(0, 0, 64, 64);
     this.taches = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 120); this.taches.frustumCulled = false; this.taches.renderOrder = 1; this.scene.add(this.taches);
   }

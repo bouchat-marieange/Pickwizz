@@ -76,7 +76,7 @@ async function figurants() {
 }
 async function accueil() {
   if (!lieuActuel) allerAu(lieu(null)); // dès l'accueil, le décor retenu a son fond sonore, ses musiques et ses manières
-  piste.oublier(); piste.vider(); piste.annoncer('Pikwizz !'); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.noms(false); piste.vue('accueil'); bMaison.hidden = true;
+  piste.oublier(); piste.vider(); piste.annoncer('Pickwizz !'); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.noms(false); piste.vue('accueil'); bMaison.hidden = true;
   const vedette = (f) => (charge(famille(f.p)) ? photo(f, { taille: 200, cadre: 'buste', mode: 'repondu' }) : h('img', { src: `img/persos/${f.p}.webp`, alt: '' })); // un pack n'est chargé qu'une fois le quiz choisi : d'ici là, son portrait tout prêt suffit
   const L = h('div.affiches'), affiche = (q) => h('div.affiche-boite', {}, h('button.affiche', { type: 'button', class: q.mien ? 'mienne' : '', style: { '--c': q.couleur }, onclick: () => choisir(q) }, h('span.affiche-p', {}, vedette(q.vedette || hasard())), h('span.affiche-t', {}, h('b', {}, typo(q.titre)), h('small', {}, typo(q.sujet || (q.mien ? 'Créé sur cet ordinateur' : 'Questionnaire ouvert depuis un fichier'))), h('small.affiche-n', {}, q.manque ? 'À compléter' : `${pluriel(q.n, 'question')}, ${Math.max(1, Math.round((q.duree + q.n * 17) / 60))} min`))),
     h('div.affiche-outils', {}, pastille('ecrire', q.mien ? `Modifier « ${q.titre} »` : `Faire ma version de « ${q.titre} »`, () => modifier(q)), q.mien && pastille('poubelle', `Supprimer « ${q.titre} »`, async () => { if (await confirmer('Supprimer ce questionnaire ?', `« ${q.titre} » sera effacé de cet ordinateur, avec ses illustrations. C’est définitif, sauf si tu en as gardé le fichier.`, 'Supprimer')) { await jeterMien(q.id); accueil(); } })));
@@ -104,7 +104,7 @@ async function choisir(q) {
 
 // ================= partie et réseau =================
 // Lancé depuis l'ordinateur, le jeu garde les questionnaires ici et envoie les GSM sur la page en ligne : le code suffit à les relier.
-const EN_LIGNE = 'https://bouchat-marieange.github.io/kwizz-en-piste/', ailleurs = !LOCAL && ICI;
+const EN_LIGNE = 'https://bouchat-marieange.github.io/Pickwizz/', ailleurs = !LOCAL && ICI;
 const adresse = (sceau = '') => { const u = new URL('joueur.html', ailleurs ? EN_LIGNE : location.href); u.search = LOCAL ? '?reseau=local' : ''; u.hash = jeu.partie.code + sceau; return u; };
 if (ICI) setInterval(() => fetch('icone.svg', { method: 'HEAD' }).catch(() => {}), 60000); // le petit serveur sait ainsi que le jeu est encore ouvert
 
@@ -334,7 +334,7 @@ function podium() {
   if (!trois.length) scene.classList.remove('attend');
 }
 function autre() { const L = h('div.affiches.petites', {}, liste.map((q) => h('button.affiche', { type: 'button', style: { '--c': q.couleur }, onclick: () => { f.fermer(); choisir(q); } }, h('span.affiche-t', {}, h('b', {}, typo(q.titre)), h('small', {}, pluriel(q.n, 'question')))))); const f = feuillet('Les joueurs restent en piste', [L]); }
-function telecharger() { const p = jeu.partie, a = h('a', { href: URL.createObjectURL(new Blob([p.csv()], { type: 'text/csv;charset=utf-8' })), download: `pikwizz-${p.quiz.id}-${new Date().toISOString().slice(0, 10)}.csv` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+function telecharger() { const p = jeu.partie, a = h('a', { href: URL.createObjectURL(new Blob([p.csv()], { type: 'text/csv;charset=utf-8' })), download: `pickwizz-${p.quiz.id}-${new Date().toISOString().slice(0, 10)}.csv` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 
 // ================= chrono d'atelier =================
 function ouvrirAtelier() {

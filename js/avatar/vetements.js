@@ -127,7 +127,7 @@ const FICHES = {
     },
     plus(p, o) { o.poser(p.piece(geo.boule(14), '#FF3B3B', { s: 0.034 }), 0, p.C.H * 0.42 - 0.045, 0.01); o.anneau(o.col - 0.012, 0.042, '#1F7A54', { off: -0.012, mat: 'tricot', haut: 1.1 }); } },
   capuche: { nom: 'Sweat à capuche', c: '#6C63D9', manche: 0.95, bas: 0.03, ep: 0.036, ourlet: '#5249B8', large: 0.045, couture: '#9A93F0', point: 0.065,
-    peindre(t, V) { const H = V.H; t.forme([[-0.23, H * 0.12], [0.23, H * 0.12], [0.23, H * 0.24], [0.13, H * 0.4], [-0.13, H * 0.4], [-0.23, H * 0.24]], '#5A51C4', { rond: false }); texte(t, V, 'PIKWIZZ', H * 0.56, 0.095, '#FFE27A'); },
+    peindre(t, V) { const H = V.H; t.forme([[-0.23, H * 0.12], [0.23, H * 0.12], [0.23, H * 0.24], [0.13, H * 0.4], [-0.13, H * 0.4], [-0.23, H * 0.24]], '#5A51C4', { rond: false }); texte(t, V, 'PICKWIZZ', H * 0.56, 0.083, '#FFE27A'); },
     plus(p, o) { o.capuche('#6C63D9', '#4B43A8'); p.paire((s) => { o.trait([[s * 0.07, o.col - 0.03], [s * 0.08, o.col - 0.12], [s * 0.075, o.col - 0.2]], 0.011, CREME, 'vinyle', 0.014); o.poser(p.piece(geo.capsule(0.013, 0.03), OR, {}, 'metal'), s * 0.075, o.col - 0.215, 0.016); }); } },
   cuir: { nom: 'Perfecto clouté', m: 'blouson', c: '#24222E', manche: 0.94, bas: 0.12, ep: 0.036, ourlet: '#15141C', large: 0.028, couture: '#5B586E', point: 0.045, ouvert: (t) => 0.1 + 0.34 * max(0, t) ** 1.4,
     plus(p, o) {

@@ -13,7 +13,7 @@ const retenir = (m) => { Object.assign(lecture, m); try { localStorage.setItem('
 // La clé Google reste dans ce navigateur : elle n'entre ni dans un questionnaire exporté, ni dans les réglages partagés avec les GSM
 const CLE = 'kwizz-cle-google'; let cle = ''; try { cle = localStorage.getItem(CLE) || ''; } catch { /* idem */ }
 const retenirCle = (c) => { cle = c; try { if (c) localStorage.setItem(CLE, c); else localStorage.removeItem(CLE); } catch { /* idem */ } };
-// Les voix Microsoft passent par le serveur du jeu : elles n'existent que quand Pikwizz est lancé depuis cet ordinateur
+// Les voix Microsoft passent par le serveur du jeu : elles n'existent que quand Pickwizz est lancé depuis cet ordinateur
 let serveur = false; const chercheServeur = ['localhost', '127.0.0.1'].includes(globalThis.location?.hostname) ? fetch('voix-ms').then((r) => r.json()).then((d) => { serveur = !!d.ok; }).catch(() => { /* un autre serveur : sans ces voix */ }) : Promise.resolve();
 const laSource = () => (lecture.source === 'gemini' && cle ? 'gemini' : lecture.source !== 'navigateur' && lecture.source !== 'gemini' && serveur ? 'microsoft' : 'navigateur');
 // Ce qu'il faut savoir pour enregistrer une phrase ; null si c'est le navigateur qui parle

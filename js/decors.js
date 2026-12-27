@@ -61,7 +61,7 @@ export async function vignetteDecor(id, { l = 320, h = 180 } = {}) {
     const e = document.createElement('canvas'); e.width = l; e.height = h; const c = e.getContext('2d'), u = l / 21, y0 = h * 0.6, yc = h * 0.82, k = 0.3, sol = () => { c.setTransform(u, 0, 0, u * k, l / 2, yc); };
     D.fond(new Pinceau(c, { u, ox: l / 2, oy: y0, q: 0.16 }));
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, y0, l, h); c.clip(); const P = new Pinceau(c, { u, sens: 1, q: 0.1 }); sol(); D.sol(P); P.ombre(0, 0.4, 8.2, 0.6); c.restore(); c.setTransform(1, 0, 0, 1, 0, 0); const fg = c.createLinearGradient(0, y0 - 6, 0, y0 + 12); fg.addColorStop(0, voile(D.brume[0], 0)); fg.addColorStop(0.35, voile(D.brume[0], 0.55)); fg.addColorStop(1, voile(D.brume[0], 0)); c.fillStyle = fg; c.fillRect(0, y0 - 6, l, 18);
-    const u2 = u * 0.8, M = new Pinceau(c, { u: u2, ox: l / 2, oy: y0 + 3, q: 0.3 }); D.mini?.(M); c.setTransform(u2, 0, 0, u2, l / 2, y0 + 3 - (D.enseigne.miniY ?? 5.35) * u2); D.enseigne.peindre(M, 'Pikwizz !');
+    const u2 = u * 0.8, M = new Pinceau(c, { u: u2, ox: l / 2, oy: y0 + 3, q: 0.3 }); D.mini?.(M); c.setTransform(u2, 0, 0, u2, l / 2, y0 + 3 - (D.enseigne.miniY ?? 5.35) * u2); D.enseigne.peindre(M, 'Pickwizz !');
     const Q = new Pinceau(c, { u, sens: 1, q: 0.1 }); c.save(); sol(); c.beginPath(); c.arc(0, 0, 6.1, 0, TAU); c.clip(); D.piste(Q); c.restore();
     // banc et lumières, l'arrière puis l'avant
     const [a, b] = D.banc.mini, arc = (dy, ep, f, tirets) => { c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.ellipse(l / 2, yc + dy, 6.4 * u, 6.4 * u * k, 0, 0, TAU); c.lineWidth = ep; c.strokeStyle = f; c.lineCap = 'butt'; c.setLineDash(tirets || []); c.stroke(); c.setLineDash([]); };

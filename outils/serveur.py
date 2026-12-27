@@ -86,7 +86,7 @@ def lancer(port, page=None, discret=False):
             continue
         break
     else: raise SystemExit('Aucun port libre : redémarre l’ordinateur, puis réessaie.')
-    print(f'Pikwizz : http://localhost:{p}/  (Ctrl+C pour arrêter)', flush=True)
+    print(f'Pickwizz : http://localhost:{p}/  (Ctrl+C pour arrêter)', flush=True)
     if page is not None: montrer(p, page)
     if discret:
         def surveiller():  # on compte les minutes sans visite, pas l'heure : un ordinateur en veille ne compte pas
