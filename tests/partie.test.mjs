@@ -238,19 +238,26 @@ test('une réponse envoyée se change tant que tout le monde n’a pas répondu'
   assert.equal(p.repondre(pid(1), vise(p, [0]), 1), false, 'un message en retard ne défait rien'); assert.deepEqual(a.rep, [2]); assert.equal(p.nRepondu, 1);
   p.repondre(pid(2), vise(p, [0]), 1); assert.equal(p.repondre(pid(1), vise(p, [0]), 4), false, 'tout le monde a répondu'); avancer(1); assert.equal(p.phase, 'resultat'); assert.equal(a.part, 1); assert.deepEqual(dits.filter((x) => ['repond', 'corrige'].includes(x)), ['repond', 'corrige', 'repond']);
 });
-test('caches et rideau : gardés s’ils sont justes, jetés sinon', () => {
+test('caches, rideau et son coupé : gardés s’ils sont justes, jetés sinon', () => {
   const lire = (plus) => verifierQuiz({ titre: 'T', questions: [{ ...Q.questions[0], ...plus }] }).quiz.questions[0], tube = 'https://www.youtube.com/watch?v=No26JKQKZNE';
   assert.deepEqual(lire({ image: 'img/a.png', caches: [[10, 20, 30, 40], [0, 0, 0, 5], ['x', 1, 2, 3], 'non', [1, 2, 3]] }).caches, [[10, 20, 30, 40]]); assert.equal(lire({ image: 'img/a.png', caches: 'non' }).caches, undefined); assert.equal(lire({ caches: [[1, 1, 5, 5]] }).caches, undefined, 'pas de cache sans image');
   assert.equal(lire({ video: { src: tube, debut: 14, fin: 23.5, rideau: true } }).video.rideau, true); assert.equal(lire({ video: { src: tube, rideau: 'oui' } }).video.rideau, undefined);
+  assert.equal(lire({ video: { src: tube, muet: true } }).video.muet, true); assert.equal(lire({ video: { src: tube, muet: 1 } }).video.muet, undefined);
 });
 test('quiz logos et pubs : 50 questions de 10 secondes, rien ne donne la réponse', () => {
   const lire = (n) => JSON.parse(readFileSync(new URL(`../quiz/${n}.json`, import.meta.url), 'utf8')), nu = (t) => t.normalize('NFD').replace(/[^a-z0-9]/gi, '').toLowerCase();
   for (const n of ['logos', 'pubs']) { const z = lire(n), v = verifierQuiz(z); assert.deepEqual(v.erreurs || [], [], n); assert.equal(v.quiz.questions.length, 50); assert.equal(new Set(z.questions.map((q) => q.choix[q.bonnes[0]])).size, 50, `${n} : une marque par question`);
     for (const q of z.questions) { const m = q.choix[q.bonnes[0]]; assert.equal(q.duree, 10); assert.equal(q.bonnes.length, 1); assert.equal(new Set(q.choix.map(nu)).size, 4, q.texte); assert.ok(!nu(q.texte).includes(nu(m)), `${m} est dans la question`); assert.ok(q.credit, m); } }
   for (const { video: v, choix, bonnes } of lire('pubs').questions) { assert.ok(youtube(v.src) && v.rideau, choix[bonnes[0]]); assert.ok(v.fin > v.debut && v.fin - v.debut <= 10, choix[bonnes[0]]); }
+  // Les secondes où la marque est dite, chantée ou écrite dans la vidéo : l'extrait s'arrête une demi-seconde avant, ou se joue sans le son
+  const pieges = { 'Kiss Cool': [[3.8, 4.6], [10.6, 12.6]], Dim: [[16.6, 17.2], [31, 33.6]], Milka: [[27.6, 29.8]], 'Ferrero Rocher': [[13.4, 14.1], [21.2, 25.3]], Ricoré: [[8.5, 10.7], [18.6, 19.6]], Pliz: [[8.9, 10.4], [18, 18.6]], 'Jex Four': [[8.3, 9]], 'Old Spice': [[9.8, 10.8]], Iglo: [[13, 13.6], [24.4, 25]], Lanvin: [[13, 14.2]], Duracell: [[4.9, 14]] };
+  for (const { video: v, choix, bonnes } of lire('pubs').questions) for (const [a, b] of pieges[choix[bonnes[0]]] || []) assert.ok(v.muet || v.fin + 0.5 <= a || v.debut >= b, `${choix[bonnes[0]]} : la marque s’entend ou se voit entre ${a} et ${b} s`);
+  // Les emballages qui arrivent juste après : le rideau met une seconde à se fermer, il doit être tiré avant
+  const emballages = { Omo: 7.9, Perrier: 13.7, Pliz: 17.9, Iglo: 22.4, 'Old Spice': 9.9, Dim: 31 };
+  for (const { video: v, choix, bonnes } of lire('pubs').questions) { const a = emballages[choix[bonnes[0]]]; assert.ok(!a || v.fin + 1.3 <= a, `${choix[bonnes[0]]} : l’emballage se voit à ${a} s`); }
 });
-test('enregistrer puis rouvrir un quiz garde le rideau, les caches et les bornes', async () => {
+test('enregistrer puis rouvrir un quiz garde le rideau, le son coupé, les caches et les bornes', async () => {
   globalThis.addEventListener ??= () => {}; globalThis.document ??= { addEventListener() {}, documentElement: { style: {} } }; globalThis.matchMedia ??= () => ({ matches: false, addEventListener() {} }); const { enFichier } = await import('../js/medias.js');
-  const src = 'https://www.youtube.com/watch?v=No26JKQKZNE', v = verifierQuiz({ titre: 'T', questions: [{ ...Q.questions[0], video: { src, debut: 14, fin: 23.5, rideau: true } }, { ...Q.questions[0], image: 'img/a.png', caches: [[10, 20, 30, 40]] }] }).quiz, z = verifierQuiz(JSON.parse(JSON.stringify(await enFichier(v)))).quiz.questions;
-  assert.deepEqual(z[0].video, { src, debut: 14, fin: 23.5, rideau: true }); assert.deepEqual(z[1].caches, [[10, 20, 30, 40]]);
+  const src = 'https://www.youtube.com/watch?v=No26JKQKZNE', v = verifierQuiz({ titre: 'T', questions: [{ ...Q.questions[0], video: { src, debut: 14, fin: 23.5, rideau: true, muet: true } }, { ...Q.questions[0], image: 'img/a.png', caches: [[10, 20, 30, 40]] }] }).quiz, z = verifierQuiz(JSON.parse(JSON.stringify(await enFichier(v)))).quiz.questions;
+  assert.deepEqual(z[0].video, { src, debut: 14, fin: 23.5, rideau: true, muet: true }); assert.deepEqual(z[1].caches, [[10, 20, 30, 40]]);
 });

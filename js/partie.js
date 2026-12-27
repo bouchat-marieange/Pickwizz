@@ -36,7 +36,7 @@ export const caches = (l) => (Array.isArray(l) ? l : []).slice(0, 12).map((c) =>
 function illustration(x) {
   const v = x.video ?? (typeof x.image === 'string' && estVideo(x.image) ? x.image : null), src = typeof v === 'string' ? v : v?.src;
   if (typeof src !== 'string' || !src) return { image: typeof x.image === 'string' && x.image ? x.image : null, video: null, ...(x.image && caches(x.caches).length && { caches: caches(x.caches) }) };
-  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0, ...((v.son === true || estSon(src)) && { son: true }), ...(v.rideau === true && { rideau: true }) } }; // rideau : le titre d'une vidéo YouTube donnerait la réponse
+  const debut = secondes(v.debut), fin = secondes(v.fin); return { image: null, video: { src, debut, fin: fin > debut ? fin : 0, ...((v.son === true || estSon(src)) && { son: true }), ...(v.rideau === true && { rideau: true }), ...(v.muet === true && { muet: true }) } }; // rideau : le titre d'une vidéo YouTube donnerait la réponse ; muet : c'est le son qui la donnerait
 }
 
 // ---------- personnages au choix, personnages à gagner ----------

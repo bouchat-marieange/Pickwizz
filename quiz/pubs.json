@@ -45,7 +45,7 @@
   },
   {
    "type": "quiz",
-   "texte": "Pour quel chocolat cette marmotte travaille-t-elle ?",
+   "texte": "1998 : pour quel chocolat travaille la marmotte dont il parle ?",
    "duree": 10,
    "choix": [
     "Milka",
@@ -58,8 +58,8 @@
    ],
    "video": {
     "src": "https://www.youtube.com/watch?v=0_ytHd4mlZc",
-    "debut": 9,
-    "fin": 17.5,
+    "debut": 22.4,
+    "fin": 26.9,
     "rideau": true
    },
    "credit": "Chaîne « La Maison de la Pub », via YouTube",
@@ -191,7 +191,7 @@
    "video": {
     "src": "https://www.youtube.com/watch?v=z-7jUn4FJ1Q",
     "debut": 1,
-    "fin": 7.5,
+    "fin": 6.5,
     "rideau": true
    },
    "credit": "Chaîne « Souviens Toi », via YouTube",
@@ -301,7 +301,7 @@
    "video": {
     "src": "https://www.youtube.com/watch?v=jbnZEW1GS44",
     "debut": 5,
-    "fin": 13,
+    "fin": 9.7,
     "rideau": true
    },
    "credit": "Chaîne « R2dd-video », via YouTube",
@@ -323,7 +323,7 @@
    "video": {
     "src": "https://www.youtube.com/watch?v=1Sz8LtIR73I",
     "debut": 4,
-    "fin": 13.4,
+    "fin": 12.3,
     "rideau": true
    },
    "credit": "Chaîne « MAD Paris », via YouTube",
@@ -411,7 +411,7 @@
    "video": {
     "src": "https://www.youtube.com/watch?v=--KirgsIX9I",
     "debut": 11,
-    "fin": 17.3,
+    "fin": 16.5,
     "rideau": true
    },
    "credit": "Chaîne « La Maison de la Pub », via YouTube",
@@ -652,8 +652,8 @@
    ],
    "video": {
     "src": "https://www.youtube.com/watch?v=bDyYVFrhbAs",
-    "debut": 23,
-    "fin": 33,
+    "debut": 20,
+    "fin": 29.5,
     "rideau": true
    },
    "credit": "Chaîne « DIM PARIS », via YouTube",
@@ -675,7 +675,7 @@
    "video": {
     "src": "https://www.youtube.com/watch?v=fnn4QY895U8",
     "debut": 14,
-    "fin": 22,
+    "fin": 21,
     "rideau": true
    },
    "credit": "Chaîne « Archipub », via YouTube",
@@ -740,8 +740,8 @@
    ],
    "video": {
     "src": "https://www.youtube.com/watch?v=HFBu-FHENbE",
-    "debut": 14,
-    "fin": 20.5,
+    "debut": 14.3,
+    "fin": 20.4,
     "rideau": true
    },
    "credit": "Chaîne « Archipub », via YouTube",
@@ -762,8 +762,8 @@
    ],
    "video": {
     "src": "https://www.youtube.com/watch?v=PE_cIhPN6UQ",
-    "debut": 4,
-    "fin": 14,
+    "debut": 1.2,
+    "fin": 6,
     "rideau": true
    },
    "credit": "Chaîne « La Maison de la Pub », via YouTube",
@@ -815,7 +815,7 @@
   },
   {
    "type": "quiz",
-   "texte": "1994 : quelles piles font ramer ces lapins roses ?",
+   "texte": "1994, sans le son : quelles piles font ramer ces lapins roses ?",
    "duree": 10,
    "choix": [
     "Duracell",
@@ -830,7 +830,7 @@
     "src": "https://www.youtube.com/watch?v=WWvV75MFPks",
     "debut": 4,
     "fin": 14,
-    "rideau": true
+    "rideau": true, "muet": true
    },
    "credit": "Chaîne « PubTélé Rétro », via YouTube",
    "info": "Ce lapin est né en 1973. Aux États-Unis, c’est pourtant un concurrent, Energizer, qui a le droit de montrer un lapin rose dans ses pubs !"
@@ -895,7 +895,7 @@
    "video": {
     "src": "https://www.youtube.com/watch?v=owGykVbfgUE",
     "debut": 1,
-    "fin": 9,
+    "fin": 7.1,
     "rideau": true
    },
    "credit": "Chaîne « Old Spice », via YouTube",
@@ -982,8 +982,8 @@
    ],
    "video": {
     "src": "https://www.youtube.com/watch?v=r0IWHVNE0s0",
-    "debut": 15,
-    "fin": 20.5,
+    "debut": 11,
+    "fin": 17.8,
     "rideau": true
    },
    "credit": "Chaîne « Archipub », via YouTube",
@@ -1101,7 +1101,7 @@
   },
   {
    "type": "quiz",
-   "texte": "Pour quelle boisson ces fruits partent-ils en vacances ?",
+   "texte": "Sans le son : pour quelle boisson ces fruits partent-ils en vacances ?",
    "duree": 10,
    "choix": [
     "Oasis",
@@ -1116,7 +1116,7 @@
     "src": "https://www.youtube.com/watch?v=X5A_2Jh8BYM",
     "debut": 37,
     "fin": 46,
-    "rideau": true
+    "rideau": true, "muet": true
    },
    "credit": "Chaîne « Oasis Be Fruit », via YouTube",
    "info": "La mangue, l’ananas, la poire et les autres fruits de la bande jouent aux vedettes dans les pubs de la marque."

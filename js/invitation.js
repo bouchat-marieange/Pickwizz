@@ -31,7 +31,7 @@ export function pourEux(s) { const a = adresse(s); if (enLigne(a)) return Promis
 const film = (v, ici) => { const a = adresse(v.src); return youtube(v.src) || enLigne(a) ? a : ici || a.startsWith('blob:') || a.startsWith('data:') ? '' : new URL(a, location.href).href; };
 export async function repondre(p, m, { ici = false } = {}) {
   const q = p.q; if (!q || m.i !== p.i || p.phase === 'salon') return null; const r = { t: 'montre', i: m.i, quoi: m.quoi };
-  if (m.quoi === 'ill' && ['intro', 'question'].includes(p.phase)) { if (q.image) return { ...r, src: await pourEux(q.image), ...(q.caches?.length && !q.reserve && { caches: q.caches }) }; if (!q.video) return null; const src = film(q.video, ici); return { ...r, src, debut: q.video.debut, fin: q.video.fin, ...(q.video.rideau && { rideau: true }), ...(!src && { reste: true }) }; }
+  if (m.quoi === 'ill' && ['intro', 'question'].includes(p.phase)) { if (q.image) return { ...r, src: await pourEux(q.image), ...(q.caches?.length && !q.reserve && { caches: q.caches }) }; if (!q.video) return null; const src = film(q.video, ici); return { ...r, src, debut: q.video.debut, fin: q.video.fin, ...(q.video.rideau && { rideau: true }), ...(q.video.muet && { muet: true }), ...(!src && { reste: true }) }; }
   if (m.quoi !== 'fiche' || p.phase !== 'fiche') return null;
   const blocs = await Promise.all(plein(q.fiche?.courte).map(async (b) => { const n = blocNu(b); if (b.image) return { ...n, image: await pourEux(b.image) }; if (b.video) { const src = film(b.video, ici); return { ...n, video: { ...b.video, src }, ...(!src && { reste: true }) }; } return n; })); return { ...r, titre: titreDe(q, p.i), blocs };
 }

@@ -175,7 +175,7 @@ Dès le salon, les questions et les réponses s'enregistrent avec la voix choisi
 
 « Illustrations », au salon, ajoute une image, une courte vidéo ou un son à chaque question : fichier de l'ordinateur, lien direct ou lien YouTube, avec un début et une fin au choix. Un son se joue sur un tourne-disque : le bras se pose, le vinyle tourne, sans rien dévoiler. L'image s'affiche en grand, réponses juste en dessous. Pour une vidéo, la musique et les bruitages s'effacent, le chrono attend, puis le son revient. L'extrait de la question suivante se charge à l'avance. Les ajouts restent dans ce navigateur ; « Enregistrer le questionnaire complet » en fait un fichier à garder.
 
-Le titre d'une vidéo YouTube donne parfois la réponse. Coche « Cacher le titre YouTube » : l'extrait se prépare derrière un rideau de scène, qui s'ouvre une fois le titre parti (5 à 7 secondes).
+Le titre d'une vidéo YouTube donne parfois la réponse. Coche « Cacher le titre YouTube » : l'extrait se prépare derrière un rideau de scène, qui s'ouvre une fois le titre parti (5 à 7 secondes). Et si c'est la voix ou la chanson qui dit la réponse, coche « Couper le son de l'extrait ».
 
 N'utilise que des images et des extraits que tu peux montrer en classe. YouTube reçoit une demande du grand écran quand un extrait YouTube s'affiche.
 
@@ -243,7 +243,7 @@ Le plus simple : « Importer », dans la bibliothèque, avec un fichier `.json` 
 - `choix` : 2 à 4 réponses. `bonnes` : leurs numéros, en partant de 0.
 - `duree` : 5 à 900 secondes. `x` : 0, 1 ou 2 pour des points nuls, simples ou doubles.
 - `image` : adresse d'une image (facultatif). `caches` : des zones masquées jusqu'à la réponse, en pour cent de l'image (`[[gauche, haut, largeur, hauteur]]`).
-- `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo, ou `"rideau": true` pour cacher le titre YouTube.
+- `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo, `"rideau": true` pour cacher le titre YouTube, ou `"muet": true` pour couper le son.
 - `info` : l'anecdote affichée avec la réponse, 300 signes au plus (facultatif).
 - `credit` : l'auteur et la licence de l'illustration (facultatif).
 - `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `parmi` : pour un pack à thème pris en partie, les personnages gardés (`{"genies": ["curie", "darwin"]}`). `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).

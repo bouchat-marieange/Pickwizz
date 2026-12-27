@@ -26,7 +26,7 @@ export function figure(v, encore) {
     if (figure.a !== a) return; const src = sure(m.src, { film }); if (!src) return rate(m.reste ? 'Cet extrait n’est que sur l’écran de qui anime la partie.' : 'Cette image n’est pas arrivée.');
     if (!film) { a.l = image(src, { surRatio: forme, surRate: rate, caches: caches(m.caches) }); (a.l.img || a.l.el).alt = 'Illustration de la question'; el.replaceChildren(h('div.loin-c', {}, a.l.el, grand)); el.onclick = () => el.classList.toggle('grand'); return; }
     const lancer = h('button.btn.loin-lire', { type: 'button', onclick: () => { el.classList.remove('a-lancer'); a.l.lire(); } }, ico('lecture'), h('span', {}, v.ill === 'son' ? 'Écouter' : 'Lire l’extrait'));
-    a.l = video({ src, debut: +m.debut || 0, fin: +m.fin || 0, son: v.ill === 'son', ...(m.rideau === true && { rideau: true }) }, { surRatio: forme, surRate: rate, surFin: () => {}, surGeste: () => el.classList.add('a-lancer') }); forme(a.l.ratio); el.replaceChildren(h('div.loin-c', {}, a.l.el, lancer, pastille('rejouer', 'Revoir l’extrait', () => { el.classList.remove('a-lancer'); a.l.rejouer(); }), grand)); if (a.veut) a.l.lire();
+    a.l = video({ src, debut: +m.debut || 0, fin: +m.fin || 0, son: v.ill === 'son', ...(m.rideau === true && { rideau: true }), ...(m.muet === true && { muet: true }) }, { surRatio: forme, surRate: rate, surFin: () => {}, surGeste: () => el.classList.add('a-lancer') }); forme(a.l.ratio); el.replaceChildren(h('div.loin-c', {}, a.l.el, lancer, pastille('rejouer', 'Revoir l’extrait', () => { el.classList.remove('a-lancer'); a.l.rejouer(); }), grand)); if (a.veut) a.l.lire();
   }); return el;
 }
 // Le grand écran lance l'extrait : ici aussi, dès qu'il est là
