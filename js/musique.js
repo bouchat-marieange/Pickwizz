@@ -1,5 +1,5 @@
 // Les musiques d'ambiance : de vrais enregistrements sous licence libre, lus en direct depuis Wikimedia Commons.
-// Cinq morceaux seulement sont dans le projet (dossier son/) : ils ont été composés pour les lieux nobles par outils/musiques.py. Les musiciens et les licences s'affichent dans le panneau « Son et musique ».
+// Vingt-cinq morceaux seulement sont dans le projet (dossier son/) : ils ont été composés pour le jeu, cinq pour les lieux nobles par outils/musiques.py dix nappes calmes par outils/nappes.py et dix pièces sans nappe, guitare et piano jazz, par outils/reflexions.py. Les musiciens et les licences s'affichent dans le panneau « Son et musique ».
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
 const nomDe = (f) => f.split('/')[2];
 // La version MP3 d'abord, lisible partout ; le fichier d'origine en secours.
@@ -62,6 +62,14 @@ export const PISTES = {
   galeries: {
     nom: 'Galeries Saint-Hubert', style: 'Piano, harpe et cordes', ambiance: 'feutrée, pour réfléchir à plusieurs', qui: 'composé pour Pickwizz', licence: 'pw',
     morceaux: [['son/lin.mp3', 'Lin et travertin', 0, 0], ['son/ligne.mp3', 'Ligne claire', 0, 0], ['son/reflets.mp3', 'Reflets', 0, 0], ['son/cristal.mp3', 'Cristal', 0, 0], ['son/echappement.mp3', 'Échappement', 0, 0]],
+  },
+  etangs: {
+    nom: 'Étangs d’Ixelles', style: 'Nappes douces', ambiance: 'un fond qui se fait oublier', qui: 'composé pour Pickwizz', licence: 'pw',
+    morceaux: [['son/brume.mp3', 'Brume', 0, 0], ['son/canopee.mp3', 'Canopée', 0, 0], ['son/maree.mp3', 'Marée lente', 0, 0], ['son/verriere.mp3', 'Verrière', 0, 0], ['son/encre.mp3', 'Encre bleue', 0, 0], ['son/cloitre.mp3', 'Cloître', 0, 0], ['son/orbite.mp3', 'Orbite', 0, 0], ['son/bois.mp3', 'Bois flotté', 0, 0], ['son/neige.mp3', 'Première neige', 0, 0], ['son/pierres.mp3', 'Pierres chaudes', 0, 0]],
+  },
+  cambre: {
+    nom: 'Jardins de la Cambre', style: 'Guitare et piano jazz', ambiance: 'des notes douces et du silence, pour réfléchir', qui: 'composé pour Pickwizz', licence: 'pw',
+    morceaux: [['son/jasmin.mp3', 'Thé au jasmin', 0, 0], ['son/dimanche.mp3', 'Dimanche lent', 0, 0], ['son/page.mp3', 'Page blanche', 0, 0], ['son/fenetre.mp3', 'Fenêtre ouverte', 0, 0], ['son/rue.mp3', 'Rue calme', 0, 0], ['son/matin.mp3', 'Petit matin', 0, 0], ['son/fil.mp3', 'Le fil des idées', 0, 0], ['son/valse.mp3', 'Valse du soir', 0, 0], ['son/tilleuls.mp3', 'Sous les tilleuls', 0, 0], ['son/galets.mp3', 'Galets', 0, 0]],
   },
 };
 export const ORDRE = Object.keys(PISTES);

@@ -155,7 +155,7 @@ export async function enFichier(quiz) {
     questions.push(!s ? x : q.video ? { ...x, video: { src: s, ...(q.video.debut && { debut: q.video.debut }), ...(q.video.fin && { fin: q.video.fin }), ...(q.video.son && { son: true }), ...(q.video.rideau && { rideau: true }), ...(q.video.muet && { muet: true }) } } : { ...x, image: s });
   }
   const fiches = []; for (const f of quiz.fiches || []) fiches.push({ titre: f.titre, longue: await valises(f.longue) });
-  return { id: quiz.id, titre: quiz.titre, sujet: quiz.sujet, ...(quiz.decor && { decor: quiz.decor }), ...identite(quiz), ...(quiz.vedette && { vedette: quiz.vedette }), ...(quiz.couleur && { couleur: quiz.couleur }), packs: quiz.packs, ...(Object.keys(quiz.parmi || {}).length && { parmi: quiz.parmi }), verrous: quiz.verrous, deblocage: quiz.deblocage, gagnants: quiz.gagnants, questions, ...(fiches.length && { fiches }) };
+  return { id: quiz.id, titre: quiz.titre, sujet: quiz.sujet, ...(quiz.decor && { decor: quiz.decor }), ...(quiz.musique && { musique: quiz.musique }), ...identite(quiz), ...(quiz.vedette && { vedette: quiz.vedette }), ...(quiz.couleur && { couleur: quiz.couleur }), packs: quiz.packs, ...(Object.keys(quiz.parmi || {}).length && { parmi: quiz.parmi }), verrous: quiz.verrous, deblocage: quiz.deblocage, gagnants: quiz.gagnants, questions, ...(fiches.length && { fiches }) };
 }
 export function telecharger(objet, titre) { const b = new Blob([JSON.stringify(objet, null, 1)], { type: 'application/json' }), a = h('a', { href: URL.createObjectURL(b), download: `${titre.replace(/[\\/:*?"<>|]/g, ' ').trim() || 'Questionnaire'}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000); }
 export async function emporter(quiz) {

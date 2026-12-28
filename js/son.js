@@ -2,11 +2,12 @@
 import { enSobre, estSobre, habiller } from './style.js';
 import { PISTES, ORDRE, TEMPO, BRUITS, adresses, gainDe } from './musique.js';
 import { AMBIANCES } from './ambiances.js';
+import { morceauxDe, musiqueValable, airDe } from './phonotheque.js';
 import { entendre, preparer, brancher, connu, aHumeur, partagee, humaine } from './echantillons.js';
 
 const CLE = 'kwizz-son';
 // Quatre volumes indépendants. musique ; joueurs : cris, gestes, moods, arrivées ; decor : fond sonore du lieu et ses bruitages ; jeu : gong, roulement, boutons.
-// piste : « lieu » = les musiques du décor ; « melange » = le jeu varie ; sinon une ambiance de PISTES, ou « aucune »
+// piste : « lieu » = les musiques du décor ; « melange » = le jeu varie ; sinon une ambiance de PISTES, un rayon ou un morceau de phonotheque.js, ou « aucune »
 const FAMILLES = ['joueurs', 'decor', 'jeu'];
 // Au départ : une guitare paisible, et des personnages qu'on devine sans qu'ils couvrent la musique. v : la version de ces choix de départ
 export const PISTE_DEPART = 'serres'; const VERSION = 2;
@@ -15,9 +16,12 @@ export const son = { v: VERSION, musique: 0.4, joueurs: 0.2, decor: 0.2, jeu: 0.
 export function rajeunir(x) { if (x.v === VERSION) return x; const y = { ...x, v: VERSION }; if (y.piste === 'lieu') delete y.piste; if (y.musique === 0.5) delete y.musique; for (const k of ['joueurs', 'decor']) if (y[k] > 0.2) delete y[k]; return y; }
 try { const x = JSON.parse(localStorage.getItem(CLE) || '{}'); if (!('fond' in x) && x.piste === 'melange') delete x.piste; if ('bruitages' in x) { for (const k of FAMILLES) x[k] ??= x.bruitages; delete x.bruitages; } /* l'ancien volume unique vaut pour les trois */ Object.assign(son, rajeunir(x)); } catch { /* navigation privée */ }
 // Un lieu sobre a ses propres musiques : le choix fait pour la fête attend son retour, et inversement
-const rayonMusique = () => (enSobre() ? 'pisteSobre' : 'piste'); export const pisteChoisie = () => son[rayonMusique()], choisirPiste = (id) => regler({ [rayonMusique()]: id });
-if (!['aucune', 'melange', 'lieu'].includes(son.pisteSobre) && !PISTES[son.pisteSobre]) son.pisteSobre = 'lieu';
-if (!['aucune', 'melange', 'lieu'].includes(son.piste) && !PISTES[son.piste]) son.piste = PISTE_DEPART; // un ancien choix qui n'existe plus
+const rayonMusique = () => (enSobre() ? 'pisteSobre' : 'piste'); export const pisteChoisie = () => imposee || son[rayonMusique()], choisirPiste = (id) => (imposee ? imposer(id) : regler({ [rayonMusique()]: id }));
+// Un questionnaire peut avoir sa musique : elle passe devant le réglage de l'appareil le temps de la partie, et ce qu'on choisit alors ne vaut que pour cette partie
+let imposee = null; export const musiqueImposee = () => imposee;
+export function imposer(id) { const avant = pisteChoisie(); imposee = id && musiqueValable(id) ? id : null; if (pisteChoisie() !== avant && voulue) { arreterPiste(0.25); demarrerPiste(); } prevenir(); }
+if (!musiqueValable(son.pisteSobre)) son.pisteSobre = 'lieu';
+if (!musiqueValable(son.piste)) son.piste = PISTE_DEPART; // un ancien choix qui n'existe plus
 const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(son)); } catch { /* idem */ } };
 const douceur = (v) => v * v; // l'oreille n'entend pas le volume de façon linéaire
 const force = (k) => (k === 'jeu' ? douceur(son[k]) : son[k]) * 0.9; // les joueurs et le décor descendent moins vite : à 20 %, on les entend encore, loin derrière la musique
@@ -680,10 +684,12 @@ let voulue = false, piste = null, tendu = 0, derniere = null, prochaine = null, 
 const platines = new Map(), positions = new Map(), rangs = {}; // rangs : le morceau en cours de chaque ambiance
 const prevenir = () => abonnes.forEach((f) => f(son));
 const audible = () => !son.muet && son.musique > 0 && !muette;
-const listeDe = (id) => (id[0] === '@' ? AMBIANCES[id.slice(1)].musiques.morceaux : PISTES[id].morceaux), rang = (id, d = 0) => ((rangs[id] || 0) + d) % listeDe(id).length;
+// Un rayon entier se joue dans le désordre, le même jusqu'à la fin de la séance : deux morceaux voisins ne se suivent pas à chaque fois
+const battus = new Map(), battreCartes = (L) => { const l = [...L]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const listeDe = (id) => (id[0] === '@' ? AMBIANCES[id.slice(1)].musiques.morceaux : id.startsWith('liste:') ? battus.get(id) || battus.set(id, battreCartes(morceauxDe(id))).get(id) : morceauxDe(id)), rang = (id, d = 0) => ((rangs[id] || 0) + d) % listeDe(id).length;
 export const pisteEnCours = () => (piste?.id[0] === '@' ? 'lieu' : piste?.id || null);
 export const musiqueEnPanne = () => enPanne;
-export const morceauEnCours = () => { if (!piste) return null; const P = PISTES[piste.id], m = piste.p.m; return { titre: m[1], qui: P?.qui || m[4], oeuvre: P?.oeuvre }; };
+export const morceauEnCours = () => { if (!piste) return null; const m = piste.p.m, a = airDe(m[0]); return { f: m[0], titre: a?.titre || m[1], qui: a?.qui || m[4] }; };
 
 function platine(m) {
   let p = platines.get(m[0]); if (p) { platines.delete(m[0]); platines.set(m[0], p); return p; } // la plus récente en dernier
@@ -717,7 +723,7 @@ function baisserSon(p, fondu) {
 }
 const choisir = () => {
   const voulu = pisteChoisie(); if (voulu === 'lieu') return AMBIANCES[decor] ? `@${decor}` : ORDRE[0];
-  if (voulu !== 'melange') return PISTES[voulu] ? voulu : ORDRE[0];
+  if (voulu !== 'melange') return morceauxDe(voulu) ? voulu : ORDRE[0];
   let id = prochaine; prochaine = null; while (!id || id === derniere) id = alea(ORDRE); return id;
 };
 function demarrerPiste(id = choisir(), fondu = 1.2) {

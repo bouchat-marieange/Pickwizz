@@ -3,6 +3,7 @@ import { h, ico, bouton, pastille, confirmer, avis, choix, reglerDuree, pluriel,
 import { etoiles } from './affiche.js';
 import { jouer } from './son.js';
 import { REPONSES, verifierQuiz, choixPacks } from './partie.js';
+import { direMusique, musiqueValable } from './phonotheque.js';
 import { identite, manqueIdentite, theme, publicDe, enPhrase } from './identite.js';
 import { tiroir, emporter, illustrer, blocIllustration, retenir, recevoir, jumelle } from './medias.js';
 import { ficheNue, blocNu, mediasDe, avecFiches, plein } from './fiches/modele.js';
@@ -25,7 +26,7 @@ export function manque(q) {
 
 // ================= la réserve de cet ordinateur =================
 const origine = (q) => q.origine || q, nue = (q) => ({ k: q.k, type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.info?.trim() && { info: q.info }), ...(q.credit && { credit: q.credit }), ...(q.caches?.length && !q.reserve && { caches: q.caches }), image: origine(q).image || null, video: origine(q).video || null, ...(ficheNue(q.fiche) && { fiche: ficheNue(q.fiche) }) }), libres = (z) => z.fiches?.length > 0 && { fiches: z.fiches.map((f) => ({ k: f.k, titre: f.titre || '', longue: (f.longue || []).map(blocNu) })) };
-const fiche = (z) => ({ id: z.id, titre: z.titre, sujet: z.sujet, decor: z.decor || null, ...identite(z), ...choixPacks(z), couleur: z.couleur, vedette: z.vedette, mien: true, modifie: Date.now(), ...(z.relecture && { relecture: z.relecture }), questions: z.questions.map(nue), ...libres(z) });
+const fiche = (z) => ({ id: z.id, titre: z.titre, sujet: z.sujet, decor: z.decor || null, ...(z.musique && { musique: z.musique }), ...identite(z), ...choixPacks(z), couleur: z.couleur, vedette: z.vedette, mien: true, modifie: Date.now(), ...(z.relecture && { relecture: z.relecture }), questions: z.questions.map(nue), ...libres(z) });
 export async function mesQuestionnaires() {
   let l; try { l = await tiroir.tout(CASIER); } catch { return []; } // navigation privée
   return l.sort((a, b) => b.modifie - a.modifie).map((z) => ({ id: z.id, mien: true, titre: z.titre || 'Sans titre', sujet: z.sujet, decor: z.decor, ...identite(z), couleur: z.couleur, vedette: z.vedette, n: z.questions.length, duree: z.questions.reduce((s, q) => s + q.duree, 0), manque: z.questions.filter(manque).length || (z.questions.length ? 0 : 1) }));
@@ -37,7 +38,7 @@ export const neuf = () => ({ id: `q${cle()}`, mien: true, titre: '', sujet: '', 
 // Un questionnaire du jeu ou d'un fichier ne se modifie jamais sur place : on en travaille une copie, illustrations comprises
 export async function copier(quiz) {
   const z = { ...neuf(), titre: `${quiz.titre.slice(0, 64)} (ma version)`, sujet: quiz.sujet, decor: quiz.decor, ...identite(quiz), ...choixPacks(quiz), questions: quiz.questions.map((q) => ({ ...nue({ ...q, k: cle() }), choix: quatre(q.choix) })) };
-  Object.assign(z, libres(quiz)); if (quiz.vedette) z.vedette = quiz.vedette; if (quiz.couleur) z.couleur = quiz.couleur;
+  Object.assign(z, libres(quiz)); if (quiz.vedette) z.vedette = quiz.vedette; if (quiz.couleur) z.couleur = quiz.couleur; if (quiz.musique) z.musique = quiz.musique;
   for (const [i, q] of quiz.questions.entries()) if (q.reserve) try { await tiroir.poser(`${z.id}|#${z.questions[i].k}`, q.reserve); } catch { /* l'illustration d'origine reste */ }
   for (const b of mediasDe(quiz)) if (b.reserve) try { await tiroir.poser(`${z.id}|#${b.k}`, b.reserve); } catch { /* le média d'origine reste */ } return z;
 }
@@ -113,7 +114,10 @@ export async function atelier(z, { montrer, surFin, fiche: remplirFiche, i: debu
   // Le thème, la difficulté et le public tiennent sur une ligne ; un clic rouvre la fiche, puis l'éditeur revient où il en était
   const carteId = h('button.ed-id', { type: 'button', title: 'Modifier la fiche du quiz', onclick: async () => { jouer('clic'); await enregistrer(); if (await remplirFiche()) { change = true; await enregistrer(); } montrer('editeur', racine); racine.querySelector('.ed-titre').value = z.titre; majId(); carteId.focus(); } });
   const majId = () => { const m = manqueIdentite(z); carteId.classList.toggle('manque', m.length > 0); carteId.replaceChildren(...(m.length ? [ico('fiche'), h('span', {}, `Il manque ${enPhrase(m)}`)] : [etoiles(z.niveau), h('span', {}, `${theme(z.theme).nom}, ${publicDe(z.ages).toLowerCase()}`)]), h('u', {}, m.length ? 'Compléter' : 'Modifier')); }; majId();
-  const racine = h('div.ed', {}, h('header', {}, bouton('Terminer', () => finir(false), { icone: 'retour', classe: 'papier' }), h('div.ed-nom', {}, champ('Titre du questionnaire', 'titre', 80, { class: 'ed-titre' }), carteId), etat, pastille('telecharger', 'Enregistrer le fichier', async () => { await enregistrer(); emporter({ ...z, titre: z.titre.trim() || 'Mon questionnaire', ...choixPacks(z) }); }), bouton('Jouer', () => finir(true), { icone: 'lecture', classe: 'ed-jouer' })),
+  // La musique du quiz : on l'entend en la choisissant, puis elle attend la partie
+  const carteMus = h('button.ed-id', { type: 'button', title: 'Choisir la musique de ce quiz', onclick: async () => { jouer('clic'); const { panneauMusique } = await import('./musique-choix.js'); panneauMusique({ quiz: z, change: () => { majMus(); change = true; enregistrer(); }, surFermer: () => carteMus.focus() }); } });
+  const majMus = () => { const m = z.musique && musiqueValable(z.musique); carteMus.replaceChildren(ico('note'), h('span', {}, m ? direMusique(z.musique).nom : 'Aucune musique imposée'), h('u', {}, m ? 'Modifier' : 'Choisir')); }; majMus();
+  const racine = h('div.ed', {}, h('header', {}, bouton('Terminer', () => finir(false), { icone: 'retour', classe: 'papier' }), h('div.ed-nom', {}, champ('Titre du questionnaire', 'titre', 80, { class: 'ed-titre' }), h('div.ed-sous', {}, carteId, carteMus)), etat, pastille('telecharger', 'Enregistrer le fichier', async () => { await enregistrer(); emporter({ ...z, titre: z.titre.trim() || 'Mon questionnaire', ...choixPacks(z) }); }), bouton('Jouer', () => finir(true), { icone: 'lecture', classe: 'ed-jouer' })),
     h('nav.ed-rail', { 'aria-label': 'Questions' }, rail, bouton('Ajouter', () => ajouter(), { icone: 'plus', titre: 'Ajouter une question' })), h('main.ed-scene', {}, carte, aide, dalles), cote);
   // Une image copiée se colle directement dans la question
   racine.addEventListener('paste', async (e) => { const f = [...(e.clipboardData?.files || [])][0]; if (!f || !/^(image|video|audio)\//.test(f.type)) return; e.preventDefault(); const r = await recevoir(f); if (r) { await retenir(z, Q(), r); dessinerCarte(); toucher(); } });

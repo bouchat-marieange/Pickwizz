@@ -73,7 +73,7 @@ def basse(P, t, m, d, v=0.5):
     """Contrebasse pincée : la corde glisse d'un rien avant de se poser."""
     f0 = hz(m); r = P.r; t += r.normal(0, 0.008); k = np.arange(int((d + 0.25) * SR)) / SR; g = f0 * (1 + 0.006 * np.exp(-k * 26)); ph = TAU * np.cumsum(g) / SR; x = np.zeros(len(k))
     for q, a, dv in ((1, 1, 1), (2, 0.55, 1.5), (3, 0.24, 2.3), (4, 0.12, 3.4), (5, 0.05, 5)): x += a * np.sin(q * ph + 0.3 * q) * np.exp(-k * 1.5 * dv)
-    x *= (1 - np.exp(-k / 0.006)) * np.where(k < d, 1, np.exp(-(k - d) * 18)); b = adoucir(r.normal(0, 1, len(k)), 700) * np.exp(-k * 55); P.pose(t, (x + 0.35 * b) * 0.2, 0.05, 0.16, v)
+    x *= (1 - np.exp(-k / 0.006)) * np.where(k < d, 1, np.exp(-(k - d) * 18)); b = adoucir(r.normal(0, 1, len(k)), 700) * np.exp(-k * 55) * (1 - np.exp(-k / 0.002)); P.pose(t, (x + 0.35 * b) * 0.2, 0.05, 0.16, v)
 
 def salle(x, T=3.0, pre=0.028, fc=5200, graine=5):
     """Une grande salle : premières réflexions, puis une queue dont l'aigu s'éteint avant le grave."""
@@ -85,9 +85,9 @@ def salle(x, T=3.0, pre=0.028, fc=5200, graine=5):
         for _ in range(9): i = int((0.008 + 0.06 * r.random()) * SR); h[i, c] += r.choice([-1, 1]) * 5 * (1 - i / (0.075 * SR))
     h /= np.sqrt((h ** 2).sum(0)); M = len(x) + L; F = 1 << int(np.ceil(np.log2(M))); y = np.fft.irfft(np.fft.rfft(x, F, axis=0) * np.fft.rfft(h, F, axis=0), F, axis=0)[:len(x)]; d = int(pre * SR); return np.vstack([np.zeros((d, 2)), y[:-d]])
 
-def finir(P, nom, dossier, T=3.0, mouille=0.55, chaud=0.0):
-    x = P.sec + mouille * salle(P.rev, T); X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR); X *= ((f / 34) ** 4 / (1 + (f / 34) ** 4) * (1 + chaud * np.exp(-((np.log(np.maximum(f, 1) / 210)) / 0.7) ** 2)) * (1 + 0.9 / (1 + (1100 / np.maximum(f, 1)) ** 2)) / np.sqrt(1 + (f / 11500) ** 6))[:, None]; x = np.fft.irfft(X, len(x), axis=0); c = x.mean(1, keepdims=True); x = c + (x - c) * 0.62  # largeur contenue : reste plein sur une enceinte seule
-    F = 1102; e = (x[:len(x) // F * F].mean(1).reshape(-1, F) ** 2).mean(1); act = e[e > 1e-5 * e.max()]; g = 10 ** (-22 / 20) / np.sqrt(act.mean()); x *= g; pic = np.abs(x).max(); lim = 10 ** (-3 / 20)
+def finir(P, nom, dossier, T=3.0, mouille=0.55, chaud=0.0, clair=0.9, cible=-22, large=0.62):
+    x = P.sec + mouille * salle(P.rev, T); X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(len(x), 1 / SR); X *= ((f / 34) ** 4 / (1 + (f / 34) ** 4) * (1 + chaud * np.exp(-((np.log(np.maximum(f, 1) / 210)) / 0.7) ** 2)) * (1 + clair / (1 + (1100 / np.maximum(f, 1)) ** 2)) / np.sqrt(1 + (f / 11500) ** 6))[:, None]; x = np.fft.irfft(X, len(x), axis=0); c = x.mean(1, keepdims=True); x = c + (x - c) * large  # largeur contenue : reste plein sur une enceinte seule
+    F = 1102; e = (x[:len(x) // F * F].mean(1).reshape(-1, F) ** 2).mean(1); act = e[e > 1e-5 * e.max()]; g = 10 ** (cible / 20) / np.sqrt(act.mean()); x *= g; pic = np.abs(x).max(); lim = 10 ** (-3 / 20)
     if pic > lim: s = lim * 0.72; a = np.abs(x); x = np.where(a > s, np.sign(x) * (s + (lim - s) * np.tanh((a - s) / (lim - s))), x)
     i = int(3.5 * SR); x[-i:] *= (np.cos(np.linspace(0, np.pi, i)) * 0.5 + 0.5)[:, None]; w = (np.clip(x, -1, 1) * 32767).astype('<i2').tobytes(); s = os.path.join(dossier, nom + '.mp3')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'libmp3lame', '-q:a', '4', '-metadata', 'title=' + TITRES[nom], '-metadata', 'artist=Pickwizz', s], input=w, check=True)

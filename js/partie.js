@@ -71,7 +71,7 @@ export function verifierQuiz(q) {
     questions.push({ type, texte: String(x.texte || '').trim(), choix, bonnes: type === 'sondage' ? [] : bonnes, duree: Math.min(900, Math.max(5, Math.round(+x.duree) || 20)), x: type === 'sondage' ? 0 : [0, 1, 2].includes(x.x) ? x.x : 1, ...illustration(x), info: ligne(x.info, 300), credit: ligne(x.credit, 200), ...(/^[a-z0-9]{4,12}$/.test(x.k) && { k: x.k }) }); const fiche = nettoyerFiche(x.fiche, illustration); if (fiche) questions.at(-1).fiche = fiche;
   });
   if (!questions.length) erreurs.push('Ce questionnaire est vide.'); const fiches = nettoyerLibres(q.fiches, illustration);
-  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, ...(q.mien === true && { mien: true }), ...identite(q), ...choixPacks(q), questions, ...(fiches.length && { fiches }) } };
+  return { erreurs, quiz: erreurs.length ? null : { id: String(q.id || 'perso'), titre: String(q.titre || 'Mon questionnaire').slice(0, 80), sujet: String(q.sujet || '').slice(0, 140), decor: typeof q.decor === 'string' ? q.decor : null, ...(typeof q.musique === 'string' && /^[^\s<>"]{1,400}$/.test(q.musique) && { musique: q.musique }), ...(q.mien === true && { mien: true }), ...identite(q), ...choixPacks(q), questions, ...(fiches.length && { fiches }) } };
 }
 export function melanger(l, r = Math.random) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const vraiFaux = (q) => q.choix.length === 2 && q.choix.every((c) => /^(vrai|faux|oui|non)$/i.test(c));

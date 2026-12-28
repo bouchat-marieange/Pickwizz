@@ -227,13 +227,15 @@ Au-delà de 22 joueurs (ou de 12 si l'ordinateur peine), la piste passe en **mod
 
 Les cris des personnages, les bruitages et les fonds sonores sont de vrais enregistrements, réglés au même volume. Seul le robot garde une voix fabriquée. Un fond ou un cri déplaît ? Coupe « Fond sonore du lieu » dans « Son et musique », ou retire la ligne dans `js/cris.js` ou `js/ambiances.js`.
 
-Par défaut, le jeu s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique. On peut aussi suivre les musiques du décor, ou choisir parmi dix autres ambiances de réflexion : piano, guitare classique et acoustique, lo-fi, Bach, bossa, jazz, folk, orchestre. On en choisit une avec le bouton haut-parleur, ou on laisse le jeu varier. Un morceau interrompu reprend plus tard là où il s'était arrêté.
+Par défaut, le jeu s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique. Le bouton haut-parleur mène à la **bibliothèque musicale** : les 189 morceaux du jeu, y compris ceux des décors, rangés en 15 styles (réflexion, nappes douces, piano, classique, guitare, lo-fi, jazz, voyages, aventure, mystère, électro, funk et rock, jeux vidéo, film muet, fêtes) et trois rythmes (calme, modéré, entraînant). On y cherche un titre, un musicien, un instrument ou un décor. Un clic fait entendre et choisit à la fois : un seul morceau en boucle, une sélection comme « Étangs d'Ixelles », ou tout un style dans le désordre. On peut aussi suivre les musiques du décor, laisser le jeu varier ou couper la musique. Un morceau interrompu reprend plus tard là où il s'était arrêté.
 
-Cinq morceaux calmes (piano, harpe, cordes, contrebasse) ont été composés pour les lieux corporate : c'est l'ambiance « Galeries Saint-Hubert ». Ils sont dans le dossier `son/`, calculés note à note par `outils/musiques.py`, donc sans droits à payer et lisibles sans Wikimedia.
+La musique se choisit à trois moments : à tout instant avec le bouton haut-parleur, dans « Préparer » avant de lancer la partie, et dans l'éditeur, sous le titre du quiz. Dans ce dernier cas, elle reste attachée au quiz et part avec lui dans le fichier enregistré. Pendant la partie, elle passe devant le réglage de l'ordinateur ; on peut encore en changer, pour cette partie seulement.
+
+Vingt-cinq morceaux calmes ont été composés pour le jeu. Cinq (piano, harpe, cordes, contrebasse) accompagnent les lieux corporate : c'est la sélection « Galeries Saint-Hubert », calculée par `outils/musiques.py`. Dix sont des nappes pour réfléchir, sans mélodie à suivre ni attaque sèche : c'est la sélection « Étangs d'Ixelles », calculée par `outils/nappes.py`. Dix autres n'ont aucune nappe : guitare, piano jazz, contrebasse, vibraphone ou marimba, avec des silences entre les phrases ; c'est le style « Réflexion » et la sélection « Jardins de la Cambre », calculée par `outils/reflexions.py`. Tous sont dans le dossier `son/`, donc sans droits à payer et lisibles sans Wikimedia.
 
 Tous les autres morceaux sont de vrais enregistrements, lus en direct depuis [Wikimedia Commons](https://commons.wikimedia.org/), donc il faut une connexion sur le grand écran (les GSM ne jouent que les bruitages). Tous sont dans le domaine public ou sous licence Creative Commons sans restriction commerciale. Les auteurs, les titres et les licences s'affichent dans « Son et musique » : garde ces listes si tu réutilises le projet, les licences CC BY le demandent.
 
-Pour ajouter un morceau, complète `PISTES` dans `js/musique.js`, puis ouvre `outils/sons.html?quoi=mus` : la page calcule le réglage de volume à recopier.
+Pour ajouter un morceau, complète `PISTES` dans `js/musique.js`, puis ouvre `outils/sons.html?quoi=mus` : la page calcule le réglage de volume à recopier. Range-le ensuite dans un style de `js/phonotheque.js`, avec son rythme ; un test signale tout morceau oublié.
 
 La tension vient de la musique, qui accélère un peu. Au chrono d'atelier s'ajoutent une vraie horloge, puis un vrai battement de cœur. Elle monte pendant les **5 dernières minutes** d'un chrono d'au moins 15 minutes. Pour un temps plus court, elle occupe environ le dernier tiers (7 secondes au minimum). Le réglage se trouve dans `fenetre()`, dans `js/musique.js`.
 
@@ -275,6 +277,7 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 
 - `js/avatar/` : personnages, accessoires, gestuelle (`caractere.js`), identité (`catalogue.js`)
 - `js/musique.js` : catalogue des musiques, licences, tension
+- `js/phonotheque.js` : styles et rythmes de tous les morceaux ; `js/musique-choix.js` : la fenêtre de la bibliothèque musicale
 - `js/son.js` : lecteur de musique, bruitages, voix
 - `js/moods.js` : les émotions et leurs objets
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu

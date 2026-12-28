@@ -7,7 +7,9 @@ import { pathToFileURL } from 'node:url';
 import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube, choixPacks, packsDuLieu, DU_LIEU, PACKS_DEPART } from '../js/partie.js';
 import { pack, TOUS, membres, detaillable, DE_BASE, famille } from '../js/packs/charger.js';
 import { PACKS } from '../js/packs/liste.js';
-import { son, rajeunir, PISTE_DEPART } from '../js/son.js';
+import { son, rajeunir, PISTE_DEPART, pisteChoisie, choisirPiste, imposer, musiqueImposee } from '../js/son.js';
+import { AMBIANCES } from '../js/ambiances.js';
+import { AIRS, STYLES, RYTHMES, SPECIAUX, morceauxDe, airsDe, musiqueValable, direMusique } from '../js/phonotheque.js';
 import { fenetre, tension, TEMPO, PISTES, BRUITS, LICENCES, adresses, fiche, gainDe } from '../js/musique.js';
 
 const Q = { titre: 'T', questions: [
@@ -76,6 +78,23 @@ test('chaque musique a son musicien, sa licence, une adresse sûre et un volume 
   }
   for (const f of [...vus, ...Object.values(BRUITS).map((b) => b.fichier)]) { if (f.startsWith('son/')) { assert.equal(adresses(f).length, 1); assert.ok(adresses(f)[0].endsWith('/' + f)); continue; } assert.match(f, /^([0-9a-f])\/\1[0-9a-f]\/[^/]+\.(ogg|mp3|flac)$/); for (const u of adresses(f)) assert.ok(u.startsWith('https://upload.wikimedia.org/wikipedia/commons/') && !/\s/.test(u), u); assert.match(adresses(f)[0], /\.mp3$/); }
   for (const b of Object.values(BRUITS)) assert.ok(b.qui && b.titre && LICENCES[b.licence]);
+});
+test('la bibliothèque musicale contient chaque morceau du jeu une seule fois, rangé par style et par rythme', () => {
+  const tous = new Set([...Object.values(PISTES).flatMap((P) => P.morceaux), ...Object.values(AMBIANCES).flatMap((A) => A.musiques.morceaux)].map((m) => m[0])), ranges = AIRS.map((a) => a.f);
+  assert.equal(new Set(ranges).size, ranges.length, 'un morceau rangé deux fois'); assert.deepEqual([...tous].filter((f) => !ranges.includes(f)), [], 'un morceau oublié'); assert.equal(ranges.length, tous.size); assert.equal(STYLES.reduce((n, s) => n + s.airs.length, 0), ranges.length, 'un titre qui ne correspond à rien');
+  for (const a of AIRS) { assert.ok(RYTHMES[a.rythme] && a.titre && a.qui && a.phrase, a.f); assert.equal(a.m.length, 6, a.titre); assert.ok(LICENCES[a.m[5]], a.titre); }
+  const listes = STYLES.flatMap((s) => s.listes || []); assert.deepEqual([...listes].sort(), Object.keys(PISTES).sort(), 'chaque ambiance est rangée dans un style');
+});
+test('les dix nappes et les dix pièces de réflexion sont là, et chaque choix de musique mène à des morceaux', () => {
+  assert.equal(PISTES.etangs.morceaux.length, 10); for (const [f] of PISTES.etangs.morceaux) { const a = AIRS.find((x) => x.f === f); assert.equal(a.style, 'nappes'); assert.equal(a.rythme, 1); }
+  assert.equal(PISTES.cambre.morceaux.length, 10); for (const [f] of PISTES.cambre.morceaux) { const a = AIRS.find((x) => x.f === f); assert.equal(a.style, 'reflexion'); assert.equal(a.rythme, 1); } assert.equal(airsDe('reflexion').length, 10); assert.equal(STYLES[0].id, 'reflexion', 'le premier rayon de la bibliothèque');
+  assert.equal(morceauxDe('etangs').length, 10); assert.deepEqual(morceauxDe(`air:${AIRS[0].f}`), [AIRS[0].m]); assert.equal(morceauxDe('liste:tout:1').length, airsDe('tout', 1).length); assert.ok(morceauxDe('liste:nappes:0').length >= 15);
+  for (const id of ['liste:rien:0', 'liste:nappes:3', 'air:rien.mp3', 'constructor', '', null, 'n’importe quoi']) { assert.equal(morceauxDe(id), null, String(id)); assert.equal(musiqueValable(id), false, String(id)); }
+  for (const id of [...Object.keys(SPECIAUX), ...Object.keys(PISTES), 'liste:jazz:2', `air:${AIRS[20].f}`]) { assert.ok(musiqueValable(id), id); assert.ok(direMusique(id).nom && direMusique(id).phrase, id); }
+});
+test('un quiz peut emporter sa musique : elle passe devant le réglage de l’appareil, sans le changer', () => {
+  const q = { titre: 'T', questions: [{ type: 'quiz', texte: 'Q ?', choix: ['a', 'b'], bonnes: [0], duree: 20 }] }; assert.equal(verifierQuiz({ ...q, musique: 'etangs' }).quiz.musique, 'etangs'); assert.ok(!('musique' in verifierQuiz(q).quiz)); for (const m of [3, 'a b', '<b>', 'x'.repeat(500)]) assert.ok(!('musique' in verifierQuiz({ ...q, musique: m }).quiz));
+  const depart = pisteChoisie(); imposer('etangs'); assert.equal(pisteChoisie(), 'etangs'); choisirPiste('canal'); assert.equal(pisteChoisie(), 'canal'); assert.equal(son.piste, 'serres', 'le réglage de l’appareil n’a pas bougé'); imposer('inconnue'); assert.equal(musiqueImposee(), null); imposer(null); assert.equal(pisteChoisie(), depart);
 });
 test('un joueur retiré ne revient pas quand la piste est fermée, les autres gardent leur place', () => {
   const { p } = monter(); p.rejoindre(pid(1), 'Ada', {}); p.rejoindre(pid(2), 'Bob', {}); p.lancer(); p.exclure(pid(2)); p.reglages.verrou = true;

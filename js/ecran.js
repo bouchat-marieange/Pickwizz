@@ -8,7 +8,9 @@ import { portrait } from './avatar/studio.js';
 import { PERSONNAGES, EMPLACEMENTS, hasard, vedetteSure } from './avatar/catalogue.js';
 import { chargerSupers } from './avatar/perso.js';
 import { Robot } from './robots.js';
-import { jouer, effet, bruitages, manieres, ambiance, preparer, prechauffer, voix, reveiller, eveille, son, regler, lancerMusique, arreterMusique, tendreMusique, attenuer, silence, pisteEnCours, pisteChoisie, surReglage, PISTES } from './son.js';
+import { jouer, effet, bruitages, manieres, ambiance, preparer, prechauffer, voix, reveiller, eveille, son, regler, lancerMusique, arreterMusique, tendreMusique, attenuer, silence, pisteEnCours, pisteChoisie, surReglage, imposer } from './son.js';
+import { direMusique } from './phonotheque.js';
+import { panneauMusique } from './musique-choix.js';
 import { tension, fenetre } from './musique.js';
 import { panneauSon, boutonSon } from './reglages.js';
 import { resteSignature, reglerSignature, depart } from './signature.js';
@@ -81,7 +83,7 @@ async function quitter() {
   const p = jeu.partie; if (!p) return accueil(); if (p.joueurs.size && p.phase !== 'podium' && !(await confirmer('Quitter la partie ?', 'Les GSM seront déconnectés et les points effacés.', 'Quitter'))) return;
   fermerPartie(); accueil();
 }
-function fermerPartie() { bruitages(true); fermerFiche(); rangerMedia(); prevoir(null); jeu.robots.forEach((r) => r.fermer()); jeu.robots = []; jeu.central?.fermer(); jeu.central = jeu.partie = null; majVolet(); piste.oublier(); piste.ranger(); piste.vider(); arreterMusique(); piste.tendre(0); document.body.classList.remove('tendu'); montrerCarton(false); majPause(); }
+function fermerPartie() { bruitages(true); fermerFiche(); rangerMedia(); prevoir(null); jeu.robots.forEach((r) => r.fermer()); jeu.robots = []; jeu.central?.fermer(); jeu.central = jeu.partie = null; majVolet(); piste.oublier(); piste.ranger(); piste.vider(); arreterMusique(); imposer(null); piste.tendre(0); document.body.classList.remove('tendu'); montrerCarton(false); majPause(); }
 
 // ================= accueil =================
 // Sept figurants attendent sur la piste. Au cinéma et à la bibliothèque, ce sont des humains.
@@ -151,7 +153,7 @@ async function ouvrirQuiz(q) {
   apercu(vu, { portraitDe, lancer: async () => demarrer(await preparerPacks(quiz)), questions: async () => quiz.questions, actions: [{ t: 'Garder dans « Mes quiz »', i: 'plus', f: async () => { const z = await copier({ ...quiz, vedette: vu.vedette }); z.titre = quiz.titre; await garderMien(z); biblio('miens'); avis('Ce quiz est rangé dans « Mes quiz ».', { icone: 'coche' }); } }] });
 }
 const lireQuiz = async (q) => { if (q.mien) return ouvrirMien(q.id); const r = await fetch(q.fichier ? encodeURI(q.fichier) : `quiz/${q.id}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
-const entrer = async (quiz) => { await preparerPacks(quiz); if (jeu.partie) { jeu.partie.recommencer(quiz); allerAu(lieu()); offrir(); salon(); } else demarrer(quiz); };
+const entrer = async (quiz) => { await preparerPacks(quiz); if (jeu.partie) { jeu.partie.recommencer(quiz); imposer(quiz.musique); allerAu(lieu()); offrir(); salon(); } else demarrer(quiz); };
 // Écrire ou modifier un questionnaire. Depuis le salon, les GSM restent en ligne et retrouvent la version à jour.
 async function editer(z, i = 0) { bMaison.hidden = true; piste.oublier(); piste.ranger(); piste.noms(false); await ecrire(z, { montrer, i, fiche: () => ficheQuiz(z, { montrer, portraitDe, fin: 'Garder la fiche' }), surFin: async (quiz, lancer) => { if (jeu.partie && !lancer) { if (quiz) return entrer(quiz); avis('Il reste des questions à compléter : la partie garde la version d’avant.', { icone: 'questions', duree: 6 }); return salon(); } if (lancer) return entrer(quiz); biblio('miens'); } }); }
 async function modifier(q) {
@@ -177,7 +179,7 @@ async function changerPacks(quiz) { await chargerPacks(quiz.packs); if (jeu.part
 function suivreLieu() { const q = jeu.partie?.quiz; if (!q) return figurants(); const avant = JSON.stringify([q.packs, q.parmi, q.verrous]); retrouver(q, lieuActuel); if (JSON.stringify([q.packs, q.parmi, q.verrous]) !== avant) changerPacks(q); }
 
 function demarrer(quiz) {
-  const code = params.get('code') || nouveauCode(), p = (jeu.partie = new Partie({ quiz, code, reglages })); piste.vider(); allerAu(lieu());
+  const code = params.get('code') || nouveauCode(), p = (jeu.partie = new Partie({ quiz, code, reglages })); imposer(quiz.musique); piste.vider(); allerAu(lieu());
   p.surChange = (phase) => { bruitages(!['intro', 'question', 'fiche'].includes(p.phase)); /* une question à l'écran : seule la musique reste */ if (!['pause', 'temps', 'extrait', 'gel', 'reprise'].includes(phase)) couperVoix(); majPause(phase); if (['salon', 'intro', 'classement', 'podium', 'fiche'].includes(phase)) fermerFiche(); ({ salon, intro, question, resultat, fiche: ficheEnJeu, classement, podium })[phase]?.(); if (phase !== 'question') rangerMedia(phase); if (['pause', 'temps', 'gel', 'reprise'].includes(phase)) majChrono(true); if (phase === 'extrait') majExtrait(); diffuser(); };
   p.surJoueur = (quoi, j) => {
     if (quoi === 'arrive') { piste.ajouter(j.pid, j.avatar, j.nom); preparer(j.avatar.p); regrouper(); jouer('arrive'); if (etape !== 'salon') avis(`${j.nom} ${selon('rejoint la piste', 'a rejoint la partie')}`, { icone: 'personnes' }); }
@@ -240,7 +242,7 @@ async function salon() {
 }
 // Tout ce qui se règle avant de jouer, à un seul endroit. Rien n'est obligatoire : le quiz arrive prêt.
 function panneauPreparer() {
-  const q = jeu.partie.quiz, n = q.questions.filter((x) => x.image || x.video).length, L = [['palette', 'Style du jeu', enSobre() ? 'Corporate : sobre, avec des pions' : 'Festif : personnages et fête', panneauStyle], ['corps', enSobre() ? 'Pions' : 'Personnages', pluriel(q.packs.length, 'pack au choix', 'packs au choix'), () => panneauPacks(q, changerPacks, lieuActuel)], ['decor', 'Décor', NOMS_DECORS[lieuActuel].nom, panneauDecor], ['voix', 'Lecture à voix haute', 'Qui lit les questions, et avec quelle voix', () => panneauVoix({ question: q.questions[0], questions: q.questions, surFermer: enregistrerVoix })], ['reglages', 'Règles du jeu', 'Points, temps, ordre des réponses', panneauReglages],
+  const q = jeu.partie.quiz, n = q.questions.filter((x) => x.image || x.video).length, L = [['palette', 'Style du jeu', enSobre() ? 'Corporate : sobre, avec des pions' : 'Festif : personnages et fête', panneauStyle], ['corps', enSobre() ? 'Pions' : 'Personnages', pluriel(q.packs.length, 'pack au choix', 'packs au choix'), () => panneauPacks(q, changerPacks, lieuActuel)], ['decor', 'Décor', NOMS_DECORS[lieuActuel].nom, panneauDecor], ['note', 'Musique', direMusique(pisteChoisie()).nom, panneauMusique], ['voix', 'Lecture à voix haute', 'Qui lit les questions, et avec quelle voix', () => panneauVoix({ question: q.questions[0], questions: q.questions, surFermer: enregistrerVoix })], ['reglages', 'Règles du jeu', 'Points, temps, ordre des réponses', panneauReglages],
     ['image', 'Illustrations', n ? pluriel(n, 'image ou vidéo', 'images et vidéos') : 'Aucune pour l’instant', () => panneauIllustrations(q)], ['ecrire', 'Questions', `Relire ou modifier les ${q.questions.length}`, modifierCelui], avecFiches(q) && ['fiche', 'Fiches en PDF', 'À imprimer ou à distribuer', fichesPDF]].filter(Boolean);
   const d = feuillet('Préparer la partie', h('div.prep-l', {}, L.map(([i, nom, aide, f]) => h('button', { type: 'button', onclick: () => { jouer('clic'); d.fermer(); setTimeout(f, 170); } }, ico(i), h('span', {}, h('b', {}, nom), h('small', {}, aide))))), { classe: 'prep' });
 }
@@ -426,7 +428,7 @@ function ouvrirAtelier() {
   bMaison.hidden = false; atelier = { duree: 20 * 60, reste: 20 * 60, lance: false, pause: false }; piste.oublier(); piste.annoncer('Au travail !'); piste.vue('accueil'); piste.chrono(1, { regime: 'veille' }); piste.ronde(undefined, { max: 1.25 });
   const v = h('p.atelier-duree', {}, '20 min'), c = curseur({ min: 1, max: 120, valeur: 20, nom: 'Durée en minutes', format: (x) => `${x} min`, change: (x) => poser(x, false) }), ch = choix([5, 10, 15, 20, 30, 45, 60, 90].map((x) => ({ v: x, t: `${x} min` })), 20, (x) => poser(x), { nom: 'Durées courantes' }), a = h('p.aide'), poser = (x, maj = true) => { atelier.duree = atelier.reste = x * 60; v.textContent = `${x} min`; ch.definir(x); if (maj) c.definir(x); a.textContent = texte(); };
   const texte = () => (atelier.duree >= 860 ? 'La musique se tend pendant les 5 dernières minutes.' : `La musique se tend quand il reste ${duree(Math.round(fenetre(atelier.duree)))}.`); a.textContent = texte();
-  const but = h('input.champ', { type: 'text', maxlength: 90, placeholder: 'Par exemple : terminer la feuille 2 par groupes', 'aria-label': 'Consigne à afficher' }), m = h('button.btn.papier', { type: 'button', onclick: () => { jouer('clic'); panneauSon(); } }), majM = () => m.replaceChildren(ico('note'), h('span', {}, pisteChoisie() === 'melange' ? 'Musique : au choix du jeu' : son.piste === 'aucune' ? 'Sans musique' : `Musique : ${PISTES[son.piste].nom}`)); majM(); atelier.fin = surReglage(majM);
+  const but = h('input.champ', { type: 'text', maxlength: 90, placeholder: 'Par exemple : terminer la feuille 2 par groupes', 'aria-label': 'Consigne à afficher' }), m = h('button.btn.papier', { type: 'button', onclick: () => { jouer('clic'); panneauMusique(); } }), majM = () => m.replaceChildren(ico('note'), h('span', {}, pisteChoisie() === 'aucune' ? 'Sans musique' : `Musique : ${direMusique(pisteChoisie()).nom}`)); majM(); atelier.fin = surReglage(majM);
   montrer('atelier-prepare', h('div.panneau-atelier.ticket', {}, h('h1', {}, 'Chrono d’atelier'), h('p', {}, 'Une musique pour réfléchir, et la guirlande de la piste qui s’éteint au fil du temps.'), v, c, ch, a, h('label.etiquette', {}, 'Consigne affichée', but), h('div.rang', {}, m, bouton('Lancer le chrono', () => lancerAtelier(but.value.trim()), { icone: 'lecture', classe: 'grand', son: null }))));
 }
 const duree = (s) => (s >= 60 ? `${pluriel(Math.floor(s / 60), 'minute')}${s % 60 ? ` ${Math.round(s % 60)} s` : ''}` : `${Math.round(s)} secondes`);
