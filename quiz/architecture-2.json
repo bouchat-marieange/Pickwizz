@@ -1,0 +1,426 @@
+{
+ "id": "architecture-2",
+ "titre": "Architecture - Partie 2",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "À Prague, cette « maison qui danse » est signée Vlado Milunić et…",
+   "duree": 15,
+   "choix": [
+    "Rem Koolhaas",
+    "Peter Cook",
+    "Frank Gehry",
+    "Hundertwasser"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tanzendes_Haus_2023.jpg/1280px-Tanzendes_Haus_2023.jpg",
+   "credit": "Photo : Danny Alexander Lettkemann, Architekt, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Terminée en 1996, elle est surnommée « Ginger et Fred », comme les danseurs Ginger Rogers et Fred Astaire."
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de temps a-t-il fallu pour rouvrir Notre-Dame de Paris après l’incendie ?",
+   "duree": 15,
+   "choix": [
+    "Trois ans",
+    "Dix-huit mois",
+    "Un peu plus de cinq ans",
+    "Dix ans"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Incendie le 15 avril 2019, réouverture en décembre 2024. Environ 2 000 chênes ont servi à refaire la flèche et la charpente."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des colonnes comme des mains levées : de qui est la cathédrale de Brasilia ?",
+   "duree": 15,
+   "choix": [
+    "Oscar Niemeyer",
+    "Le Corbusier",
+    "Luis Barragán",
+    "Lina Bo Bardi"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Catedral_Metropolitana_de_Brasilia.jpg/1280px-Catedral_Metropolitana_de_Brasilia.jpg",
+   "credit": "Photo : Tissiana de A. de Souza, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Seize colonnes courbes en béton. Niemeyer a dessiné les grands bâtiments de Brasilia, la capitale inaugurée en 1960."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel était le vrai nom de Le Corbusier ?",
+   "duree": 15,
+   "choix": [
+    "Robert Mallet-Stevens",
+    "Auguste Perret",
+    "Pierre Chareau",
+    "Charles-Édouard Jeanneret"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Né en Suisse en 1887, il prend ce pseudonyme vers 1920. Il est devenu français en 1930."
+  },
+  {
+   "type": "quiz",
+   "texte": "À New York, qui a imaginé cet escalier géant de près de 2 500 marches ?",
+   "duree": 15,
+   "choix": [
+    "Santiago Calatrava",
+    "Bjarke Ingels",
+    "Renzo Piano",
+    "Thomas Heatherwick"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Hudson_Yards_Plaza_March_2019_53.jpg/1280px-Hudson_Yards_Plaza_March_2019_53.jpg",
+   "credit": "Photo : Epicgenius, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le Vessel (2019) ne mène nulle part : on y monte pour regarder. Il a été fermé plusieurs fois, le temps d’ajouter des protections."
+  },
+  {
+   "type": "quiz",
+   "texte": "Le Corbusier a inventé une règle de mesure tirée du corps humain. Son nom ?",
+   "duree": 15,
+   "choix": [
+    "Le Cubitus",
+    "Le Modulor",
+    "Le Corbumètre",
+    "Le Radian"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Elle part d’une personne de 1,83 m, bras levé à 2,26 m, pour fixer la taille des pièces et des meubles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Londres surnomme cette tour « le cornichon ». Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Norman Foster",
+    "Zaha Hadid",
+    "Richard Rogers",
+    "Renzo Piano"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/30_St_Mary_Axe%2C_%27Gherkin%27.JPG",
+   "credit": "Photo : Paste, domaine public, via Wikimedia Commons",
+   "info": "30 St Mary Axe mesure 180 mètres. Malgré ses courbes, presque toutes ses vitres sont plates."
+  },
+  {
+   "type": "quiz",
+   "texte": "À quoi servent des pilotis ?",
+   "duree": 15,
+   "choix": [
+    "À soulever le bâtiment",
+    "À décorer le toit",
+    "À chauffer le sol",
+    "À éclairer l’escalier"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Ces poteaux libèrent le sol. C’est l’un des « cinq points de l’architecture moderne » de Le Corbusier."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a bâti l’immense coupole de la cathédrale de Florence ?",
+   "duree": 15,
+   "choix": [
+    "Andrea Palladio",
+    "Michel-Ange",
+    "Le Bernin",
+    "Filippo Brunelleschi"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg/1280px-Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg",
+   "credit": "Photo : Gary Campbell-Hall, CC BY 2.0, via Wikimedia Commons",
+   "info": "Terminée en 1436, elle a été montée sans grand échafaudage posé au sol. C’est toujours la plus grande coupole en maçonnerie du monde."
+  },
+  {
+   "type": "quiz",
+   "texte": "En 2020, qu’a-t-on imprimé en 3D à Westerlo, en Belgique ?",
+   "duree": 15,
+   "choix": [
+    "Une église",
+    "Un vélo géant",
+    "Une maison",
+    "Un pont"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Une maison de deux niveaux, imprimée en béton et d’une seule pièce, sur le site de Kamp C. Une première mondiale."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Anvers, un diamant se pose sur une ancienne caserne de pompiers. De qui ?",
+   "duree": 15,
+   "choix": [
+    "Zaha Hadid",
+    "Odile Decq",
+    "Daniel Libeskind",
+    "Jeanne Gang"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Antwerpen_Havenhuis_5.jpg/1280px-Antwerpen_Havenhuis_5.jpg",
+   "credit": "Photo : Torsade de Pointes, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La Maison du Port ouvre en 2016, quelques mois après la mort de Zaha Hadid. La place, devant, porte son nom."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans un arc, qu’est-ce que la clé de voûte ?",
+   "duree": 15,
+   "choix": [
+    "Le mortier",
+    "La pierre du milieu",
+    "La première pierre",
+    "La serrure"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Posée en dernier, tout en haut, elle bloque toutes les autres. Sans elle, l’arc tombe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette maison bruxelloise de 1893 lance l’Art nouveau. Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Paul Saintenoy",
+    "Victor Horta",
+    "Henry van de Velde",
+    "Paul Hankar"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Victor_Horta_Hotel_Tassel.JPG/960px-Victor_Horta_Hotel_Tassel.JPG",
+   "credit": "Photo : Karl Stas, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "L’hôtel Tassel est au patrimoine mondial de l’Unesco, avec trois autres maisons de Victor Horta."
+  },
+  {
+   "type": "quiz",
+   "texte": "Sur une cathédrale gothique, à quoi sert un arc-boutant ?",
+   "duree": 15,
+   "choix": [
+    "À monter au clocher",
+    "À décorer la porte",
+    "À soutenir le mur",
+    "À sonner les cloches"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Placé dehors, il reprend la poussée des voûtes. Les murs peuvent alors s’ouvrir sur de grands vitraux."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Pékin, une tour s’ouvre en deux et ses moitiés dansent. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Norman Foster",
+    "Rem Koolhaas",
+    "Ma Yansong",
+    "Zaha Hadid"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Leeza_SOHO.jpg/1280px-Leeza_SOHO.jpg",
+   "credit": "Photo : AsAuSo, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Leeza SOHO (2019). Entre les deux moitiés, le vide monte jusqu’au sommet, à plus de 190 mètres."
+  },
+  {
+   "type": "quiz",
+   "texte": "Et une vraie gargouille, à quoi sert-elle ?",
+   "duree": 15,
+   "choix": [
+    "À porter le toit",
+    "À rejeter l’eau de pluie",
+    "À faire sonner l’heure",
+    "À faire fuir les oiseaux"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "L’eau sort par sa gueule, loin du mur. Une créature qui n’évacue pas d’eau s’appelle une chimère."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel Viennois a dessiné ce palais de l’avenue de Tervueren, à Bruxelles ?",
+   "duree": 15,
+   "choix": [
+    "Hundertwasser",
+    "Adolf Loos",
+    "Josef Hoffmann",
+    "Otto Wagner"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/20120923_Brussels_PalaisStoclet_Hoffmann_DSC06725_PtrQs.jpg/1280px-20120923_Brussels_PalaisStoclet_Hoffmann_DSC06725_PtrQs.jpg",
+   "credit": "Photo : PtrQs, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le palais Stoclet (1905-1911) est une œuvre d’art totale. Gustav Klimt a dessiné la frise de la salle à manger."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel ordre grec reconnaît-on à ces colonnes simples, sans pied ?",
+   "duree": 15,
+   "choix": [
+    "Le composite",
+    "Le corinthien",
+    "L’ionique",
+    "Le dorique"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/The_Parthenon_in_Athens.jpg",
+   "credit": "Photo : Steve Swayne, CC BY 2.0, via Wikimedia Commons",
+   "info": "L’ionique a deux volutes en haut, le corinthien des feuilles d’acanthe. Le Parthénon a près de 2 500 ans."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Hong Kong, cette tour pousse comme un bambou. Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Moshe Safdie",
+    "I. M. Pei",
+    "Kengo Kuma",
+    "Norman Foster"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/HK_Bank_of_China_Tower_2008_%282%29.jpg",
+   "credit": "Photo : WiNG, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La tour de la Bank of China (1990) grandit par étapes, comme une tige de bambou. I. M. Pei est né à Canton, en Chine."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Milan, qu’est-ce que le « Bosco Verticale » ?",
+   "duree": 15,
+   "choix": [
+    "Un mur d’escalade",
+    "Un parc d’attractions",
+    "Une serre",
+    "Deux tours couvertes d’arbres"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Stefano Boeri a planté environ 800 arbres sur les balcons (2014). Des grimpeurs-jardiniers les taillent, suspendus à des cordes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a coiffé ce gratte-ciel new-yorkais d’une couronne d’acier ?",
+   "duree": 15,
+   "choix": [
+    "William Van Alen",
+    "Daniel Burnham",
+    "Raymond Hood",
+    "Philip Johnson"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Chrysler_Building_NYC-20090519-RM-094845.jpg/960px-Chrysler_Building_NYC-20090519-RM-094845.jpg",
+   "credit": "Photo : Ermell, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La flèche du Chrysler Building a été assemblée en secret à l’intérieur, puis hissée en octobre 1929. Il a été le plus haut du monde pendant onze mois."
+  },
+  {
+   "type": "ordre",
+   "texte": "Du plus bas au plus haut : range ces quatre géants.",
+   "duree": 40,
+   "choix": [
+    "L’Atomium",
+    "La tour Eiffel",
+    "L’Empire State Building",
+    "Le Burj Khalifa"
+   ],
+   "info": "102 mètres pour l’Atomium, 330 pour la tour Eiffel, 443 avec l’antenne pour l’Empire State Building, 828 pour le Burj Khalifa."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Louvain-la-Neuve, qui a dessiné ce musée de bande dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Jean Nouvel",
+    "Luc Schuiten",
+    "Christian de Portzamparc",
+    "Philippe Samyn"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Musee_Herge.JPG/1280px-Musee_Herge.JPG",
+   "credit": "Photo : Peripatetic, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Le musée Hergé a ouvert en 2009. Portzamparc est le premier Français à avoir reçu le prix Pritzker, en 1994."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’y a-t-il au sommet de la coupole de ce temple de Rome ?",
+   "duree": 15,
+   "choix": [
+    "Une statue",
+    "Une horloge",
+    "Un vitrail",
+    "Un trou"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Pantheon_%28Rome%29_-_Right_side_and_front.jpg/1280px-Pantheon_%28Rome%29_-_Right_side_and_front.jpg",
+   "credit": "Photo : NikonZ7II, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "L’oculus du Panthéon fait presque 9 mètres de large. Quand il pleut, l’eau s’écoule par de petits trous dans le sol."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte est venu à un bal déguisé en son propre gratte-ciel ?",
+   "duree": 15,
+   "choix": [
+    "Frank Lloyd Wright",
+    "Walter Gropius",
+    "William Van Alen",
+    "Louis Sullivan"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "En 1931, à New York, il portait le Chrysler Building en costume, avec la flèche sur la tête. Ses confrères aussi étaient déguisés en immeubles."
+  }
+ ]
+}

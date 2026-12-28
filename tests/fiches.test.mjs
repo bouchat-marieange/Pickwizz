@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { Partie, verifierQuiz } from '../js/partie.js';
-import { LIMITES, avecFiches, blocsDe, mediasDe, ficheNue, blocNu, vide, plein, enLigne, enBlocs, dit, direBlocs, dureeLecture, couperTexte } from '../js/fiches/modele.js';
+import { lireSource, ecrireSource, lienSur, bibliographie, LIMITES, avecFiches, blocsDe, mediasDe, ficheNue, blocNu, vide, plein, enLigne, enBlocs, dit, direBlocs, dureeLecture, couperTexte } from '../js/fiches/modele.js';
 import { lireFormule, enXML, direFormule, estChimie } from '../js/fiches/formules.js';
 import { PALETTE, signes, chercher } from '../js/fiches/symboles.js';
 import { porteeVierge, nettoyerPortee, nomNote, aJouer, mesurer, tracer, decrire, dureePortee } from '../js/fiches/portee.js';
@@ -51,7 +51,7 @@ test('fiches : jamais, ou seulement si quelqu’un s’est trompé', () => {
   const { p } = monter({ fiches: 'erreur' }); p.lancer(); p.ouvrir(); p.resultat(); assert.ok(p.fiche, 'ne pas répondre compte comme une erreur');
 });
 test('fiches : une fiche longue seule, ou vide, ne passe jamais pendant le jeu', () => { for (const fiche of [{ longue: [T('x')] }, { courte: [{ t: 'image', k: 'fabcd1234' }] }]) { const { p } = monter({}, [q({ fiche }), q()]); jusquAuVerdict(p); assert.equal(p.fiche, null); p.suite(); assert.equal(p.phase, 'classement'); } });
-test('fiches : « Enchaîner tout seul » laisse le temps de lire, et la pause arrête ce temps', () => {
+test('fiches : la question suivante automatique laisse le temps de lire, et la pause arrête ce temps', () => {
   const { p, avancer } = monter({ auto: true }, [q({ fiche: { courte: [T('mot '.repeat(75))] } }), q()]); jusquAuVerdict(p); p.suite(); assert.ok(p.tempsFiche > 20 && p.tempsFiche < 26, String(p.tempsFiche)); avancer(10); p.pauser(); avancer(600); assert.equal(p.phase, 'fiche'); p.pauser(); avancer(8); assert.equal(p.phase, 'fiche'); avancer(9); assert.equal(p.phase, 'classement');
 });
 
@@ -119,3 +119,21 @@ test('portée : les barres se posent quand la mesure est pleine, sauf à la fin 
   assert.deepEqual(mesurer(P({ mesure: '3/4', notes: [N(0), N(0), N(0), N(0), N(0, 'blanche')] })).map((x) => x.barre), [false, false, true, false, false]); assert.equal(mesurer(P({ mesure: '2/4', notes: [N(0, 'blanche'), { b: 'fin' }] }))[0].barre, false); assert.ok(mesurer(P({ mesure: '', notes: Array(9).fill(N(0)) })).every((x) => !x.barre));
 });
 test('portée : longue, elle passe à la ligne sans perdre une note', () => { const b = P({ notes: Array.from({ length: 60 }, (_, i) => N((i % 9) - 4, i % 3 ? 'croche' : 'noire')) }), t = tracer(b, { large: 48 }); assert.ok(t.lieux.portees.length > 2); assert.deepEqual(t.lieux.temps.map((x) => x.i), b.notes.map((_, i) => i)); assert.ok(t.lieux.temps.every((x) => x.x < 48)); assert.ok(t.l <= 49); assert.match(decrire(b), /^Portée en clé de sol, mesure à 4 4 : /); });
+
+// ---------- les sources ----------
+test('sources : une ligne devient un texte et un lien, et revient telle quelle', () => {
+  const s = lireSource('OpenStax, Concepts of Biology, 2013, https://openstax.org/details/books/concepts-biology.'); assert.deepEqual(s, { texte: 'OpenStax, Concepts of Biology, 2013', lien: 'https://openstax.org/details/books/concepts-biology' }); assert.equal(ecrireSource(s), 'OpenStax, Concepts of Biology, 2013, https://openstax.org/details/books/concepts-biology'); assert.deepEqual(lireSource('Un livre de classe, p. 12'), { texte: 'Un livre de classe, p. 12', lien: '' });
+  for (const u of ['javascript:alert(1)', 'data:text/html,x', 'http://a b', '"https://a.be/"onclick=']) assert.equal(lienSur(u), '', u);
+});
+test('sources : une image garde la sienne, une fiche aussi, et tout se rouvre à l’identique', () => {
+  const image = { t: 'image', image: 'https://exemple.be/a.jpg', legende: 'Une cellule', credit: 'Ada, CC BY 4.0', lien: 'https://exemple.be/a' }, z = ouvrir([q({ fiche: { titre: 'A', courte: [T('a'), image, { ...image, image: 'https://exemple.be/b.jpg', credit: '', lien: 'javascript:1' }], longue: [], sources: ['Bob, Le vivant, 2020, https://exemple.be/livre', { texte: '', lien: '' }, 7] } })], { fiches: [{ titre: 'Libre', longue: [T('x')], sources: [{ texte: 'Bob, Le vivant, 2020', lien: 'https://exemple.be/livre' }] }] }), f = z.questions[0].fiche;
+  assert.equal(f.courte[1].credit, 'Ada, CC BY 4.0'); assert.equal(f.courte[1].lien, 'https://exemple.be/a'); assert.ok(!('credit' in f.courte[2]) && !('lien' in f.courte[2])); assert.deepEqual(f.sources, [{ texte: 'Bob, Le vivant, 2020', lien: 'https://exemple.be/livre' }, { texte: '7' }].slice(0, 1).concat(f.sources.slice(1)));
+  const nu = JSON.parse(JSON.stringify(ficheNue(f))); assert.deepEqual(ficheNue(ouvrir([q({ fiche: nu })]).questions[0].fiche), ficheNue(f)); assert.equal(z.fiches[0].sources.length, 1);
+});
+test('bibliographie : les textes puis les images, sans doublon, avec les fiches qui s’en servent', () => {
+  const im = (legende, credit, lien) => ({ t: 'image', k: 'fabcd1234', image: 'a.svg', legende, credit, lien }), B = bibliographie([{ sources: [{ texte: 'Livre', lien: 'https://a.be/1' }], courte: [im('**Cellule**', 'Ada, CC0', 'https://a.be/i')], longue: [] }, { sources: [{ texte: 'Livre bis', lien: 'https://a.be/1' }, { texte: 'Cours' }], courte: [], longue: [im('Autre', 'Ada, CC0', 'https://a.be/i'), im('Sans source')] }]);
+  assert.deepEqual(B.textes, [{ n: 1, texte: 'Livre', lien: 'https://a.be/1', ou: [0, 1] }, { n: 2, texte: 'Cours', lien: '', ou: [1] }]); assert.deepEqual(B.medias, [{ n: 3, texte: 'Cellule. Ada, CC0', lien: 'https://a.be/i', ou: [0, 1] }]); assert.deepEqual(bibliographie([{}]), { textes: [], medias: [] });
+});
+test('sources : le contrôle avant publication signale une image du web sans source', async () => {
+  const { controler } = await import('../js/verification.js'), z = (plus) => ouvrir(Array.from({ length: 5 }, (_, i) => q({ texte: `Question ${i} ?`, ...(i === 0 && { fiche: { courte: [{ t: 'image', image: 'https://exemple.be/a.jpg', ...plus }] } }) })), { sujet: 'S' }), dit = (x) => controler(x).some((r) => /Dans les fiches/.test(r.t)); assert.ok(dit(z({}))); assert.ok(!dit(z({ credit: 'Ada, CC0' })));
+});

@@ -1,6 +1,7 @@
 // Le modèle des fiches de matière : ce qu'une question peut porter, ce qu'on en garde quand un questionnaire s'ouvre, et l'écriture légère des textes.
 // Rien ici ne touche à l'écran : le jeu, l'éditeur, le PDF et les tests partagent ces règles.
-//   question.fiche = { titre, courte: [blocs], longue: [blocs] }     quiz.fiches = [{ k, titre, longue: [blocs] }] pour la matière sans question
+//   question.fiche = { titre, courte: [blocs], longue: [blocs], sources }     quiz.fiches = [{ k, titre, longue: [blocs], sources }] pour la matière sans question
+// Une source, c'est { texte, lien } : « sources » pour les textes consultés ; « credit » et « lien » sur une image, une vidéo ou un son. La bibliographie du PDF se compose toute seule à partir d'elles.
 // La fiche courte passe à l'écran après la réponse. La fiche longue ne passe jamais pendant le jeu : elle ne sert qu'au PDF.
 import { direFormule } from './formules.js';
 import { nettoyerPortee, porteeVierge, dureePortee } from './portee.js';
@@ -10,12 +11,27 @@ export const BLOCS = {
   image: { nom: 'Image', icone: 'image' }, schema: { nom: 'Schéma', icone: 'schema' }, portee: { nom: 'Portée', icone: 'portee' }, video: { nom: 'Vidéo', icone: 'film' }, son: { nom: 'Son', icone: 'note' },
 };
 export const MEDIAS = ['image', 'schema', 'video', 'son'], REPERES = 20, COULEURS = { rouge: 'rouge', bleu: 'bleu', vert: 'vert', violet: 'violet', orange: 'orange' };
-export const LIMITES = { courte: { blocs: 12, texte: 1500 }, longue: { blocs: 80, texte: 8000 }, fiches: 60, titre: 90, colonnes: 8, lignes: 60, cellule: 300 };
+export const LIMITES = { courte: { blocs: 12, texte: 1500 }, longue: { blocs: 80, texte: 8000 }, fiches: 60, sources: 20, titre: 90, colonnes: 8, lignes: 60, cellule: 300 };
 export const nouvelleCle = () => `f${Math.random().toString(36).slice(2, 10).padEnd(8, '0')}`;
 
 // ---------- ouvrir un questionnaire ----------
 const propre = (t, max) => (typeof t === 'string' ? t.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, '').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max) : ''), uneLigne = (t, max) => propre(t, max * 2).replace(/\s+/g, ' ').slice(0, max);
 const cleSure = (k) => (typeof k === 'string' && /^[a-z0-9]{4,12}$/.test(k) ? k : nouvelleCle());
+// ---------- les sources ----------
+// Une source s'écrit d'une traite : « OpenStax, Biology 2e, 2018, https://… ». L'adresse s'en détache, elle devient un lien.
+export const lienSur = (u) => (typeof u === 'string' && /^https?:\/\/[^\s<>"]{3,500}$/.test(u.trim()) ? u.trim() : '');
+export function lireSource(s) { const t = uneLigne(String(s ?? ''), 900), u = /https?:\/\/[^\s<>"]+/.exec(t)?.[0].replace(/[.,;)]+$/, '') || ''; return { texte: (u ? t.replace(u, '') : t).replace(/\s+([.,])/g, '$1').replace(/[\s,;:(–-]+[).\s]*$/, '').trim().slice(0, 300), lien: lienSur(u) }; }
+export const ecrireSource = (x) => [x?.texte ?? x?.credit, x?.lien].filter(Boolean).join(', ');
+const nettoyerSource = (x) => { if (typeof x === 'string') x = lireSource(x); const texte = uneLigne(x?.texte, 300), lien = lienSur(x?.lien); return texte || lien ? { texte, ...(lien && { lien }) } : null; };
+export const nettoyerSources = (l) => (Array.isArray(l) ? l : []).slice(0, LIMITES.sources).map(nettoyerSource).filter(Boolean);
+const credite = (b) => { const credit = uneLigne(b.credit, 200), lien = lienSur(b.lien); return { ...(credit && { credit }), ...(lien && { lien }) }; };
+// Les sources d'un lot de fiches, sans doublon, numérotées : d'abord les textes, puis les images, les vidéos et les sons. « ou » : les rangs des fiches qui s'en servent
+export function bibliographie(fiches) {
+  const T = new Map(), I = new Map(), ranger = (D, texte, lien, i, cle = '') => { if (!texte && !lien) return; const k = lien || cle || texte.toLowerCase(), x = D.get(k) || D.set(k, { texte: texte || '', lien: lien || '', ou: [] }).get(k); x.texte ||= texte; if (!x.ou.includes(i)) x.ou.push(i); };
+  fiches.forEach((f, i) => { (f.sources || []).forEach((s) => ranger(T, s.texte, s.lien, i)); [...(f.courte || []), ...(f.longue || [])].filter((b) => media(b) && !vide(b)).forEach((b) => ranger(I, b.credit && [b.legende && nu(b.legende), b.credit].filter(Boolean).join('. '), b.lien, i, b.image || b.video?.src)); });
+  let n = 0; const suite = (D) => [...D.values()].map((x) => ({ n: ++n, ...x })); return { textes: suite(T), medias: suite(I) };
+}
+const nu = (t) => t.replace(/[*=$]|\{(?:rouge|bleu|vert|violet|orange)\||\}/g, '').replace(/[.\s]+$/, '');
 // Un schéma est une image avec des repères numérotés, posés en pourcentage de l'image. Un repère sans nom reste : c'est un schéma muet, à compléter.
 const place = (x) => Math.round(Math.min(100, Math.max(0, +x || 0)) * 10) / 10;
 export const nettoyerReperes = (l) => (Array.isArray(l) ? l : []).filter((r) => r && Number.isFinite(+r.x) && Number.isFinite(+r.y)).slice(0, REPERES).map((r) => ({ x: place(r.x), y: place(r.y), t: uneLigne(r.t, 120) }));
@@ -24,7 +40,7 @@ export function nettoyerBloc(b, illustration, max) {
   if (typeof b === 'string') b = { t: 'texte', texte: b }; if (!b || typeof b !== 'object') return null; const t = Object.hasOwn(BLOCS, b.t) ? b.t : 'texte';
   if (MEDIAS.includes(t)) {
     const x = illustration({ image: b.image ?? (t === 'image' || t === 'schema' ? b.src : null), video: t === 'schema' ? null : b.video ?? (t === 'image' || !b.src ? null : { src: b.src, debut: b.debut, fin: b.fin, son: t === 'son' }) }); if (!x.image && !x.video && !b.k) return null; // un fichier choisi sur cet ordinateur n'a que sa clé
-    const schema = t === 'schema' && !x.video; return { t: schema ? t : x.video ? (x.video.son ? 'son' : 'video') : x.image ? 'image' : t, k: cleSure(b.k), ...x, legende: uneLigne(b.legende, 200), alt: uneLigne(b.alt, 250), ...(schema && { reperes: nettoyerReperes(b.reperes) }) };
+    const schema = t === 'schema' && !x.video; return { t: schema ? t : x.video ? (x.video.son ? 'son' : 'video') : x.image ? 'image' : t, k: cleSure(b.k), ...x, legende: uneLigne(b.legende, 200), alt: uneLigne(b.alt, 250), ...credite(b), ...(schema && { reperes: nettoyerReperes(b.reperes) }) };
   }
   if (t === 'tableau') { const L = (Array.isArray(b.lignes) ? b.lignes : []).filter(Array.isArray).slice(0, LIMITES.lignes).map((l) => l.slice(0, LIMITES.colonnes).map((c) => uneLigne(String(c ?? ''), LIMITES.cellule))), n = Math.max(0, ...L.map((l) => l.length)); return !n || L.every((l) => l.every((c) => !c)) ? null : { t, lignes: L.map((l) => [...l, ...Array(n - l.length).fill('')]), entete: b.entete !== false }; }
   if (t === 'portee') { const p = nettoyerPortee(b), legende = uneLigne(b.legende, 200); return p.notes.length ? { ...p, ...(legende && { legende }) } : null; }
@@ -32,9 +48,9 @@ export function nettoyerBloc(b, illustration, max) {
 }
 const nettoyerBlocs = (l, illustration, { blocs, texte }) => (Array.isArray(l) ? l : []).slice(0, blocs * 2).map((b) => nettoyerBloc(b, illustration, texte)).filter(Boolean).slice(0, blocs);
 export function nettoyerFiche(f, illustration) {
-  if (!f || typeof f !== 'object') return null; const courte = nettoyerBlocs(f.courte, illustration, LIMITES.courte), longue = nettoyerBlocs(f.longue, illustration, LIMITES.longue); return courte.length || longue.length ? { titre: uneLigne(f.titre, LIMITES.titre), courte, longue } : null;
+  if (!f || typeof f !== 'object') return null; const courte = nettoyerBlocs(f.courte, illustration, LIMITES.courte), longue = nettoyerBlocs(f.longue, illustration, LIMITES.longue), sources = nettoyerSources(f.sources); return courte.length || longue.length ? { titre: uneLigne(f.titre, LIMITES.titre), courte, longue, ...(sources.length && { sources }) } : null;
 }
-export const nettoyerLibres = (l, illustration) => (Array.isArray(l) ? l : []).slice(0, LIMITES.fiches).map((f) => { const x = nettoyerFiche({ titre: f?.titre, longue: f?.longue }, illustration); return x && { k: cleSure(f.k), titre: x.titre, longue: x.longue }; }).filter(Boolean);
+export const nettoyerLibres = (l, illustration) => (Array.isArray(l) ? l : []).slice(0, LIMITES.fiches).map((f) => { const x = nettoyerFiche({ titre: f?.titre, longue: f?.longue, sources: f?.sources }, illustration); return x && { k: cleSure(f.k), titre: x.titre, longue: x.longue, ...(x.sources && { sources: x.sources }) }; }).filter(Boolean);
 
 // ---------- ce qu'un questionnaire contient ----------
 export const media = (b) => MEDIAS.includes(b?.t);
@@ -42,8 +58,8 @@ export const blocsDe = (quiz) => [...(quiz?.questions || []).flatMap((q) => [...
 export const mediasDe = (quiz) => blocsDe(quiz).filter(media);
 export const avecFiches = (quiz) => blocsDe(quiz).some((b) => !vide(b));
 // Pour garder une fiche : les blocs vides restent (on peut être en train de les écrire), les adresses fabriquées par le navigateur, non
-export const blocNu = (b) => { if (!media(b)) return b.t === 'tableau' ? { t: b.t, lignes: b.lignes.map((l) => [...l]), entete: b.entete !== false } : b.t === 'portee' ? { ...nettoyerPortee(b), ...(b.legende && { legende: b.legende }) } : { t: b.t, texte: b.texte || '', ...(b.legende && { legende: b.legende }) }; const o = b.origine || b; return { t: b.t, k: b.k, image: o.image || null, video: o.video || null, ...(b.legende && { legende: b.legende }), ...(b.alt && { alt: b.alt }), ...(b.t === 'schema' && { reperes: nettoyerReperes(b.reperes) }) }; };
-export const ficheNue = (f) => (f && (f.titre?.trim() || f.courte?.length || f.longue?.length) ? { ...(f.titre?.trim() && { titre: f.titre }), courte: (f.courte || []).map(blocNu), longue: (f.longue || []).map(blocNu) } : null);
+export const blocNu = (b) => { if (!media(b)) return b.t === 'tableau' ? { t: b.t, lignes: b.lignes.map((l) => [...l]), entete: b.entete !== false } : b.t === 'portee' ? { ...nettoyerPortee(b), ...(b.legende && { legende: b.legende }) } : { t: b.t, texte: b.texte || '', ...(b.legende && { legende: b.legende }) }; const o = b.origine || b; return { t: b.t, k: b.k, image: o.image || null, video: o.video || null, ...(b.legende && { legende: b.legende }), ...(b.alt && { alt: b.alt }), ...credite(b), ...(b.t === 'schema' && { reperes: nettoyerReperes(b.reperes) }) }; };
+export const ficheNue = (f) => (f && (f.titre?.trim() || f.courte?.length || f.longue?.length) ? { ...(f.titre?.trim() && { titre: f.titre }), courte: (f.courte || []).map(blocNu), longue: (f.longue || []).map(blocNu), ...(f.sources?.length && { sources: nettoyerSources(f.sources) }) } : null);
 export const vide = (b) => (media(b) ? !b.image && !b.video : b.t === 'portee' ? !b.notes?.length : b.t === 'tableau' ? (b.entete !== false && b.lignes.length > 1 ? b.lignes.slice(1) : b.lignes).every((l) => l.every((c) => !c.trim())) : !b.texte?.trim());
 export { porteeVierge };
 export const plein = (l) => (l || []).filter((b) => !vide(b));

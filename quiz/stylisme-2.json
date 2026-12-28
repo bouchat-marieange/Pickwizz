@@ -1,0 +1,494 @@
+{
+ "id": "stylisme-2",
+ "titre": "Stylisme - Partie 2",
+ "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+ "decor": "fashionweek",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "mode",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Des murs couverts de fleurs fraîches et un créateur belge aux commandes. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Givenchy",
+    "Dior",
+    "Chanel",
+    "Valentino"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=MxSEJfWc630",
+    "debut": 236,
+    "fin": 247,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "selgi14 « Christian Dior × Haute Couture Fall/Winter 2012/2013 Full Fashion Show », via YouTube",
+   "info": "Juillet 2012 : la première haute couture de Raf Simons chez Dior. Un million de fleurs environ tapissaient les salons."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui passe pour le père de la haute couture ?",
+   "duree": 15,
+   "choix": [
+    "Paul Poiret",
+    "Louis Vuitton",
+    "Christian Dior",
+    "Charles Frederick Worth"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Cet Anglais ouvre sa maison à Paris en 1858. Il signe ses robes et les présente sur de vraies personnes."
+  },
+  {
+   "type": "quiz",
+   "texte": "300 mannequins dans un stade, avant une finale de Coupe du monde. Quel couturier ?",
+   "duree": 15,
+   "choix": [
+    "Christian Lacroix",
+    "Pierre Cardin",
+    "Yves Saint Laurent",
+    "Hubert de Givenchy"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=enrTVQQdU0s",
+    "debut": 46,
+    "fin": 58,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Ina Styles « Défilé Yves Saint Laurent au Stade de France | Archive INA », via YouTube",
+   "info": "Le 12 juillet 1998, au Stade de France, juste avant France-Brésil. On y revoit la robe Mondrian et le smoking."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel était le surnom de Rose Bertin, la modiste de Marie-Antoinette ?",
+   "duree": 15,
+   "choix": [
+    "Madame Ciseaux",
+    "La reine du fil",
+    "La dame aux rubans",
+    "La ministre des modes"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Elle voyait la reine deux fois par semaine et envoyait des poupées habillées à la mode de Paris dans toute l’Europe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un train à vapeur entre en gare, en plein défilé. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Burberry",
+    "Goyard",
+    "Hermès",
+    "Louis Vuitton"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=COUxD5JLRrw",
+    "debut": 60,
+    "fin": 72,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FASHIONIZER. tv « Louis Vuitton Fall Winter 2012/2013 Full Fashion Show | Paris Fashion Week », via YouTube",
+   "info": "Automne 2012. Des porteurs suivaient les mannequins avec leurs bagages : la maison a commencé par des malles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel sous-vêtement Paul Poiret a-t-il supprimé au début du XXe siècle ?",
+   "duree": 15,
+   "choix": [
+    "Le jupon",
+    "Le bas",
+    "Le corset",
+    "La combinaison"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Ses robes tombaient des épaules. Il a aussi été l’un des premiers couturiers à vendre un parfum."
+  },
+  {
+   "type": "quiz",
+   "texte": "68 paires de jumeaux et jumelles, main dans la main. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Prada",
+    "Dolce & Gabbana",
+    "Versace",
+    "Gucci"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=ORxPLF1K2w8",
+    "debut": 748,
+    "fin": 760,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "The Front Row « Gucci | Spring Summer 2023 | Fashion Show », via YouTube",
+   "info": "« Twinsburg », septembre 2022. Une cloison cachait la moitié du show : la mère du créateur avait elle-même une jumelle."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle façon de couper le tissu Madeleine Vionnet a-t-elle portée au sommet ?",
+   "duree": 15,
+   "choix": [
+    "À l’envers",
+    "En zigzag",
+    "En rond",
+    "En biais"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Coupé en diagonale, le tissu s’étire et suit le corps. Elle essayait ses idées sur une petite poupée de bois."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des poupées de porcelaine sous un pont de Paris. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Schiaparelli",
+    "Alexander McQueen",
+    "Dior",
+    "Maison Margiela"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=lmkjYQ1fkEM",
+    "debut": 808,
+    "fin": 820,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Maison Margiela | Haute Couture Spring Summer 2024 | Full Show », via YouTube",
+   "info": "Janvier 2024, sous le pont Alexandre-III, par John Galliano. Le maquillage « poupée » a fasciné Internet."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle maison de couture française, née en 1889, existe toujours ?",
+   "duree": 15,
+   "choix": [
+    "Dior",
+    "Balmain",
+    "Lanvin",
+    "Chanel"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Jeanne Lanvin a commencé par des chapeaux, puis des robes pour sa fille Marguerite. C’est la plus ancienne encore en activité."
+  },
+  {
+   "type": "quiz",
+   "texte": "Couleurs, fleurs et madras : quel créateur venu du Japon ?",
+   "duree": 15,
+   "choix": [
+    "Yohji Yamamoto",
+    "Junya Watanabe",
+    "Issey Miyake",
+    "Kenzo Takada"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=iazthBFIM3I",
+    "debut": 1130,
+    "fin": 1141,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « KENZO Spring Summer 1996 Paris - Fashion Channel », via YouTube",
+   "info": "Il mélangeait les tissus du monde entier. Il a quitté sa maison en 1999, avec un grand show au Zénith."
+  },
+  {
+   "type": "quiz",
+   "texte": "Avec quelle matière Salvatore Ferragamo fait-il ses semelles compensées, vers 1937 ?",
+   "duree": 15,
+   "choix": [
+    "Le liège",
+    "Le pain",
+    "Le verre",
+    "Le béton"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "L’acier manquait en Italie pour les talons. Il a chaussé Judy Garland et Marilyn Monroe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des robes dignes d’un conte, venues de Pékin. Quelle créatrice ?",
+   "duree": 15,
+   "choix": [
+    "Guo Pei",
+    "Iris van Herpen",
+    "Rei Kawakubo",
+    "Vivienne Westwood"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=bWmXNlZ8iPY",
+    "debut": 72,
+    "fin": 83,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Guo Pei « Guo Pei - The Arabian 1002th Night Fashion Show 2010 », via YouTube",
+   "info": "« 1002 Nights », 2010. En 2015, Rihanna a porté sa cape jaune géante au Met Gala : elle pesait environ 25 kilos."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a créé la robe noire d’Audrey Hepburn dans « Diamants sur canapé » ?",
+   "duree": 15,
+   "choix": [
+    "Hubert de Givenchy",
+    "Christian Dior",
+    "Coco Chanel",
+    "Pierre Cardin"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le film sort en 1961. Le couturier et l’actrice sont restés amis toute leur vie."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un podium qui est aussi une table de banquet. Quel créateur belge ?",
+   "duree": 15,
+   "choix": [
+    "Dries Van Noten",
+    "Walter Van Beirendonck",
+    "Martin Margiela",
+    "Raf Simons"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=pNSJRigK5MI",
+    "debut": 940,
+    "fin": 952,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "DRIES VAN NOTEN « DRIES VAN NOTEN 050 Women’s Spring/Summer 2005 Fashion show », via YouTube",
+   "info": "Son 50e défilé, en 2004 : 500 invités dînent, puis les lustres montent et l’immense table devient podium."
+  },
+  {
+   "type": "ordre",
+   "texte": "De la plus ancienne à la plus récente : range ces créations.",
+   "duree": 40,
+   "choix": [
+    "La petite robe noire de Chanel",
+    "Le New Look de Dior",
+    "Le smoking de Saint Laurent",
+    "La semelle rouge de Louboutin"
+   ],
+   "info": "1926, 1947, 1966, puis le début des années 1990 : près de soixante-dix ans de mode."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un vrai iceberg au milieu du podium. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Kenzo",
+    "Chanel",
+    "Moncler",
+    "Fendi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=BzQCz5qFqp4",
+    "debut": 300,
+    "fin": 310,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "fashionvideos « CHANEL autumn winter 2010-11 Ready to wear », via YouTube",
+   "info": "Automne 2010. La glace venait de Suède : environ 265 tonnes, sous la verrière du Grand Palais."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a créé le corset à seins pointus de Madonna, en 1990 ?",
+   "duree": 15,
+   "choix": [
+    "Thierry Mugler",
+    "Gianni Versace",
+    "Jean Paul Gaultier",
+    "Vivienne Westwood"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il l’a dessiné pour la tournée Blond Ambition. Enfant, il avait essayé l’idée sur son ours en peluche."
+  },
+  {
+   "type": "quiz",
+   "texte": "Du noir, des coupes amples, un maître du flou. Quel créateur japonais ?",
+   "duree": 15,
+   "choix": [
+    "Kenzo Takada",
+    "Yohji Yamamoto",
+    "Issey Miyake",
+    "Jun Takahashi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=2i5GH9EGxXI",
+    "debut": 1392,
+    "fin": 1403,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « YOHJI YAMAMOTO Menswear Spring 2025 Paris - Full Show », via YouTube",
+   "info": "Il présente à Paris depuis 1981. Sa mère, couturière à Tokyo, l’a élevé seule. Il joue aussi de la guitare."
+  },
+  {
+   "type": "quiz",
+   "texte": "Avec quoi Christian Louboutin a-t-il fait sa première semelle rouge ?",
+   "duree": 15,
+   "choix": [
+    "Du vernis à ongles",
+    "Du rouge à lèvres",
+    "Du ketchup",
+    "De la peinture de vélo"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Au début des années 1990, il trouve un prototype trop triste et prend le vernis de son assistante."
+  },
+  {
+   "type": "quiz",
+   "texte": "D’immenses personnages gonflables au milieu de la salle. Quelle marque de jeans ?",
+   "duree": 15,
+   "choix": [
+    "G-Star",
+    "Guess",
+    "Levi’s",
+    "Diesel"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=VwED3e5tk_Y",
+    "debut": 566,
+    "fin": 578,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Bayoucool2 « Diesel Fall/Winter 2022-2023 », via YouTube",
+   "info": "Février 2022, à Milan : le premier défilé en salle du Belge Glenn Martens pour cette marque italienne."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel animal de Karl Lagerfeld est devenu une star ?",
+   "duree": 15,
+   "choix": [
+    "Un poney",
+    "Un lévrier",
+    "Un perroquet",
+    "Un chat"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Choupette, une chatte sacrée de Birmanie, a ses propres comptes sur les réseaux sociaux."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des robes de bal de travers… ou la tête en bas ! Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Maison Margiela",
+    "Schiaparelli",
+    "Moschino",
+    "Viktor & Rolf"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=gGfa9UbHpn0",
+    "debut": 32,
+    "fin": 41,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "VESA Channel « Viktor & Rolf turn Paris Fashion Week upside-down », via YouTube",
+   "info": "Haute couture printemps 2023. Les deux créateurs néerlandais jouent avec la robe de princesse, décalée du corps."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel personnage de la mythologie est l’emblème de Versace ?",
+   "duree": 15,
+   "choix": [
+    "Vénus",
+    "Pégase",
+    "Méduse",
+    "Le Minotaure"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Son regard change en pierre : Gianni Versace voulait qu’on ne puisse plus détourner les yeux."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel travail très fin a rendu Bruxelles et Bruges célèbres dans toute l’Europe ?",
+   "duree": 15,
+   "choix": [
+    "La dentelle",
+    "Le tricot",
+    "Le macramé",
+    "La broderie de perles"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "On la fait à l’aiguille ou aux fuseaux. À Bruxelles, le Musée Mode & Dentelle en expose de magnifiques."
+  }
+ ]
+}

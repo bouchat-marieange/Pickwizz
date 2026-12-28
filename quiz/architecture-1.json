@@ -1,0 +1,431 @@
+{
+ "id": "architecture-1",
+ "titre": "Architecture - Partie 1",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Cette basilique de Barcelone est en chantier depuis 1882. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Luis Barragán",
+    "Antoni Gaudí",
+    "Santiago Calatrava",
+    "Ricardo Bofill"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg/960px-Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg",
+   "credit": "Photo : ProtoplasmaKid, CC BY 4.0, via Wikimedia Commons",
+   "info": "Gaudí reprend le chantier en 1883 et y travaille jusqu’à sa mort, en 1926. Il est enterré dans la crypte."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel est le prix d’architecture le plus prestigieux du monde ?",
+   "duree": 15,
+   "choix": [
+    "La médaille Fields",
+    "Le prix Pritzker",
+    "Le prix Goncourt",
+    "Le prix Pulitzer"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Créé en 1979, on le surnomme « le Nobel de l’architecture ». Le premier est allé à Philip Johnson."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte danois a imaginé les voiles de cet opéra, à Sydney ?",
+   "duree": 15,
+   "choix": [
+    "Bjarke Ingels",
+    "Jørn Utzon",
+    "Arne Jacobsen",
+    "Alvar Aalto"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sydney_opera_house_side_view.jpg/1280px-Sydney_opera_house_side_view.jpg",
+   "credit": "Photo : Matthew Field, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Il gagne le concours en 1957. Fâché avec les autorités, il quitte l’Australie en 1966 et ne reviendra jamais voir son opéra terminé."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pourquoi cette tour penche-t-elle ?",
+   "duree": 15,
+   "choix": [
+    "Le sol est trop mou",
+    "Un boulet l’a touchée",
+    "C’était prévu",
+    "Un séisme l’a tordue"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/960px-Italy_-_Pisa_-_Leaning_Tower.jpg",
+   "credit": "Photo : Arne Müseler, CC BY-SA 3.0 de, via Wikimedia Commons",
+   "info": "La tour de Pise a commencé à pencher pendant sa construction, au XIIe siècle. Des travaux l’ont un peu redressée vers l’an 2000."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette gare belge a ouvert en 2025. Quel architecte espagnol l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Ricardo Bofill",
+    "Rafael Moneo",
+    "Antoni Gaudí",
+    "Santiago Calatrava"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Station_Mons_2022.jpg/1280px-Station_Mons_2022.jpg",
+   "credit": "Photo : Japplemedia, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La gare de Mons est à la fois une passerelle, une galerie et un toit. Elle était attendue pour 2015, l’année où Mons était capitale européenne de la culture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Sur un plan à l’échelle 1/100, combien mesure un mur de 5 mètres ?",
+   "duree": 15,
+   "choix": [
+    "50 centimètres",
+    "1 centimètre",
+    "5 millimètres",
+    "5 centimètres"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "À l’échelle 1/100, 1 cm sur le papier vaut 100 cm, soit 1 mètre, dans la réalité."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a imaginé ces neuf boules pour l’Expo 58, à Bruxelles ?",
+   "duree": 15,
+   "choix": [
+    "Victor Horta",
+    "André Waterkeyn",
+    "Joseph Poelaert",
+    "Luc Schuiten"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg/960px-The_Atomium_during_civil_twilight_%28DSCF1135%29.jpg",
+   "credit": "Photo : Trougnouf (Benoit Brummer), CC BY 4.0, via Wikimedia Commons",
+   "info": "L’ingénieur André Waterkeyn a agrandi 165 milliards de fois la maille d’un cristal de fer. Les architectes André et Jean Polak ont aménagé les sphères."
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment Antoni Gaudí est-il mort, en 1926 ?",
+   "duree": 15,
+   "choix": [
+    "Dans un incendie",
+    "Tombé d’un échafaudage",
+    "Renversé par un tram",
+    "En mer"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Habillé très simplement, il a été pris pour un vagabond et n’a pas été soigné tout de suite. Il est mort trois jours plus tard."
+  },
+  {
+   "type": "quiz",
+   "texte": "À New York, ce musée s’enroule comme une coquille. Qui l’a dessiné ?",
+   "duree": 15,
+   "choix": [
+    "I. M. Pei",
+    "Frank Gehry",
+    "Frank Lloyd Wright",
+    "Philip Johnson"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Solomon_R._Guggenheim_Museum_%2848059131351%29.jpg/1280px-Solomon_R._Guggenheim_Museum_%2848059131351%29.jpg",
+   "credit": "Photo : Ajay Suresh from New York, NY, USA, CC BY 2.0, via Wikimedia Commons",
+   "info": "À l’intérieur, une rampe en spirale. Le musée Guggenheim ouvre en octobre 1959, six mois après la mort de Wright."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a reçu le prix Pritzker en 2025 ?",
+   "duree": 15,
+   "choix": [
+    "Jeanne Gang",
+    "Ma Yansong",
+    "Liu Jiakun",
+    "Bjarke Ingels"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Cet architecte de Chengdu, en Chine, a fabriqué des briques avec les gravats du tremblement de terre de 2008. Il écrit aussi des romans."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un musée habillé de titane, à Bilbao. De qui est-il ?",
+   "duree": 15,
+   "choix": [
+    "Zaha Hadid",
+    "Frank Gehry",
+    "Daniel Libeskind",
+    "Renzo Piano"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg/1280px-Museo_Guggenheim%2C_Bilbao_%2831273245344%29.jpg",
+   "credit": "Photo : Naotake Murayama, CC BY 2.0, via Wikimedia Commons",
+   "info": "Le musée Guggenheim de Bilbao ouvre en 1997. On parle depuis d’« effet Bilbao » quand un bâtiment relance toute une ville."
+  },
+  {
+   "type": "quiz",
+   "texte": "Avec quel fruit explique-t-on les voiles de l’opéra de Sydney ?",
+   "duree": 15,
+   "choix": [
+    "Une orange",
+    "Une pastèque",
+    "Une poire",
+    "Une banane"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Toutes les voiles sont des morceaux de la surface d’une même sphère, comme des morceaux de peau d’orange."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Gand, qui a dessiné cette bibliothèque avec le bureau Coussée & Goris ?",
+   "duree": 15,
+   "choix": [
+    "Herzog & de Meuron",
+    "RCR Arquitectes",
+    "MVRDV",
+    "Snøhetta"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Gent_-_De_Krook_16-3-2017_13-36-42.JPG/1280px-Gent_-_De_Krook_16-3-2017_13-36-42.JPG",
+   "credit": "Photo : Paul Hermans, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "De Krook a ouvert en 2017. La même année, les trois Catalans de RCR ont reçu le prix Pritzker."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel style aime les courbes de plantes et les « coups de fouet », vers 1900 ?",
+   "duree": 15,
+   "choix": [
+    "Le baroque",
+    "Le brutalisme",
+    "L’Art déco",
+    "L’Art nouveau"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Bruxelles en est l’une des capitales. L’Art déco, plus géométrique, arrive surtout dans les années 1920."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette gare de Liège n’a pas de façade. Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Norman Foster",
+    "Zaha Hadid",
+    "Jean Nouvel",
+    "Santiago Calatrava"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Li%C3%A8ge_Luik_L%C3%BCttich_%284411635751%29.jpg/1280px-Li%C3%A8ge_Luik_L%C3%BCttich_%284411635751%29.jpg",
+   "credit": "Photo : Bert Kaufmann from Roermond, Netherlands, CC BY 2.0, via Wikimedia Commons",
+   "info": "Liège-Guillemins, ouverte en 2009. Sa grande voûte de verre et d’acier blanc couvre les quais."
+  },
+  {
+   "type": "quiz",
+   "texte": "D’où vient le mot « brutalisme » ?",
+   "duree": 15,
+   "choix": [
+    "D’un certain M. Brutal",
+    "De la brutalité",
+    "Du béton brut",
+    "De l’acier"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le Corbusier parlait de « béton brut ». Le style laisse la matière visible, sans la cacher."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte a travaillé avec les ingénieurs de Gustave Eiffel sur cette tour ?",
+   "duree": 15,
+   "choix": [
+    "Stephen Sauvestre",
+    "Auguste Perret",
+    "Charles Garnier",
+    "Hector Guimard"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/960px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg",
+   "credit": "Photo : Benh LIEU SONG, domaine public, via Wikimedia Commons",
+   "info": "Maurice Koechlin et Émile Nouguier ont eu l’idée. Stephen Sauvestre a ajouté les grandes arches et rendu la tour plus élégante."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle est la règle d’Anne Lacaton et Jean-Philippe Vassal, prix Pritzker 2021 ?",
+   "duree": 15,
+   "choix": [
+    "Moins de dix étages",
+    "Jamais de fenêtre",
+    "Ne jamais démolir",
+    "Toujours en blanc"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "À Bordeaux, ils ont agrandi 530 logements avec des jardins d’hiver, sans faire partir les gens qui y vivaient."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a posé cette pyramide de verre devant le Louvre ?",
+   "duree": 15,
+   "choix": [
+    "I. M. Pei",
+    "Jean Nouvel",
+    "Norman Foster",
+    "Dominique Perrault"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/1280px-Louvre_Museum_Wikimedia_Commons.jpg",
+   "credit": "Photo : Benh LIEU SONG, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Inaugurée en 1989, elle a d’abord fait scandale. La rumeur lui prêtait 666 vitres : le musée en compte 673."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel était le métier de l’homme qui a bâti ce palais tout seul ?",
+   "duree": 15,
+   "choix": [
+    "Maçon",
+    "Facteur",
+    "Berger",
+    "Boulanger"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Palais_Id%C3%A9al_%28East_facade%29_May_2014.jpg/1280px-Palais_Id%C3%A9al_%28East_facade%29_May_2014.jpg",
+   "credit": "Photo : Benoît Prieur, CC0, via Wikimedia Commons",
+   "info": "Ferdinand Cheval ramassait ses pierres pendant sa tournée. Le Palais idéal, dans la Drôme, lui a pris 33 ans."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné ce géant de pierre qui domine Bruxelles ?",
+   "duree": 15,
+   "choix": [
+    "Jean-Pierre Cluysenaer",
+    "Henry van de Velde",
+    "Joseph Poelaert",
+    "Victor Horta"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Palais_de_Justice_from_Hilton.jpg/1280px-Palais_de_Justice_from_Hilton.jpg",
+   "credit": "Photo : Martin Mycielski, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Le palais de justice, inauguré en 1883, est l’un des plus grands bâtiments du XIXe siècle. Poelaert est mort en 1879, avant la fin du chantier."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Bruxelles, « skieven architek », c’est…",
+   "duree": 15,
+   "choix": [
+    "Un prix d’architecture",
+    "Un pain",
+    "Une rue",
+    "Une insulte"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "« Architecte de travers » : une injure née, dit-on, dans les Marolles, quand on a rasé des maisons pour construire le palais de justice."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Chicago, quelle architecte a dessiné cette tour de plus de 360 mètres ?",
+   "duree": 15,
+   "choix": [
+    "Odile Decq",
+    "Kazuyo Sejima",
+    "Zaha Hadid",
+    "Jeanne Gang"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/St_Regis_Chicago.jpg",
+   "credit": "Photo : Rgottlieb310, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La tour St. Regis (2020) est la plus haute du monde dessinée par une femme. Un étage vide laisse passer le vent pour qu’elle bouge moins."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui répétait « Less is more », moins, c’est plus ?",
+   "duree": 15,
+   "choix": [
+    "Hundertwasser",
+    "Antoni Gaudí",
+    "Ludwig Mies van der Rohe",
+    "Zaha Hadid"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Robert Venturi lui a répondu : « Less is a bore », moins, c’est l’ennui."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une maison posée sur une cascade : qui a osé ?",
+   "duree": 15,
+   "choix": [
+    "Richard Neutra",
+    "Frank Lloyd Wright",
+    "Ludwig Mies van der Rohe",
+    "Le Corbusier"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Fallingwater3.jpg/1280px-Fallingwater3.jpg",
+   "credit": "Photo : lachrimae72, CC0, via Wikimedia Commons",
+   "info": "La Maison sur la cascade, en Pennsylvanie. La famille Kaufmann voulait une vue sur l’eau ; Wright a bâti la maison juste au-dessus."
+  }
+ ]
+}

@@ -1,0 +1,2932 @@
+{
+ "id": "biologie",
+ "titre": "Biologie débutant",
+ "sujet": "20 questions, de la cellule à l’évolution. Chacune a sa fiche courte pour la classe et sa fiche longue pour le PDF",
+ "decor": "biologie",
+ "theme": "sciences",
+ "niveau": 1,
+ "ages": [
+  12,
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "d_biologie",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "De quoi sont faits tous les êtres vivants ?",
+   "duree": 20,
+   "choix": [
+    "De roche et d’eau",
+    "D’une ou de plusieurs cellules",
+    "De sang et d’os",
+    "De feuilles et de racines"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Onion_Cells.jpg",
+   "credit": "Photo : kaibara87, CC BY 2.0, Wikimedia Commons",
+   "info": "Ici, une fine peau d’oignon vue au microscope : chaque « brique » est une cellule.",
+   "fiche": {
+    "titre": "La cellule",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "La **cellule** est la plus petite partie vivante d’un être vivant. Une bactérie n’en a qu’une. Ton corps en compte des milliers de milliards."
+     },
+     {
+      "t": "retenir",
+      "texte": "Tout être vivant est fait d’au moins une cellule."
+     }
+    ],
+    "longue": [
+     {
+      "t": "image",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Onion_Cells.jpg",
+      "legende": "Peau d’oignon au microscope",
+      "alt": "Des cellules allongées, serrées comme des briques, avec un petit noyau sombre dans chacune",
+      "credit": "Photo : kaibara87, CC BY 2.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Onion_Cells.jpg"
+     },
+     {
+      "t": "titre",
+      "texte": "Une seule cellule, ou beaucoup"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "",
+        "Êtres unicellulaires",
+        "Êtres pluricellulaires"
+       ],
+       [
+        "Nombre de cellules",
+        "une seule",
+        "plusieurs, souvent très nombreuses"
+       ],
+       [
+        "Exemples",
+        "bactérie, paramécie",
+        "chêne, chat, être humain"
+       ],
+       [
+        "Qui fait le travail ?",
+        "la même cellule fait tout",
+        "les cellules se partagent les tâches"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Quelle taille ?"
+     },
+     {
+      "t": "texte",
+      "texte": "La plupart des cellules animales et végétales mesurent entre **10 et 100 micromètres**. Le micromètre s’écrit µm."
+     },
+     {
+      "t": "formule",
+      "texte": "1 mm = 1000 \"µm\"",
+      "legende": "Dix cellules de 100 µm, mises bout à bout, font un millimètre"
+     },
+     {
+      "t": "titre",
+      "texte": "Un peu d’histoire"
+     },
+     {
+      "t": "texte",
+      "texte": "En **1665**, l’Anglais Robert Hooke observe des cellules pour la première fois. Il leur donne le nom latin *cellula*, « petite chambre »."
+     },
+     {
+      "t": "retenir",
+      "texte": "Trois idées à garder :\n1. Tout être vivant est fait de cellules.\n2. La cellule est la plus petite unité vivante.\n3. Une cellule naît toujours d’une autre cellule."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 3.1, « How Cells Are Studied » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied"
+     },
+     {
+      "texte": "Wikipédia, article « Cellule (biologie) », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Cellule_(biologie)"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Où se trouve presque tout l’ADN d’une cellule animale ?",
+   "duree": 20,
+   "choix": [
+    "À l’extérieur de la cellule",
+    "Dans le cytoplasme",
+    "Dans la membrane",
+    "Dans le noyau"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Simple_diagram_of_animal_cell_%28blank%29.svg",
+   "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+   "fiche": {
+    "titre": "Le noyau et ses voisins",
+    "courte": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Simple_diagram_of_animal_cell_%28blank%29.svg",
+      "legende": "La cellule animale",
+      "alt": "Une cellule animale arrondie, avec un gros noyau et de petites mitochondries",
+      "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Simple_diagram_of_animal_cell_(blank).svg",
+      "reperes": [
+       {
+        "x": 38,
+        "y": 39,
+        "t": "Noyau"
+       },
+       {
+        "x": 53,
+        "y": 50.5,
+        "t": "Mitochondrie"
+       },
+       {
+        "x": 70,
+        "y": 76,
+        "t": "Cytoplasme"
+       },
+       {
+        "x": 92.5,
+        "y": 48,
+        "t": "Membrane"
+       }
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Le noyau contient l’ADN, le mode d’emploi de la cellule."
+     }
+    ],
+    "longue": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Simple_diagram_of_animal_cell_%28blank%29.svg",
+      "legende": "La cellule animale et ses principales parties",
+      "alt": "Une cellule animale arrondie, avec un gros noyau et de petites mitochondries",
+      "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Simple_diagram_of_animal_cell_(blank).svg",
+      "reperes": [
+       {
+        "x": 38,
+        "y": 39,
+        "t": "Noyau"
+       },
+       {
+        "x": 53,
+        "y": 50.5,
+        "t": "Mitochondrie"
+       },
+       {
+        "x": 70,
+        "y": 76,
+        "t": "Cytoplasme"
+       },
+       {
+        "x": 92.5,
+        "y": 48,
+        "t": "Membrane plasmique"
+       }
+      ]
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Partie",
+        "Son rôle"
+       ],
+       [
+        "Membrane plasmique",
+        "Entoure la cellule et contrôle ce qui entre et ce qui sort"
+       ],
+       [
+        "Cytoplasme",
+        "Remplit la cellule ; les organites y baignent"
+       ],
+       [
+        "Noyau",
+        "Contient presque tout l’ADN"
+       ],
+       [
+        "Mitochondries",
+        "Fournissent l’énergie"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "Une partie spécialisée de la cellule s’appelle un **organite**, un peu comme un « petit organe »."
+     },
+     {
+      "t": "titre",
+      "texte": "Des cellules sans noyau"
+     },
+     {
+      "t": "texte",
+      "texte": "- Les **bactéries** n’en ont pas : leur ADN flotte dans le cytoplasme.\n- Les **globules rouges** humains perdent le leur en devenant adultes."
+     },
+     {
+      "t": "titre",
+      "texte": "À compléter sans regarder"
+     },
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/30/Simple_diagram_of_animal_cell_%28blank%29.svg",
+      "legende": "Écris le nom de chaque partie",
+      "alt": "Une cellule animale arrondie, avec un gros noyau et de petites mitochondries",
+      "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Simple_diagram_of_animal_cell_(blank).svg",
+      "reperes": [
+       {
+        "x": 38,
+        "y": 39,
+        "t": ""
+       },
+       {
+        "x": 53,
+        "y": 50.5,
+        "t": ""
+       },
+       {
+        "x": 70,
+        "y": 76,
+        "t": ""
+       },
+       {
+        "x": 92.5,
+        "y": 48,
+        "t": ""
+       }
+      ]
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 3.3, « Eukaryotic Cells » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells"
+     },
+     {
+      "texte": "Wikipédia, article « Noyau cellulaire », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Noyau_cellulaire"
+     }
+    ]
+   }
+  },
+  {
+   "type": "multi",
+   "texte": "Que trouve-t-on dans une cellule de feuille, mais pas dans une cellule animale ?",
+   "duree": 30,
+   "choix": [
+    "Un noyau",
+    "Une paroi",
+    "Une membrane",
+    "Des chloroplastes"
+   ],
+   "bonnes": [
+    1,
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Simple_diagram_of_plant_cell_%28blank%29.svg",
+   "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+   "fiche": {
+    "titre": "La cellule végétale",
+    "courte": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Simple_diagram_of_plant_cell_%28blank%29.svg",
+      "legende": "Une cellule de feuille",
+      "alt": "Une cellule végétale rectangulaire, entourée d’une paroi épaisse, avec des chloroplastes verts et une grande vacuole",
+      "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Simple_diagram_of_plant_cell_(blank).svg",
+      "reperes": [
+       {
+        "x": 9.5,
+        "y": 45,
+        "t": "Paroi"
+       },
+       {
+        "x": 53,
+        "y": 18,
+        "t": "Chloroplaste"
+       },
+       {
+        "x": 65,
+        "y": 57,
+        "t": "Vacuole"
+       },
+       {
+        "x": 33,
+        "y": 39,
+        "t": "Noyau"
+       }
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Paroi, chloroplastes et grande vacuole : la signature du végétal."
+     }
+    ],
+    "longue": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Simple_diagram_of_plant_cell_%28blank%29.svg",
+      "legende": "La cellule d’une feuille",
+      "alt": "Une cellule végétale rectangulaire, entourée d’une paroi épaisse, avec des chloroplastes verts et une grande vacuole",
+      "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Simple_diagram_of_plant_cell_(blank).svg",
+      "reperes": [
+       {
+        "x": 9.5,
+        "y": 45,
+        "t": "Paroi"
+       },
+       {
+        "x": 53,
+        "y": 18,
+        "t": "Chloroplaste"
+       },
+       {
+        "x": 65,
+        "y": 57,
+        "t": "Grande vacuole"
+       },
+       {
+        "x": 33,
+        "y": 39,
+        "t": "Noyau"
+       },
+       {
+        "x": 17,
+        "y": 56,
+        "t": "Mitochondrie"
+       },
+       {
+        "x": 28,
+        "y": 64,
+        "t": "Cytoplasme"
+       }
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Animale ou végétale ?"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "",
+        "Cellule animale",
+        "Cellule de feuille"
+       ],
+       [
+        "Membrane",
+        "oui",
+        "oui"
+       ],
+       [
+        "Noyau",
+        "oui",
+        "oui"
+       ],
+       [
+        "Mitochondries",
+        "oui",
+        "oui"
+       ],
+       [
+        "Paroi",
+        "{rouge|non}",
+        "{vert|oui}"
+       ],
+       [
+        "Chloroplastes",
+        "{rouge|non}",
+        "{vert|oui}"
+       ],
+       [
+        "Grande vacuole",
+        "{rouge|non}",
+        "{vert|oui}"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "- La **paroi** est rigide : elle donne sa forme à la cellule.\n- Les **chloroplastes** captent la lumière.\n- La **vacuole** garde l’eau en réserve. Quand elle se vide, la plante se fane."
+     },
+     {
+      "t": "image",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Plagiomnium_affine_laminazellen.jpeg",
+      "legende": "Cellules de mousse : chaque grain vert est un chloroplaste",
+      "alt": "Des cellules de mousse remplies de petits grains verts",
+      "credit": "Photo : Kristian Peters, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Plagiomnium_affine_laminazellen.jpeg"
+     },
+     {
+      "t": "retenir",
+      "texte": "Attention : une cellule de racine n’a pas de chloroplastes. Sous la terre, il n’y a pas de lumière à capter."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 3.3, « Eukaryotic Cells » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/3-3-eukaryotic-cells"
+     },
+     {
+      "texte": "Wikipédia, article « Chloroplaste », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Chloroplaste"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel gaz une plante absorbe-t-elle pour la photosynthèse ?",
+   "duree": 20,
+   "choix": [
+    "Le dioxyde de carbone",
+    "Le méthane",
+    "L’hélium",
+    "L’hydrogène"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Ce gaz est celui que tu rejettes en expirant.",
+   "fiche": {
+    "titre": "La photosynthèse",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "Avec la **lumière**, la plante transforme de l’eau et du dioxyde de carbone en sucre. Elle rejette du dioxygène."
+     },
+     {
+      "t": "formule",
+      "texte": "6CO_2 + 6H_2O -> C_6H_{12}O_6 + 6O_2",
+      "legende": "Dioxyde de carbone + eau → glucose + dioxygène"
+     },
+     {
+      "t": "retenir",
+      "texte": "Lumière + eau + CO_2 : la plante fabrique son sucre."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Fabriquer sa nourriture"
+     },
+     {
+      "t": "texte",
+      "texte": "Un animal doit manger. Une plante verte, elle, fabrique elle-même sa matière. C’est la **photosynthèse**, du grec *phōs*, « lumière », et *sýnthesis*, « combinaison »."
+     },
+     {
+      "t": "formule",
+      "texte": "6CO_2 + 6H_2O -> C_6H_{12}O_6 + 6O_2",
+      "legende": "Le bilan de la photosynthèse, avec l’énergie de la lumière"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Ce qui entre",
+        "Par où ?",
+        "Ce qui sort"
+       ],
+       [
+        "Eau",
+        "les racines",
+        "Glucose, un sucre"
+       ],
+       [
+        "Dioxyde de carbone",
+        "les stomates, de petites ouvertures des feuilles",
+        "Dioxygène"
+       ],
+       [
+        "Lumière",
+        "la chlorophylle",
+        ""
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Pourquoi les feuilles sont-elles vertes ?"
+     },
+     {
+      "t": "texte",
+      "texte": "La **chlorophylle** absorbe surtout le {rouge|rouge} et le {bleu|bleu} de la lumière. Elle renvoie le {vert|vert} : c’est lui que nous voyons."
+     },
+     {
+      "t": "image",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Plagiomnium_affine_laminazellen.jpeg",
+      "legende": "La photosynthèse se passe dans les chloroplastes, les grains verts",
+      "alt": "Des cellules de mousse remplies de petits grains verts",
+      "credit": "Photo : Kristian Peters, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Plagiomnium_affine_laminazellen.jpeg"
+     },
+     {
+      "t": "titre",
+      "texte": "À toi de compter"
+     },
+     {
+      "t": "texte",
+      "texte": "Vérifie que l’équation est équilibrée : combien d’atomes de carbone, d’hydrogène et d’oxygène trouves-tu de chaque côté de la flèche ?"
+     },
+     {
+      "t": "retenir",
+      "texte": "La réponse : 6 carbones, 12 hydrogènes et 18 oxygènes, des deux côtés."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 5.1, « Overview of Photosynthesis » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/5-1-overview-of-photosynthesis"
+     },
+     {
+      "texte": "Wikipédia, article « Photosynthèse », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Photosynth%C3%A8se"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle partie de la cellule lui fournit l’essentiel de son énergie ?",
+   "duree": 20,
+   "choix": [
+    "La vacuole",
+    "La paroi",
+    "La membrane",
+    "La mitochondrie"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Une cellule de muscle peut en contenir plus de 2 000 : bouger demande de l’énergie.",
+   "fiche": {
+    "titre": "La mitochondrie",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "La **mitochondrie** utilise le sucre et le dioxygène pour libérer de l’énergie. C’est la *respiration cellulaire*."
+     },
+     {
+      "t": "formule",
+      "texte": "C_6H_{12}O_6 + 6O_2 -> 6CO_2 + 6H_2O + \"énergie\""
+     },
+     {
+      "t": "retenir",
+      "texte": "Mitochondrie = centrale d’énergie de la cellule."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Respirer, jusque dans tes cellules"
+     },
+     {
+      "t": "texte",
+      "texte": "Tu inspires du dioxygène et tu manges des sucres. Tous deux voyagent dans le sang, jusqu’aux cellules. Là, les mitochondries s’en servent pour produire de l’**ATP**, la petite « pile » que toute la cellule utilise."
+     },
+     {
+      "t": "formule",
+      "texte": "C_6H_{12}O_6 + 6O_2 -> 6CO_2 + 6H_2O + \"énergie\"",
+      "legende": "Le bilan de la respiration cellulaire"
+     },
+     {
+      "t": "titre",
+      "texte": "L’inverse de la photosynthèse ?"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "",
+        "Photosynthèse",
+        "Respiration cellulaire"
+       ],
+       [
+        "Où ?",
+        "chloroplaste",
+        "surtout la mitochondrie"
+       ],
+       [
+        "Quand ?",
+        "à la lumière",
+        "jour et nuit"
+       ],
+       [
+        "Consomme",
+        "CO_2 et eau",
+        "glucose et dioxygène"
+       ],
+       [
+        "Produit",
+        "glucose et dioxygène",
+        "CO_2 et eau"
+       ],
+       [
+        "Énergie",
+        "la capte",
+        "la libère"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Les plantes respirent aussi ! Elles ont des chloroplastes **et** des mitochondries."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 4.3, « Citric Acid Cycle and Oxidative Phosphorylation » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/4-3-citric-acid-cycle-and-oxidative-phosphorylation"
+     },
+     {
+      "texte": "Wikipédia, article « Mitochondrie », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Mitochondrie"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Range ces éléments, du plus petit au plus grand.",
+   "duree": 30,
+   "choix": [
+    "Une cellule",
+    "Un tissu",
+    "Un organe",
+    "Un organisme"
+   ],
+   "fiche": {
+    "titre": "De la cellule à l’organisme",
+    "courte": [
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Niveau",
+        "Exemple"
+       ],
+       [
+        "Cellule",
+        "une cellule de muscle"
+       ],
+       [
+        "Tissu",
+        "le muscle du cœur"
+       ],
+       [
+        "Organe",
+        "le cœur"
+       ],
+       [
+        "Organisme",
+        "toi"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Cellules → tissus → organes → organisme."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Une organisation par étages"
+     },
+     {
+      "t": "texte",
+      "texte": "1. Des **cellules** semblables, qui font le même travail, forment un **tissu**.\n2. Plusieurs tissus forment un **organe**.\n3. Plusieurs organes qui collaborent forment un **système**.\n4. Tous les systèmes ensemble forment l’**organisme**."
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Niveau",
+        "Dans le corps humain",
+        "Chez une plante"
+       ],
+       [
+        "Cellule",
+        "cellule musculaire",
+        "cellule de feuille"
+       ],
+       [
+        "Tissu",
+        "tissu musculaire du cœur",
+        "tissu qui recouvre la feuille"
+       ],
+       [
+        "Organe",
+        "cœur",
+        "feuille"
+       ],
+       [
+        "Système",
+        "système circulatoire",
+        "ensemble des tiges et des feuilles"
+       ],
+       [
+        "Organisme",
+        "être humain",
+        "cerisier"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "À toi de jouer"
+     },
+     {
+      "t": "texte",
+      "texte": "Classe ces mots dans le bon étage : *estomac*, *globule rouge*, *grenouille*, *peau*, *système digestif*."
+     },
+     {
+      "t": "retenir",
+      "texte": "Estomac : organe. Globule rouge : cellule. Grenouille : organisme. Peau : organe. Système digestif : système."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 1.1, « Themes and Concepts of Biology » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/1-1-themes-and-concepts-of-biology"
+     },
+     {
+      "texte": "Wikipédia, article « Tissu biologique », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Tissu_biologique"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle forme a une molécule d’ADN ?",
+   "duree": 15,
+   "choix": [
+    "Une sphère",
+    "Un cube",
+    "Une étoile",
+    "Une double hélice"
+   ],
+   "bonnes": [
+    3
+   ],
+   "fiche": {
+    "titre": "L’ADN",
+    "courte": [
+     {
+      "t": "image",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/DNA_double_helix_horizontal.png",
+      "legende": "La double hélice",
+      "alt": "Deux rubans enroulés l’un autour de l’autre, reliés par des barreaux",
+      "credit": "Image : Jerome Walker, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:DNA_double_helix_horizontal.png"
+     },
+     {
+      "t": "texte",
+      "texte": "Deux brins s’enroulent l’un autour de l’autre, comme une échelle torsadée. Les barreaux portent le message."
+     },
+     {
+      "t": "retenir",
+      "texte": "A va avec T. C va avec G."
+     }
+    ],
+    "longue": [
+     {
+      "t": "image",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/DNA_double_helix_horizontal.png",
+      "legende": "Une double hélice d’ADN",
+      "alt": "Deux rubans enroulés l’un autour de l’autre, reliés par des barreaux",
+      "credit": "Image : Jerome Walker, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:DNA_double_helix_horizontal.png"
+     },
+     {
+      "t": "titre",
+      "texte": "Un message en quatre lettres"
+     },
+     {
+      "t": "texte",
+      "texte": "ADN veut dire **acide désoxyribonucléique**. Chaque barreau de l’échelle est fait de deux *bases* :"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Base",
+        "Lettre",
+        "Sa partenaire"
+       ],
+       [
+        "Adénine",
+        "A",
+        "T"
+       ],
+       [
+        "Thymine",
+        "T",
+        "A"
+       ],
+       [
+        "Cytosine",
+        "C",
+        "G"
+       ],
+       [
+        "Guanine",
+        "G",
+        "C"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "L’ordre des lettres forme un message. Un morceau d’ADN qui porte une information s’appelle un **gène**."
+     },
+     {
+      "t": "titre",
+      "texte": "Qui l’a découvert ?"
+     },
+     {
+      "t": "texte",
+      "texte": "La biologiste **Rosalind Franklin** photographie l’ADN aux rayons X. Grâce à ses données, James Watson et Francis Crick proposent la double hélice."
+     },
+     {
+      "t": "retenir",
+      "texte": "Mis bout à bout, l’ADN d’une seule de tes cellules mesurerait environ ==2 mètres==."
+     },
+     {
+      "t": "titre",
+      "texte": "À toi de jouer"
+     },
+     {
+      "t": "texte",
+      "texte": "Écris le brin partenaire de : **A T G C C A**"
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 9.1, « The Structure of DNA » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/9-1-the-structure-of-dna"
+     },
+     {
+      "texte": "Wikipédia, article « Acide désoxyribonucléique », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Acide_d%C3%A9soxyribonucl%C3%A9ique"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de chromosomes compte une cellule de peau humaine ?",
+   "duree": 20,
+   "choix": [
+    "46",
+    "23",
+    "2",
+    "100"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/NHGRI_human_male_karyotype.png/960px-NHGRI_human_male_karyotype.png",
+   "credit": "Image : National Human Genome Research Institute, domaine public, Wikimedia Commons",
+   "fiche": {
+    "titre": "Les chromosomes",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "L’ADN est emballé en **chromosomes**, rangés par paires. Dans chaque paire, l’un vient de la mère, l’autre du père."
+     },
+     {
+      "t": "formule",
+      "texte": "23 * 2 = 46"
+     },
+     {
+      "t": "retenir",
+      "texte": "Presque toutes tes cellules ont 46 chromosomes. Un ovule ou un spermatozoïde en a 23."
+     }
+    ],
+    "longue": [
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/NHGRI_human_male_karyotype.png/960px-NHGRI_human_male_karyotype.png",
+      "legende": "Les 46 chromosomes d’un homme, rangés par paires. Cette image s’appelle un caryotype.",
+      "alt": "Des chromosomes rangés par paires, de la plus grande à la plus petite",
+      "credit": "Image : National Human Genome Research Institute, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:NHGRI_human_male_karyotype.png"
+     },
+     {
+      "t": "texte",
+      "texte": "Un **chromosome** est une longue molécule d’ADN enroulée autour de protéines. On le voit bien au microscope quand la cellule se prépare à se diviser."
+     },
+     {
+      "t": "titre",
+      "texte": "Des paires"
+     },
+     {
+      "t": "texte",
+      "texte": "- Les paires **1 à 22** existent chez tout le monde.\n- La 23^e paire contient les **chromosomes sexuels** : le plus souvent XX chez les femmes, XY chez les hommes."
+     },
+     {
+      "t": "titre",
+      "texte": "La moitié de chaque parent"
+     },
+     {
+      "t": "formule",
+      "texte": "23 + 23 = 46",
+      "legende": "Ovule + spermatozoïde → première cellule du bébé"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Cellule",
+        "Nombre de chromosomes"
+       ],
+       [
+        "Peau, muscle, foie",
+        "46"
+       ],
+       [
+        "Ovule",
+        "23"
+       ],
+       [
+        "Spermatozoïde",
+        "23"
+       ],
+       [
+        "Globule rouge adulte",
+        "0 : il n’a plus de noyau"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Le nombre de chromosomes ne dit rien de l’intelligence ni de la taille d’une espèce."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 6.1, « The Genome » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/6-1-the-genome"
+     },
+     {
+      "texte": "Wikipédia, article « Chromosome », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Chromosome"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Que fait cet être vivant, formé d’une seule cellule ?",
+   "duree": 25,
+   "choix": [
+    "Il change de couleur",
+    "Il s’endort",
+    "Il avale une proie",
+    "Il se divise en deux"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Paramecium_Dividing.ogv/Paramecium_Dividing.ogv.480p.vp9.webm",
+    "debut": 58,
+    "fin": 72,
+    "muet": true
+   },
+   "credit": "Vidéo : Deuterostome, CC BY-SA 3.0, Wikimedia Commons",
+   "fiche": {
+    "titre": "La division cellulaire",
+    "courte": [
+     {
+      "t": "video",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Paramecium_Dividing.ogv/Paramecium_Dividing.ogv.480p.vp9.webm",
+       "debut": 93,
+       "fin": 107,
+       "muet": true
+      },
+      "legende": "Une paramécie finit de se diviser",
+      "alt": "Deux cellules allongées, encore attachées par une pointe, se séparent",
+      "credit": "Vidéo : Deuterostome, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Paramecium_Dividing.ogv"
+     },
+     {
+      "t": "texte",
+      "texte": "Une cellule grandit, copie son ADN, puis se coupe en deux."
+     },
+     {
+      "t": "retenir",
+      "texte": "1 cellule mère → 2 cellules filles, avec le même ADN."
+     }
+    ],
+    "longue": [
+     {
+      "t": "video",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cb/Paramecium_Dividing.ogv/Paramecium_Dividing.ogv.480p.vp9.webm",
+       "debut": 58,
+       "fin": 107,
+       "muet": true
+      },
+      "legende": "Une paramécie se divise, sous le microscope",
+      "alt": "Deux cellules allongées, attachées par une pointe, se séparent peu à peu",
+      "credit": "Vidéo : Deuterostome, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Paramecium_Dividing.ogv"
+     },
+     {
+      "t": "titre",
+      "texte": "Pourquoi se diviser ?"
+     },
+     {
+      "t": "texte",
+      "texte": "- Pour **se reproduire**, chez les êtres faits d’une seule cellule.\n- Pour **grandir**, chez les autres.\n- Pour **réparer** : une coupure se referme parce que des cellules se divisent."
+     },
+     {
+      "t": "titre",
+      "texte": "Les étapes"
+     },
+     {
+      "t": "texte",
+      "texte": "1. La cellule **grandit**.\n2. Elle **copie** tout son ADN.\n3. Les copies **se séparent** : dans nos cellules, c’est la *mitose*.\n4. Le cytoplasme **se partage** : il y a maintenant deux cellules."
+     },
+     {
+      "t": "titre",
+      "texte": "Un calcul qui grandit vite"
+     },
+     {
+      "t": "formule",
+      "texte": "1 -> 2 -> 4 -> 8 -> 16 -> …",
+      "legende": "À chaque division, le nombre double"
+     },
+     {
+      "t": "formule",
+      "texte": "N = 2^n",
+      "legende": "N : nombre de cellules après n divisions"
+     },
+     {
+      "t": "retenir",
+      "texte": "Après 10 divisions, une seule cellule en a donné 2^{10} = 1 024."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 6.2, « The Cell Cycle » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/6-2-the-cell-cycle"
+     },
+     {
+      "texte": "Wikipédia, article « Mitose », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Mitose"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de cavités compte le cœur humain ?",
+   "duree": 15,
+   "choix": [
+    "Une",
+    "Quatre",
+    "Deux",
+    "Trois"
+   ],
+   "bonnes": [
+    1
+   ],
+   "fiche": {
+    "titre": "Le cœur",
+    "courte": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Diagram_of_the_human_heart_%28no_text%29.svg",
+      "legende": "Le cœur, vu de face : sa droite est à ta gauche",
+      "alt": "Un cœur humain coupé en deux, vu de face, avec ses quatre cavités et ses gros vaisseaux",
+      "credit": "Dessin : Wapcaplet, Yaddah et Wnauta, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(no_text).svg",
+      "reperes": [
+       {
+        "x": 24,
+        "y": 57,
+        "t": "Oreillette droite"
+       },
+       {
+        "x": 49,
+        "y": 67,
+        "t": "Ventricule droit"
+       },
+       {
+        "x": 63,
+        "y": 37,
+        "t": "Oreillette gauche"
+       },
+       {
+        "x": 74,
+        "y": 66,
+        "t": "Ventricule gauche"
+       }
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "2 oreillettes reçoivent le sang, 2 ventricules le chassent."
+     }
+    ],
+    "longue": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Diagram_of_the_human_heart_%28no_text%29.svg",
+      "legende": "Le cœur humain, vu de face",
+      "alt": "Un cœur humain coupé en deux, vu de face, avec ses quatre cavités et ses gros vaisseaux",
+      "credit": "Dessin : Wapcaplet, Yaddah et Wnauta, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(no_text).svg",
+      "reperes": [
+       {
+        "x": 24,
+        "y": 57,
+        "t": "Oreillette droite"
+       },
+       {
+        "x": 49,
+        "y": 67,
+        "t": "Ventricule droit"
+       },
+       {
+        "x": 63,
+        "y": 37,
+        "t": "Oreillette gauche"
+       },
+       {
+        "x": 74,
+        "y": 66,
+        "t": "Ventricule gauche"
+       },
+       {
+        "x": 41,
+        "y": 24,
+        "t": "Aorte"
+       },
+       {
+        "x": 57,
+        "y": 28,
+        "t": "Artère pulmonaire"
+       },
+       {
+        "x": 24,
+        "y": 26,
+        "t": "Veine cave supérieure"
+       },
+       {
+        "x": 84,
+        "y": 41,
+        "t": "Veine pulmonaire"
+       }
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Écoute-le"
+     },
+     {
+      "t": "son",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/75/Heartbeat.ogg/Heartbeat.ogg.mp3",
+       "debut": 1,
+       "fin": 13,
+       "son": true
+      },
+      "legende": "Deux bruits à chaque battement : « poum-tac ». Ce sont les valves qui se ferment.",
+      "alt": "Un battement de cœur régulier, en deux temps",
+      "credit": "Son : HerbertBoland, CC BY 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Heartbeat.ogg"
+     },
+     {
+      "t": "titre",
+      "texte": "Le trajet du sang"
+     },
+     {
+      "t": "texte",
+      "texte": "1. Le sang {bleu|pauvre en dioxygène} arrive dans l’**oreillette droite**.\n2. Il passe dans le **ventricule droit**, qui l’envoie aux poumons.\n3. Le sang {rouge|riche en dioxygène} revient dans l’**oreillette gauche**.\n4. Le **ventricule gauche** le propulse dans tout le corps, par l’aorte."
+     },
+     {
+      "t": "texte",
+      "texte": "Sur les schémas, le bleu est une convention. En vrai, le sang est toujours rouge, plus ou moins foncé."
+     },
+     {
+      "t": "titre",
+      "texte": "Mesure ton pouls"
+     },
+     {
+      "t": "texte",
+      "texte": "Pose deux doigts sur ton poignet et compte les battements pendant 15 secondes."
+     },
+     {
+      "t": "formule",
+      "texte": "\"battements par minute\" = 4 * \"battements en 15 s\""
+     },
+     {
+      "t": "retenir",
+      "texte": "Au repos, un cœur adulte bat le plus souvent entre 60 et 100 fois par minute."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 16.3, « Circulatory and Respiratory Systems » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems"
+     },
+     {
+      "texte": "Wikipédia, article « Cœur humain », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/C%C5%93ur_humain"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Que transportent surtout les globules rouges ?",
+   "duree": 20,
+   "choix": [
+    "Les sucres",
+    "Les microbes",
+    "Les odeurs",
+    "Le dioxygène"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SEM_blood_cells.jpg/960px-SEM_blood_cells.jpg",
+   "credit": "Photo : B. Wetzel et H. Schaefer, National Cancer Institute, domaine public, Wikimedia Commons",
+   "info": "Un globule rouge vit environ 120 jours. Ton corps en remplace près de 1 % chaque jour.",
+   "fiche": {
+    "titre": "Les globules rouges",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "Le **globule rouge** a la forme d’un disque creusé au centre. Il est rempli d’**hémoglobine**, qui fixe le dioxygène dans les poumons et le libère dans le corps."
+     },
+     {
+      "t": "retenir",
+      "texte": "Globules rouges : le transport du dioxygène."
+     }
+    ],
+    "longue": [
+     {
+      "t": "image",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Red_White_Blood_cells.jpg",
+      "legende": "De gauche à droite : un globule rouge, une plaquette et un globule blanc. Les couleurs ont été ajoutées.",
+      "alt": "Trois cellules du sang côte à côte : un disque rouge, une petite plaquette et une boule hérissée",
+      "credit": "Photo : Electron Microscopy Facility, NCI-Frederick, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg"
+     },
+     {
+      "t": "titre",
+      "texte": "Ce que contient le sang"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Élément",
+        "Son rôle"
+       ],
+       [
+        "Globules rouges",
+        "transporter le dioxygène"
+       ],
+       [
+        "Globules blancs",
+        "défendre le corps contre les microbes"
+       ],
+       [
+        "Plaquettes",
+        "arrêter les saignements"
+       ],
+       [
+        "Plasma",
+        "le liquide qui transporte le tout"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Une cellule taillée pour son travail"
+     },
+     {
+      "t": "texte",
+      "texte": "- Creusé des deux côtés, le globule rouge fixe mieux le dioxygène.\n- Il n’a **pas de noyau** : il reste plus de place pour l’hémoglobine.\n- Il naît dans la **moelle osseuse**, au cœur des os."
+     },
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/SEM_blood_cells.jpg/960px-SEM_blood_cells.jpg",
+      "legende": "Du sang humain au microscope électronique",
+      "alt": "Des cellules en forme de disques creusés au centre, et quelques cellules rondes et hérissées",
+      "credit": "Photo : B. Wetzel et H. Schaefer, National Cancer Institute, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:SEM_blood_cells.jpg"
+     },
+     {
+      "t": "retenir",
+      "texte": "L’hémoglobine contient du fer : c’est elle qui donne au sang sa couleur rouge."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "Wikipédia, article « Érythrocyte », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/%C3%89rythrocyte"
+     },
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 16.3, « Circulatory and Respiratory Systems » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/16-3-circulatory-and-respiratory-systems"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Dans quel ordre une bouchée de pain traverse-t-elle ces organes ?",
+   "duree": 30,
+   "choix": [
+    "La bouche",
+    "L’œsophage",
+    "L’estomac",
+    "L’intestin grêle"
+   ],
+   "fiche": {
+    "titre": "Le trajet des aliments",
+    "courte": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Digestive_system_without_labels.svg",
+      "legende": "L’appareil digestif",
+      "alt": "L’appareil digestif humain, de la bouche au rectum",
+      "credit": "Dessin : Mariana Ruiz et Jmarchn, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Digestive_system_without_labels.svg",
+      "reperes": [
+       {
+        "x": 33,
+        "y": 18,
+        "t": "Bouche"
+       },
+       {
+        "x": 51,
+        "y": 40,
+        "t": "Œsophage"
+       },
+       {
+        "x": 70,
+        "y": 58,
+        "t": "Estomac"
+       },
+       {
+        "x": 55,
+        "y": 78,
+        "t": "Intestin grêle"
+       },
+       {
+        "x": 24,
+        "y": 74,
+        "t": "Gros intestin"
+       }
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Les nutriments passent dans le sang au niveau de l’intestin grêle."
+     }
+    ],
+    "longue": [
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Digestive_system_without_labels.svg",
+      "legende": "L’appareil digestif humain",
+      "alt": "L’appareil digestif humain, de la bouche au rectum",
+      "credit": "Dessin : Mariana Ruiz et Jmarchn, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Digestive_system_without_labels.svg",
+      "reperes": [
+       {
+        "x": 33,
+        "y": 18,
+        "t": "Bouche"
+       },
+       {
+        "x": 51,
+        "y": 40,
+        "t": "Œsophage"
+       },
+       {
+        "x": 33,
+        "y": 57,
+        "t": "Foie"
+       },
+       {
+        "x": 70,
+        "y": 58,
+        "t": "Estomac"
+       },
+       {
+        "x": 55,
+        "y": 78,
+        "t": "Intestin grêle"
+       },
+       {
+        "x": 24,
+        "y": 74,
+        "t": "Gros intestin"
+       },
+       {
+        "x": 50,
+        "y": 94,
+        "t": "Rectum et anus"
+       }
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Que se passe-t-il où ?"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Organe",
+        "Ce qui s’y passe"
+       ],
+       [
+        "Bouche",
+        "Les dents écrasent, la salive commence à digérer l’amidon"
+       ],
+       [
+        "Œsophage",
+        "Des vagues de muscles poussent les aliments vers le bas"
+       ],
+       [
+        "Estomac",
+        "Il brasse les aliments dans un liquide très acide"
+       ],
+       [
+        "Intestin grêle",
+        "La digestion se termine et les nutriments passent dans le sang"
+       ],
+       [
+        "Gros intestin",
+        "L’eau est récupérée, les selles se forment"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "Le foie et le pancréas aident à digérer, mais les aliments **n’y passent pas** : ils envoient leurs sucs dans l’intestin grêle."
+     },
+     {
+      "t": "titre",
+      "texte": "À compléter"
+     },
+     {
+      "t": "schema",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Digestive_system_without_labels.svg",
+      "legende": "Écris le nom de chaque organe",
+      "alt": "L’appareil digestif humain, de la bouche au rectum",
+      "credit": "Dessin : Mariana Ruiz et Jmarchn, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Digestive_system_without_labels.svg",
+      "reperes": [
+       {
+        "x": 33,
+        "y": 18,
+        "t": ""
+       },
+       {
+        "x": 51,
+        "y": 40,
+        "t": ""
+       },
+       {
+        "x": 33,
+        "y": 57,
+        "t": ""
+       },
+       {
+        "x": 70,
+        "y": 58,
+        "t": ""
+       },
+       {
+        "x": 55,
+        "y": 78,
+        "t": ""
+       },
+       {
+        "x": 24,
+        "y": 74,
+        "t": ""
+       },
+       {
+        "x": 50,
+        "y": 94,
+        "t": ""
+       }
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Le tube digestif mesure environ 9 mètres, de la bouche à l’anus."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 16.2, « Digestive System » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/16-2-digestive-system"
+     },
+     {
+      "texte": "Wikipédia, article « Appareil digestif humain », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Appareil_digestif_humain"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Les antibiotiques soignent la grippe.",
+   "duree": 15,
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "La grippe est causée par un virus. Les antibiotiques n’agissent que sur les bactéries.",
+   "fiche": {
+    "titre": "Bactérie ou virus ?",
+    "courte": [
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "",
+        "Bactérie",
+        "Virus"
+       ],
+       [
+        "Est-ce une cellule ?",
+        "oui",
+        "non"
+       ],
+       [
+        "Se reproduit seule ?",
+        "oui",
+        "non, il lui faut une cellule"
+       ],
+       [
+        "Antibiotiques",
+        "{vert|efficaces}",
+        "{rouge|sans effet}"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Antibiotique : contre les bactéries, jamais contre les virus."
+     }
+    ],
+    "longue": [
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/E_coli_at_10000x%2C_original.jpg/960px-E_coli_at_10000x%2C_original.jpg",
+      "legende": "La bactérie Escherichia coli, grossie 10 000 fois. Elle vit dans notre intestin, le plus souvent sans danger.",
+      "alt": "Un amas de bactéries en forme de bâtonnets",
+      "credit": "Photo : E. Erbe et C. Pooley, USDA-ARS, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg"
+     },
+     {
+      "t": "titre",
+      "texte": "Deux mondes différents"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "",
+        "Bactérie",
+        "Virus"
+       ],
+       [
+        "Taille",
+        "0,5 à 2 µm",
+        "environ 0,02 à 0,25 µm"
+       ],
+       [
+        "Se reproduit",
+        "en se divisant",
+        "dans une cellule qu’il infecte"
+       ],
+       [
+        "Exemples de maladies",
+        "angine à streptocoque, tuberculose",
+        "grippe, rhume, varicelle"
+       ],
+       [
+        "Traitement",
+        "antibiotiques",
+        "repos, parfois un antiviral"
+       ],
+       [
+        "Vaccins",
+        "pour certaines",
+        "pour certains"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Une découverte de hasard"
+     },
+     {
+      "t": "texte",
+      "texte": "En **septembre 1928**, Alexander Fleming remarque qu’une moisissure empêche des bactéries de pousser. Il vient de découvrir la **pénicilline**."
+     },
+     {
+      "t": "titre",
+      "texte": "Pourquoi ne pas en prendre pour rien ?"
+     },
+     {
+      "t": "texte",
+      "texte": "Plus on utilise un antibiotique, plus des bactéries **résistantes** peuvent se répandre. C’est pour cela qu’il faut une ordonnance, et la suivre jusqu’au bout."
+     },
+     {
+      "t": "retenir",
+      "texte": "Beaucoup de bactéries sont utiles : dans l’intestin, dans la terre, dans le yaourt."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "Wikipédia, article « Antibiotique », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Antibiotique"
+     },
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 17.1, « Viruses » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/17-1-viruses"
+     },
+     {
+      "texte": "Wikipédia, article « Alexander Fleming », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Alexander_Fleming"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Range cette chaîne alimentaire, en commençant par la plante.",
+   "duree": 30,
+   "choix": [
+    "L’herbe",
+    "La sauterelle",
+    "La grenouille",
+    "Le héron"
+   ],
+   "fiche": {
+    "titre": "La chaîne alimentaire",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "La flèche veut dire **« est mangé par »** :\nherbe → sauterelle → grenouille → héron"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Rôle",
+        "Ici"
+       ],
+       [
+        "Producteur",
+        "l’herbe"
+       ],
+       [
+        "Consommateurs",
+        "les trois animaux"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Une chaîne alimentaire commence presque toujours par une plante ou une algue."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Qui mange qui ?"
+     },
+     {
+      "t": "texte",
+      "texte": "herbe → sauterelle → grenouille → héron\nLa flèche montre le chemin de la matière et de l’énergie : elle va de celui qui **est mangé** à celui qui **mange**."
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Rôle",
+        "Ce qu’il fait",
+        "Exemple"
+       ],
+       [
+        "Producteur",
+        "fabrique sa matière avec la lumière",
+        "herbe, chêne, algue"
+       ],
+       [
+        "Consommateur primaire",
+        "mange des plantes",
+        "sauterelle, lapin"
+       ],
+       [
+        "Consommateur secondaire",
+        "mange des animaux herbivores",
+        "grenouille, renard"
+       ],
+       [
+        "Décomposeur",
+        "recycle les êtres morts",
+        "champignon, bactérie, ver de terre"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "De la chaîne au réseau"
+     },
+     {
+      "t": "texte",
+      "texte": "Dans la nature, un animal mange rarement une seule chose. Les chaînes se croisent et forment un **réseau trophique**. Si une espèce disparaît, toutes les autres peuvent en souffrir."
+     },
+     {
+      "t": "texte",
+      "texte": "À chaque étage, une partie de l’énergie se perd en chaleur. C’est pourquoi il y a beaucoup d’herbe, moins de sauterelles, et très peu de hérons."
+     },
+     {
+      "t": "titre",
+      "texte": "À toi de jouer"
+     },
+     {
+      "t": "texte",
+      "texte": "Construis une chaîne de quatre êtres vivants avec : *mésange*, *feuille de chêne*, *épervier*, *chenille*."
+     },
+     {
+      "t": "retenir",
+      "texte": "Feuille de chêne → chenille → mésange → épervier."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 20.1, « Energy Flow through Ecosystems » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems"
+     },
+     {
+      "texte": "Wikipédia, article « Réseau trophique », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/R%C3%A9seau_trophique"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle partie de la fleur fabrique le pollen ?",
+   "duree": 20,
+   "choix": [
+    "L’étamine",
+    "Le pétale",
+    "Le pistil",
+    "Le sépale"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "bio-fleur.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "La fleur",
+    "courte": [
+     {
+      "t": "schema",
+      "image": "bio-fleur.svg",
+      "legende": "Une fleur coupée en deux",
+      "alt": "Une fleur coupée en deux : pétales roses, deux étamines jaunes et le pistil vert au centre",
+      "credit": "Dessin : Pickwizz",
+      "reperes": [
+       {
+        "x": 34.7,
+        "y": 35,
+        "t": "Anthère"
+       },
+       {
+        "x": 40,
+        "y": 53,
+        "t": "Filet"
+       },
+       {
+        "x": 50,
+        "y": 32,
+        "t": "Stigmate"
+       },
+       {
+        "x": 45,
+        "y": 64,
+        "t": "Ovaire"
+       },
+       {
+        "x": 20,
+        "y": 42,
+        "t": "Pétale"
+       }
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Anthère + filet = étamine. C’est elle qui fabrique le pollen."
+     }
+    ],
+    "longue": [
+     {
+      "t": "schema",
+      "image": "bio-fleur.svg",
+      "legende": "Les parties d’une fleur",
+      "alt": "Une fleur coupée en deux : pétales roses, deux étamines jaunes et le pistil vert au centre",
+      "credit": "Dessin : Pickwizz",
+      "reperes": [
+       {
+        "x": 34.7,
+        "y": 35,
+        "t": "Anthère"
+       },
+       {
+        "x": 40,
+        "y": 53,
+        "t": "Filet"
+       },
+       {
+        "x": 50,
+        "y": 32,
+        "t": "Stigmate"
+       },
+       {
+        "x": 50,
+        "y": 45,
+        "t": "Style"
+       },
+       {
+        "x": 45,
+        "y": 64,
+        "t": "Ovaire"
+       },
+       {
+        "x": 52,
+        "y": 60.7,
+        "t": "Ovule"
+       },
+       {
+        "x": 20,
+        "y": 42,
+        "t": "Pétale"
+       },
+       {
+        "x": 30,
+        "y": 74,
+        "t": "Sépale"
+       }
+      ]
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Partie",
+        "De quoi est-elle faite ?",
+        "Son rôle"
+       ],
+       [
+        "Étamine (mâle)",
+        "filet et anthère",
+        "fabriquer le pollen"
+       ],
+       [
+        "Pistil (femelle)",
+        "stigmate, style et ovaire",
+        "recevoir le pollen, protéger les ovules"
+       ],
+       [
+        "Pétales",
+        "",
+        "attirer les insectes"
+       ],
+       [
+        "Sépales",
+        "",
+        "protéger le bouton"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "De la fleur au fruit"
+     },
+     {
+      "t": "texte",
+      "texte": "1. **Pollinisation** : le pollen arrive sur le stigmate, porté par un insecte, le vent ou l’eau.\n2. **Fécondation** : il rejoint un ovule.\n3. L’ovule devient une **graine**.\n4. L’ovaire devient un **fruit**."
+     },
+     {
+      "t": "retenir",
+      "texte": "Environ 9 plantes à fleurs sur 10 comptent sur des animaux, surtout des insectes, pour transporter leur pollen."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 14.4, « Seed Plants: Angiosperms » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/14-4-seed-plants-angiosperms"
+     },
+     {
+      "texte": "Wikipédia, article « Étamine », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/%C3%89tamine"
+     },
+     {
+      "texte": "Wikipédia, article « Pollinisation », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Pollinisation"
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Range les étapes de la vie d’un papillon.",
+   "duree": 30,
+   "choix": [
+    "L’œuf",
+    "La chenille",
+    "La chrysalide",
+    "Le papillon adulte"
+   ],
+   "fiche": {
+    "titre": "La métamorphose",
+    "courte": [
+     {
+      "t": "video",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Monarch_Butterfly_Emerging_from_Chrysalis.webm/Monarch_Butterfly_Emerging_from_Chrysalis.webm.480p.vp9.webm",
+       "debut": 30,
+       "fin": 48,
+       "muet": true
+      },
+      "legende": "Un monarque sort de sa chrysalide",
+      "alt": "Un papillon orange et noir s’extrait d’une enveloppe transparente",
+      "credit": "Vidéo : Danmation, CC BY 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Emerging_from_Chrysalis.webm"
+     },
+     {
+      "t": "retenir",
+      "texte": "Œuf → chenille → chrysalide → papillon."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Changer complètement de corps"
+     },
+     {
+      "t": "video",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/93/Monarch_Caterpillar_Changing_to_Chrysalis.webm/Monarch_Caterpillar_Changing_to_Chrysalis.webm.480p.vp9.webm",
+       "debut": 25,
+       "fin": 64,
+       "muet": true
+      },
+      "legende": "1. La chenille d’un monarque devient chrysalide (images accélérées)",
+      "alt": "Une chenille rayée, suspendue à une tige, perd sa peau et devient une chrysalide verte",
+      "credit": "Vidéo : U.S. Fish & Wildlife Service, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Monarch_Caterpillar_Changing_to_Chrysalis.webm"
+     },
+     {
+      "t": "video",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c7/Monarch_Butterfly_Emerging_from_Chrysalis.webm/Monarch_Butterfly_Emerging_from_Chrysalis.webm.480p.vp9.webm",
+       "debut": 3,
+       "fin": 60,
+       "muet": true
+      },
+      "legende": "2. Le papillon sort et déplie ses ailes",
+      "alt": "Un papillon orange et noir s’extrait d’une enveloppe transparente, puis déplie ses ailes",
+      "credit": "Vidéo : Danmation, CC BY 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Emerging_from_Chrysalis.webm"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Étape",
+        "Ce qui s’y passe"
+       ],
+       [
+        "Œuf",
+        "posé sur une plante que la chenille pourra manger"
+       ],
+       [
+        "Chenille",
+        "elle mange, grandit et change plusieurs fois de peau"
+       ],
+       [
+        "Chrysalide",
+        "le corps se transforme"
+       ],
+       [
+        "Adulte",
+        "il vole et se reproduit"
+       ]
+      ]
+     },
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tagpfauenauge.jpg/960px-Tagpfauenauge.jpg",
+      "legende": "Un papillon adulte : le paon-du-jour, courant en Belgique",
+      "alt": "Un papillon orange avec un grand œil dessiné sur chaque aile",
+      "credit": "Photo : Benjamin Gimmel, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Tagpfauenauge.jpg"
+     },
+     {
+      "t": "titre",
+      "texte": "Complète ou non ?"
+     },
+     {
+      "t": "texte",
+      "texte": "- **Complète** : la larve ne ressemble pas à l’adulte. Papillon, abeille, mouche.\n- **Incomplète** : le jeune ressemble déjà à l’adulte. Sauterelle, punaise."
+     },
+     {
+      "t": "retenir",
+      "texte": "Les grenouilles aussi se métamorphosent : le têtard perd sa queue et ses pattes poussent."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "Wikipédia, article « Métamorphose (biologie) », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/M%C3%A9tamorphose_(biologie)"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Écoute. Quel oiseau chante ?",
+   "duree": 25,
+   "choix": [
+    "Le hibou",
+    "La mouette",
+    "Le canard",
+    "Le coucou"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Cuculus_canorus.ogg/Cuculus_canorus.ogg.mp3",
+    "debut": 0,
+    "fin": 12,
+    "son": true
+   },
+   "credit": "Son : Vladimir Yu. Arkhipov, CC BY-SA 3.0, Wikimedia Commons",
+   "fiche": {
+    "titre": "Le coucou gris",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "Le **coucou** [kuku] porte le nom de son chant : deux notes, la deuxième plus grave."
+     },
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 100,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 3
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "b": "simple"
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 3
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       }
+      ],
+      "legende": "Un « cou-cou » simplifié : mi, do"
+     },
+     {
+      "t": "retenir",
+      "texte": "Il pond dans le nid d’autres oiseaux, qui élèvent son petit."
+     }
+    ],
+    "longue": [
+     {
+      "t": "son",
+      "video": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/01/Cuculus_canorus.ogg/Cuculus_canorus.ogg.mp3",
+       "debut": 0,
+       "fin": 18,
+       "son": true
+      },
+      "legende": "Un coucou gris enregistré en Russie, dans la région de Kalouga",
+      "alt": "Le chant du coucou, deux notes répétées",
+      "credit": "Son : Vladimir Yu. Arkhipov, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Cuculus_canorus.ogg"
+     },
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 100,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 3
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "b": "simple"
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 3
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "b": "fin"
+       }
+      ],
+      "legende": "Son chant, simplifié pour la flûte : la hauteur exacte change d’un oiseau à l’autre"
+     },
+     {
+      "t": "titre",
+      "texte": "Carte d’identité"
+     },
+     {
+      "t": "tableau",
+      "entete": false,
+      "lignes": [
+       [
+        "Nom scientifique",
+        "*Cuculus canorus*"
+       ],
+       [
+        "Taille",
+        "32 à 33 cm"
+       ],
+       [
+        "Poids",
+        "près de 125 g"
+       ],
+       [
+        "Nourriture",
+        "surtout des insectes"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Un parasite de nid"
+     },
+     {
+      "t": "texte",
+      "texte": "La femelle attend qu’un autre oiseau quitte son nid, gobe un œuf et pond le sien à la place. Elle peut recommencer dans plusieurs nids au cours du printemps.\nÀ peine né, le jeune coucou pousse les autres œufs et petits hors du nid. Ses parents adoptifs le nourrissent, même quand il devient plus grand qu’eux."
+     },
+     {
+      "t": "retenir",
+      "texte": "On appelle cela le **parasitisme de couvée**."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "Wikipédia, article « Coucou gris », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Coucou_gris"
+     }
+    ]
+   }
+  },
+  {
+   "type": "multi",
+   "texte": "Lesquels de ces animaux sont des mammifères ?",
+   "duree": 25,
+   "choix": [
+    "La baleine",
+    "La chauve-souris",
+    "Le requin",
+    "Le manchot"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "info": "Les chauves-souris sont les seuls mammifères qui volent vraiment. Les « écureuils volants », eux, ne font que planer.",
+   "fiche": {
+    "titre": "Les mammifères",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "Un **mammifère** se reconnaît à deux signes :\n- il a des **poils**, parfois très peu ;\n- la mère nourrit ses petits avec son **lait**."
+     },
+     {
+      "t": "retenir",
+      "texte": "Baleine et chauve-souris : mammifères. Voler ou nager ne change rien."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Ne te fie pas aux apparences"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Animal",
+        "Où vit-il ?",
+        "Poils ?",
+        "Lait ?",
+        "Groupe"
+       ],
+       [
+        "Baleine",
+        "mer",
+        "très peu",
+        "oui",
+        "{vert|mammifère}"
+       ],
+       [
+        "Chauve-souris",
+        "air",
+        "oui",
+        "oui",
+        "{vert|mammifère}"
+       ],
+       [
+        "Requin",
+        "mer",
+        "non",
+        "non",
+        "{rouge|poisson}"
+       ],
+       [
+        "Manchot",
+        "terre et mer",
+        "non, des plumes",
+        "non",
+        "{rouge|oiseau}"
+       ],
+       [
+        "Ornithorynque",
+        "rivière",
+        "oui",
+        "oui",
+        "{vert|mammifère}"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "L’**ornithorynque** pond des œufs, mais il a des poils et allaite ses petits : c’est bien un mammifère."
+     },
+     {
+      "t": "titre",
+      "texte": "Trois familles"
+     },
+     {
+      "t": "texte",
+      "texte": "- Les **monotrèmes** pondent des œufs : ornithorynque.\n- Les **marsupiaux** terminent leur croissance accrochés à une mamelle, souvent dans une poche : kangourou.\n- Les **placentaires** se développent longtemps dans le ventre de la mère : chat, baleine, être humain."
+     },
+     {
+      "t": "retenir",
+      "texte": "On classe les êtres vivants d’après ce qu’ils **ont** en commun, pas d’après l’endroit où ils vivent."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 15.6, « Vertebrates » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/15-6-vertebrates"
+     },
+     {
+      "texte": "Wikipédia, article « Mammifère », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Mammif%C3%A8re"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Au 19e siècle, près des usines, pourquoi les papillons sombres sont-ils devenus plus nombreux ?",
+   "duree": 30,
+   "choix": [
+    "Les oiseaux les voyaient moins",
+    "Ils mangeaient du charbon",
+    "La fumée les teignait en noir",
+    "Ils venaient d’un autre pays"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Biston.betularia.f.carbonaria.7209.jpg/960px-Biston.betularia.f.carbonaria.7209.jpg",
+   "credit": "Photo : Chiswick Chap, CC BY-SA 3.0, Wikimedia Commons",
+   "fiche": {
+    "titre": "La sélection naturelle",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "La **phalène du bouleau** existe en clair et en sombre. Sur des troncs noircis par la suie, les oiseaux repéraient surtout les claires. Les sombres survivaient mieux et avaient plus de petits."
+     },
+     {
+      "t": "retenir",
+      "texte": "Les individus les mieux adaptés à leur milieu laissent plus de descendants."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "Un papillon, deux couleurs"
+     },
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Biston.betularia.7200.jpg/960px-Biston.betularia.7200.jpg",
+      "legende": "Phalène du bouleau, forme claire",
+      "alt": "Un papillon de nuit blanc, moucheté de noir",
+      "credit": "Photo : Chiswick Chap, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Biston.betularia.7200.jpg"
+     },
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Biston.betularia.f.carbonaria.7209.jpg/960px-Biston.betularia.f.carbonaria.7209.jpg",
+      "legende": "La même espèce, forme sombre",
+      "alt": "Un papillon de nuit de la même forme, presque entièrement noir",
+      "credit": "Photo : Chiswick Chap, CC BY-SA 3.0, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Biston.betularia.f.carbonaria.7209.jpg"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Époque",
+        "Troncs",
+        "Forme la plus visible",
+        "Forme qui domine"
+       ],
+       [
+        "Avant les usines",
+        "clairs, couverts de lichens",
+        "la sombre",
+        "la claire"
+       ],
+       [
+        "19^e siècle, près des usines",
+        "noircis par la suie",
+        "la claire",
+        "la sombre"
+       ],
+       [
+        "Depuis que l’air est plus propre",
+        "de nouveau clairs",
+        "la sombre",
+        "la claire"
+       ]
+      ]
+     },
+     {
+      "t": "titre",
+      "texte": "Comment ça marche ?"
+     },
+     {
+      "t": "texte",
+      "texte": "1. **Variation** : les individus d’une espèce ne sont pas tous pareils.\n2. **Hérédité** : la couleur se transmet aux petits.\n3. **Tri** : les moins visibles sont moins mangés.\n4. **Résultat** : au fil des générations, leur couleur devient plus fréquente."
+     },
+     {
+      "t": "image",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Charles_Darwin_seated_crop.jpg/960px-Charles_Darwin_seated_crop.jpg",
+      "legende": "Charles Darwin a expliqué ce mécanisme en 1859, dans « L’Origine des espèces »",
+      "alt": "Portrait photographique de Charles Darwin, assis",
+      "credit": "Photo : Henry Maull et John Fox, domaine public, Wikimedia Commons",
+      "lien": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_seated_crop.jpg"
+     },
+     {
+      "t": "retenir",
+      "texte": "Un papillon ne change pas de couleur pour s’adapter. C’est la **population** qui change, de génération en génération."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "Wikipédia, article « Phalène du bouleau », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Phal%C3%A8ne_du_bouleau"
+     },
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 11.1, « Discovering How Populations Change » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/11-1-discovering-how-populations-change"
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "De quoi ton corps est-il surtout composé ?",
+   "duree": 15,
+   "choix": [
+    "De calcium",
+    "D’eau",
+    "De graisse",
+    "De sucre"
+   ],
+   "bonnes": [
+    1
+   ],
+   "fiche": {
+    "titre": "L’eau du corps",
+    "courte": [
+     {
+      "t": "texte",
+      "texte": "Chez l’adulte, environ **60 %** de la masse du corps est de l’eau. Elle est dans les cellules, entre elles, et dans le sang."
+     },
+     {
+      "t": "formule",
+      "texte": "70 \"kg\" * 60/100 = 42 \"kg\"",
+      "legende": "Soit environ 42 litres d’eau pour une personne de 70 kg"
+     },
+     {
+      "t": "retenir",
+      "texte": "L’eau transporte, refroidit et permet les réactions chimiques."
+     }
+    ],
+    "longue": [
+     {
+      "t": "titre",
+      "texte": "À quoi sert toute cette eau ?"
+     },
+     {
+      "t": "texte",
+      "texte": "- **Transporter** : le sang est surtout fait d’eau.\n- **Refroidir** : la sueur s’évapore et emporte de la chaleur.\n- **Réagir** : presque toutes les réactions chimiques de la cellule se passent dans l’eau."
+     },
+     {
+      "t": "titre",
+      "texte": "Calcule la tienne"
+     },
+     {
+      "t": "formule",
+      "texte": "\"masse d’eau\" = \"masse du corps\" * 60/100"
+     },
+     {
+      "t": "formule",
+      "texte": "70 * 60/100 = 42",
+      "legende": "Une personne de 70 kg porte environ 42 litres d’eau"
+     },
+     {
+      "t": "texte",
+      "texte": "C’est une moyenne : la part d’eau change avec l’âge et la composition du corps."
+     },
+     {
+      "t": "titre",
+      "texte": "Entrées et sorties"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "L’eau entre",
+        "L’eau sort"
+       ],
+       [
+        "boissons",
+        "urine"
+       ],
+       [
+        "aliments",
+        "sueur"
+       ],
+       [
+        "",
+        "air expiré, selles"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Une molécule d’eau, c’est deux atomes d’hydrogène et un atome d’oxygène : H_2O."
+     }
+    ],
+    "sources": [
+     {
+      "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 2.2, « Water » (en anglais)",
+      "lien": "https://openstax.org/books/concepts-biology/pages/2-2-water"
+     },
+     {
+      "texte": "Wikipédia, article « Corps humain », consulté le 28 décembre 2026",
+      "lien": "https://fr.wikipedia.org/wiki/Corps_humain"
+     }
+    ]
+   }
+  }
+ ],
+ "fiches": [
+  {
+   "titre": "Se servir d’un microscope",
+   "longue": [
+    {
+     "t": "schema",
+     "image": "bio-microscope.svg",
+     "legende": "Les parties d’un microscope",
+     "alt": "Un microscope vu de côté",
+     "credit": "Dessin : Pickwizz",
+     "reperes": [
+      {
+       "x": 38,
+       "y": 8.5,
+       "t": "Oculaire"
+      },
+      {
+       "x": 46,
+       "y": 27,
+       "t": "Tube"
+      },
+      {
+       "x": 54,
+       "y": 45,
+       "t": "Tourelle"
+      },
+      {
+       "x": 55.5,
+       "y": 52,
+       "t": "Objectif"
+      },
+      {
+       "x": 40,
+       "y": 64.8,
+       "t": "Platine"
+      },
+      {
+       "x": 75,
+       "y": 70.5,
+       "t": "Vis de mise au point"
+      },
+      {
+       "x": 55.5,
+       "y": 80,
+       "t": "Lampe"
+      },
+      {
+       "x": 31,
+       "y": 89,
+       "t": "Pied"
+      }
+     ]
+    },
+    {
+     "t": "titre",
+     "texte": "Pas à pas"
+    },
+    {
+     "t": "texte",
+     "texte": "1. Allume la lampe et choisis le **plus petit** objectif.\n2. Pose la préparation sur la platine et coince-la avec les pinces.\n3. En regardant **de côté**, approche l’objectif de la préparation sans la toucher.\n4. Regarde dans l’oculaire et tourne la vis, lentement, jusqu’à voir net.\n5. Passe à un objectif plus fort et affine le réglage.\n6. À la fin, reviens au petit objectif et éteins la lampe."
+    },
+    {
+     "t": "titre",
+     "texte": "Combien de fois plus grand ?"
+    },
+    {
+     "t": "formule",
+     "texte": "\"grossissement\" = \"oculaire\" * \"objectif\""
+    },
+    {
+     "t": "tableau",
+     "lignes": [
+      [
+       "Oculaire",
+       "Objectif",
+       "Grossissement"
+      ],
+      [
+       "x 10",
+       "x 4",
+       "x 40"
+      ],
+      [
+       "x 10",
+       "x 10",
+       "x 100"
+      ],
+      [
+       "x 10",
+       "x 40",
+       "x 400"
+      ]
+     ]
+    },
+    {
+     "t": "retenir",
+     "texte": "Un bon dessin d’observation porte un **titre**, des **légendes** et le **grossissement**."
+    }
+   ],
+   "sources": [
+    {
+     "texte": "Wikipédia, article « Microscope optique », consulté le 28 décembre 2026",
+     "lien": "https://fr.wikipedia.org/wiki/Microscope_optique"
+    },
+    {
+     "texte": "S. Fowler, R. Roush et J. Wise, Concepts of Biology, OpenStax, 2013, chapitre 3.1, « How Cells Are Studied » (en anglais)",
+     "lien": "https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied"
+    }
+   ]
+  },
+  {
+   "titre": "Schémas à compléter",
+   "longue": [
+    {
+     "t": "texte",
+     "texte": "Écris le nom de chaque partie sur la ligne qui porte son numéro. Vérifie ensuite avec les fiches du quiz."
+    },
+    {
+     "t": "schema",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Simple_diagram_of_plant_cell_%28blank%29.svg",
+     "legende": "La cellule d’une feuille",
+     "alt": "Une cellule végétale rectangulaire, entourée d’une paroi épaisse, avec des chloroplastes verts et une grande vacuole",
+     "credit": "Dessin : domdomegg, CC BY 4.0, Wikimedia Commons",
+     "lien": "https://commons.wikimedia.org/wiki/File:Simple_diagram_of_plant_cell_(blank).svg",
+     "reperes": [
+      {
+       "x": 9.5,
+       "y": 45,
+       "t": ""
+      },
+      {
+       "x": 53,
+       "y": 18,
+       "t": ""
+      },
+      {
+       "x": 65,
+       "y": 57,
+       "t": ""
+      },
+      {
+       "x": 33,
+       "y": 39,
+       "t": ""
+      },
+      {
+       "x": 17,
+       "y": 56,
+       "t": ""
+      },
+      {
+       "x": 28,
+       "y": 64,
+       "t": ""
+      }
+     ]
+    },
+    {
+     "t": "schema",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Diagram_of_the_human_heart_%28no_text%29.svg",
+     "legende": "Le cœur humain, vu de face",
+     "alt": "Un cœur humain coupé en deux, vu de face, avec ses quatre cavités et ses gros vaisseaux",
+     "credit": "Dessin : Wapcaplet, Yaddah et Wnauta, CC BY-SA 3.0, Wikimedia Commons",
+     "lien": "https://commons.wikimedia.org/wiki/File:Diagram_of_the_human_heart_(no_text).svg",
+     "reperes": [
+      {
+       "x": 24,
+       "y": 57,
+       "t": ""
+      },
+      {
+       "x": 49,
+       "y": 67,
+       "t": ""
+      },
+      {
+       "x": 63,
+       "y": 37,
+       "t": ""
+      },
+      {
+       "x": 74,
+       "y": 66,
+       "t": ""
+      },
+      {
+       "x": 41,
+       "y": 24,
+       "t": ""
+      },
+      {
+       "x": 57,
+       "y": 28,
+       "t": ""
+      }
+     ]
+    },
+    {
+     "t": "schema",
+     "image": "bio-fleur.svg",
+     "legende": "La fleur",
+     "alt": "Une fleur coupée en deux : pétales roses, deux étamines jaunes et le pistil vert au centre",
+     "credit": "Dessin : Pickwizz",
+     "reperes": [
+      {
+       "x": 34.7,
+       "y": 35,
+       "t": ""
+      },
+      {
+       "x": 40,
+       "y": 53,
+       "t": ""
+      },
+      {
+       "x": 50,
+       "y": 32,
+       "t": ""
+      },
+      {
+       "x": 50,
+       "y": 45,
+       "t": ""
+      },
+      {
+       "x": 45,
+       "y": 64,
+       "t": ""
+      },
+      {
+       "x": 52,
+       "y": 60.7,
+       "t": ""
+      },
+      {
+       "x": 20,
+       "y": 42,
+       "t": ""
+      },
+      {
+       "x": 30,
+       "y": 74,
+       "t": ""
+      }
+     ]
+    }
+   ],
+   "sources": []
+  },
+  {
+   "titre": "Glossaire, avec l’anglais",
+   "longue": [
+    {
+     "t": "texte",
+     "texte": "La prononciation est donnée entre crochets, en alphabet phonétique international. L’anglais est celui de Grande-Bretagne."
+    },
+    {
+     "t": "tableau",
+     "lignes": [
+      [
+       "Mot",
+       "En anglais",
+       "Définition"
+      ],
+      [
+       "Cellule [sɛlyl]",
+       "cell [sel]",
+       "la plus petite unité vivante"
+      ],
+      [
+       "Noyau [nwajo]",
+       "nucleus [ˈnjuːkliəs]",
+       "la partie de la cellule qui contient l’ADN"
+      ],
+      [
+       "Membrane [mɑ̃bʁan]",
+       "membrane [ˈmembreɪn]",
+       "la fine enveloppe de la cellule"
+      ],
+      [
+       "Chloroplaste [klɔʁɔplast]",
+       "chloroplast [ˈklɒrəplɑːst]",
+       "l’organite vert de la photosynthèse"
+      ],
+      [
+       "Mitochondrie [mitɔkɔ̃dʁi]",
+       "mitochondrion [ˌmaɪtəʊˈkɒndriən]",
+       "l’organite qui fournit l’énergie"
+      ],
+      [
+       "Chromosome [kʁomozom]",
+       "chromosome [ˈkrəʊməsəʊm]",
+       "l’ADN emballé autour de protéines"
+      ],
+      [
+       "Tissu [tisy]",
+       "tissue [ˈtɪʃuː]",
+       "des cellules semblables qui travaillent ensemble"
+      ],
+      [
+       "Organe [ɔʁɡan]",
+       "organ [ˈɔːɡən]",
+       "plusieurs tissus réunis pour un même rôle"
+      ],
+      [
+       "Pollen [pɔlɛn]",
+       "pollen [ˈpɒlən]",
+       "les grains fabriqués par les étamines"
+      ],
+      [
+       "Espèce [ɛspɛs]",
+       "species [ˈspiːʃiːz]",
+       "un groupe d’êtres vivants qui peuvent se reproduire entre eux"
+      ]
+     ]
+    },
+    {
+     "t": "retenir",
+     "texte": "En anglais, *mitochondrion* au singulier devient *mitochondria* au pluriel, et *nucleus* devient *nuclei*."
+    }
+   ],
+   "sources": []
+  }
+ ]
+}

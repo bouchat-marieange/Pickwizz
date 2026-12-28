@@ -4,7 +4,7 @@ import { etoiles } from './affiche.js';
 import { jouer } from './son.js';
 import { REPONSES, verifierQuiz, choixPacks } from './partie.js';
 import { direMusique, musiqueValable } from './phonotheque.js';
-import { identite, manqueIdentite, theme, publicDe, enPhrase, tempsInfos } from './identite.js';
+import { identite, manqueIdentite, theme, publicDe, enPhrase, tempsInfos, tempsFiches } from './identite.js';
 import { tiroir, emporter, illustrer, blocIllustration, retenir, recevoir, jumelle } from './medias.js';
 import { ficheNue, blocNu, mediasDe, avecFiches, plein } from './fiches/modele.js';
 import { hasard } from './avatar/catalogue.js';
@@ -29,7 +29,7 @@ const origine = (q) => q.origine || q, nue = (q) => ({ k: q.k, type: q.type, tex
 const fiche = (z) => ({ id: z.id, titre: z.titre, sujet: z.sujet, decor: z.decor || null, ...(z.musique && { musique: z.musique }), ...identite(z), ...choixPacks(z), couleur: z.couleur, vedette: z.vedette, mien: true, modifie: Date.now(), ...(z.relecture && { relecture: z.relecture }), questions: z.questions.map(nue), ...libres(z) });
 export async function mesQuestionnaires() {
   let l; try { l = await tiroir.tout(CASIER); } catch { return []; } // navigation privée
-  return l.sort((a, b) => b.modifie - a.modifie).map((z) => ({ id: z.id, mien: true, titre: z.titre || 'Sans titre', sujet: z.sujet, decor: z.decor, ...identite(z), couleur: z.couleur, vedette: z.vedette, n: z.questions.length, duree: z.questions.reduce((s, q) => s + q.duree, 0), infos: tempsInfos(z.questions), manque: z.questions.filter(manque).length || (z.questions.length ? 0 : 1) }));
+  return l.sort((a, b) => b.modifie - a.modifie).map((z) => ({ id: z.id, mien: true, titre: z.titre || 'Sans titre', sujet: z.sujet, decor: z.decor, ...identite(z), couleur: z.couleur, vedette: z.vedette, n: z.questions.length, duree: z.questions.reduce((s, q) => s + q.duree, 0), infos: tempsInfos(z.questions), ...tempsFiches(z.questions), manque: z.questions.filter(manque).length || (z.questions.length ? 0 : 1) }));
 }
 export const garderMien = (z) => tiroir.poser(CASIER + z.id, fiche(z)).catch(() => {}); // navigation privée : le quiz vit le temps de la page
 export const ouvrirMien = async (id) => { const z = await tiroir.lire(CASIER + id); if (!z) throw new Error('il n’est plus sur cet ordinateur'); return z; };

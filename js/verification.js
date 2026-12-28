@@ -18,6 +18,7 @@ export function controler(quiz) {
     const mots = `${q.texte} ${c.join(' ')}`.split(/\s+/).length; if (mots / 2.6 > q.duree) dire(i, false, `${q.duree} secondes, c’est court pour lire ${mots} mots et répondre.`);
   });
   const n = Q.filter((q) => (q.image || q.video || q.reserve) && !q.credit).length; if (n) dire(-1, false, `${n > 1 ? `${n} illustrations n’indiquent pas leur origine` : 'Une illustration n’indique pas son origine'} : vérifie que tu as le droit de ${n > 1 ? 'les' : 'la'} publier.`);
+  const s = Q.flatMap((q) => [...(q.fiche?.courte || []), ...(q.fiche?.longue || [])]).concat((quiz.fiches || []).flatMap((f) => f.longue || [])).filter((b) => /^https?:/.test(b.image || b.video?.src || '') && !b.credit && !b.lien).length; if (s) dire(-1, false, `Dans les fiches, ${s > 1 ? `${s} images, vidéos ou sons n’indiquent` : 'une image, une vidéo ou un son n’indique'} pas leur source : ajoute-la dessous.`.replace('n’indique pas leur', 'n’indique pas sa'));
   return R;
 }
 

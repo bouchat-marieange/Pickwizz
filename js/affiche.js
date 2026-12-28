@@ -2,7 +2,7 @@
 // La bibliothèque, l'aperçu et la création montrent la même ; pendant la création, elle se compose sous les yeux.
 import { h, ico, bouton, pastille, calme, pluriel, typo } from './ui.js';
 import { jouer } from './son.js';
-import { THEMES, NIVEAUX, AGES, theme, publicDe, dureeDe, tempsInfos, enPhrase } from './identite.js';
+import { THEMES, NIVEAUX, AGES, theme, publicDe, dureeDe, tempsInfos, tempsFiches, enPhrase } from './identite.js';
 import { enSobre, PACKS_SOBRES } from './style.js';
 import { lieux, DEPART } from './version.js';
 import { DE_BASE, famille, pack } from './packs/charger.js';
@@ -26,7 +26,7 @@ export function ficheQuiz(z, { montrer, portraitDe, nouveau = false, fin = 'Écr
   return new Promise((rendre) => {
     const avant = { titre: z.titre, sujet: z.sujet, theme: z.theme, niveau: z.niveau, ages: z.ages, decor: z.decor, vedette: z.vedette }; let pas = 0; z.ages = [...(z.ages || [])];
     const corps = h('div.id-corps'), pose = h('div.id-affiche', { 'aria-hidden': 'true' }), manque = h('p.id-manque', { role: 'alert' }), etape = h('p.id-etape'), suite = bouton('', () => avancer(), { classe: 'grand', son: null }), retour = bouton('', () => reculer(), { classe: 'papier' });
-    const coller = (saut = true) => { const n = z.questions?.length || 0, seule = n === 1 && !z.questions[0].texte?.trim(), a = affiche({ ...z, n: seule ? 0 : n, duree: (z.questions || []).reduce((s, q) => s + q.duree, 0), infos: tempsInfos(z.questions || []) }, portraitDe); pose.replaceChildren(a); if (saut && !calme()) a.animate([{ transform: 'rotate(-2.4deg) scale(.95)' }, { transform: 'rotate(1.2deg)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' }); };
+    const coller = (saut = true) => { const n = z.questions?.length || 0, seule = n === 1 && !z.questions[0].texte?.trim(), a = affiche({ ...z, n: seule ? 0 : n, duree: (z.questions || []).reduce((s, q) => s + q.duree, 0), infos: tempsInfos(z.questions || []), ...tempsFiches(z.questions || []) }, portraitDe); pose.replaceChildren(a); if (saut && !calme()) a.animate([{ transform: 'rotate(-2.4deg) scale(.95)' }, { transform: 'rotate(1.2deg)' }], { duration: 420, easing: 'cubic-bezier(.3,1.6,.5,1)' }); };
     const champ = (nom, k, max, attrs) => { const c = h('input.champ', { type: 'text', maxlength: max, autocomplete: 'off', ...attrs, oninput: () => { z[k] = c.value; manque.textContent = ''; coller(false); } }); c.value = z[k] || ''; return h('label.id-champ', {}, h('span', {}, nom), c); };
     const PAS = [
       { titre: 'De quoi parle ton quiz ?', manque: () => [!z.titre?.trim() && 'donne-lui un titre', !z.theme && 'choisis un thème'].filter(Boolean), contenu: () => [champ('Titre', 'titre', 80, { class: 'id-titre', placeholder: 'Par exemple : Les capitales piégées' }), champ('Sujet ou classe, facultatif', 'sujet', 140, { placeholder: 'En une phrase, ce qu’on va y trouver' }),

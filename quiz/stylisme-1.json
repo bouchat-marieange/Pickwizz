@@ -1,0 +1,505 @@
+{
+ "id": "stylisme-1",
+ "titre": "Stylisme - Partie 1",
+ "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+ "decor": "fashionweek",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "mode",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Au Grand Palais, une fusée décolle au milieu du défilé ! Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Hermès",
+    "Dior",
+    "Chanel",
+    "Louis Vuitton"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=C89jkwr_wXk",
+    "debut": 1198,
+    "fin": 1206.5,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "CHANEL « Fall-Winter 2017/18 Ready-to-Wear - CHANEL Shows », via YouTube",
+   "info": "Automne-hiver 2017. Karl Lagerfeld a fait construire une fusée de 35 mètres, avec de la fumée et un vrai compte à rebours."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel était le vrai prénom de Coco Chanel ?",
+   "duree": 15,
+   "choix": [
+    "Corinne",
+    "Colette",
+    "Gabrielle",
+    "Joséphine"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Elle grandit dans un orphelinat, où elle apprend à coudre. « Coco » viendrait d’une chanson qu’elle chantait au café-concert."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une robe apparaît à coups de spray, à même la peau. Quelle marque ?",
+   "duree": 15,
+   "choix": [
+    "Jacquemus",
+    "Courrèges",
+    "Coperni",
+    "Balmain"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=TzOZM6aZjuw",
+    "debut": 48,
+    "fin": 58,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Every Deep Moment « Dress sprayed onto Bella Hadid on Coperni runway at Paris Fashion Week », via YouTube",
+   "info": "Printemps 2023. Le tissu liquide de Manel Torres sèche en touchant la peau de Bella Hadid. La vidéo a fait le tour du monde."
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment s’appelle la silhouette lancée par Christian Dior en 1947 ?",
+   "duree": 15,
+   "choix": [
+    "Le Swing",
+    "Le Total Look",
+    "Le New Look",
+    "La Garçonne"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Taille fine, jupe très large : après la guerre et ses restrictions, tout ce tissu fait scandale… et un triomphe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un podium arc-en-ciel dans un jardin de Paris. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Louis Vuitton",
+    "Missoni",
+    "Off-White",
+    "Kenzo"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=I1AqjvdiubA",
+    "debut": 620,
+    "fin": 632,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Louis Vuitton « Louis Vuitton Men’s Spring-Summer 2019 Fashion Show », via YouTube",
+   "info": "Juin 2018, au Palais-Royal : le premier défilé de Virgil Abloh, premier directeur artistique noir de la maison."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel vêtement d’homme Yves Saint Laurent donne-t-il aux femmes en 1966 ?",
+   "duree": 15,
+   "choix": [
+    "La salopette",
+    "Le smoking",
+    "Le kilt",
+    "Le bleu de travail"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "À l’époque, certains restaurants refusaient les femmes en pantalon. Son smoking est devenu un classique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des bosses cachées sous les robes. Quelle marque japonaise ?",
+   "duree": 15,
+   "choix": [
+    "Undercover",
+    "Issey Miyake",
+    "Sacai",
+    "Comme des Garçons"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=o8yqlPfvTKY",
+    "debut": 270,
+    "fin": 282,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Mad Recital « Comme des Garçons spring 1997 collection », via YouTube",
+   "info": "Printemps 1997. Rei Kawakubo changeait la forme du corps. On a surnommé cette collection « Lumps and Bumps »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Avec quel objet Elsa Schiaparelli a-t-elle fait un chapeau célèbre ?",
+   "duree": 15,
+   "choix": [
+    "Un téléphone",
+    "Une casserole",
+    "Une chaussure",
+    "Un gâteau"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Elle l’a créé vers 1937 avec Salvador Dalí. Elle aimait aussi le rose vif, qu’elle appelait « shocking »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des danseuses de step remplacent les mannequins. Quel créateur ?",
+   "duree": 15,
+   "choix": [
+    "Marc Jacobs",
+    "Walter Van Beirendonck",
+    "Rick Owens",
+    "Martin Margiela"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=pYd_zjKhcAE",
+    "debut": 128,
+    "fin": 138,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Videofashion « Rick Owens Spring/Summer 2014 - Paris Fashion Week - Interviews & Runway - Videofashion », via YouTube",
+   "info": "Printemps 2014. Des équipes américaines de « stepping », une danse percussive née dans les universités noires."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel mot désigne les couturières et couturiers des ateliers de luxe ?",
+   "duree": 15,
+   "choix": [
+    "Les petites mains",
+    "Les doigts de fée",
+    "Les cousettes d’or",
+    "Les grandes aiguilles"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Certaines pièces de haute couture leur demandent des centaines d’heures de travail."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cinq top models des années 1990 en robes de métal. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Versace",
+    "Paco Rabanne",
+    "Dolce & Gabbana",
+    "Gucci"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=9wIn5vVwLeU",
+    "debut": 745,
+    "fin": 757,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Versace | Spring Summer 2018 Full Fashion Show | Exclusive », via YouTube",
+   "info": "En septembre 2017, Donatella Versace rend hommage à son frère Gianni, vingt ans après sa mort. Carla Bruni, Claudia Schiffer et Naomi Campbell sont là."
+  },
+  {
+   "type": "quiz",
+   "texte": "Laquelle de ces villes ne fait PAS partie des quatre grandes Fashion Weeks ?",
+   "duree": 15,
+   "choix": [
+    "New York",
+    "Milan",
+    "Berlin",
+    "Londres"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Les « Big Four » sont New York, Londres, Milan et Paris, deux fois par an. Berlin a bien une Fashion Week, mais plus petite."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des chaussures si hautes que Naomi Campbell tombe. Quelle créatrice ?",
+   "duree": 15,
+   "choix": [
+    "Vivienne Westwood",
+    "Donatella Versace",
+    "Miuccia Prada",
+    "Sonia Rykiel"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Nhh4HJZ_JVs",
+    "debut": 5,
+    "fin": 16,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Videofashion « Naomi Campbell falls on the runway at Vivienne Westwood Fall 1993 | Iconic fashion moments », via YouTube",
+   "info": "Mars 1993. Les talons faisaient plus de 20 centimètres. Naomi éclate de rire et se relève."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville est née Diane von Fürstenberg ?",
+   "duree": 15,
+   "choix": [
+    "Bruxelles",
+    "Genève",
+    "Vienne",
+    "New York"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle y est née en 1946, sous le nom de Diane Halfin. Elle a fait carrière à New York."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des chevaux de bois et un manège tout blanc. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Louis Vuitton",
+    "Dior",
+    "Hermès",
+    "Chloé"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=UyYeIuksy8E",
+    "debut": 28,
+    "fin": 40,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "373nastena « Louis Vuitton - Spring Summer 2012 Full Fashion Show », via YouTube",
+   "info": "Printemps 2012, par Marc Jacobs, qui a dirigé la création pendant seize ans."
+  },
+  {
+   "type": "quiz",
+   "texte": "Et quelle robe a rendu Diane von Fürstenberg célèbre ?",
+   "duree": 15,
+   "choix": [
+    "La robe trapèze",
+    "La robe portefeuille",
+    "La robe sac",
+    "La robe bustier"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Lancée en 1974, elle se noue à la taille, sans boutons ni fermeture. Des millions d’exemplaires ont été vendus."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un ruban rose traverse un champ de lavande. Quelle marque ?",
+   "duree": 15,
+   "choix": [
+    "Chloé",
+    "Lacoste",
+    "Jacquemus",
+    "Kenzo"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=juhscgB-RSE",
+    "debut": 336,
+    "fin": 346,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Jacquemus | Spring Summer 2020 | Full Show », via YouTube",
+   "info": "Printemps 2020 : Simon Porte Jacquemus fête les dix ans de sa marque en Provence, la région où il a grandi."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui ne faisait PAS partie des « Six d’Anvers » ?",
+   "duree": 15,
+   "choix": [
+    "Martin Margiela",
+    "Walter Van Beirendonck",
+    "Dries Van Noten",
+    "Ann Demeulemeester"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Les trois autres : Dirk Bikkembergs, Marina Yee et Dirk Van Saene. Margiela sort de la même école, mais un peu avant."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des couleurs vives, des lunettes étranges : quel membre des « Six d’Anvers » ?",
+   "duree": 15,
+   "choix": [
+    "Walter Van Beirendonck",
+    "Ann Demeulemeester",
+    "Dirk Bikkembergs",
+    "Dries Van Noten"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=qYuKI9TDDJA",
+    "debut": 396,
+    "fin": 407,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FashionTV « Walter Van Beirendonck Men Spring/Summer 2015 | Paris Men's Fashion Week | FashionTV », via YouTube",
+   "info": "Il a aussi dirigé la section mode de l’Académie d’Anvers et formé des générations de stylistes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville belge se trouve le MoMu, un grand musée de la mode ?",
+   "duree": 15,
+   "choix": [
+    "Gand",
+    "Bruges",
+    "Anvers",
+    "Liège"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il partage son bâtiment avec le département mode de l’Académie royale des beaux-arts."
+  },
+  {
+   "type": "quiz",
+   "texte": "Tout est rose : le sol, les murs, les robes. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Balmain",
+    "Schiaparelli",
+    "Moschino",
+    "Valentino"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=uZOk4Tzqa5Q",
+    "debut": 262,
+    "fin": 274,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Valentino | Fall Winter 2022/2023 | Full Show », via YouTube",
+   "info": "Automne 2022, par Pierpaolo Piccioli. Une nuance de rose a été créée exprès avec la société Pantone."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle école bruxelloise forme des créateurs de mode connus dans le monde entier ?",
+   "duree": 15,
+   "choix": [
+    "Le Conservatoire",
+    "La Cambre",
+    "L’IHECS",
+    "L’INSAS"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Anthony Vaccarello, Matthieu Blazy et Nicolas Di Felice y ont étudié la mode."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un défilé dans un supermarché. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Prada",
+    "Chanel",
+    "Balenciaga",
+    "Moschino"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=YLDUXZ4X5b8",
+    "debut": 470,
+    "fin": 480,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "CHANEL « Fall-Winter 2014/15 Ready-to-Wear Show – CHANEL Shows », via YouTube",
+   "info": "Automne 2014 : des milliers de produits aux noms détournés remplissaient les rayons. À la fin, le public a voulu tout emporter."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle maison belge de sacs est plus vieille que la Belgique ?",
+   "duree": 15,
+   "choix": [
+    "Olivier Strelli",
+    "Hedgren",
+    "Kipling",
+    "Delvaux"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Charles Delvaux ouvre son atelier à Bruxelles en 1829, un an avant l’indépendance du pays."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une démarche très bizarre a rendu ce final célèbre. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Maison Margiela",
+    "Gucci",
+    "Prada",
+    "Balenciaga"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=_d9ZQUiBEug",
+    "debut": 565,
+    "fin": 576,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Maison Margiela | Spring Summer 2020 | Full Show », via YouTube",
+   "info": "Septembre 2019 : Leon Dame traverse le podium à grands pas furieux. Même Anna Wintour a souri."
+  }
+ ]
+}

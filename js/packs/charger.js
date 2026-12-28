@@ -3,7 +3,7 @@ import { PACKS, NOMS_PACKS, packDe } from './liste.js';
 import { PERSONNAGES, FAMILLES, ROBES, TRAITS, PROPRES, DEPARTS } from '../avatar/catalogue.js';
 
 const prets = new Map();
-const SUITES = ['ia', 'informatique', 'mode', 'architectes']; // les personnes d'aujourd'hui y sont dans un second fichier (<id>-vivants.js), qui peut manquer
+const SUITES = ['ia', 'informatique', 'mode', 'architectes', 'stars80']; // les personnes d'aujourd'hui y sont dans un second fichier (<id>-vivants.js), qui peut manquer
 export const DE_BASE = FAMILLES.map((f) => f.id);
 const LIEUX_DE_BASE = { poils: ['campagne'], plumes: ['jungle'], mer: ['recif'], dinos: ['jungle'], rebelles: ['halloween'], legendes: ['espace'], choses: ['friterie'] };
 export const TOUS = [...DE_BASE, ...NOMS_PACKS];

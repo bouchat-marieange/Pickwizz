@@ -1,0 +1,431 @@
+{
+ "id": "architecture-6",
+ "titre": "Architecture - Partie 6",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Qui passe pour l’architecte de cette pyramide à degrés, en Égypte ?",
+   "duree": 15,
+   "choix": [
+    "Khéops",
+    "Imhotep",
+    "Hassan Fathy",
+    "Ramsès II"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sakkara_01.jpg/1280px-Sakkara_01.jpg",
+   "credit": "Photo : Olaf Tausch, CC BY 3.0, via Wikimedia Commons",
+   "info": "La pyramide de Djéser, à Saqqarah, a environ 4 650 ans. Imhotep, aussi réputé médecin, a fini honoré comme un dieu."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle créatrice irlandaise a dessiné la villa E-1027, au bord de la Méditerranée ?",
+   "duree": 15,
+   "choix": [
+    "Julia Morgan",
+    "Lilly Reich",
+    "Eileen Gray",
+    "Charlotte Perriand"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le nom est un code : E pour Eileen, 10 pour J (Jean), 2 pour B (Badovici), 7 pour G (Gray)."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pour qui l’empereur Shah Jahan a-t-il fait bâtir ce monument ?",
+   "duree": 15,
+   "choix": [
+    "Un poète",
+    "Son maître d’armes",
+    "Son épouse",
+    "Son père"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/1280px-Taj_Mahal_%28Edited%29.jpeg",
+   "credit": "Photo : Yann et Jim Carter, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le Taj Mahal est le tombeau de Mumtaz Mahal, morte en 1631. On attribue les plans à Ustad Ahmad Lahori."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle architecte française a dessiné le musée MACRO, à Rome ?",
+   "duree": 15,
+   "choix": [
+    "Odile Decq",
+    "Jeanne Gang",
+    "Eileen Gray",
+    "Charlotte Perriand"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "On la reconnaît à sa coiffure et à ses tenues noires. Elle a aussi fondé une école d’architecture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que devient cette boule géante, à Las Vegas ?",
+   "duree": 15,
+   "choix": [
+    "Un planétarium",
+    "Une piscine",
+    "Un écran",
+    "Un ballon"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Sphere-exosphere-on-Jan-26-2024.jpg/1280px-Sphere-exosphere-on-Jan-26-2024.jpg",
+   "credit": "Photo : Y2kcrazyjoker4, CC BY 4.0, via Wikimedia Commons",
+   "info": "La Sphere a ouvert en 2023. Haute de 112 mètres, elle se couvre d’images : planète, œil, ballon de basket…"
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle ville Denise Scott Brown a-t-elle étudiée dans un livre célèbre ?",
+   "duree": 15,
+   "choix": [
+    "Las Vegas",
+    "Venise",
+    "Chicago",
+    "Tokyo"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Avec Robert Venturi et Steven Izenour, elle prend au sérieux les enseignes et les parkings. Le livre paraît en 1972."
+  },
+  {
+   "type": "quiz",
+   "texte": "Église, mosquée, musée, puis de nouveau mosquée. Dans quelle ville ?",
+   "duree": 15,
+   "choix": [
+    "Athènes",
+    "Le Caire",
+    "Istanbul",
+    "Jérusalem"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/1280px-Hagia_Sophia_%28228968325%29.jpeg",
+   "credit": "Photo : Adli Wahid, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Sainte-Sophie a été bâtie en cinq ans seulement (532-537) par Anthémius de Tralles et Isidore de Milet."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné la Maison LEGO, à Billund, au Danemark ?",
+   "duree": 15,
+   "choix": [
+    "Moshe Safdie",
+    "Piet Blom",
+    "Jørn Utzon",
+    "Bjarke Ingels"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Ouverte en 2017, elle ressemble à une pile de briques géantes, avec des terrasses colorées pour jouer."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Montréal, qui a conçu ce dôme géodésique pour l’Expo 67 ?",
+   "duree": 15,
+   "choix": [
+    "Frei Otto",
+    "Renzo Piano",
+    "Moshe Safdie",
+    "Buckminster Fuller"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/17-08-islcanus-RalfR-DSC_3883.jpg/1280px-17-08-islcanus-RalfR-DSC_3883.jpg",
+   "credit": "Photo : Ralf Roletschek, GFDL 1.2, via Wikimedia Commons",
+   "info": "C’était le pavillon des États-Unis. Son enveloppe a brûlé en 1976, l’acier est resté. Une famille de molécules, les fullerènes, porte le nom de Fuller."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’avait de spécial le « stade 974 » de la Coupe du monde au Qatar, en 2022 ?",
+   "duree": 15,
+   "choix": [
+    "Il tournait",
+    "Il était fait de conteneurs",
+    "Il était souterrain",
+    "Il flottait"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "974 conteneurs de bateau, et aussi l’indicatif téléphonique du pays. Il a été pensé pour être démonté."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Helsinki, qui a dessiné ce palais de marbre blanc ?",
+   "duree": 15,
+   "choix": [
+    "Arne Jacobsen",
+    "Eero Saarinen",
+    "Alvar Aalto",
+    "Jørn Utzon"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Finlandia_Hall-7141.jpg/1280px-Finlandia_Hall-7141.jpg",
+   "credit": "Photo : Matthias Süßen, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "La salle Finlandia (1971). Avec le gel, les plaques de marbre se sont courbées ; il a fallu les remplacer."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’a construit Peter Zumthor dans la montagne suisse, à Vals ?",
+   "duree": 15,
+   "choix": [
+    "Un igloo de verre",
+    "Un stade",
+    "Un téléphérique",
+    "Des thermes en pierre"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Ouverts en 1996, ils sont faits d’environ 60 000 plaques de quartzite de la région."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Los Angeles, un musée enveloppé d’un voile troué. Quel bureau l’a dessiné ?",
+   "duree": 15,
+   "choix": [
+    "Diller Scofidio + Renfro",
+    "SANAA",
+    "Snøhetta",
+    "Herzog & de Meuron"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Nighttime_view_of_the_Broad_in_LA%2C_corner_dllu.jpg/1280px-Nighttime_view_of_the_Broad_in_LA%2C_corner_dllu.jpg",
+   "credit": "Photo : Dllu, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "The Broad (2015). Ce bureau a aussi transformé la High Line, une ancienne voie ferrée de New York, en promenade."
+  },
+  {
+   "type": "quiz",
+   "texte": "De quelles figures un dôme géodésique est-il fait ?",
+   "duree": 15,
+   "choix": [
+    "De spirales",
+    "De carrés",
+    "De triangles",
+    "De ronds"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le triangle ne se déforme pas : le dôme est donc très solide avec très peu de matière."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle architecte a travaillé 28 ans à ce château de Californie ?",
+   "duree": 15,
+   "choix": [
+    "Julia Morgan",
+    "Lina Bo Bardi",
+    "Denise Scott Brown",
+    "Eileen Gray"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Hearst_Castle_Casa_Grande_September_2012_panorama_2.jpg/960px-Hearst_Castle_Casa_Grande_September_2012_panorama_2.jpg",
+   "credit": "Photo : King of Hearts, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Le château de Hearst. En 1902, Julia Morgan a été la première femme diplômée en architecture des Beaux-Arts de Paris."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Rotterdam, qu’y a-t-il sous cette arche d’appartements ?",
+   "duree": 15,
+   "choix": [
+    "Une piste de danse",
+    "Un aquarium",
+    "Une piscine",
+    "Un marché couvert"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Markthal_Rotterdam_2015.jpg/1280px-Markthal_Rotterdam_2015.jpg",
+   "credit": "Photo : Timelezz, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le Markthal (2014) est du bureau MVRDV. Son plafond est couvert de fruits et de légumes géants."
+  },
+  {
+   "type": "quiz",
+   "texte": "Au Mexique, qui a dressé ces tours de couleur avec Mathias Goeritz ?",
+   "duree": 15,
+   "choix": [
+    "Luis Barragán",
+    "Ricardo Bofill",
+    "Oscar Niemeyer",
+    "Félix Candela"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Torres_de_Sat%C3%A9lite_-_2.jpg/960px-Torres_de_Sat%C3%A9lite_-_2.jpg",
+   "credit": "Photo : ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Les tours de Satélite (1958), au nord de Mexico. Barragán a reçu le prix Pritzker en 1980."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que sont les « tours crayons » de New York ?",
+   "duree": 15,
+   "choix": [
+    "Des tours en bois",
+    "Des tours jaunes",
+    "Des tours très hautes et très fines",
+    "Des tours pour artistes"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "La Steinway Tower est environ 24 fois plus haute que large. Une énorme masse, au sommet, l’empêche de trop se balancer."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un musée tout rond, au Japon, où l’on entre de tous les côtés. De qui ?",
+   "duree": 15,
+   "choix": [
+    "Kazuyo Sejima et Ryue Nishizawa",
+    "Kenzo Tange",
+    "Toyo Ito",
+    "Tadao Ando"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/21st_Century_Museum_of_Contemporary_Art%2C_Kanazawa011.jpg/1280px-21st_Century_Museum_of_Contemporary_Art%2C_Kanazawa011.jpg",
+   "credit": "Photo : Ville de Kanazawa, CC BY 2.1 jp, via Wikimedia Commons",
+   "info": "Le musée d’art contemporain du XXIe siècle, à Kanazawa (2004). Leur bureau, SANAA, a reçu le prix Pritzker en 2010."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que peut-on faire sur cet opéra, à Oslo ?",
+   "duree": 15,
+   "choix": [
+    "Marcher sur le toit",
+    "Camper",
+    "Skier",
+    "Planter des légumes"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Oslo_Opera_House_-_2025.jpg/1280px-Oslo_Opera_House_-_2025.jpg",
+   "credit": "Photo : Pierre Blaché, CC0, via Wikimedia Commons",
+   "info": "Le toit de marbre descend jusqu’à l’eau. Le bureau norvégien Snøhetta l’a dessiné ; il a ouvert en 2008."
+  },
+  {
+   "type": "quiz",
+   "texte": "En Nouvelle-Zélande, qui a bâti une cathédrale avec des tubes de carton ?",
+   "duree": 15,
+   "choix": [
+    "Kazuyo Sejima",
+    "Peter Zumthor",
+    "Kengo Kuma",
+    "Shigeru Ban"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Christchurch_Cardboard_Cathedral_1_%2831310889165%29.jpg/1280px-Christchurch_Cardboard_Cathedral_1_%2831310889165%29.jpg",
+   "credit": "Photo : Tony Hisgett from Birmingham, UK, CC BY 2.0, via Wikimedia Commons",
+   "info": "Elle remplace la cathédrale de Christchurch, abîmée par le séisme de 2011. Shigeru Ban construit aussi des abris d’urgence en carton."
+  },
+  {
+   "type": "quiz",
+   "texte": "À quoi les quatre tours de cette bibliothèque parisienne font-elles penser ?",
+   "duree": 15,
+   "choix": [
+    "À des chapeaux",
+    "À des livres ouverts",
+    "À des bougies",
+    "À des chaises"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Biblioth%C3%A8que_Mitterrand_Mai_2022.jpg/1280px-Biblioth%C3%A8que_Mitterrand_Mai_2022.jpg",
+   "credit": "Photo : Arthur Weidmann, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La Bibliothèque nationale de France, par Dominique Perrault. Il avait 36 ans quand il a gagné le concours, en 1989."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Singapour, que cachent ces arbres géants ?",
+   "duree": 15,
+   "choix": [
+    "Des réservoirs d’essence",
+    "Des jardins verticaux",
+    "Des antennes",
+    "Des ascenseurs"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg/1280px-Supertree_Grove%2C_Gardens_by_the_Bay%2C_Singapore_-_20120712-02.jpg",
+   "credit": "Photo : Shiny Things, CC BY 2.0, via Wikimedia Commons",
+   "info": "Les « Supertrees » (2012) mesurent de 25 à 50 mètres. Des milliers de plantes y grimpent et certains portent des panneaux solaires."
+  },
+  {
+   "type": "quiz",
+   "texte": "Au Centre Pompidou, que transportent les gros tuyaux bleus ?",
+   "duree": 15,
+   "choix": [
+    "De l’eau",
+    "Des livres",
+    "De l’électricité",
+    "De l’air"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Bleu pour l’air, vert pour l’eau, jaune pour l’électricité, rouge pour la circulation des gens."
+  },
+  {
+   "type": "quiz",
+   "texte": "Où construit-on une tour prévue pour dépasser 1 000 mètres ?",
+   "duree": 15,
+   "choix": [
+    "À Londres",
+    "À Djeddah",
+    "À Tokyo",
+    "À Francfort"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Son architecte, Adrian Smith, a déjà dessiné le Burj Khalifa. Le chantier, longtemps arrêté, a repris en 2025."
+  }
+ ]
+}

@@ -1,0 +1,504 @@
+{
+ "id": "cinema80-4",
+ "titre": "Cinéma 80’s - Partie 4",
+ "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+ "decor": "videoclub",
+ "theme": "cinema",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "stars80",
+  "annees80",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Le porté le plus célèbre du cinéma : dans quel film ?",
+   "duree": 15,
+   "choix": [
+    "Flashdance",
+    "Fame",
+    "Dirty Dancing",
+    "Footloose"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=XINddkzfTzM",
+    "debut": 186,
+    "fin": 196,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Time of My Life - Dirty Dancing (12/12) Movie CLIP (1987) HD », via YouTube",
+   "info": "Les deux vedettes avaient répété le porté dans un lac. L’eau était si froide qu’on ne voit aucun gros plan : elles avaient les lèvres bleues."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel secret de « L’Empire contre-attaque » a été caché même aux acteurs ?",
+   "duree": 15,
+   "choix": [
+    "Le visage de Yoda",
+    "Le nom de la princesse",
+    "La couleur du sabre",
+    "La vraie réplique de Dark Vador"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "L’acteur sous le costume disait un faux texte. La vraie phrase a été ajoutée ensuite, par la voix de James Earl Jones."
+  },
+  {
+   "type": "quiz",
+   "texte": "David Bowie, des gobelins, un bébé : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Labyrinthe",
+    "Legend",
+    "Dark Crystal",
+    "L’Histoire sans fin"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=xBv4Ne67QcM",
+    "debut": 62,
+    "fin": 76,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Labyrinth (1986) - David Bowie's Magic Dance | Movieclips », via YouTube",
+   "info": "Le film est signé Jim Henson, le créateur du Muppet Show. Le bébé est le fils du dessinateur des décors."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a écrit et chanté la chanson de « S.O.S. Fantômes » ?",
+   "duree": 15,
+   "choix": [
+    "Phil Collins",
+    "Ray Parker Jr.",
+    "Huey Lewis",
+    "Stevie Wonder"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Huey Lewis l’a trouvée trop proche d’une de ses chansons. L’affaire s’est réglée par un accord entre avocats."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une leçon d’épée en Écosse entre deux immortels. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Princess Bride",
+    "Excalibur",
+    "Conan le Barbare",
+    "Highlander"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=38l1Lh2pynY",
+    "debut": 0,
+    "fin": 12,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "KingKaitain « Highlander - Ramirez teaches MacLeod », via YouTube",
+   "info": "Sean Connery, écossais, joue un Égyptien venu d’Espagne. Christophe Lambert, français, joue l’Écossais."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Rain Man », sur quelle compagnie aérienne Raymond veut-il voler ?",
+   "duree": 15,
+   "choix": [
+    "Lufthansa",
+    "Air France",
+    "Qantas",
+    "Sabena"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il connaît par cœur les accidents d’avion. Plusieurs compagnies ont coupé la scène dans les films montrés à bord."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel cadeau Pierre vient-il de recevoir de Thérèse ?",
+   "duree": 15,
+   "choix": [
+    "Un gilet",
+    "Un filet de pêche",
+    "Une serpillière",
+    "Un hamac"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=1wvrL5cHciQ",
+    "debut": 17,
+    "fin": 30,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Best Of Ciné « Le Père Noël est une Ordure - Extrait Serpillere », via YouTube",
+   "info": "« Le père Noël est une ordure » a fait 1,6 million d’entrées en 1982. Il est devenu culte grâce à la télévision."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Retour vers le futur 2 », à quelle date Marty découvre-t-il l’avenir ?",
+   "duree": 15,
+   "choix": [
+    "Le 25 décembre 2010",
+    "Le 21 octobre 2015",
+    "Le 14 juillet 2020",
+    "Le 1er janvier 2000"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Le jour venu, des fans ont fêté l’événement dans le monde entier. Les voitures ne volaient toujours pas."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette cohue à la Bourse vient de quelle comédie ?",
+   "duree": 15,
+   "choix": [
+    "Un fauteuil pour deux",
+    "Un prince à New York",
+    "Tootsie",
+    "Wall Street"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=lhAilpSsL4k",
+    "debut": 50.5,
+    "fin": 57.5,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Rotten Tomatoes Classic Trailers « Trading Places (1983) Teaser Trailer #1 | Movieclips Classic Trailers », via YouTube",
+   "info": "L’échange entre un riche et un pauvre passe à la télé chaque Noël en Italie. C’est devenu une tradition."
+  },
+  {
+   "type": "multi",
+   "texte": "Quels films sont signés Hayao Miyazaki ?",
+   "duree": 20,
+   "choix": [
+    "Mon voisin Totoro",
+    "Kiki la petite sorcière",
+    "Akira",
+    "Le Roi et l’Oiseau"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "info": "« Akira » est de Katsuhiro Ōtomo, « Le Roi et l’Oiseau » de Paul Grimault, un film que Miyazaki admire beaucoup."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une poursuite à toute vitesse entre les arbres : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Le Retour du Jedi",
+    "Akira",
+    "Predator",
+    "L’Empire contre-attaque"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=9MDNJSv6Bpw",
+    "debut": 62,
+    "fin": 74,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Movie Clips « STAR WARS: RETURN OF JEDI Clip - \"Speeder Chase on Endor\" (1983) Sci-Fi », via YouTube",
+   "info": "Un caméraman a marché dans la forêt en filmant très lentement. Projetées à vitesse normale, les images filent à près de 200 km/h."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pourquoi le duel contre l’homme au sabre est-il si court dans « Les Aventuriers de l’arche perdue » ?",
+   "duree": 15,
+   "choix": [
+    "Harrison Ford était malade",
+    "Il allait pleuvoir",
+    "Le sabre était cassé",
+    "Le cascadeur était en retard"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Une bonne partie de l’équipe avait une intoxication. Un long combat était prévu : l’acteur a proposé d’en finir en une seconde."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quel film ce robot entre-t-il en salle de réunion ?",
+   "duree": 15,
+   "choix": [
+    "Terminator",
+    "RoboCop",
+    "Aliens, le retour",
+    "Short Circuit"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=TYsulVXpgYg",
+    "debut": 30,
+    "fin": 42,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « RoboCop (1987) - ED-209 Scene | Movieclips », via YouTube",
+   "info": "Le robot est une maquette animée image par image. Sa voix est celle d’un des producteurs du film."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel chanteur d’opéra belge est la vedette du « Maître de musique » (1988) ?",
+   "duree": 15,
+   "choix": [
+    "Toots Thielemans",
+    "Philippe Herreweghe",
+    "Jacques Brel",
+    "José van Dam"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Ce film belge de Gérard Corbiau a été nommé à l’Oscar du meilleur film étranger."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des wagonnets lancés à toute allure dans une mine : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Le Secret de la pyramide",
+    "À la poursuite du diamant vert",
+    "Les Goonies",
+    "Indiana Jones et le Temple maudit"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=WUtQUtMbAYw",
+    "debut": 88,
+    "fin": 100,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "The Moovees « Mine Cart Chase | Indiana Jones and the Temple of Doom (1984) (Movie Clip HD) », via YouTube",
+   "info": "La scène mélange un vrai manège de montagnes russes et des maquettes, avec des poupées à la place des acteurs."
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de rôles Eddie Murphy joue-t-il dans « Un prince à New York » ?",
+   "duree": 15,
+   "choix": [
+    "Quatre",
+    "Un",
+    "Deux",
+    "Sept"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le prince, un chanteur ringard, un coiffeur et un vieux client du salon, méconnaissable grâce au maquillage."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un camion-citerne, un désert, des pillards : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Dune",
+    "Convoi",
+    "Terminator",
+    "Mad Max 2"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=LZ4j2IQZ8Qo",
+    "debut": 46,
+    "fin": 60,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Movie Clips « Truck Chase Scene | MAD MAX 2 THE ROAD WARRIOR (1981) Mel Gibson, Movie CLIP HD », via YouTube",
+   "info": "Max ne prononce que seize répliques dans tout le film."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel film a rapporté le plus d’argent dans le monde pendant les années 1980 ?",
+   "duree": 15,
+   "choix": [
+    "S.O.S. Fantômes",
+    "Top Gun",
+    "E.T. l’extra-terrestre",
+    "Batman"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il garde le record jusqu’en 1993. C’est « Jurassic Park » qui le lui prend, du même Steven Spielberg."
+  },
+  {
+   "type": "quiz",
+   "texte": "Il danse seul dans un entrepôt pour se calmer. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "La Fièvre du samedi soir",
+    "Footloose",
+    "Grease 2",
+    "Flashdance"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=bdscrlKRNXQ",
+    "debut": 116,
+    "fin": 128,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Paramount Movies « Footloose - “Warehouse Dance” Full Scene feat. Kevin Bacon | Paramount Movies », via YouTube",
+   "info": "Dans l’histoire, un pasteur a fait interdire la danse et le rock dans toute la ville."
+  },
+  {
+   "type": "ordre",
+   "texte": "Remets ces films français dans l’ordre de leur sortie.",
+   "duree": 40,
+   "choix": [
+    "La Boum",
+    "Tchao Pantin",
+    "Trois hommes et un couffin",
+    "Le Grand Bleu"
+   ],
+   "info": "1980, 1983, 1985 et 1988. « Le Grand Bleu » a été mal reçu à Cannes, puis est resté des mois à l’affiche."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un avion jaune, une cascade, la savane : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Gorilles dans la brume",
+    "Indiana Jones et le Temple maudit",
+    "Greystoke",
+    "Out of Africa"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HrnC7QzfFwQ",
+    "debut": 72,
+    "fin": 86,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Screen Themes « Out of Africa (1985) - 'Flying Over Africa' scene [1080] », via YouTube",
+   "info": "Sept Oscars, dont celui du meilleur film. L’histoire vient des souvenirs de l’écrivaine danoise Karen Blixen."
+  },
+  {
+   "type": "quiz",
+   "texte": "En 1989, Jean-Paul Belmondo gagne un César. Que fait-il ?",
+   "duree": 15,
+   "choix": [
+    "Il le refuse",
+    "Il le casse",
+    "Il le vend",
+    "Il l’offre à Alain Delon"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le sculpteur César aurait dit du mal du travail de son père, Paul Belmondo, sculpteur lui aussi. Il n’a jamais oublié."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des enfants minuscules sur la table du petit déjeuner : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Chérie, j’ai rétréci les gosses",
+    "Hook",
+    "L’Aventure intérieure",
+    "Matilda"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=v-vNO6BXiiI",
+    "debut": 60,
+    "fin": 74,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "The New Debate Brothers « Honey, I Shrunk the Kids (1989)- Nick is almost eaten », via YouTube",
+   "info": "Le film a été tourné dans les studios Churubusco, à Mexico, avec des décors et des objets géants."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel record « The Blues Brothers » détient-il à sa sortie, en 1980 ?",
+   "duree": 15,
+   "choix": [
+    "Le film le plus long",
+    "Le plus de figurants",
+    "Le plus de chansons",
+    "Le plus de voitures détruites"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "L’équipe avait acheté 60 anciennes voitures de police. Un atelier ouvert jour et nuit les réparait entre deux carambolages."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cinq élèves en retenue un samedi : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Breakfast Club",
+    "Footloose",
+    "Grease",
+    "La Folle Journée de Ferris Bueller"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=gf-r686Sneo",
+    "debut": 62,
+    "fin": 75,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Critic Picks « The Dance Scene (We Are Not Alone) | The Breakfast Club », via YouTube",
+   "info": "La bibliothèque est un décor, construit dans le gymnase d’un vrai lycée fermé."
+  }
+ ]
+}

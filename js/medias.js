@@ -144,18 +144,18 @@ export function panneauIllustrations(quiz) {
 }
 // Une fiche dupliquée a ses propres fichiers : nouvelles clés, et la réserve suit
 const jumeaux = async (quiz, l) => { const r = []; for (const b of l || []) { const n = blocNu(b); if (media(b)) { n.k = nouvelleCle(); if (b.reserve) await retenir(quiz, n, b.reserve); } r.push(n); } return r; };
-export const jumelle = async (quiz, f) => (f ? { titre: f.titre || '', courte: await jumeaux(quiz, f.courte), longue: await jumeaux(quiz, f.longue) } : undefined);
+export const jumelle = async (quiz, f) => (f ? { titre: f.titre || '', courte: await jumeaux(quiz, f.courte), longue: await jumeaux(quiz, f.longue), ...(f.sources?.length && { sources: f.sources.map((s) => ({ ...s })) }) } : undefined);
 const enTexte = (f) => new Promise((r, j) => { const l = new FileReader(); l.onload = () => r(l.result); l.onerror = () => j(l.error); l.readAsDataURL(f); });
 // Un bloc de fiche part avec son fichier, comme l'illustration d'une question
-const valise = async (b) => { const x = blocNu(b); if (!media(b)) return x; const s = b.reserve?.fichier ? await enTexte(b.reserve.fichier) : b.video?.src || b.image, { t, legende, alt } = x; return s ? { t, ...(b.video ? { video: { ...b.video, src: s } } : { image: s }), ...(legende && { legende }), ...(alt && { alt }), ...(x.reperes?.length && { reperes: x.reperes }) } : null; };
+const valise = async (b) => { const x = blocNu(b); if (!media(b)) return x; const s = b.reserve?.fichier ? await enTexte(b.reserve.fichier) : b.video?.src || b.image, { t, legende, alt, credit, lien } = x; return s ? { t, ...(b.video ? { video: { ...b.video, src: s } } : { image: s }), ...(legende && { legende }), ...(alt && { alt }), ...(credit && { credit }), ...(lien && { lien }), ...(x.reperes?.length && { reperes: x.reperes }) } : null; };
 const valises = async (l) => { const r = []; for (const b of l || []) { const x = await valise(b); if (x) r.push(x); } return r; };
 // Le quiz entier dans un seul objet, illustrations comprises
 export async function enFichier(quiz) {
   const questions = []; for (const q of quiz.questions) {
-    const s = q.reserve?.fichier ? await enTexte(q.reserve.fichier) : q.video?.src || q.image, x = { type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.caches?.length && !q.reserve && { caches: q.caches }), ...(q.info && { info: q.info }), ...(q.credit && !q.reserve && { credit: q.credit }), ...(q.fiche && { fiche: { ...(q.fiche.titre && { titre: q.fiche.titre }), courte: await valises(q.fiche.courte), longue: await valises(q.fiche.longue) } }) };
+    const s = q.reserve?.fichier ? await enTexte(q.reserve.fichier) : q.video?.src || q.image, x = { type: q.type, texte: q.texte, choix: q.choix, bonnes: q.bonnes, duree: q.duree, x: q.x, ...(q.caches?.length && !q.reserve && { caches: q.caches }), ...(q.info && { info: q.info }), ...(q.credit && !q.reserve && { credit: q.credit }), ...(q.fiche && { fiche: { ...(q.fiche.titre && { titre: q.fiche.titre }), courte: await valises(q.fiche.courte), longue: await valises(q.fiche.longue), ...(q.fiche.sources?.length && { sources: q.fiche.sources }) } }) };
     questions.push(!s ? x : q.video ? { ...x, video: { src: s, ...(q.video.debut && { debut: q.video.debut }), ...(q.video.fin && { fin: q.video.fin }), ...(q.video.son && { son: true }), ...(q.video.rideau && { rideau: true }), ...(q.video.muet && { muet: true }) } } : { ...x, image: s });
   }
-  const fiches = []; for (const f of quiz.fiches || []) fiches.push({ titre: f.titre, longue: await valises(f.longue) });
+  const fiches = []; for (const f of quiz.fiches || []) fiches.push({ titre: f.titre, longue: await valises(f.longue), ...(f.sources?.length && { sources: f.sources }) });
   return { id: quiz.id, titre: quiz.titre, sujet: quiz.sujet, ...(quiz.decor && { decor: quiz.decor }), ...(quiz.musique && { musique: quiz.musique }), ...identite(quiz), ...(quiz.vedette && { vedette: quiz.vedette }), ...(quiz.couleur && { couleur: quiz.couleur }), packs: quiz.packs, ...(Object.keys(quiz.parmi || {}).length && { parmi: quiz.parmi }), verrous: quiz.verrous, deblocage: quiz.deblocage, gagnants: quiz.gagnants, questions, ...(fiches.length && { fiches }) };
 }
 export function telecharger(objet, titre) { const b = new Blob([JSON.stringify(objet, null, 1)], { type: 'application/json' }), a = h('a', { href: URL.createObjectURL(b), download: `${titre.replace(/[\\/:*?"<>|]/g, ' ').trim() || 'Questionnaire'}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 8000); }

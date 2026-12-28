@@ -1,0 +1,494 @@
+{
+ "id": "stylisme-4",
+ "titre": "Stylisme - Partie 4",
+ "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+ "decor": "fashionweek",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "mode",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Un défilé de nuit face à la tour Eiffel. Quelle maison en a fait son rendez-vous ?",
+   "duree": 15,
+   "choix": [
+    "Saint Laurent",
+    "Balmain",
+    "Lanvin",
+    "Chanel"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=7NBEcS-iwEI",
+    "debut": 126,
+    "fin": 141,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Newzee « Saint Laurent heats up Eiffel Tower runway with sizzling Parisian glamour », via YouTube",
+   "info": "C’est un créateur belgo-italien formé à La Cambre, Anthony Vaccarello, qui dirige la maison depuis 2016."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville est né Azzedine Alaïa ?",
+   "duree": 15,
+   "choix": [
+    "Alger",
+    "Tunis",
+    "Beyrouth",
+    "Le Caire"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Il a étudié la sculpture avant la couture. Il présentait ses collections quand il se sentait prêt, sans suivre le calendrier."
+  },
+  {
+   "type": "quiz",
+   "texte": "Taille fine et jupe immense, à la fin des années 1940. Quel couturier ?",
+   "duree": 15,
+   "choix": [
+    "Paul Poiret",
+    "Cristóbal Balenciaga",
+    "Christian Dior",
+    "Pierre Cardin"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=nBdTN95uJ6Y",
+    "debut": 16,
+    "fin": 28,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "British Movietone « Christian Dior's \"New Look\" Fashions | Movietone Moment | 12 Feb 16 », via YouTube",
+   "info": "La presse a parlé de « New Look ». Il fallait parfois vingt mètres de tissu pour une seule robe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel métier Thierry Mugler a-t-il fait avant la mode ?",
+   "duree": 15,
+   "choix": [
+    "Danseur",
+    "Cuisinier",
+    "Pilote",
+    "Pompier"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Il a dansé très jeune à l’Opéra du Rhin, à Strasbourg. Ses défilés étaient de vrais spectacles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une championne de parachutisme saute en robe de haute couture. Qui l’a créée ?",
+   "duree": 15,
+   "choix": [
+    "Coperni",
+    "Iris van Herpen",
+    "Courrèges",
+    "Guo Pei"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=H4A1RDw6x_o",
+    "debut": 250,
+    "fin": 261,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "VRAI Magazine « Iris Van Herpen Fall/Winter 2021 Haute Couture | Haute Couture Week | VRAI Magazine », via YouTube",
+   "info": "« Earthrise », 2021. Domitille Kiger tombe à plus de 200 km/h… et la robe a tenu !"
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelles études Miuccia Prada a-t-elle faites ?",
+   "duree": 15,
+   "choix": [
+    "Les sciences politiques",
+    "Le droit",
+    "La chimie",
+    "La médecine"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle a un doctorat et a aussi pratiqué le mime. Elle reprend l’entreprise de sa famille à la fin des années 1970."
+  },
+  {
+   "type": "quiz",
+   "texte": "Épaules larges et raisins brodés : quelle maison parisienne ?",
+   "duree": 15,
+   "choix": [
+    "Courrèges",
+    "Balmain",
+    "Lanvin",
+    "Givenchy"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Br1b-nivwHk",
+    "debut": 656,
+    "fin": 668,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Balmain | Fall Winter 2024/2025 | Full Show », via YouTube",
+   "info": "Automne 2024, par Olivier Rousteing, arrivé à la tête de la création à 25 ans. Il a quitté la maison en 2025."
+  },
+  {
+   "type": "quiz",
+   "texte": "Depuis 2020, quel Belge crée chez Prada avec Miuccia Prada ?",
+   "duree": 15,
+   "choix": [
+    "Walter Van Beirendonck",
+    "Raf Simons",
+    "Dries Van Noten",
+    "Olivier Theyskens"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Né à Neerpelt, il a étudié le design industriel à Genk. Il a aussi travaillé pour Jil Sander, Dior et Calvin Klein."
+  },
+  {
+   "type": "quiz",
+   "texte": "Deux robots peignent une robe en direct. Qui a imaginé ce final ?",
+   "duree": 15,
+   "choix": [
+    "Iris van Herpen",
+    "Hussein Chalayan",
+    "Thierry Mugler",
+    "Alexander McQueen"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=ErE7O5NceGQ",
+    "debut": 80,
+    "fin": 92,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "CoutureDaily « Alexander McQueen spring/summer 1999 », via YouTube",
+   "info": "Printemps 1999, à Londres. La mannequin Shalom Harlow tourne sur un plateau de bois pendant que deux robots d’usine l’aspergent de peinture."
+  },
+  {
+   "type": "ordre",
+   "texte": "Qui est né en premier ? Remets-les dans l’ordre.",
+   "duree": 40,
+   "choix": [
+    "Charles Frederick Worth",
+    "Coco Chanel",
+    "Christian Dior",
+    "Vivienne Westwood"
+   ],
+   "info": "Worth en 1825, Chanel en 1883, Dior en 1905 et Vivienne Westwood en 1941."
+  },
+  {
+   "type": "quiz",
+   "texte": "Été 1986 : des robes qui suivent le corps comme une seconde peau. Quel couturier ?",
+   "duree": 15,
+   "choix": [
+    "Thierry Mugler",
+    "Azzedine Alaïa",
+    "Jean Paul Gaultier",
+    "Claude Montana"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=5Yux4IGOEyU",
+    "debut": 276,
+    "fin": 287,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "R « azzedine alaïa summer 86 show. », via YouTube",
+   "info": "Né à Tunis, on l’a surnommé « le roi du moulant ». Il cousait lui-même la nuit, devant la télévision, dit-on."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que fabriquait Louis Vuitton à ses débuts, en 1854 ?",
+   "duree": 15,
+   "choix": [
+    "Des malles",
+    "Des montres",
+    "Des chapeaux",
+    "Des gants"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Ses malles plates s’empilaient bien dans les trains. Le célèbre monogramme date de 1896, après sa mort."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des franges, un sac rayé et un singe parmi les bananes. Quelle maison milanaise ?",
+   "duree": 15,
+   "choix": [
+    "Moschino",
+    "Versace",
+    "Prada",
+    "Marni"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=qjKOkUreTKs",
+    "debut": 148,
+    "fin": 156,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Style.com « Fashion Show - Prada: Spring 2011 Ready-to-Wear », via YouTube",
+   "info": "Printemps 2011, par Miuccia Prada. Cette collection joyeuse a été copiée dans le monde entier."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pour qui travaillait la maison Hermès, à ses débuts ?",
+   "duree": 15,
+   "choix": [
+    "Les plongeurs",
+    "Les chevaux",
+    "Les musiciens",
+    "Les bébés"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Thierry Hermès fabrique des harnais dès 1837. Le sac Kelly, lui, porte le nom de l’actrice Grace Kelly."
+  },
+  {
+   "type": "quiz",
+   "texte": "Kimonos géants et origamis : quelle maison revisite « Madame Butterfly » ?",
+   "duree": 15,
+   "choix": [
+    "Dior",
+    "Kenzo",
+    "Issey Miyake",
+    "Givenchy"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=XC8Oj21XTQg",
+    "debut": 535,
+    "fin": 546,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "selgi14 « Christian Dior ➤ Haute Couture Spring/Summer 2007 Full Fashion Show », via YouTube",
+   "info": "Printemps 2007, par John Galliano, pour les 60 ans de la maison."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pourquoi y a-t-il un crocodile sur les polos Lacoste ?",
+   "duree": 15,
+   "choix": [
+    "C’était le surnom de René Lacoste",
+    "C’est une erreur",
+    "Il en avait un",
+    "Il venait d’Égypte"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Ce champion de tennis des années 1920 ne lâchait jamais sa proie. Le polo date de 1933."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce créateur fait ses adieux aux défilés avec un immense show. Qui est-ce ?",
+   "duree": 15,
+   "choix": [
+    "Christian Lacroix",
+    "Karl Lagerfeld",
+    "Kenzo Takada",
+    "Jean Paul Gaultier"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=jg4GKGDMciQ",
+    "debut": 2716,
+    "fin": 2728,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Gaultier | Haute Couture Spring Summer 2020 | Full Show », via YouTube",
+   "info": "Janvier 2020, au théâtre du Châtelet : plus de 200 tenues, faites en partie avec des vêtements recyclés de ses anciennes collections."
+  },
+  {
+   "type": "quiz",
+   "texte": "D’où vient le nom du bikini ?",
+   "duree": 15,
+   "choix": [
+    "D’une actrice",
+    "D’une île du Pacifique",
+    "D’un poisson",
+    "D’une plage d’Italie"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "En 1946, on fait des essais nucléaires sur l’atoll de Bikini. Quelques jours après, Louis Réard lance ce maillot « explosif »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une mannequin flotte comme un fantôme dans une pyramide. Quel créateur ?",
+   "duree": 15,
+   "choix": [
+    "Martin Margiela",
+    "Alexander McQueen",
+    "Jean Paul Gaultier",
+    "Hussein Chalayan"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=44qfqFU9c8c",
+    "debut": 985,
+    "fin": 998,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Diego Cadena « Alexander McQueen - Fall/Winter 2006 Widows of Culloden », via YouTube",
+   "info": "Automne 2006. C’est Kate Moss, filmée puis projetée comme un hologramme, grâce à une vieille astuce de théâtre."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel vêtement court Mary Quant a-t-elle popularisé à Londres ?",
+   "duree": 15,
+   "choix": [
+    "La minijupe",
+    "Le short",
+    "Le boléro",
+    "Le gilet"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle l’a nommée d’après sa voiture préférée, la Mini. Pour elle, ce sont les filles de la rue qui l’ont inventée."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un défilé au Cirque d’Hiver, à Paris, comme un grand spectacle. Qui l’a imaginé ?",
+   "duree": 15,
+   "choix": [
+    "Claude Montana",
+    "Christian Lacroix",
+    "Thierry Mugler",
+    "Paco Rabanne"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=foT7HpYwWq0",
+    "debut": 384,
+    "fin": 395,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « Vintage in Pills THIERRY MUGLER Fall 1995 Paris - Fashion Channel », via YouTube",
+   "info": "En 1995, pour les vingt ans de sa maison, il fait défiler vedettes et héroïnes pendant près d’une heure."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pourquoi le parfum N° 5 de Chanel s’appelle-t-il ainsi ?",
+   "duree": 15,
+   "choix": [
+    "C’était le cinquième échantillon",
+    "Il coûtait cinq francs",
+    "Il a pris cinq ans",
+    "Il a cinq ingrédients"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "En 1921, le parfumeur Ernest Beaux présente des essais numérotés. Chanel choisit le cinquième, son chiffre porte-bonheur."
+  },
+  {
+   "type": "quiz",
+   "texte": "Couleurs et imprimés à New York : quelle créatrice née à Bruxelles ?",
+   "duree": 15,
+   "choix": [
+    "Donna Karan",
+    "Diane von Fürstenberg",
+    "Betsey Johnson",
+    "Vera Wang"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=hPwPF0eG0vQ",
+    "debut": 86,
+    "fin": 98,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Style.com « Fashion Show - Diane von Furstenberg: Spring 2013 Ready-to-Wear », via YouTube",
+   "info": "Printemps 2013. Ce jour-là, des mannequins portaient des lunettes connectées de Google pour filmer le défilé."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle fleur était le porte-bonheur de Christian Dior ?",
+   "duree": 15,
+   "choix": [
+    "Le tournesol",
+    "Le coquelicot",
+    "La tulipe",
+    "Le muguet"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il en faisait coudre un brin dans l’ourlet de certaines robes avant ses défilés."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel film de 1980 a rendu célèbres les costumes de Giorgio Armani ?",
+   "duree": 15,
+   "choix": [
+    "Le Parrain",
+    "American Gigolo",
+    "Rocky",
+    "Grease"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Richard Gere y porte ses vestes souples, sans épaulettes rigides. Armani est mort en 2025, à 91 ans."
+  }
+ ]
+}

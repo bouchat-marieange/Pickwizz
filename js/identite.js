@@ -1,5 +1,6 @@
 // La fiche d'identité d'un quiz : son thème, sa difficulté, son public. C'est elle qui permet de le retrouver, de le classer et de le proposer aux autres.
 // Rien ici ne touche à l'écran : le jeu, la bibliothèque, la création et les tests s'en servent.
+import { dureeLecture, plein } from './fiches/modele.js';
 export const sansAccent = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/[’'-]/g, ' ').toLowerCase();
 
 // decor : le lieu dont l'image habille l'affiche quand le quiz n'en a pas choisi. mots : ce qu'on pourrait taper dans la recherche.
@@ -55,7 +56,9 @@ export function ranger(liste, par) {
   const pris = new Set(), g = R.map(([cle, nom, f]) => { const quiz = liste.filter(f); quiz.forEach((q) => pris.add(q)); return { cle, nom, quiz }; }), reste = liste.filter((q) => !pris.has(q));
   if (reste.length) g.push({ cle: '', nom: R.length ? 'À préciser' : '', quiz: reste }); return g.filter((x) => x.quiz.length);
 }
-// Avec « Enchaîner tout seul », la réponse reste à l'écran 8,5 s. Si une info l'accompagne, elle n'arrive qu'avec le verdict (3,6 s) : on laisse ensuite de quoi souffler et la lire tranquillement.
+// Avec la question suivante automatique, la réponse reste à l'écran 8,5 s. Si une info l'accompagne, elle n'arrive qu'avec le verdict (3,6 s) : on laisse ensuite de quoi souffler et la lire tranquillement.
 const VERDICT = 8.5, ROULEMENT = 3.6; export const lectureInfo = (q) => Math.max(VERDICT - ROULEMENT, 4 + q.info.length / 11), tempsVerdict = (q) => (q.info ? ROULEMENT + lectureInfo(q) : VERDICT);
 export const tempsInfos = (questions) => Math.round(questions.reduce((s, q) => s + tempsVerdict(q) - VERDICT, 0)); // ce que les infos ajoutent à un quiz, en secondes
-export const dureeDe = (q) => Math.max(1, Math.round((q.duree + q.n * 17 + (q.infos || 0)) / 60)); // en minutes, verdicts, infos et classements compris
+// Les fiches courtes d'un quiz : combien, et de quoi les lire, en secondes
+export const tempsFiches = (questions) => { const L = questions.map((q) => q.fiche?.courte).filter((c) => plein(c).length); return L.length ? { fiches: L.length, lecture: Math.round(L.reduce((s, c) => s + dureeLecture(c), 0)) } : {}; };
+export const dureeDe = (q) => Math.max(1, Math.round((q.duree + q.n * 17 + (q.infos || 0) + (q.lecture || 0)) / 60)); // en minutes : verdicts, infos, fiches et classements compris

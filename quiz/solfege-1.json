@@ -1,0 +1,1889 @@
+{
+ "id": "solfege-1",
+ "titre": "Solfège débutant - Partie 1",
+ "sujet": "20 questions pour lire ses premières notes. Une fiche courte après chacune : portée à écouter et phrase à retenir",
+ "decor": "musique",
+ "theme": "arts",
+ "niveau": 1,
+ "ages": [
+  9,
+  12,
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "d_musique",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Combien de lignes compte une portée ?",
+   "duree": 20,
+   "choix": [
+    "Cinq",
+    "Six",
+    "Trois",
+    "Quatre"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "solfege-portee.svg",
+   "credit": "Dessin : Pickwizz",
+   "info": "Au Moyen Âge, on n’en traçait que quatre. Certains chants d’église s’écrivent encore ainsi.",
+   "fiche": {
+    "titre": "La portée",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "ronde",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "ronde",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "ronde",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "ronde",
+        "n": [
+         {
+          "p": 2
+         }
+        ]
+       },
+       {
+        "d": "ronde",
+        "n": [
+         {
+          "p": 4
+         }
+        ]
+       },
+       {
+        "b": "fin"
+       }
+      ],
+      "legende": "Les cinq lignes, de bas en haut"
+     },
+     {
+      "t": "texte",
+      "texte": "La **portée** a cinq lignes et quatre espaces, les *interlignes*. On les compte toujours **de bas en haut**.\nUne note se pose sur une ligne ou dans un interligne."
+     },
+     {
+      "t": "retenir",
+      "texte": "5 lignes et 4 interlignes, comptés du bas vers le haut."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment s’appelle ce signe, au début de la portée ?",
+   "duree": 20,
+   "choix": [
+    "La barre de mesure",
+    "La clé de fa",
+    "La clé de sol",
+    "Le dièse"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "solfege-cle.svg",
+   "credit": "Dessin : Pickwizz",
+   "info": "Son dessin vient de la lettre G, qui désigne la note sol dans les pays anglophones et germanophones.",
+   "fiche": {
+    "titre": "La clé de sol",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "b": "simple"
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       }
+      ],
+      "legende": "Le sol se trouve sur la deuxième ligne"
+     },
+     {
+      "t": "texte",
+      "texte": "Une **clé** donne leur nom aux notes. La clé de sol s’enroule autour de la **deuxième ligne** : une note posée là est un *sol*.\nElle sert aux sons plutôt aigus : la flûte, le violon, la main droite au piano."
+     },
+     {
+      "t": "retenir",
+      "texte": "Clé de sol : la 2^e ligne porte la note sol."
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Dans quel ordre viennent ces notes, en montant depuis do ?",
+   "duree": 30,
+   "choix": [
+    "Ré",
+    "Fa",
+    "La",
+    "Si"
+   ],
+   "info": "Il y a mille ans, le moine Guido d’Arezzo a tiré ces noms du début des vers d’un chant en latin. Le do s’appelait alors « ut ».",
+   "fiche": {
+    "titre": "Les sept notes",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -5
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "b": "fin"
+       }
+      ],
+      "legende": "De do à do, en montant"
+     },
+     {
+      "t": "texte",
+      "texte": "Sept noms suffisent : **do, ré, mi, fa, sol, la, si**. Après le si, on recommence avec un do plus aigu.\nDe ce do au suivant, il y a une **octave**."
+     },
+     {
+      "t": "retenir",
+      "texte": "do, ré, mi, fa, sol, la, si… et de nouveau do."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle note lis-tu ici ?",
+   "duree": 20,
+   "choix": [
+    "Do",
+    "Si",
+    "Mi",
+    "Sol"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "solfege-sol.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Lire une note en clé de sol",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 4
+         }
+        ]
+       },
+       {
+        "b": "simple"
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 3
+         }
+        ]
+       }
+      ],
+      "legende": "D’abord les lignes, puis les interlignes"
+     },
+     {
+      "t": "texte",
+      "texte": "Pars du **sol**, sur la deuxième ligne, puis monte ou descends marche par marche : une ligne, un interligne, une ligne…"
+     },
+     {
+      "t": "retenir",
+      "texte": "Sur les lignes : mi, sol, si, ré, fa. Dans les interlignes : fa, la, do, mi."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Plus une note est placée haut sur la portée, plus elle est aiguë.",
+   "duree": 15,
+   "choix": [
+    "Vrai",
+    "Faux"
+   ],
+   "bonnes": [
+    0
+   ],
+   "fiche": {
+    "titre": "Grave ou aigu",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 3
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 5
+         }
+        ]
+       }
+      ],
+      "legende": "Du plus grave au plus aigu"
+     },
+     {
+      "t": "texte",
+      "texte": "La **hauteur** d’un son, c’est sa place entre le grave et l’aigu. Une contrebasse joue dans le grave, un sifflet dans l’aigu.\nSur la portée, monter veut dire aller vers l’aigu."
+     },
+     {
+      "t": "retenir",
+      "texte": "En haut : aigu. En bas : grave."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Écoute ces deux notes. La deuxième est…",
+   "duree": 20,
+   "choix": [
+    "plus grave",
+    "la même",
+    "plus aiguë"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "solfege-deux-notes.mp3",
+    "son": true
+   },
+   "credit": "Son composé pour Pickwizz",
+   "fiche": {
+    "titre": "Comparer deux sons",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       }
+      ],
+      "legende": "Ce que tu as entendu : un do, puis un fa plus bas"
+     },
+     {
+      "t": "texte",
+      "texte": "Pour comparer deux notes, chante-les dans ta tête. Si ta voix **descend**, la deuxième est plus grave ; si elle **monte**, elle est plus aiguë.\n*Fort* et *aigu* ne veulent pas dire la même chose : un son aigu peut être très doux."
+     },
+     {
+      "t": "retenir",
+      "texte": "Hauteur : grave ou aigu. Intensité : doux ou fort."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment s’appelle la petite ligne qui traverse cette note ?",
+   "duree": 20,
+   "choix": [
+    "Une liaison",
+    "Une barre de mesure",
+    "Une ligne supplémentaire",
+    "Un soupir"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "solfege-do.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Les lignes supplémentaires",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -5
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       }
+      ],
+      "legende": "Le do, sous la portée, a sa propre petite ligne"
+     },
+     {
+      "t": "texte",
+      "texte": "Cinq lignes ne suffisent pas toujours. Pour les notes plus graves ou plus aiguës, on ajoute de petites lignes, juste pour la note.\nCe do est souvent appelé *do du milieu* : au piano, il se trouve près du centre du clavier."
+     },
+     {
+      "t": "retenir",
+      "texte": "En clé de sol, le do du milieu se place sur une ligne supplémentaire, sous la portée."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "La mesure est à quatre temps. Combien de temps dure cette note ?",
+   "duree": 20,
+   "choix": [
+    "Un demi-temps",
+    "Deux temps",
+    "Un temps",
+    "Quatre temps"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "solfege-noire.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "La noire",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 90,
+      "noms": false,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": []
+       }
+      ],
+      "legende": "Une noire par temps : tape dans tes mains en même temps"
+     },
+     {
+      "t": "texte",
+      "texte": "La **noire** a une tête pleine et une tige. Dans une mesure à 2/4, 3/4 ou 4/4, elle dure **un temps** : c’est le battement régulier du pied."
+     },
+     {
+      "t": "retenir",
+      "texte": "Noire = 1 temps."
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Range ces figures, de la plus longue à la plus courte.",
+   "duree": 30,
+   "choix": [
+    "La ronde",
+    "La blanche",
+    "La noire",
+    "La croche"
+   ],
+   "fiche": {
+    "titre": "La durée des notes",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 100,
+      "noms": false,
+      "notes": [
+       {
+        "d": "ronde",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       }
+      ],
+      "legende": "Chaque mesure dure aussi longtemps que les autres"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Figure",
+        "Durée",
+        "Pour une ronde, il en faut…"
+       ],
+       [
+        "Ronde",
+        "4 temps",
+        "1"
+       ],
+       [
+        "Blanche",
+        "2 temps",
+        "2"
+       ],
+       [
+        "Noire",
+        "1 temps",
+        "4"
+       ],
+       [
+        "Croche",
+        "½ temps",
+        "8"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Chaque figure dure deux fois moins que la précédente."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de croches faut-il pour durer autant qu’une noire ?",
+   "duree": 15,
+   "choix": [
+    "Deux",
+    "Quatre",
+    "Une",
+    "Huit"
+   ],
+   "bonnes": [
+    0
+   ],
+   "fiche": {
+    "titre": "La croche",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 90,
+      "noms": false,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       }
+      ],
+      "legende": "Compte « 1 et 2 et 3 et 4 et »"
+     },
+     {
+      "t": "texte",
+      "texte": "Une **croche** dure un demi-temps. Seule, elle porte un petit crochet. À plusieurs, elles se tiennent par une barre."
+     },
+     {
+      "t": "retenir",
+      "texte": "1 noire = 2 croches."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Que demande ce signe ?",
+   "duree": 20,
+   "choix": [
+    "La fin du morceau",
+    "Un silence d’un temps",
+    "Une note très douce",
+    "De répéter la note"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "solfege-soupir.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Les silences",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 90,
+      "noms": false,
+      "notes": [
+       {
+        "d": "ronde",
+        "n": []
+       },
+       {
+        "d": "blanche",
+        "n": []
+       },
+       {
+        "d": "blanche",
+        "n": []
+       },
+       {
+        "d": "noire",
+        "n": []
+       },
+       {
+        "d": "noire",
+        "n": []
+       },
+       {
+        "d": "croche",
+        "n": []
+       },
+       {
+        "d": "croche",
+        "n": []
+       },
+       {
+        "d": "noire",
+        "n": []
+       }
+      ],
+      "legende": "Pause, demi-pauses, soupirs et demi-soupirs"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Silence",
+        "Durée",
+        "Même durée que…"
+       ],
+       [
+        "Pause",
+        "4 temps",
+        "la ronde"
+       ],
+       [
+        "Demi-pause",
+        "2 temps",
+        "la blanche"
+       ],
+       [
+        "Soupir",
+        "1 temps",
+        "la noire"
+       ],
+       [
+        "Demi-soupir",
+        "½ temps",
+        "la croche"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Un silence se compte, comme une note."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quand la noire vaut un temps, combien de temps dure cette note pointée ?",
+   "duree": 25,
+   "choix": [
+    "Deux temps",
+    "Trois temps",
+    "Quatre temps",
+    "Un temps et demi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "solfege-pointee.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Le point",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 90,
+      "noms": false,
+      "notes": [
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ],
+        "pt": true
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ],
+        "pt": true
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       }
+      ],
+      "legende": "Une blanche pointée, puis une noire pointée"
+     },
+     {
+      "t": "texte",
+      "texte": "Un **point** placé après une note ajoute la **moitié** de sa durée."
+     },
+     {
+      "t": "formule",
+      "texte": "2 + 1 = 3",
+      "legende": "Blanche pointée : 2 temps, plus la moitié de 2"
+     },
+     {
+      "t": "retenir",
+      "texte": "Blanche pointée : 3 temps. Noire pointée : 1 temps et demi."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Au début de la portée, que t’indique le 3 ?",
+   "duree": 20,
+   "choix": [
+    "Trois temps par mesure",
+    "La troisième ligne",
+    "Trois notes par mesure",
+    "Trois mesures en tout"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "solfege-trois.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Le chiffre de mesure",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "3/4",
+      "tempo": 90,
+      "noms": false,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       }
+      ],
+      "legende": "Compte « 1, 2, 3 », en appuyant sur le 1"
+     },
+     {
+      "t": "texte",
+      "texte": "- En haut : **combien** de temps dans chaque mesure.\n- En bas : **quelle figure** dure un temps. Le 4 désigne la noire.\n- Une *barre de mesure* sépare deux mesures."
+     },
+     {
+      "t": "retenir",
+      "texte": "3/4 : trois temps par mesure, un temps par noire."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Que manque-t-il pour remplir cette mesure à trois temps ?",
+   "duree": 25,
+   "choix": [
+    "Une croche",
+    "Une noire",
+    "Une blanche",
+    "Une ronde"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "solfege-trou.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Remplir une mesure",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "3/4",
+      "tempo": 90,
+      "noms": false,
+      "notes": [
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "croche",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -4
+         }
+        ],
+        "pt": true
+       }
+      ],
+      "legende": "Trois façons de remplir une mesure à trois temps"
+     },
+     {
+      "t": "texte",
+      "texte": "Additionne les durées : le total doit tomber juste, silences compris."
+     },
+     {
+      "t": "formule",
+      "texte": "2 + 1 = 3",
+      "legende": "Une blanche et une noire font trois temps"
+     },
+     {
+      "t": "retenir",
+      "texte": "Ni trop, ni trop peu : chaque mesure est pleine."
+     }
+    ]
+   }
+  },
+  {
+   "type": "multi",
+   "texte": "Lesquelles de ces danses se comptent à trois temps ?",
+   "duree": 25,
+   "choix": [
+    "La valse",
+    "Le menuet",
+    "La polka",
+    "Le tango"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "fiche": {
+    "titre": "Deux, trois ou quatre temps",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "3/4",
+      "tempo": 150,
+      "noms": false,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         },
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         },
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         },
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         },
+         {
+          "p": -1
+         }
+        ]
+       }
+      ],
+      "legende": "Le « oum-pa-pa » de la valse"
+     },
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Mesure",
+        "On compte",
+        "Exemple"
+       ],
+       [
+        "2/4",
+        "**1** 2",
+        "la polka, beaucoup de marches"
+       ],
+       [
+        "3/4",
+        "**1** 2 3",
+        "la valse, le menuet"
+       ],
+       [
+        "4/4",
+        "**1** 2 **3** 4",
+        "le rock, la plupart des chansons"
+       ]
+      ]
+     },
+     {
+      "t": "retenir",
+      "texte": "Le premier temps de chaque mesure est le plus appuyé."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Que fait ce signe à la note qui le suit ?",
+   "duree": 20,
+   "choix": [
+    "Il la monte d’un demi-ton",
+    "Il la fait durer plus longtemps",
+    "Il la rend plus forte",
+    "Il la baisse d’un demi-ton"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "solfege-diese.svg",
+   "credit": "Dessin : Pickwizz",
+   "fiche": {
+    "titre": "Le dièse et le bémol",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": -3,
+          "a": "d"
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "blanche",
+        "n": [
+         {
+          "p": 0,
+          "a": "b"
+         }
+        ]
+       }
+      ],
+      "legende": "Fa, puis fa dièse, un peu plus haut. Si, puis si bémol, un peu plus bas."
+     },
+     {
+      "t": "texte",
+      "texte": "Le **demi-ton** est le plus petit écart entre deux touches voisines du piano, noires comprises.\nL’effet du signe dure jusqu’à la fin de la mesure."
+     },
+     {
+      "t": "retenir",
+      "texte": "♯ dièse : un demi-ton plus haut.\n♭ bémol : un demi-ton plus bas."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel signe annule un dièse ou un bémol ?",
+   "duree": 15,
+   "choix": [
+    "Le soupir",
+    "Le bécarre",
+    "Le point",
+    "La clé"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "« Bémol » vient de « b mou », et « bécarre » de « b carré ». C’étaient deux façons d’écrire la lettre b, qui désignait le si.",
+   "fiche": {
+    "titre": "Le bécarre",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "4/4",
+      "tempo": 90,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3,
+          "a": "d"
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3,
+          "a": "n"
+         }
+        ]
+       }
+      ],
+      "legende": "Fa, fa dièse, sol, puis fa bécarre : le fa redevient naturel"
+     },
+     {
+      "t": "texte",
+      "texte": "Le **bécarre** rend à la note sa hauteur de départ. Dièse, bémol et bécarre s’appellent les **altérations**."
+     },
+     {
+      "t": "retenir",
+      "texte": "♮ bécarre : la note redevient *naturelle*."
+     }
+    ]
+   }
+  },
+  {
+   "type": "ordre",
+   "texte": "Range ces nuances, de la plus douce à la plus forte.",
+   "duree": 30,
+   "choix": [
+    "pp",
+    "p",
+    "f",
+    "ff"
+   ],
+   "info": "Le piano s’appelait d’abord « pianoforte » : c’était l’un des rares claviers à pouvoir jouer doux et fort.",
+   "fiche": {
+    "titre": "Les nuances",
+    "courte": [
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Signe",
+        "En italien",
+        "Il faut jouer…"
+       ],
+       [
+        "*pp*",
+        "pianissimo",
+        "très doucement"
+       ],
+       [
+        "*p*",
+        "piano",
+        "doucement"
+       ],
+       [
+        "*mf*",
+        "mezzo forte",
+        "moyennement fort"
+       ],
+       [
+        "*f*",
+        "forte",
+        "fort"
+       ],
+       [
+        "*ff*",
+        "fortissimo",
+        "très fort"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "Les **nuances** disent avec quelle force jouer. Elles s’écrivent sous la portée. *Crescendo* veut dire de plus en plus fort, *decrescendo* de moins en moins fort."
+     },
+     {
+      "t": "retenir",
+      "texte": "p = doux, f = fort. Deux lettres : encore plus."
+     }
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "texte": "Écoute. Que fait le tempo ?",
+   "duree": 20,
+   "choix": [
+    "Il ralentit",
+    "Il reste le même",
+    "Il accélère"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "solfege-accelere.mp3",
+    "son": true
+   },
+   "credit": "Son composé pour Pickwizz",
+   "info": "Johann Maelzel a fait breveter son métronome en 1815. Beethoven a été l’un des premiers à s’en servir.",
+   "fiche": {
+    "titre": "Le tempo",
+    "courte": [
+     {
+      "t": "tableau",
+      "lignes": [
+       [
+        "Mot italien",
+        "Allure",
+        "Battements par minute"
+       ],
+       [
+        "Lento",
+        "lent",
+        "environ 50"
+       ],
+       [
+        "Andante",
+        "comme en marchant",
+        "environ 80"
+       ],
+       [
+        "Allegro",
+        "vif",
+        "environ 130"
+       ],
+       [
+        "Presto",
+        "très rapide",
+        "environ 180"
+       ]
+      ]
+     },
+     {
+      "t": "texte",
+      "texte": "Le **tempo** est la vitesse du battement. Le **métronome** le donne en battements par minute.\n*Accelerando* : on accélère. *Rallentando* : on ralentit."
+     },
+     {
+      "t": "retenir",
+      "texte": "Le tempo change la vitesse, pas la hauteur des notes."
+     }
+    ]
+   }
+  },
+  {
+   "type": "multi",
+   "texte": "Dans la gamme de do majeur, entre quelles notes y a-t-il un demi-ton ?",
+   "duree": 30,
+   "choix": [
+    "Mi et fa",
+    "Si et do",
+    "Sol et la",
+    "Do et ré"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "fiche": {
+    "titre": "La gamme de do majeur",
+    "courte": [
+     {
+      "t": "portee",
+      "cle": "sol",
+      "armure": 0,
+      "mesure": "",
+      "tempo": 110,
+      "noms": true,
+      "notes": [
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -6
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -5
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -4
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -3
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -2
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": -1
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 0
+         }
+        ]
+       },
+       {
+        "d": "noire",
+        "n": [
+         {
+          "p": 1
+         }
+        ]
+       },
+       {
+        "b": "fin"
+       }
+      ],
+      "legende": "Au piano : uniquement les touches blanches"
+     },
+     {
+      "t": "texte",
+      "texte": "Une **gamme** est un escalier de notes. Certaines marches sont hautes (un *ton*), d’autres basses (un *demi-ton*).\nTon, ton, **demi-ton**, ton, ton, ton, **demi-ton**."
+     },
+     {
+      "t": "retenir",
+      "texte": "Deux demi-tons : mi-fa et si-do."
+     }
+    ]
+   }
+  }
+ ]
+}

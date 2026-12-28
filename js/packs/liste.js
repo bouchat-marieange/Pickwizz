@@ -259,6 +259,10 @@ export const PACKS = {
     ferragamo: P('Salvatore Ferragamo', 'chausseur, 1898-1960', 'chausse les étoiles du cinéma', 'Une semelle arc-en-ciel, pointure 38 ?', '#D8452E'),
     versace: P('Gianni Versace', 'couturier, 1946-1997', 'met de l’or sur l’or', 'Il manque un peu d’or. Là.', '#E0A92E'),
   } },
+  stars80: { groupe: 'Grandes figures', nom: 'Stars des années 80', phrase: 'Soixante actrices et acteurs, de Hollywood au Splendid', c: '#E0457B', decors: ['videoclub', 'gala', 'lunapark'], persos: {
+    s80_defunes: P('Louis de Funès', 'acteur, « La Soupe aux choux » (1981), 1914-1983', 'passe du sourire à la colère en une seconde', 'Ma soupe ! Qui a touché à ma soupe ?', '#6E9A3C'),
+    s80_coluche: P('Coluche', 'acteur, « Tchao Pantin » (1983), 1944-1986', 'fait rire, puis remplit des assiettes', 'Une blague pour toi, une soupe pour lui.', '#F2C21A'),
+  } },
   architectes: { groupe: 'Grandes figures', nom: 'Les grands architectes', phrase: 'Chacun sa maquette, de la pyramide au carton', c: '#C2703A', decors: ['atelierarchi', 'architecture', 'galerie'], persos: {
     imhotep: P('Imhotep', 'père de la première pyramide, Égypte', 'empile les marches depuis 4 600 ans', 'Une marche, puis une autre. Six en tout.', '#D9B26A'),
     vitruve: P('Vitruve', 'architecte romain, Iᵉʳ siècle avant J.-C.', 'solide, utile et beau, dans cet ordre', 'Solide ? Utile ? Beau ? Alors coché.', '#B9A58A'),

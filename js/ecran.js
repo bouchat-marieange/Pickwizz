@@ -28,7 +28,7 @@ import { rendreFiche, titreDe } from './fiches/rendu.js';
 import { avecFiches, plein as remplis, dit, media as estMedia } from './fiches/modele.js';
 import { panneauInvitation, repondre } from './invitation.js';
 import { atelier as ecrire, neuf, vierge, manque, copier, ouvrirMien, jeterMien, garderMien, mesQuestionnaires } from './editeur.js';
-import { identite, tempsInfos } from './identite.js';
+import { identite, tempsInfos, tempsFiches } from './identite.js';
 import { ficheQuiz, lieuAffiche } from './affiche.js';
 import { bibliotheque, apercu } from './bibliotheque.js';
 import { enSobre, estSobre, habiller, selon, teinteDe, VERDICTS, PACKS_SOBRES } from './style.js';
@@ -41,8 +41,9 @@ let tirage = null, choisiIci = null; const version = () => versionDe(params.get(
 // Chaque version retient son dernier décor
 const prendreVersion = (v) => { if (!estVersion(reglages.version) && reglages.decor) reglages[estSobre(reglages.decor) ? 'sobre' : 'festif'] ??= reglages.decor; reglages.version = v; reglages.decor = decorDe(reglages, v); params.delete('decor'); tirage = null; };
 const jeu = (window.jeu = { partie: null, central: null, robots: [], piste: null, ajouterRobots: (n) => ajouterRobots(n) });
-let etape = 'accueil', liste = [], reglages = { melange: true, vitesse: true, temps: 1, auto: params.has('auto') }, tacDit = 0, atelier = null;
-try { Object.assign(reglages, JSON.parse(localStorage.getItem('kwizz-reglages') || '{}'), params.has('auto') ? { auto: true } : {}); } catch { /* navigation privée */ }
+let etape = 'accueil', liste = [], reglages = { melange: true, vitesse: true, temps: 1, auto: true }, tacDit = 0, atelier = null;
+// « enchaine » : la question suivante arrive seule. Au départ, oui. L'ancien nom, « auto », était toujours gardé à faux : on ne le lit plus.
+try { const g = JSON.parse(localStorage.getItem('kwizz-reglages') || '{}'); Object.assign(reglages, g, { auto: params.has('auto') || g.enchaine !== false }); } catch { /* navigation privée */ }
 // Le logo s'anime : on attend qu'il soit parti avec sa signature sonore, puis le décor se prépare en coulisse, par petits bouts, sans rien dessiner
 let intro3D = !!document.getElementById('intro')?.childElementCount; const souffler = (f = (r) => setTimeout(r)) => new Promise(f);
 // L'écran de choix d'abord. Pendant qu'on hésite, les deux décors possibles arrivent déjà
@@ -53,7 +54,7 @@ let parleur = null, repit = 0; const bavarder = (V, ...a) => { const t = perform
 const piste = (jeu.piste = new Piste($('#piste'), $('#etiquettes'), { surSon: bavarder, surBruit: effet, decor: lieu(null) })); piste.coulisse = intro3D;
 // La piste s'éveille quand le logo est posé et que le décor est prêt. Qui passe l'intro a l'accueil tout de suite : le décor le rejoint en fondu
 const quand = (nom) => souffler((r) => addEventListener(nom, r, { once: true })), eveil = intro3D ? Promise.all([quand('intro-finie'), quand('accueil-pret')]).then(() => { intro3D = false; piste.coulisse = !!$('.chez-joueur'); }) : null; document.documentElement.classList.toggle('decor-attend', intro3D); addEventListener('accueil-pret', () => document.documentElement.classList.remove('decor-attend'));
-const garder = () => { try { localStorage.setItem('kwizz-reglages', JSON.stringify({ ...reglages, auto: false })); } catch { /* idem */ } }; if (intro3D && estVersion(reglages.version)) garder();
+const garder = () => { try { localStorage.setItem('kwizz-reglages', JSON.stringify({ ...reglages, auto: undefined, enchaine: params.has('auto') ? reglages.enchaine : reglages.auto })); } catch { /* idem */ } }; if (intro3D && estVersion(reglages.version)) garder();
 
 const SOUS_VOILE = ['intro', 'question', 'fiche', 'editeur', 'biblio', 'identite'];
 function montrer(nom, ...contenu) { etape = nom.split(' ')[0]; bDecor.hidden = bStyle.hidden = bChrono.hidden = etape !== 'accueil'; piste.voiler(SOUS_VOILE.includes(etape)); document.body.dataset.etape = etape; scene.className = nom; scene.replaceChildren(...contenu.flat().filter(Boolean)); scene.scrollTop = 0; }
@@ -160,7 +161,7 @@ const fichier = h('input', { type: 'file', accept: '.json,application/json', hid
 } }); document.body.append(fichier);
 async function ouvrirQuiz(q) {
   choisiIci = null;   const { erreurs, quiz } = verifierQuiz(q); if (!quiz) return feuillet('Ce quiz a besoin d’un coup de main', [h('ul', {}, erreurs.slice(0, 12).map((e) => h('li', {}, e)))]); await illustrer(quiz);
-  if (q.vedette?.p) await chargerPacks([famille(q.vedette.p)]); const vu = { ...quiz, vedette: q.vedette?.p && PERSONNAGES[q.vedette.p] ? vedetteSure(q.vedette) : hasard(), n: quiz.questions.length, duree: quiz.questions.reduce((s, x) => s + x.duree, 0), infos: tempsInfos(quiz.questions) };
+  if (q.vedette?.p) await chargerPacks([famille(q.vedette.p)]); const vu = { ...quiz, vedette: q.vedette?.p && PERSONNAGES[q.vedette.p] ? vedetteSure(q.vedette) : hasard(), n: quiz.questions.length, duree: quiz.questions.reduce((s, x) => s + x.duree, 0), infos: tempsInfos(quiz.questions), ...tempsFiches(quiz.questions) };
   apercu(vu, { portraitDe, lancer: async () => demarrer(await preparerPacks(quiz)), questions: async () => quiz.questions, actions: [{ t: 'Garder dans « Mes quiz »', i: 'plus', f: async () => { const z = await copier({ ...quiz, vedette: vu.vedette }); z.titre = quiz.titre; await garderMien(z); biblio('miens'); avis('Ce quiz est rangé dans « Mes quiz ».', { icone: 'coche' }); } }] });
 }
 const lireQuiz = async (q) => { if (q.mien) return ouvrirMien(q.id); const r = await fetch(q.fichier ? encodeURI(q.fichier) : `quiz/${q.id}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
@@ -250,7 +251,7 @@ async function salon() {
   const p = jeu.partie; bMaison.hidden = false; piste.oublier(); piste.ranger(); piste.annoncer(p.code); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.tendre(0); piste.vue('salon'); piste.noms(true); piste.ronde([...p.joueurs.keys()], { max: 1.35 });
   gains.length = 0;
   montrer('salon', h('div.invitation.ticket', {}, codeQR(), h('div.invitation-t', {}, h('p', {}, selon('Scanne le code, ou va sur', 'Scannez le code, ou rendez-vous sur')), adresseCourte(), h('p', {}, selon('et tape', 'puis saisissez')), epele(p.code), h('p.reseau', {}), bInviter())),
-    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' })), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Préparer', panneauPreparer, { icone: 'reglages', classe: 'papier', titre: 'Personnages, décor, lecture, réglages…' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }))));
+    h('div.salon-bas', {}, h('div.salon-quiz', {}, h('h2', {}, typo(p.quiz.titre)), h('p.compte', {}), h('p.voix-etat', { 'aria-live': 'polite' }), h('div.conseil-l', {}, conseilFiches())), h('div.salon-boutons', {}, bouton('Joueurs', panneauJoueurs, { icone: 'personnes', classe: 'papier' }), bouton('Préparer', panneauPreparer, { icone: 'reglages', classe: 'papier', titre: 'Personnages, décor, lecture, réglages…' }), bouton('Lancer la partie', () => suite(), { icone: 'lecture', classe: 'grand lancer', son: null }))));
   majCompteurs(); majReseau(); enregistrerVoix(); attenuer(0.8); if (eveille()) lancerMusique('cuistax');
 }
 // Tout ce qui se règle avant de jouer, à un seul endroit. Rien n'est obligatoire : le quiz arrive prêt.
@@ -303,13 +304,18 @@ function panneauStyle() {
   const carte = (v, phrase, c, oui = (v === 'corporate') === enSobre(), d = decorDe(reglages, v)) => h('button.lieu', { type: 'button', role: 'radio', 'aria-checked': String(oui), style: { '--c': c }, onclick: () => { jouer('choix'); if (!oui) poserVersion(v); f.fermer(); } }, h('span.lieu-vue', {}, h('img', { src: `img/decors/${lieuDe(v, d)}.webp`, alt: '', width: 440, height: 248 })), h('b', {}, v === 'corporate' ? 'Corporate' : 'Fun'), h('small', {}, phrase));
   const f = feuillet('Version du jeu', [h('div.lieux.deux-styles', { role: 'radiogroup', 'aria-label': 'Version du jeu' }, carte('gamification', `Personnages animés, ${LIEUX_DE.gamification.length} décors pleins de surprises, toutes les musiques. Pour la classe et les amis.`, '#E8384F'), carte('corporate', `Pions de bois, de verre, de métal ou de pierre, ${LIEUX_DE.corporate.length} lieux sobres, musiques calmes. Pour une réunion, une formation ou un événement.`, '#2C3A44')), h('p.aide', {}, 'Chaque version a ses décors et ses avatars, et retient le décor de son accueil. Un quiz se joue dans le décor de son affiche.')], { classe: 'large' });
 }
+const aDesFiches = (z) => !!z?.questions.some((q) => remplis(q.fiche?.courte).length > 0);
+// Au salon, un quiz à fiches conseille de garder la main sur la suite ; un bouton suffit pour la prendre ou la rendre
+function conseilFiches() { const oui = reglages.auto; return aDesFiches(jeu.partie?.quiz) && h('p.conseil', { role: 'status' }, ico('fiche'), h('span', {}, typo(oui ? 'Ce quiz a des fiches. Pour lire et expliquer sans se presser, ' + (enSobre() ? 'coupez' : 'coupe') + ' la question suivante automatique.' : `Ce quiz a des fiches. La partie attend ${enSobre() ? 'votre clic avant chaque étape : prenez' : 'ton clic avant chaque étape : prends'} le temps d’expliquer.`)), bouton(oui ? 'La couper' : 'La remettre', () => { reglages.auto = jeu.partie.reglages.auto = !oui; garder(); majConseil(); }, { classe: 'papier' })); }
+function majConseil() { const e = $('.conseil-l'); if (e) e.replaceChildren(...[conseilFiches()].filter(Boolean)); }
 function panneauReglages() {
   const r = reglages, p = jeu.partie, poser = (k, v) => { r[k] = v; if (p) p.reglages[k] = v; garder(); };
   feuillet('Réglages de la partie', [h('div.ligne', {}, h('h3', {}, 'Temps de réflexion'), choix([{ v: 1, t: 'Comme prévu' }, { v: 1.5, t: 'Une fois et demie' }, { v: 2, t: 'Le double' }, { v: 3, t: 'Le triple' }], r.temps, (v) => poser('temps', v), { nom: 'Temps de réflexion' })),
     h('div.ligne', {}, h('h3', {}, 'Moods des joueurs'), choix([{ v: 'hors', t: 'Entre les questions' }, { v: 'toujours', t: 'Toujours' }, { v: 'jamais', t: 'Jamais' }], p?.reglages.moods || r.moods || 'hors', (v) => { poser('moods', v); diffuser(); }, { nom: 'Moods des joueurs' }), h('p.aide', {}, 'Avec « Toujours », on peut aussi en envoyer pendant une question, en silence, une fois sa réponse donnée. Chacun attend six secondes entre deux moods.')),
-    p?.quiz.questions.some((q) => remplis(q.fiche?.courte).length > 0) && h('div.ligne', {}, h('h3', {}, 'Fiches de matière'), choix([{ v: 'toujours', t: 'Après chaque question' }, { v: 'erreur', t: 'Si quelqu’un s’est trompé' }, { v: 'jamais', t: 'Jamais' }], p.reglages.fiches, (v) => poser('fiches', v), { nom: 'Fiches de matière' }), h('p.aide', {}, 'Une fiche s’affiche entre la bonne réponse et le classement. Dans tous les cas, elle reste dans le PDF.')),
+    interrupteur('Question suivante automatique', r.auto, (v) => { poser('auto', v); majConseil(); }, 'La suite arrive toute seule. Si le quiz a des fiches, mieux vaut la couper : chaque personne lit à son rythme, et « Suite » fait avancer la partie après les explications'),
+    h('div.ligne', {}, h('h3', {}, 'Montrer la fiche de matière'), choix([{ v: 'toujours', t: 'Après chaque question' }, { v: 'erreur', t: 'Si quelqu’un s’est trompé' }, { v: 'jamais', t: 'À ma demande' }], p?.reglages.fiches || r.fiches || 'toujours', (v) => poser('fiches', v), { nom: 'Montrer la fiche de matière' }), h('p.aide', {}, p && !aDesFiches(p.quiz) ? 'Ce quiz n’a pas de fiche courte : ce choix servira pour les autres.' : 'Seules les questions qui ont une fiche en montrent une. « À ma demande » : le bouton « Voir la fiche » l’ouvre à tout moment.')),
     interrupteur('Super moods à débloquer', (p?.reglages || r).supers !== false, (v) => { poser('supers', v); diffuser(); }, 'De petites scènes à gagner en relevant des défis : elles restent sur le GSM de qui les a gagnées'),
-    interrupteur('La vitesse rapporte des points', r.vitesse, (v) => poser('vitesse', v), 'Sinon, une bonne réponse vaut 1 000 points, rapide ou non'), interrupteur('Mélanger les réponses', r.melange, (v) => poser('melange', v), 'Vrai ou faux garde toujours le même ordre'), interrupteur('Enchaîner tout seul', r.auto, (v) => poser('auto', v), 'La suite arrive sans appuyer sur le bouton')]);
+    interrupteur('La vitesse rapporte des points', r.vitesse, (v) => poser('vitesse', v), 'Sinon, une bonne réponse vaut 1 000 points, rapide ou non'), interrupteur('Mélanger les réponses', r.melange, (v) => poser('melange', v), 'Vrai ou faux garde toujours le même ordre')]);
 }
 
 // ================= déroulé d'une question =================
@@ -400,7 +406,7 @@ function resultat() {
   if (['quiz', 'sondage'].includes(q.type)) groupes = p.ordre.map((k, i) => ({ ids: J.filter((j) => j.rep?.[0] === k).map((j) => j.pid), bon: q.type === 'sondage' ? null : q.bonnes.includes(k), c: teinteDe(REPONSES[i], i).c, marque: REPONSES[i].l }));
   else { titres = ['Tout juste', 'En partie', selon('Raté', 'À revoir')]; groupes = (enSobre() ? [[1, 1.01, VERDICTS.bon, '✓'], [0.001, 1, VERDICTS.moitie, '~'], [0, 0.001, VERDICTS.faux, '–']] : [[1, 1.01, '#2EBD6B', '!'], [0.001, 1, '#FFC233', '~'], [0, 0.001, '#6C3FC5', '?']]).map(([a, b, c, m], i) => ({ ids: J.filter((j) => j.rep && j.part >= a && j.part < b).map((j) => j.pid), bon: i === 0 ? true : i === 1 ? null : false, c, marque: m })); }
   const absents = J.filter((j) => !j.rep).map((j) => j.pid), n = groupes.length;
-  montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.caches?.length > 0 && !q.reserve && h('div.devoile', {}, image(q.image, { surRatio: () => {}, surRate: () => $('.devoile')?.remove(), caches: q.caches }).el), q.info && h('p.savais', {}, h('b', {}, selon('Le savais-tu ?', 'À savoir')), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(bSuite(p.fiche ? 'Voir la fiche' : p.derniere ? 'Voir le podium' : 'Suite')));
+  montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.caches?.length > 0 && !q.reserve && h('div.devoile', {}, image(q.image, { surRatio: () => {}, surRate: () => $('.devoile')?.remove(), caches: q.caches }).el), q.info && h('p.savais', {}, h('b', {}, selon('Le savais-tu ?', 'À savoir')), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(!p.fiche && remplis(q.fiche?.courte).length > 0 && bouton('Voir la fiche', () => p.montrerFiche(), { icone: 'fiche', classe: 'papier' }), bSuite(p.fiche ? 'Voir la fiche' : p.derniere ? 'Voir le podium' : 'Suite')));
   scene.classList.remove('attend'); ajuster(t, { max: haut() * (q.info ? 0.042 : 0.05) }); egaliser(0.044); const rem = haut() / 45, plafond = Math.min(0.16, Math.max(0, ($('.question-haut').offsetTop + $('.question-haut').offsetHeight) / rem - 7.4) / 45); scene.classList.add('attend'); // le ticket est mesuré déplié : l'anecdote n'arrive qu'avec la réponse
   if (q.type !== 'sondage') jouer('roulement', 2.4); const juste = J.filter((j) => j.part === 1).length;
   if (q.info) p.attendreInfo();
@@ -412,10 +418,10 @@ function resultat() {
 }
 
 // ================= la fiche de matière =================
-// Entre le verdict et le classement : une carte bristol, un temps calme. Sa voix, ses vidéos et ses sons retiennent « Enchaîner tout seul ».
-let ficheOuverte = null; const fermerFiche = () => { ficheOuverte?.fermer(); ficheOuverte = null; }, fichesPDF = async () => (await import('./fiches/pdf.js')).panneauFiches(jeu.partie.quiz);
+// Entre le verdict et le classement : une carte bristol, un temps calme. Sa voix, ses vidéos et ses sons retiennent la question suivante automatique.
+let ficheOuverte = null, ficheVue = -1; const fermerFiche = () => { ficheOuverte?.fermer(); ficheOuverte = null; }, fichesPDF = async () => (await import('./fiches/pdf.js')).panneauFiches(jeu.partie.quiz);
 function ficheEnJeu() {
-  const p = jeu.partie, q = p.q, depuis = () => (p.t() - p.quand) / 1000; gains.length = 0; arreterMusique(0.6); piste.oublier(); piste.annoncer('La fiche');
+  const p = jeu.partie, q = p.q, depuis = () => (p.t() - p.quand) / 1000; gains.length = 0; arreterMusique(0.6); piste.oublier(); piste.annoncer('La fiche'); ficheVue = p.i;
   const F = (ficheOuverte = rendreFiche(q.fiche, { titre: titreDe(q, p.i), surLecture: (oui) => { if (oui) { couperVoix(); F.el.querySelectorAll('.lue').forEach((e) => e.classList.remove('lue')); } p.tempsFiche = oui ? 1e6 : depuis() + 3; }, surFin: () => { p.tempsFiche = depuis() + 3; } }));
   montrer('fiche', h('div.entete-q', {}, h('p.num', {}, `Question ${p.i + 1} sur ${p.quiz.questions.length}`), h('div.commandes', {}, bSuite(p.derniere ? 'Voir le podium' : 'Suite'))), h('div.fiche-zone', {}, F.el)); F.regler(); jouer('pschit'); lireFiche(p);
 }
@@ -429,7 +435,7 @@ function classement() {
   gains.length = 0;
   const p = jeu.partie, L = p.classement(), haut = L.slice(0, 7); piste.oublier(); piste.ranger(); piste.annoncer('Classement'); piste.vue('classement'); piste.noms(p.joueurs.size <= 24); piste.chrono(1, { regime: 'veille' }); piste.feux.cible = 0.9; piste.ronde(L.map((j) => j.pid), { max: 1.3, etale: 0.7 }); piste.apres(1.8, () => L.slice(0, 3).forEach((j) => piste.mode(j.pid, 'joie')));
   const li = haut.map((j, i) => { const s = h('b.pts', {}, ''), d = j.avant ? j.avant - (i + 1) : 0; const e = h('li', { style: { '--i': i } }, h('span.rang-n', {}, i + 1), photo(j.avatar, { taille: 128, cadre: 'tete' }), h('span.qui', {}, h('b', {}, j.nom), j.serie > 1 && h('small', {}, ico('flamme'), `${j.serie} de suite`)), d !== 0 && h('span.delta', { class: d > 0 ? 'monte' : 'descend' }, ico(d > 0 ? 'haut' : 'bas'), Math.abs(d)), s); setTimeout(() => compter(s, j.score - j.gain, j.score, 1.1), 350 + i * 60); return e; });
-  montrer('classement', h('div.classement-l.ticket', {}, h('h1', {}, 'Classement'), h('ol', {}, li), L.length > 7 && h('p.reste', {}, `Et ${pluriel(L.length - 7, 'autre joueur', 'autres joueurs')} : chacun voit sa place sur son GSM.`)), pied(remplis(p.q.fiche?.courte).length > 0 && bouton('Revoir la fiche', () => p.montrerFiche(), { icone: 'fiche', classe: 'papier' }), bSuite('Question suivante')));
+  montrer('classement', h('div.classement-l.ticket', {}, h('h1', {}, 'Classement'), h('ol', {}, li), L.length > 7 && h('p.reste', {}, `Et ${pluriel(L.length - 7, 'autre joueur', 'autres joueurs')} : chacun voit sa place sur son GSM.`)), pied(remplis(p.q.fiche?.courte).length > 0 && bouton(ficheVue === p.i ? 'Revoir la fiche' : 'Voir la fiche', () => p.montrerFiche(), { icone: 'fiche', classe: 'papier' }), bSuite('Question suivante')));
   if (!calme()) { const avant = new Map(haut.map((j) => [j.pid, j.avant ? Math.min(8, j.avant - 1) : 8])); li.forEach((e, i) => { const de = avant.get(haut[i].pid) - i; if (de) e.animate([{ transform: `translateY(${de * 100}%)`, opacity: de > 6 ? 0 : 1 }, { transform: 'none', opacity: 1 }], { duration: 850, delay: 250, easing: 'cubic-bezier(.3,1.25,.5,1)', fill: 'backwards' }); }); }
   haut.forEach((_, i) => setTimeout(() => etape === 'classement' && jouer('rang', haut.length - i), 250 + i * 70)); attenuer(0.45); lancerMusique('marolles');
 }

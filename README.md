@@ -80,7 +80,7 @@ Pour écarter quelqu'un : « Joueurs », puis la croix à côté du surnom. Le j
 
 ## Les quiz fournis
 
-Dix questions chacun, sauf les quatre derniers (50 questions de 10 secondes, puis 150 et 190 questions de 15 secondes), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ». Avec « Enchaîner tout seul », le classement attend qu'on ait eu le temps de la lire : plus elle est longue, plus elle reste (environ 17 secondes en moyenne). Le bouton « Suite » passe tout de suite au classement.
+Dix questions chacun, sauf les logos et les pubs (50 questions de 10 secondes), les quiz en plusieurs parties (25 questions de 15 secondes au plus) et les deux quiz de cours (20 questions, chacune avec sa fiche), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ». Avec « Question suivante automatique », le classement attend qu'on ait eu le temps de la lire : plus elle est longue, plus elle reste (environ 17 secondes en moyenne). Le bouton « Suite » passe tout de suite au classement.
 
 | Quiz | Thème | Décor | À voir ou à écouter |
 |---|---|---|---|
@@ -94,12 +94,15 @@ Dix questions chacun, sauf les quatre derniers (50 questions de 10 secondes, pui
 | Drôles de bêtes | animaux | jungle | 1 cri mystère, 7 photos |
 | Logos sans leur nom | marques | plateau de tournage | 50 logos, le nom masqué jusqu'à la réponse |
 | Une page de pub ! | publicités télé | cinéma | 50 extraits de 10 secondes au plus |
-| De fil en défilé | mode | Fashion week | 75 extraits de défilés, sans le son, en alternance avec 75 questions |
-| Qui a dessiné ça ? | architecture | atelier d'architecte | 112 photos de bâtiments, des pyramides à l'Expo 2025 |
+| Stylisme, parties 1 à 6 | mode | Fashion week | 75 extraits de défilés en tout, sans le son, en alternance avec 75 questions |
+| Cinéma 80’s, parties 1 à 6 | films des années 80 | vidéo-club 1986 | 75 scènes de films à reconnaître en tout, en alternance avec 75 anecdotes de tournage |
+| Solfège débutant, partie 1 | cours de musique | salle de musique | 20 fiches courtes avec 18 portées à écouter, 10 dessins et 2 sons |
+| Biologie débutant | cours de biologie | labo de biologie | 20 fiches courtes et 20 longues, 3 fiches libres, des schémas, des photos, 1 film, 1 chant, une bibliographie |
+| Architecture, parties 1 à 8 | architecture | atelier d'architecte | 112 photos de bâtiments en tout, des pyramides à l'Expo 2025 |
 
 Les extraits et les photos viennent de Wikimedia Commons, en direct : il faut une connexion sur le grand écran. Ils sont dans le domaine public ou sous licence Creative Commons, et leur auteur s'affiche avec la réponse. Les quatre films datent de 1895 à 1923. Pour un usage hors de la classe, vérifie la durée des droits dans ton pays.
 
-Les logos restent des marques déposées. Les publicités et les défilés sont lus sur YouTube, dans son lecteur, et beaucoup viennent de chaînes non officielles : une vidéo peut disparaître un jour.
+Les logos restent des marques déposées. Les publicités, les défilés et les scènes de films des années 80 sont lus sur YouTube, dans son lecteur, et beaucoup viennent de chaînes non officielles : une vidéo peut disparaître un jour.
 
 Pour un film récent, ajoute toi-même un extrait avec « Illustrations » ou dans l'éditeur, sur ton ordinateur. En Belgique, l'exception d'enseignement vaut pour une classe et un accès protégé, pas pour un site ouvert à tous.
 
@@ -109,22 +112,25 @@ Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent 
 
 **Humains sur mesure** : coiffure, maquillage, faux cils, yeux, peau, silhouette et taille, vêtements, chaussures et objets à tenir. Dans un décor de sport ou de cours, le groupe « Pour ce lieu » met en tête les tenues qui vont avec : maillots, kimonos, crampons, raquettes, blouses.
 
-**Quarante-trois packs à thème**, 463 personnages déjà habillés, avec des variantes de couleur :
+**Quarante-quatre packs à thème**, 523 personnages déjà habillés, avec des variantes de couleur :
 
 - fêtes et vacances, objets drôles, contes, mythologie, plats, bonbons, génies, écrivaines et écrivains ;
 - les visages de l'IA, les géants de l'informatique, les robots des IA et des mèmes d'Internet ;
 - 42 créateurs et créatrices de mode, de Rose Bertin à Iris van Herpen, et 56 architectes, d'Imhotep à Luc Schuiten ;
+- 60 actrices et acteurs des années 80, de Louis de Funès à Sigourney Weaver ;
 - vingt packs par discipline, de cinq personnages chacun : français, langues, latin, maths, sciences, géographie, histoire, économie, sciences humaines, philo et morale, musique, arts, médias, numérique, sport.
 
 Le jeu ne reprend aucun personnage de série ou de film protégé.
 
-Les packs « Les visages de l'IA », « Les géants de l'informatique », « Créateurs et créatrices de mode » et « Les grands architectes » montrent aussi des personnes vivantes ou mortes depuis peu, sous forme de figurines affectueuses. Le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique, jusqu'à vingt ans après le décès). Les robots des IA portent des logos déposés, et certains mèmes ont un auteur. Pour s'en passer, supprime `js/packs/prives.js` : le jeu marche sans eux, et garde les figures historiques.
+Les packs « Les visages de l'IA », « Les géants de l'informatique », « Créateurs et créatrices de mode », « Les grands architectes » et « Stars des années 80 » montrent aussi des personnes vivantes ou mortes depuis peu, sous forme de figurines affectueuses. Le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique, jusqu'à vingt ans après le décès). Les robots des IA portent des logos déposés, et certains mèmes ont un auteur. Pour s'en passer, supprime `js/packs/prives.js` : le jeu marche sans eux, et garde les figures historiques.
 
 « Personnages », au salon, choisit les packs du quiz, rangés par groupe, avec une recherche par nom. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence. « Ouvrir le pack » montre tous les personnages d'un pack à thème : on les prend tous, ou on touche seulement ceux qu'on veut garder. Les familles de base et les humains sur mesure s'ajoutent toujours en entier. Dans chaque pack, un cadenas réserve un personnage à qui le gagnera, à chaque question ou au podium. On peut aussi verrouiller des accessoires. Un personnage gagné s'affiche cinq secondes : on le choisit, ou on garde le sien. Il reste acquis sur le GSM pour les parties suivantes.
 
 Sur le GSM, la **loupe** ouvre le personnage en plein écran : on le tourne, et on essaie ses moods sans attendre. Le **cœur** en fait un favori ; les favoris passent en tête de liste, s'ils font partie des packs du quiz.
 
 Chaque joueur choisit un **mood** sur son GSM : le personnage joue l'émotion sur le grand écran, avec ses objets autour de lui. Il y en a 28, plus son tic, son show et son salut. Par défaut, les moods s'ouvrent entre les questions, et chaque mood envoyé met les suivants en pause pendant 6 secondes : un liquide à bulles remplit chaque bouton, et une jauge à l'éclair indique quand c'est prêt. « Réglages » permet de les laisser aussi pendant les questions, une fois la réponse envoyée, ou de les couper.
+
+**Mes favoris**, dans la rangée des moods, permet d'en choisir jusqu'à 5 : ils passent en premier dans la liste, avec un cœur. Un super mood gagné peut aussi en faire partie. Le choix reste sur le GSM d'une partie à l'autre.
 
 Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moonwalk…) se gagnent en jouant, un par question au plus. Ils n'apparaissent que sur le GSM de la personne qui les a gagnés, et y restent.
 
@@ -167,7 +173,17 @@ Dans l'éditeur, « Fiche de matière » ouvre l'atelier : texte, sous-titre, «
 
 « Fiches en PDF » exporte les fiches courtes, longues ou les deux, en A4 portrait ou paysage, avec le logo du jeu. Dans la fenêtre d'impression, choisis « Enregistrer au format PDF ». Une vidéo ou un son en ligne y devient une vignette avec un lien et un code QR.
 
-Le réglage « Fiches de matière » choisit quand elles passent : après chaque question, si quelqu'un s'est trompé, ou jamais.
+### D'où viennent les textes et les images
+
+Dans l'atelier, chaque image, vidéo ou son a un champ « Source » : auteur, licence, et l'adresse de la page si on l'a. La source s'affiche toujours sous l'image, à l'écran comme dans le PDF. « Sources des textes de cette fiche » accepte une référence par ligne. Une image du web sans source est signalée en orange.
+
+Dans « Fiches en PDF », ces sources forment une petite **bibliographie** : à la fin du document avec des numéros, ou sous chaque fiche. Le quiz « Biologie débutant » montre tout ce qu'une fiche peut contenir : exporte ses fiches pour voir le résultat.
+
+### Pendant la partie
+
+Au salon, « Préparer » puis « Règles du jeu » : « Montrer la fiche de matière » choisit quand elle passe : **après chaque question**, **si quelqu'un s'est trompé**, ou **à ta demande**, avec le bouton « Voir la fiche » à l'écran de la réponse et au classement.
+
+Au même endroit, « Question suivante automatique » est activé au départ. Avec un quiz qui contient des fiches, mieux vaut le couper : chacun lit à son rythme, tu expliques à l'oral, puis tu passes à la suite quand tout le monde est prêt. Le jeu le rappelle au salon, avec un bouton pour le faire.
 
 ## Proposer un quiz à la communauté
 

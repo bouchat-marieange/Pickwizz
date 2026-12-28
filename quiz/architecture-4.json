@@ -1,0 +1,426 @@
+{
+ "id": "architecture-4",
+ "titre": "Architecture - Partie 4",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "En Norvège, cette tour de 85 mètres est presque entièrement en…",
+   "duree": 15,
+   "choix": [
+    "Verre",
+    "Acier",
+    "Béton",
+    "Bois"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Narsot%C3%A5rnet_ved_Mj%C3%B8sa_02.jpg/1280px-Narsot%C3%A5rnet_ved_Mj%C3%B8sa_02.jpg",
+   "credit": "Photo : Øyvind Holmstad, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Mjøstårnet (2019) a été la plus haute tour en bois du monde. Une tour de Milwaukee, aux États-Unis, l’a dépassée en 2022."
+  },
+  {
+   "type": "quiz",
+   "texte": "De quel style est cette basilique, à Koekelberg ?",
+   "duree": 15,
+   "choix": [
+    "Art nouveau",
+    "Baroque",
+    "Art déco",
+    "Gothique"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Bruxelles_-_Basilique_Nationale_du_Sacr%C3%A9-C%C5%93ur_%C3%A0_Koekelberg_%285%29.jpg/1280px-Bruxelles_-_Basilique_Nationale_du_Sacr%C3%A9-C%C5%93ur_%C3%A0_Koekelberg_%285%29.jpg",
+   "credit": "Photo : Fred Romero from Paris, France, CC BY 2.0, via Wikimedia Commons",
+   "info": "Commencée en 1905, elle n’a été terminée qu’en 1970. C’est l’une des plus grandes églises du monde."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Barcelone, qui a dessiné cette tour aux mille couleurs ?",
+   "duree": 15,
+   "choix": [
+    "Santiago Calatrava",
+    "Ricardo Bofill",
+    "Jean Nouvel",
+    "Norman Foster"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Torre_Agbar_-_Barcelona%2C_Spain_-_Jan_2007.jpg/960px-Torre_Agbar_-_Barcelona%2C_Spain_-_Jan_2007.jpg",
+   "credit": "Photo : Diliff, CC BY 2.5, via Wikimedia Commons",
+   "info": "La tour Glòries, d’abord appelée tour Agbar, date de 2005. Jean Nouvel l’a pensée comme un geyser."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle technique décore cette maison d’Etterbeek ?",
+   "duree": 15,
+   "choix": [
+    "L’aquarelle",
+    "Le vitrail",
+    "Le sgraffite",
+    "Le néon"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Cauchie_House_%28DSC_3001%29.jpg/960px-Cauchie_House_%28DSC_3001%29.jpg",
+   "credit": "Photo : Trougnouf (Benoit Brummer), CC BY 4.0, via Wikimedia Commons",
+   "info": "On gratte un enduit clair pour laisser voir la couche sombre du dessous. Paul Cauchie en a couvert sa façade en 1905 : une belle publicité pour son métier !"
+  },
+  {
+   "type": "quiz",
+   "texte": "Une croix de lumière dans un mur de béton, près d’Osaka. De qui est cette église ?",
+   "duree": 15,
+   "choix": [
+    "Kenzo Tange",
+    "Kengo Kuma",
+    "Peter Zumthor",
+    "Tadao Ando"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Ibaraki_Kasugaoka_Church_light_cross.jpg",
+   "credit": "Photo : Bergmann, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "L’Église de la lumière (1989). Tadao Ando a été boxeur, puis a appris l’architecture seul."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que veut dire CLT, un matériau très à la mode ?",
+   "duree": 15,
+   "choix": [
+    "Un verre solaire",
+    "Un béton léger",
+    "Une laine de roche",
+    "Du bois en couches croisées"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "« Cross-laminated timber » : des planches collées en croix. On en fait des murs et des planchers assez solides pour des immeubles."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Pékin, qui a plié ce gratte-ciel en boucle ?",
+   "duree": 15,
+   "choix": [
+    "I. M. Pei",
+    "Rem Koolhaas",
+    "Zaha Hadid",
+    "Wang Shu"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/China_Central_Television_HQ%2C_from_China_World_Trade_Centre_%28Cropped%29.jpg/1280px-China_Central_Television_HQ%2C_from_China_World_Trade_Centre_%28Cropped%29.jpg",
+   "credit": "Photo : Dayton12345, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le siège de la télévision chinoise, par Rem Koolhaas et Ole Scheeren. À Pékin, on le surnomme « le grand caleçon »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel bâtiment de Victor Horta a été démoli à Bruxelles en 1965 ?",
+   "duree": 15,
+   "choix": [
+    "Le Palais des Beaux-Arts",
+    "L’hôtel Tassel",
+    "La Maison du Peuple",
+    "L’hôtel Solvay"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Des architectes du monde entier ont protesté. Une tour de bureaux a pris sa place, au Sablon."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Taipei, une boule semble plantée dans un cube. De qui est ce théâtre ?",
+   "duree": 15,
+   "choix": [
+    "Rem Koolhaas",
+    "Kengo Kuma",
+    "Toyo Ito",
+    "Frank Gehry"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Taipei_Performing_Arts_Center_07.23_%282%29.jpg/1280px-Taipei_Performing_Arts_Center_07.23_%282%29.jpg",
+   "credit": "Photo : Supanut Arunoprayote, CC BY 4.0, via Wikimedia Commons",
+   "info": "Le Centre des arts de la scène de Taipei (2022), avec David Gianotten. Deux de ses salles peuvent n’en faire qu’une."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel mot désigne la destruction de quartiers pour y mettre des tours ?",
+   "duree": 15,
+   "choix": [
+    "La bétonnade",
+    "La gantoisation",
+    "La bruxellisation",
+    "La liégification"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le terme vient des années 1960 et 1970, quand Bruxelles a perdu des quartiers entiers."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une piste de ski sur le toit d’une usine, à Copenhague. Qui a eu l’idée ?",
+   "duree": 15,
+   "choix": [
+    "Winy Maas",
+    "Bjarke Ingels",
+    "Arne Jacobsen",
+    "Jørn Utzon"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Amager_Bakke_Copenhagen_1.jpg/1280px-Amager_Bakke_Copenhagen_1.jpg",
+   "credit": "Photo : kallerna, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "CopenHill brûle des déchets pour produire chaleur et électricité. Sur le toit : ski, randonnée et mur d’escalade."
+  },
+  {
+   "type": "quiz",
+   "texte": "En Belgique, depuis quand le titre d’architecte est-il protégé par la loi ?",
+   "duree": 15,
+   "choix": [
+    "1939",
+    "1999",
+    "1885",
+    "1830"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "C’est la loi du 20 février 1939. L’Ordre des architectes, lui, est né en 1963."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a empilé ces cubes pour l’Expo 67, à Montréal ?",
+   "duree": 15,
+   "choix": [
+    "Piet Blom",
+    "Buckminster Fuller",
+    "Moshe Safdie",
+    "Ricardo Bofill"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Habitat_67_2019_dllu_01.jpg/1280px-Habitat_67_2019_dllu_01.jpg",
+   "credit": "Photo : Dllu, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Habitat 67 : 354 blocs de béton préfabriqués. L’idée vient de son travail de fin d’études à l’université McGill."
+  },
+  {
+   "type": "ordre",
+   "texte": "Du plus ancien au plus récent : range ces bâtiments.",
+   "duree": 40,
+   "choix": [
+    "Le musée Guggenheim de Bilbao",
+    "Le Burj Khalifa",
+    "La Philharmonie de l’Elbe",
+    "La gare de Mons"
+   ],
+   "info": "1997, 2010, 2017 et 2025. Le premier a changé la façon dont les villes voient l’architecture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce pavillon de 1929 a été démonté, puis rebâti à l’identique. De qui est-il ?",
+   "duree": 15,
+   "choix": [
+    "Walter Gropius",
+    "Gerrit Rietveld",
+    "Ludwig Mies van der Rohe",
+    "Le Corbusier"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/The_Barcelona_Pavilion%2C_Barcelona%2C_2010.jpg/1280px-The_Barcelona_Pavilion%2C_Barcelona%2C_2010.jpg",
+   "credit": "Photo : Ashley Pomeroy, CC BY 3.0, via Wikimedia Commons",
+   "info": "Le pavillon allemand de l’Exposition de Barcelone, avec Lilly Reich. Reconstruit en 1986. Le fauteuil Barcelona y est né."
+  },
+  {
+   "type": "quiz",
+   "texte": "En Belgique, que faut-il faire après ses études pour devenir architecte ?",
+   "duree": 15,
+   "choix": [
+    "Un concours royal",
+    "Un an de maçonnerie",
+    "Un stage de deux ans",
+    "Un tour d’Europe"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le stage se fait chez un ou une architecte, avec une inscription à l’Ordre."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné ce bâtiment pour son école d’art, à Dessau ?",
+   "duree": 15,
+   "choix": [
+    "Marcel Breuer",
+    "Erich Mendelsohn",
+    "Walter Gropius",
+    "Ludwig Mies van der Rohe"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Dessau_Bauhaus-Geb%C3%A4ude_asv2024-06_img1.jpg/1280px-Dessau_Bauhaus-Geb%C3%A4ude_asv2024-06_img1.jpg",
+   "credit": "Photo : A.Savin, FAL, via Wikimedia Commons",
+   "info": "Gropius a fondé le Bauhaus à Weimar en 1919. L’école s’installe à Dessau en 1926 et ferme en 1933, sous la pression des nazis."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Bruxelles et en Wallonie, comment s’appelle l’autorisation de construire ?",
+   "duree": 15,
+   "choix": [
+    "Le bon à bâtir",
+    "Le permis de construire",
+    "Le permis d’urbanisme",
+    "La carte de chantier"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "« Permis de construire » est le terme français. La demande se fait en général à la commune."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Anvers, des toits pointus comme des voiles. De qui est ce palais de justice ?",
+   "duree": 15,
+   "choix": [
+    "Santiago Calatrava",
+    "Zaha Hadid",
+    "Renzo Piano",
+    "Richard Rogers"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Antwerpen_gerechtsgebouw_%28cropped%29.jpg/1280px-Antwerpen_gerechtsgebouw_%28cropped%29.jpg",
+   "credit": "Photo : Lieven Smits, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Ouvert en 2006, on l’appelle « Vlinderpaleis », le palais des papillons."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que veut dire PEB, sur une annonce immobilière belge ?",
+   "duree": 15,
+   "choix": [
+    "Plan d’étage de base",
+    "Prix estimé du bien",
+    "Performance énergétique du bâtiment",
+    "Permis d’environnement belge"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Des lettres, de A à G, disent combien d’énergie le logement consomme."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une maison comme un tableau de Mondrian, à Utrecht. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Piet Blom",
+    "Rem Koolhaas",
+    "Gerrit Rietveld",
+    "Theo van Doesburg"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Rietveld_Schr%C3%B6derhuis_HayKranen-20.JPG/1280px-Rietveld_Schr%C3%B6derhuis_HayKranen-20.JPG",
+   "credit": "Photo : Husky, CC BY 3.0, via Wikimedia Commons",
+   "info": "1924. À l’étage, des cloisons coulissantes changent les pièces. Truus Schröder, la cliente, l’a conçue avec lui."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce qu’une maison passive ?",
+   "duree": 15,
+   "choix": [
+    "Une maison presque sans chauffage",
+    "Une maison vide",
+    "Une maison louée",
+    "Une maison sans porte"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Très bien isolée, elle se chauffe surtout avec le soleil et la chaleur des gens et des appareils."
+  },
+  {
+   "type": "quiz",
+   "texte": "À New York, cette aérogare ressemble à un oiseau. Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Santiago Calatrava",
+    "Jørn Utzon",
+    "Eero Saarinen",
+    "Oscar Niemeyer"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ehemaliges_TWA-Terminal_am_John_F._Kennedy_International_Airport_in_New_York.JPG/1280px-Ehemaliges_TWA-Terminal_am_John_F._Kennedy_International_Airport_in_New_York.JPG",
+   "credit": "Photo : Roland Arhelger, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le terminal TWA (1962) de l’aéroport Kennedy est devenu un hôtel en 2019."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle forme a le siège d’Apple, dessiné avec Norman Foster ?",
+   "duree": 15,
+   "choix": [
+    "Un anneau",
+    "Une pomme",
+    "Une étoile",
+    "Un cube"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Apple Park (2017), en Californie : un cercle de près de 500 mètres de large autour d’un verger."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle invention a rendu les gratte-ciel vivables ?",
+   "duree": 15,
+   "choix": [
+    "L’ascenseur",
+    "La perceuse",
+    "Le téléphone",
+    "La machine à écrire"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "En 1854, à New York, Elisha Otis montre son frein de sécurité en faisant couper la corde de sa propre plateforme."
+  }
+ ]
+}

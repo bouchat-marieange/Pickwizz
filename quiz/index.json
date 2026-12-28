@@ -23,6 +23,53 @@
   "auteur": "Pickwizz"
  },
  {
+  "id": "solfege-1",
+  "titre": "Solfège débutant - Partie 1",
+  "sujet": "20 questions pour lire ses premières notes. Une fiche courte après chacune : portée à écouter et phrase à retenir",
+  "n": 20,
+  "duree": 440,
+  "infos": 54,
+  "fiches": 20,
+  "lecture": 594,
+  "vedette": {
+   "p": "mu_maestra"
+  },
+  "couleur": "#7A3FC0",
+  "decor": "musique",
+  "theme": "arts",
+  "niveau": 1,
+  "ages": [
+   9,
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "biologie",
+  "titre": "Biologie débutant",
+  "sujet": "20 questions, de la cellule à l’évolution. Chacune a sa fiche courte pour la classe et sa fiche longue pour le PDF",
+  "n": 20,
+  "duree": 455,
+  "infos": 40,
+  "fiches": 20,
+  "lecture": 406,
+  "vedette": {
+   "p": "bi_helice"
+  },
+  "couleur": "#2F8F4E",
+  "decor": "biologie",
+  "theme": "sciences",
+  "niveau": 1,
+  "ages": [
+   12,
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
   "id": "cinema",
   "titre": "Silence, ça tourne !",
   "sujet": "Cinéma : quatre extraits muets à reconnaître, et les coulisses des grands films",
@@ -110,6 +157,8 @@
   "n": 10,
   "duree": 217,
   "infos": 93,
+  "fiches": 3,
+  "lecture": 64,
   "vedette": {
    "p": "curie"
   },
@@ -131,6 +180,8 @@
   "n": 10,
   "duree": 217,
   "infos": 87,
+  "fiches": 3,
+  "lecture": 60,
   "vedette": {
    "p": "ourson"
   },
@@ -233,12 +284,172 @@
   "auteur": "Pickwizz"
  },
  {
-  "id": "mode",
-  "titre": "De fil en défilé",
-  "sujet": "150 questions sur la mode : 75 extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
-  "n": 150,
-  "duree": 2305,
-  "infos": 1279,
+  "id": "architecture-1",
+  "titre": "Architecture - Partie 1",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 375,
+  "infos": 242,
+  "vedette": {
+   "p": "gaudi"
+  },
+  "couleur": "#B4552A",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-2",
+  "titre": "Architecture - Partie 2",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 400,
+  "infos": 232,
+  "vedette": {
+   "p": "horta"
+  },
+  "couleur": "#2E7D6B",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-3",
+  "titre": "Architecture - Partie 3",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 375,
+  "infos": 228,
+  "vedette": {
+   "p": "imhotep"
+  },
+  "couleur": "#C28A1E",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-4",
+  "titre": "Architecture - Partie 4",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 400,
+  "infos": 209,
+  "vedette": {
+   "p": "wright"
+  },
+  "couleur": "#8E3B46",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-5",
+  "titre": "Architecture - Partie 5",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 400,
+  "infos": 219,
+  "vedette": {
+   "p": "palladio"
+  },
+  "couleur": "#3F6FA8",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-6",
+  "titre": "Architecture - Partie 6",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 375,
+  "infos": 223,
+  "vedette": {
+   "p": "corbusier"
+  },
+  "couleur": "#C2452D",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-7",
+  "titre": "Architecture - Partie 7",
+  "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 25,
+  "duree": 380,
+  "infos": 220,
+  "vedette": {
+   "p": "mansart"
+  },
+  "couleur": "#6B5CA5",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture-8",
+  "titre": "Architecture - Partie 8",
+  "sujet": "15 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+  "n": 15,
+  "duree": 225,
+  "infos": 136,
+  "vedette": {
+   "p": "poelaert"
+  },
+  "couleur": "#4E7A3A",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "stylisme-1",
+  "titre": "Stylisme - Partie 1",
+  "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 25,
+  "duree": 375,
+  "infos": 217,
   "vedette": {
    "p": "chanel"
   },
@@ -253,18 +464,218 @@
   "auteur": "Pickwizz"
  },
  {
-  "id": "architecture",
-  "titre": "Qui a dessiné ça ?",
-  "sujet": "190 questions d’architecture : des bâtiments du monde entier, et les secrets de ceux qui les imaginent",
-  "n": 190,
-  "duree": 2930,
-  "infos": 1708,
+  "id": "stylisme-2",
+  "titre": "Stylisme - Partie 2",
+  "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 25,
+  "duree": 400,
+  "infos": 212,
   "vedette": {
-   "p": "gaudi"
+   "p": "dior"
   },
-  "couleur": "#B4552A",
-  "decor": "atelierarchi",
+  "couleur": "#5B4FA8",
+  "decor": "fashionweek",
   "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "stylisme-3",
+  "titre": "Stylisme - Partie 3",
+  "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 25,
+  "duree": 375,
+  "infos": 218,
+  "vedette": {
+   "p": "schiaparelli"
+  },
+  "couleur": "#E0457B",
+  "decor": "fashionweek",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "stylisme-4",
+  "titre": "Stylisme - Partie 4",
+  "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 25,
+  "duree": 400,
+  "infos": 215,
+  "vedette": {
+   "p": "poiret"
+  },
+  "couleur": "#C8622E",
+  "decor": "fashionweek",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "stylisme-5",
+  "titre": "Stylisme - Partie 5",
+  "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 25,
+  "duree": 375,
+  "infos": 205,
+  "vedette": {
+   "p": "lanvin"
+  },
+  "couleur": "#3565C0",
+  "decor": "fashionweek",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "stylisme-6",
+  "titre": "Stylisme - Partie 6",
+  "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 25,
+  "duree": 380,
+  "infos": 212,
+  "vedette": {
+   "p": "versace"
+  },
+  "couleur": "#A67A12",
+  "decor": "fashionweek",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "cinema80-1",
+  "titre": "Cinéma 80’s - Partie 1",
+  "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+  "n": 25,
+  "duree": 405,
+  "infos": 220,
+  "vedette": {
+   "p": "s80_fox"
+  },
+  "couleur": "#D9357E",
+  "decor": "videoclub",
+  "theme": "cinema",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "cinema80-2",
+  "titre": "Cinéma 80’s - Partie 2",
+  "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+  "n": 25,
+  "duree": 405,
+  "infos": 222,
+  "vedette": {
+   "p": "s80_marceau"
+  },
+  "couleur": "#2F6FD0",
+  "decor": "videoclub",
+  "theme": "cinema",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "cinema80-3",
+  "titre": "Cinéma 80’s - Partie 3",
+  "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+  "n": 25,
+  "duree": 405,
+  "infos": 222,
+  "vedette": {
+   "p": "s80_murphy"
+  },
+  "couleur": "#7A46C2",
+  "decor": "videoclub",
+  "theme": "cinema",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "cinema80-4",
+  "titre": "Cinéma 80’s - Partie 4",
+  "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+  "n": 25,
+  "duree": 405,
+  "infos": 218,
+  "vedette": {
+   "p": "s80_swayze"
+  },
+  "couleur": "#D2691E",
+  "decor": "videoclub",
+  "theme": "cinema",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "cinema80-5",
+  "titre": "Cinéma 80’s - Partie 5",
+  "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+  "n": 25,
+  "duree": 405,
+  "infos": 215,
+  "vedette": {
+   "p": "s80_weaver"
+  },
+  "couleur": "#14857A",
+  "decor": "videoclub",
+  "theme": "cinema",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "cinema80-6",
+  "titre": "Cinéma 80’s - Partie 6",
+  "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+  "n": 25,
+  "duree": 405,
+  "infos": 223,
+  "vedette": {
+   "p": "s80_defunes"
+  },
+  "couleur": "#B3261E",
+  "decor": "videoclub",
+  "theme": "cinema",
   "niveau": 3,
   "ages": [
    15,

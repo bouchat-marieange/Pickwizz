@@ -1,0 +1,436 @@
+{
+ "id": "architecture-7",
+ "titre": "Architecture - Partie 7",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Qui a habillé de bois le stade olympique de Tokyo ?",
+   "duree": 15,
+   "choix": [
+    "Tadao Ando",
+    "Shigeru Ban",
+    "Kenzo Tange",
+    "Kengo Kuma"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Japan_National_Stadium_C-gate_on_2021_July_28.jpg/1280px-Japan_National_Stadium_C-gate_on_2021_July_28.jpg",
+   "credit": "Photo : Syced, CC0, via Wikimedia Commons",
+   "info": "Terminé en 2019, il utilise du bois venu de tout le Japon. Le projet de Zaha Hadid avait d’abord été choisi."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel surnom Marseille a-t-elle donné à la Cité radieuse ?",
+   "duree": 15,
+   "choix": [
+    "Le grand bateau",
+    "La maison du fada",
+    "La sardine",
+    "Le frigo"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "« Fada » veut dire un peu fou. L’immeuble de Le Corbusier (1952) a une rue commerçante intérieure et une école sur le toit."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné l’École d’art de Glasgow ?",
+   "duree": 15,
+   "choix": [
+    "William Morris",
+    "Christopher Wren",
+    "Charles Rennie Mackintosh",
+    "Josef Hoffmann"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Schoolofart1.jpg/1280px-Schoolofart1.jpg",
+   "credit": "Photo : Twid, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Mackintosh dessinait aussi les meubles, dont une chaise au dossier immense. Deux incendies, en 2014 et 2018, ont ravagé l’école."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce que l’architecture « paramétrique » ?",
+   "duree": 15,
+   "choix": [
+    "Des tours toutes pareilles",
+    "Des formes calculées par ordinateur",
+    "Des murs en papier",
+    "Des maisons sans plan"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "On change un paramètre et toute la forme se recalcule. Le bureau de Zaha Hadid en a fait sa marque."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette tour a servi à tester les idées d’Einstein. Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Bruno Taut",
+    "Erich Mendelsohn",
+    "Walter Gropius",
+    "Hans Scharoun"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Potsdam_Telegrafenberg_asv2023-09_img4.jpg/1280px-Potsdam_Telegrafenberg_asv2023-09_img4.jpg",
+   "credit": "Photo : A.Savin, FAL, via Wikimedia Commons",
+   "info": "La tour Einstein, à Potsdam, est un observatoire solaire des années 1920, symbole de l’architecture expressionniste."
+  },
+  {
+   "type": "multi",
+   "texte": "Lesquels peut-on voir à Bruxelles ?",
+   "duree": 20,
+   "choix": [
+    "L’Atomium",
+    "Le palais Stoclet",
+    "La Boekentoren",
+    "La gare de Liège-Guillemins"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "info": "La Boekentoren est à Gand. Quant à la gare, la réponse est dans son nom !"
+  },
+  {
+   "type": "quiz",
+   "texte": "À Rotterdam, un saladier couvert de miroirs. Que garde-t-on dedans ?",
+   "duree": 15,
+   "choix": [
+    "Les œuvres d’un musée",
+    "De l’eau potable",
+    "Des voitures",
+    "Des céréales"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Skylines_and_curves.jpg/1280px-Skylines_and_curves.jpg",
+   "credit": "Photo : Rob Oo, CC BY 2.0, via Wikimedia Commons",
+   "info": "Le Depot Boijmans Van Beuningen (2021), du bureau MVRDV : les réserves du musée, 151 000 œuvres, se visitent. Il y a une forêt sur le toit."
+  },
+  {
+   "type": "quiz",
+   "texte": "À l’Institut du monde arabe, à quoi ressemblent les ouvertures de la façade ?",
+   "duree": 15,
+   "choix": [
+    "À des fleurs séchées",
+    "À des appareils photo",
+    "À des hublots",
+    "À des échelles"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Jean Nouvel a imaginé 240 panneaux de diaphragmes qui s’ouvrent ou se ferment selon la lumière."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Rotterdam, qui a posé des maisons-cubes sur leur pointe ?",
+   "duree": 15,
+   "choix": [
+    "Rem Koolhaas",
+    "Piet Blom",
+    "Winy Maas",
+    "Gerrit Rietveld"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/GraphyArchy_-_Wikipedia_00096.jpg/1280px-GraphyArchy_-_Wikipedia_00096.jpg",
+   "credit": "Photo : GraphyArchy, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Chaque maison est comme un arbre, et l’ensemble forme une forêt (1984). Une maison témoin se visite."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel pont dessiné avec Norman Foster dépasse la tour Eiffel ?",
+   "duree": 15,
+   "choix": [
+    "Le pont de Normandie",
+    "Le Golden Gate",
+    "Le pont du Gard",
+    "Le viaduc de Millau"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il monte à 343 mètres. L’ingénieur Michel Virlogeux en a conçu la structure ; il a ouvert en 2004."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné cet opéra parisien, inauguré en 1875 ?",
+   "duree": 15,
+   "choix": [
+    "Charles Garnier",
+    "Gustave Eiffel",
+    "Eugène Viollet-le-Duc",
+    "Hector Guimard"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Paris_Opera_full_frontal_architecture%2C_May_2009.jpg/1280px-Paris_Opera_full_frontal_architecture%2C_May_2009.jpg",
+   "credit": "Photo : Peter Rivera, CC BY 2.0, via Wikimedia Commons",
+   "info": "À 35 ans, encore inconnu, il gagne le concours devant plus de 160 projets, dont celui de Viollet-le-Duc."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Londres, quelle ancienne centrale électrique est devenue un quartier en 2022 ?",
+   "duree": 15,
+   "choix": [
+    "Battersea",
+    "Westminster",
+    "Camden",
+    "Greenwich"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Ses quatre cheminées sont sur la pochette d’un album de Pink Floyd, avec un cochon volant."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Hambourg, une vague de verre sur un vieil entrepôt. De qui ?",
+   "duree": 15,
+   "choix": [
+    "Jean Nouvel",
+    "Snøhetta",
+    "Herzog & de Meuron",
+    "Zaha Hadid"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Elbphilharmonie_2025.jpg/1280px-Elbphilharmonie_2025.jpg",
+   "credit": "Photo : Evgenii Salganik, CC BY 4.0, via Wikimedia Commons",
+   "info": "La Philharmonie de l’Elbe ouvre en 2017, avec des années de retard et un budget environ dix fois plus élevé que prévu."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce que le trencadís, que Gaudí utilise au parc Güell ?",
+   "duree": 15,
+   "choix": [
+    "Un toit de chaume",
+    "Une danse",
+    "Une mosaïque de morceaux cassés",
+    "Un gâteau"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Parc_guell_-_panoramio.jpg/1280px-Parc_guell_-_panoramio.jpg",
+   "credit": "Photo : essetefano, CC BY 3.0, via Wikimedia Commons",
+   "info": "Assiettes, carreaux, bouteilles : tout est recyclé. Son collaborateur Josep Maria Jujol y excellait."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel artiste chinois a participé à ce stade, avec Herzog & de Meuron ?",
+   "duree": 15,
+   "choix": [
+    "Zhang Yimou",
+    "Zao Wou-Ki",
+    "Wang Shu",
+    "Ai Weiwei"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Beijing_China_Beijing-National-Stadium-01.jpg/1280px-Beijing_China_Beijing-National-Stadium-01.jpg",
+   "credit": "Photo : CEphoto, Uwe Aranas, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Le « Nid d’oiseau » des Jeux de Pékin, en 2008. Ai Weiwei a ensuite refusé d’assister à la cérémonie d’ouverture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Avec quoi Gaudí étudiait-il la forme de ses voûtes ?",
+   "duree": 15,
+   "choix": [
+    "Des ficelles et des poids",
+    "Des ballons",
+    "Des dominos",
+    "Du sucre"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Une chaîne suspendue prend une courbe parfaite. À l’envers, dans un miroir, elle montre la forme d’une voûte solide."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Rotterdam, une tornade d’acier sort d’un vieil entrepôt. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Ma Yansong",
+    "Winy Maas",
+    "Bjarke Ingels",
+    "Zaha Hadid"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/FENIX_museum_building%2C_Katendrecht%2C_Rotterdam.jpg/1280px-FENIX_museum_building%2C_Katendrecht%2C_Rotterdam.jpg",
+   "credit": "Photo : Mitsjol, CC BY 4.0, via Wikimedia Commons",
+   "info": "Fenix, un musée sur les migrations, a ouvert en 2025. Du port voisin, des millions de personnes sont parties vers l’Amérique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville espagnole est ce palais, l’Alhambra ?",
+   "duree": 15,
+   "choix": [
+    "Grenade",
+    "Séville",
+    "Cordoue",
+    "Tolède"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/1280px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+   "credit": "Photo : Diego Delso, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Son nom arabe veut dire « la rouge ». Les palais des Nasrides datent surtout du XIVe siècle."
+  },
+  {
+   "type": "quiz",
+   "texte": "En Espagne, qui a dessiné cette « muraille rouge » ?",
+   "duree": 15,
+   "choix": [
+    "Ricardo Bofill",
+    "Antoni Gaudí",
+    "Luis Barragán",
+    "Rafael Moneo"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Muralla_Roja%2C_Calp.JPG/1280px-Muralla_Roja%2C_Calp.JPG",
+   "credit": "Photo : Joanbanjo, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La Muralla Roja (1973), à Calp : un labyrinthe d’escaliers et de patios inspiré des casbahs."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel oiseau a donné son surnom à ce château japonais ?",
+   "duree": 15,
+   "choix": [
+    "Le corbeau",
+    "Le héron blanc",
+    "La chouette",
+    "Le paon"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/1280px-Himeji_castle_in_may_2015.jpg",
+   "credit": "Photo : Nikos Kitsakis, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le château de Himeji a été très peu abîmé en 400 ans, malgré les guerres et les séismes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel objet a donné son nom à cet immeuble de New York ?",
+   "duree": 15,
+   "choix": [
+    "Une part de tarte",
+    "Un piano",
+    "Un fer à repasser",
+    "Une hache"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Edificio_Fuller_%28Flatiron%29_en_2010_desde_el_Empire_State_crop_boxin.jpg/960px-Edificio_Fuller_%28Flatiron%29_en_2010_desde_el_Empire_State_crop_boxin.jpg",
+   "credit": "Photo : Imelenchon, domaine public, via Wikimedia Commons",
+   "info": "« Flatiron » veut dire fer à repasser. Daniel Burnham l’a dessiné pour une parcelle triangulaire ; il est terminé en 1902."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel bureau norvégien a dessiné la nouvelle bibliothèque d’Alexandrie, en Égypte ?",
+   "duree": 15,
+   "choix": [
+    "OMA",
+    "BIG",
+    "Snøhetta",
+    "MVRDV"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Ouverte en 2002, c’est un grand disque penché vers la mer. Son mur porte des lettres de plus d’une centaine d’écritures."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Gand, qui a dessiné cette tour pleine de livres ?",
+   "duree": 15,
+   "choix": [
+    "Renaat Braem",
+    "Henry van de Velde",
+    "Paul Hankar",
+    "Victor Horta"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/2021_Boekentoren_-_University_Library_of_Ghent.jpg/960px-2021_Boekentoren_-_University_Library_of_Ghent.jpg",
+   "credit": "Photo : Geert Roels, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "La Boekentoren, bibliothèque de l’université de Gand. Henry van de Velde a aussi fondé La Cambre, à Bruxelles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quel pays se trouve ce temple, sur le drapeau national ?",
+   "duree": 15,
+   "choix": [
+    "Le Cambodge",
+    "L’Indonésie",
+    "La Thaïlande",
+    "Le Viêt Nam"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Angkor_Wat.jpg/1280px-Angkor_Wat.jpg",
+   "credit": "Photo : Bjørn Christian Tørrissen, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Angkor Vat, XIIe siècle, est l’un des plus grands monuments religieux du monde."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Osaka, un anneau de bois de 2 kilomètres de tour. Qui l’a dessiné ?",
+   "duree": 15,
+   "choix": [
+    "Sou Fujimoto",
+    "Kengo Kuma",
+    "Tadao Ando",
+    "Shigeru Ban"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Expo_2025_Grand_Ring_03.JPG/1280px-Expo_2025_Grand_Ring_03.JPG",
+   "credit": "Photo : Abasaa, domaine public, via Wikimedia Commons",
+   "info": "Le Grand Anneau de l’Expo 2025, reconnu comme la plus grande construction en bois du monde. On marchait dessous et dessus."
+  }
+ ]
+}

@@ -117,6 +117,12 @@ test('moods : refusés avant de répondre, trop rapprochés, inconnus ou coupés
   t += 6000; p.reglages.moods = 'hors'; assert.equal(p.mood('aaaaaaaa', 'joie'), false); assert.equal(p.vue('aaaaaaaa').moods, false); p.resultat(); assert.equal(p.mood('aaaaaaaa', 'joie'), true); t += 6000; p.reglages.moods = 'jamais'; assert.equal(p.mood('aaaaaaaa', 'joie'), false);
 });
 
+test('moods favoris : cinq au plus, en tête de liste dans l’ordre choisi, gardés proprement', async () => {
+  const { MOODS, MAX_FAVORIS, basculerFavori, enTete, lireFavoris } = await import('../js/moods.js'), ids = Object.keys(MOODS); let l = []; assert.equal(MAX_FAVORIS, 5);
+  for (const id of [ids[8], ids[2], ids[20], ids[4], ids[11]]) l = basculerFavori(l, id); assert.equal(l.length, 5); assert.equal(basculerFavori(l, ids[0]), null, 'le sixième est refusé'); const T = enTete(ids, l); assert.deepEqual(T.slice(0, 5), l); assert.equal(T.length, ids.length); assert.equal(new Set(T).size, ids.length, 'aucun mood perdu ni en double');
+  assert.deepEqual(T.slice(5), ids.filter((x) => !l.includes(x)), 'les autres gardent leur ordre'); l = basculerFavori(l, ids[2]); assert.deepEqual(l, [ids[8], ids[20], ids[4], ids[11]]); assert.deepEqual(enTete(ids, ['inconnu']), ids);
+  assert.deepEqual(lireFavoris(null), []); assert.deepEqual(lireFavoris('joie'), []); assert.deepEqual(lireFavoris(['joie', 'joie', 'nimporte', 3, 'lotus', 'toString']), ['joie', 'lotus']); assert.equal(lireFavoris(ids).length, 5);
+});
 test('super moods : une scène et un défi pour chacun, un seul gain par question, le reste à la fin', async () => {
   const { MOODS, SUPERS } = await import('../js/moods.js'), { PERSONNAGES } = await import('../js/avatar/catalogue.js'), source = readFileSync('js/avatar/supermoods.js', 'utf8'), sons = readFileSync('js/son.js', 'utf8');
   for (const [id, s] of Object.entries(SUPERS)) { assert.ok(!(id in MOODS), id); assert.ok(s.nom && s.defi.t && typeof s.defi.si === 'function' && s.d > 3 && s.d < 6, id); assert.ok(PERSONNAGES[s.vu.p], id); assert.match(source, new RegExp(`^  ${id}: \\(k, p, x, s\\)`, 'm'), id); }
@@ -270,15 +276,28 @@ test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
 });
 test('quiz publiés : dix questions variées, une anecdote partout, chaque illustration créditée', () => {
   for (const f of JSON.parse(readFileSync('quiz/index.json', 'utf8')).filter((x) => x.id !== 'chauffe')) {
-    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); const long = { logos: 50, pubs: 50, mode: 150, architecture: 190 }[f.id]; assert.equal(quiz.questions.length, long || 10, f.id); assert.equal(f.n, quiz.questions.length, f.id); if (long !== 50) assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
+    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); if (['solfege-1', 'biologie'].includes(f.id)) continue; const serie = /^(architecture|stylisme|cinema80)-\d$/.test(f.id), long = serie ? (f.id === 'architecture-8' ? 15 : 25) : { logos: 50, pubs: 50 }[f.id]; assert.equal(quiz.questions.length, long || 10, f.id); assert.equal(f.n, quiz.questions.length, f.id); if (!long || f.id.startsWith('cinema80')) assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
     for (const q of quiz.questions) { assert.ok(q.info.length > 20 && q.info.length < (long ? 200 : 170), q.texte); assert.ok(!(q.video || /^http/.test(q.image || '')) || q.credit, `crédit manquant : ${q.texte}`); assert.equal(new Set(q.choix).size, q.choix.length); }
   }
 });
 
-test('quiz mode et architecture : une image sur deux, dans leur lieu, sans le son des défilés', () => {
-  const lire = (id) => JSON.parse(readFileSync(`quiz/${id}.json`, 'utf8')), M = lire('mode'), A = lire('architecture'); assert.equal(M.decor, 'fashionweek'); assert.equal(A.decor, 'atelierarchi');
-  M.questions.forEach((q, i) => { assert.equal(!!q.video, i % 2 === 0, q.texte); if (!q.video) return; const { debut, fin, rideau, muet } = q.video; assert.ok(rideau && muet && fin - debut >= 3 && fin - debut <= 15, q.texte); assert.ok(!sansAccent(q.texte).includes(sansAccent(q.choix[q.bonnes[0]])), `la question donne la réponse : ${q.texte}`); });
-  A.questions.forEach((q, i) => i % 2 || assert.ok(q.image, `photo manquante : ${q.texte}`)); for (const { questions: Q } of [M, A]) { assert.equal(new Set(Q.map((q) => q.texte)).size, Q.length); for (const q of Q) if (q.type === 'quiz') assert.ok(q.choix.length === 4 && q.bonnes.length === 1, q.texte); }
+test('quiz de cours : vingt questions, une fiche courte partout, des images créditées, et de quoi remplir le PDF', async () => {
+  const { dureeLecture, bibliographie, media } = await import('../js/fiches/modele.js'), { tempsFiches } = await import('../js/identite.js');
+  for (const id of ['solfege-1', 'biologie']) {
+    const f = JSON.parse(readFileSync('quiz/index.json', 'utf8')).find((x) => x.id === id), brut = JSON.parse(readFileSync(`quiz/${id}.json`, 'utf8')), { quiz } = verifierQuiz(brut), Q = quiz.questions; assert.equal(Q.length, 20); assert.equal(f.duree, Q.reduce((s, q) => s + q.duree, 0)); assert.equal(f.fiches, 20); assert.equal(f.lecture, tempsFiches(Q).lecture); assert.ok(new Set(Q.map((q) => q.type)).size >= 3);
+    Q.forEach((q, i) => { assert.ok(q.fiche.courte.length >= 2 && dureeLecture(q.fiche.courte) < 40, q.texte); assert.equal(q.fiche.courte.length, brut.questions[i].fiche.courte.length, q.texte); assert.equal(q.fiche.longue.length, (brut.questions[i].fiche.longue || []).length, q.texte); assert.ok(!(q.image || q.video) || q.credit, q.texte); assert.equal(new Set(q.choix).size, q.choix.length); });
+    const blocs = [...Q.flatMap((q) => [...q.fiche.courte, ...q.fiche.longue]), ...(quiz.fiches || []).flatMap((x) => x.longue)]; for (const b of blocs.filter(media)) { assert.ok(b.credit && b.alt, b.legende); const a = b.image || b.video.src; assert.ok(/^https:/.test(a) ? b.lien : existsSync(`quiz/images/${a}`), a); }
+    if (id !== 'biologie') continue; assert.ok(Q.every((q) => q.fiche.longue.length >= 5 && q.fiche.sources.length)); assert.equal(new Set(blocs.map((b) => b.t)).size, 10, 'la démonstration montre toutes les sortes de blocs'); const B = bibliographie([...Q.map((q) => q.fiche), ...quiz.fiches]); assert.ok(B.textes.length > 20 && B.medias.length > 15); assert.ok(B.textes.every((x) => x.texte && x.lien));
+  }
+});
+
+test('quiz en plusieurs parties : 25 questions au plus, dans l’ordre, chacun ouvre sur une image', () => {
+  const lire = (id) => JSON.parse(readFileSync(`quiz/${id}.json`, 'utf8')), index = JSON.parse(readFileSync('quiz/index.json', 'utf8')).map((x) => x.id), donne = (q) => q.type === 'quiz' && sansAccent(q.texte).includes(sansAccent(q.choix[q.bonnes[0]]));
+  for (const [serie, titre, decor, total, L] of [['architecture', 'Architecture', 'atelierarchi', 190, [25, 25, 25, 25, 25, 25, 25, 15]], ['stylisme', 'Stylisme', 'fashionweek', 150, Array(6).fill(25)], ['cinema80', 'Cinéma 80’s', 'videoclub', 150, Array(6).fill(25)]]) {
+    const P = L.map((n, i) => lire(`${serie}-${i + 1}`)), Q = P.flatMap((x) => x.questions), rang = index.indexOf(`${serie}-1`); assert.deepEqual(index.slice(rang, rang + L.length), P.map((x) => x.id)); assert.equal(Q.length, total); assert.equal(new Set(Q.map((q) => q.texte + (q.video?.src || q.image || ''))).size, total, 'aucune question en double');
+    P.forEach((x, i) => { assert.equal(x.titre, `${titre} - Partie ${i + 1}`); assert.equal(x.decor, decor); assert.equal(x.questions.length, L[i]); assert.ok(x.questions[0].video || x.questions[0].image, x.titre); assert.ok(x.questions.filter((q) => q.video || q.image).length >= Math.floor(L[i] / 2), x.titre); });
+    for (const q of Q) { if (q.type === 'quiz') assert.ok(q.choix.length === 4 && q.bonnes.length === 1, q.texte); if (!q.video) continue; const { debut, fin, rideau, muet } = q.video; assert.ok(rideau && fin - debut >= 3 && fin - debut <= 15, q.texte); assert.ok(serie === 'cinema80' || muet, q.texte); assert.ok(!donne(q), `la question donne la réponse : ${q.texte}`); }
+  }
 });
 
 test('avatars : rien à enlever au départ, le dé habille et met parfois quelque chose autour', async () => {
@@ -306,13 +325,13 @@ test('pause : à tout moment, chaque horloge repart où elle en était', () => {
 });
 
 test('info après la réponse : on a le temps de la lire, et la durée annoncée en tient compte', async () => {
-  const { tempsVerdict, tempsInfos, dureeDe } = await import('../js/identite.js'), jouer = (info) => {
+  const { tempsVerdict, tempsInfos, tempsFiches, dureeDe } = await import('../js/identite.js'), jouer = (info) => {
     let t = 1e6; const { quiz } = verifierQuiz({ questions: [1, 2].map((n) => ({ texte: `Un ${n} ?`, choix: ['a', 'b'], bonnes: [0], duree: 20, ...(info && { info }) })) }), p = new Partie({ quiz, horloge: () => t, reglages: { auto: true } }); p.rejoindre(pid(1), 'Ada', {}); p.suite(); p.suite(); p.suite(); assert.equal(p.phase, 'resultat');
     const debut = t; while (p.phase === 'resultat' && t - debut < 60000) { t += 100; p.tic(); } assert.equal(p.phase, 'classement'); return (t - debut) / 1000;
   };
   const sans = jouer(''), moyenne = jouer('x'.repeat(105)), longue = jouer('x'.repeat(186)); assert.ok(sans > 8 && sans < 9, `sans info : ${sans}`); assert.ok(moyenne > 16 && moyenne < 18, `info moyenne : ${moyenne}`); assert.ok(longue > 24 && longue < 25, `info longue : ${longue}`);
   for (const f of JSON.parse(readFileSync('quiz/index.json', 'utf8'))) {
-    const L = JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8')).questions; assert.equal(f.infos || 0, tempsInfos(L), f.id); if (f.infos) assert.ok(dureeDe(f) > dureeDe({ ...f, infos: 0 }), f.id);
+    const L = JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8')).questions; assert.equal(f.infos || 0, tempsInfos(L), f.id); assert.deepEqual({ ...(f.fiches && { fiches: f.fiches, lecture: f.lecture }) }, tempsFiches(L), f.id); if (f.infos) assert.ok(dureeDe(f) > dureeDe({ ...f, infos: 0 }), f.id);
     for (const q of L.filter((x) => x.info)) assert.ok(q.info.length / (tempsVerdict(q) - 3.6) < 11, `${f.id} : ${q.texte}`); // jamais plus de 11 signes à la seconde
   }
 });

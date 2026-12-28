@@ -1,0 +1,505 @@
+{
+ "id": "cinema80-3",
+ "titre": "Cinéma 80’s - Partie 3",
+ "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+ "decor": "videoclub",
+ "theme": "cinema",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "stars80",
+  "annees80",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Quel film lâche ce géant tout mou dans les rues de New York ?",
+   "duree": 15,
+   "choix": [
+    "S.O.S. Fantômes",
+    "Ghoulies",
+    "Gremlins",
+    "Beetlejuice"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=iED03g1KJIE",
+    "debut": 34,
+    "fin": 42,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Ghostbusters (1984) - The Stay-Puft Marshmallow Man Scene | Movieclips », via YouTube",
+   "info": "C’est un acteur dans un costume, qui marche entre des immeubles en miniature."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Shining », quel numéro porte la chambre interdite ?",
+   "duree": 15,
+   "choix": [
+    "1408",
+    "237",
+    "217",
+    "101"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Dans le roman, c’est la 217. L’hôtel du tournage a préféré un numéro qui n’existait pas, de peur que plus personne ne la loue."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel film ne montre aucun humain, seulement des marionnettes ?",
+   "duree": 15,
+   "choix": [
+    "Willow",
+    "Dark Crystal",
+    "Les Goonies",
+    "Labyrinthe"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=jcnUoPXeIAk",
+    "debut": 34,
+    "fin": 48,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Shout! Studios « The Dark Crystal - Clip: Kira Appears | DIGITAL DOWNLOAD NOW IN 4K », via YouTube",
+   "info": "Cinq ans de travail pour tout inventer : les plantes, les animaux, les langues. Une série en a raconté le passé en 2019."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pourquoi « Tron » n’a-t-il pas été nommé aux Oscars pour ses effets spéciaux ?",
+   "duree": 15,
+   "choix": [
+    "Il était trop court",
+    "Il était en noir et blanc",
+    "Il est sorti trop tard",
+    "L’ordinateur, c’était tricher"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "C’est ce que raconte son réalisateur. Dix ans plus tard, tout Hollywood s’y était mis."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des bureaux, des papiers, des machines absurdes : quel film ?",
+   "duree": 15,
+   "choix": [
+    "1984",
+    "Brazil",
+    "Playtime",
+    "Le Procès"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=V-yXL-LDMyg",
+    "debut": 14,
+    "fin": 27,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Feel Good Lost « The Office (Central Services) scene - Brazil (HD) », via YouTube",
+   "info": "Terry Gilliam s’est battu contre son studio, qui voulait une fin heureuse. Il a gagné."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel studio présente en 1986 un court métrage avec une petite lampe de bureau ?",
+   "duree": 15,
+   "choix": [
+    "Disney",
+    "Pixar",
+    "DreamWorks",
+    "Aardman"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "« Luxo Jr. » dure deux minutes. La lampe saute encore aujourd’hui sur le logo du studio."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un tentacule d’eau qui sourit : dans quel film ?",
+   "duree": 15,
+   "choix": [
+    "Cocoon",
+    "Le Grand Bleu",
+    "Aliens, le retour",
+    "Abyss"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=wO7Vyhy0iXs",
+    "debut": 42,
+    "fin": 56,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Movie Clips « THE ABYSS Clip - Water Tentacle (1989) James Cameron », via YouTube",
+   "info": "75 secondes d’images de synthèse, six mois de travail. La technique servira deux ans plus tard dans « Terminator 2 »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel groupe signe les chansons de « Flash Gordon » et de « Highlander » ?",
+   "duree": 15,
+   "choix": [
+    "Europe",
+    "Toto",
+    "Queen",
+    "Genesis"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Brian May a commencé « Who Wants to Live Forever » en rentrant chez lui, juste après avoir vu des images de « Highlander »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quel film Eddie Murphy joue-t-il un prince incognito ?",
+   "duree": 15,
+   "choix": [
+    "Le Flic de Beverly Hills",
+    "Golden Child",
+    "Un prince à New York",
+    "48 heures"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=T_Kg6fzNN0E",
+    "debut": 56,
+    "fin": 69,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "UK Alternative News « Coming to America (barber shop scene) Eddie Murphy », via YouTube",
+   "info": "Le prince quitte le Zamunda, un pays inventé, pour travailler dans un fast-food du Queens."
+  },
+  {
+   "type": "multi",
+   "texte": "Quels films français ont eu un remake à Hollywood ?",
+   "duree": 20,
+   "choix": [
+    "Trois hommes et un couffin",
+    "Les Fugitifs",
+    "La Chèvre",
+    "Le Grand Bleu"
+   ],
+   "bonnes": [
+    0,
+    1,
+    2
+   ],
+   "info": "Francis Veber a refait lui-même ses « Fugitifs » aux États-Unis, en 1989, avec Nick Nolte et Martin Short."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette poursuite de nuit vient de quel film de 1984 ?",
+   "duree": 15,
+   "choix": [
+    "Blade Runner",
+    "Terminator",
+    "Tron",
+    "Mad Max 2"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=rSbB1IrCDHg",
+    "debut": 68,
+    "fin": 80,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Movie Clips « Action Packed Truck Chase Scene | THE TERMINATOR (1984) Movie CLIP HD », via YouTube",
+   "info": "Le tournage se faisait surtout de nuit, avec un petit budget. Il a coûté environ 6 millions de dollars et en a rapporté dix fois plus."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Dangereusement vôtre », d’où le personnage de Grace Jones saute-t-il en parachute ?",
+   "duree": 15,
+   "choix": [
+    "De Big Ben",
+    "De la tour Eiffel",
+    "Du pont du Gard",
+    "De Notre-Dame"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Le saut est vrai, fait par un cascadeur. Un collègue, déçu de ne pas sauter, l’a imité sans autorisation : renvoyé du tournage."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une poignée de main très musclée : quel film de 1987 ?",
+   "duree": 15,
+   "choix": [
+    "Predator",
+    "Terminator",
+    "Rambo 3",
+    "Commando"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=-CfQX_rbS6k",
+    "debut": 50,
+    "fin": 62,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "CinemaByte « Dutch Meets Dillon Scene Predator 1987 Arnold Schwarzenegger, Movie Clip HD », via YouTube",
+   "info": "Deux des acteurs du film deviendront gouverneurs : Arnold Schwarzenegger en Californie, Jesse Ventura au Minnesota."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a tourné pendant des semaines le rôle de Marty avant d’être remplacé par Michael J. Fox ?",
+   "duree": 15,
+   "choix": [
+    "Sean Penn",
+    "Eric Stoltz",
+    "Matt Dillon",
+    "Rob Lowe"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Michael J. Fox tournait une série le jour et le film la nuit. Il dormait quelques heures à peine, parfois dans la voiture qui le ramenait."
+  },
+  {
+   "type": "quiz",
+   "texte": "Louis de Funès y rencontre un extraterrestre gourmand. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "La Soupe aux choux",
+    "L’Avare",
+    "Le Gendarme et les Extraterrestres",
+    "L’Aile ou la Cuisse"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=sHPJV7I8jwE",
+    "debut": 17,
+    "fin": 30,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "STUDIOCANAL France « LA SOUPE AUX CHOUX - Extrait #3 - Louis de Funès / Jean Carmet / Jacques Villeret », via YouTube",
+   "info": "L’extraterrestre est joué par Jacques Villeret, avec un langage de glouglous inventé pour le rôle."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle chanteuse reçoit l’Oscar de la meilleure actrice pour « Éclair de lune » ?",
+   "duree": 15,
+   "choix": [
+    "Cher",
+    "Madonna",
+    "Bette Midler",
+    "Barbra Streisand"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "En 1988, elle passe devant Glenn Close et Meryl Streep. Elle avait vendu des millions de disques bien avant."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un piano sur lequel on danse : dans quel film ?",
+   "duree": 15,
+   "choix": [
+    "Big",
+    "Tootsie",
+    "Fame",
+    "Splash"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=LzvrzLJxnko",
+    "debut": 100,
+    "fin": 112,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "hamudiz « Big (1988) - Piano Scene », via YouTube",
+   "info": "Tom Hanks et Robert Loggia ont joué la scène eux-mêmes. Les doublures étaient prêtes, elles n’ont pas servi."
+  },
+  {
+   "type": "quiz",
+   "texte": "Au Japon, avec quel film très triste « Mon voisin Totoro » est-il sorti le même jour ?",
+   "duree": 15,
+   "choix": [
+    "Nausicaä",
+    "Le Tombeau des lucioles",
+    "Akira",
+    "Perfect Blue"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Une seule entrée pour les deux : l’un des films les plus tendres et l’un des plus tristes jamais dessinés."
+  },
+  {
+   "type": "quiz",
+   "texte": "Isabelle Adjani joue une grande sculptrice. Laquelle ?",
+   "duree": 15,
+   "choix": [
+    "Louise Bourgeois",
+    "Camille Claudel",
+    "Germaine Richier",
+    "Niki de Saint Phalle"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=AJLyExkjD1s",
+    "debut": 9,
+    "fin": 21,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "STUDIOCANAL France « CAMILLE CLAUDEL - Version restaurée 4K - Bande annonce 2019 », via YouTube",
+   "info": "C’est l’actrice elle-même qui a voulu ce film et qui l’a coproduit. Il a reçu cinq César en 1989."
+  },
+  {
+   "type": "ordre",
+   "texte": "Classe ces acteurs, du plus âgé au plus jeune.",
+   "duree": 40,
+   "choix": [
+    "Sean Connery",
+    "Jack Nicholson",
+    "Harrison Ford",
+    "Tom Cruise"
+   ],
+   "info": "Nés en 1930, 1937, 1942 et 1962. Tom Cruise n’avait que 23 ans à la sortie de « Top Gun »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment s’appelle ce dragon porte-bonheur ?",
+   "duree": 15,
+   "choix": [
+    "Smaug",
+    "Elliott",
+    "Krokmou",
+    "Falkor"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=7QdLc9Fz4dI",
+    "debut": 60,
+    "fin": 74,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Steven « Neverending Story - Falkor Flight [HD] », via YouTube",
+   "info": "Dans le livre allemand de Michael Ende, ce dragon s’appelle Fuchur. Son nom a changé pour le film en anglais."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel cinéma géant ouvre au Heysel, à Bruxelles, en 1988 ?",
+   "duree": 15,
+   "choix": [
+    "Le Kinepolis",
+    "Le Variétés",
+    "Le Métropole",
+    "L’Eldorado"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Plus de vingt salles sous un même toit : on le présente souvent comme le premier « mégaplexe » du monde."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un tank, un désert, des chapeaux : quel film de 1989 ?",
+   "duree": 15,
+   "choix": [
+    "Out of Africa",
+    "Rambo 3",
+    "Mad Max 2",
+    "Indiana Jones et la Dernière Croisade"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=U6tzqlxOr2U",
+    "debut": 8,
+    "fin": 20,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Indiana Jones and the Last Crusade (8/10) Movie CLIP - Tank Battle (1989) HD », via YouTube",
+   "info": "Le tank a été construit pour le film, sur la base d’une pelleteuse. Il pesait plus de 25 tonnes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle future star joue Gertie, la petite sœur, dans « E.T. » ?",
+   "duree": 15,
+   "choix": [
+    "Alyssa Milano",
+    "Drew Barrymore",
+    "Winona Ryder",
+    "Christina Ricci"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Elle avait six ans et croyait presque à la marionnette : entre les prises, elle lui parlait et lui mettait une écharpe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une audition qui déchaîne le jury : quel film de 1983 ?",
+   "duree": 15,
+   "choix": [
+    "Staying Alive",
+    "Dirty Dancing",
+    "Flashdance",
+    "Fame"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=1wRVfiR_xWc",
+    "debut": 118,
+    "fin": 130,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Binge Society « Flashdance: Audition Scene (HD CLIP) », via YouTube",
+   "info": "L’héroïne est soudeuse le jour et danseuse la nuit. Plusieurs doublures dansent à sa place, dont un danseur de hip-hop."
+  }
+ ]
+}

@@ -1,0 +1,505 @@
+{
+ "id": "cinema80-5",
+ "titre": "Cinéma 80’s - Partie 5",
+ "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+ "decor": "videoclub",
+ "theme": "cinema",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "stars80",
+  "annees80",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Quel aventurier court devant cette énorme boule ?",
+   "duree": 15,
+   "choix": [
+    "Conan",
+    "Crocodile Dundee",
+    "Allan Quatermain",
+    "Indiana Jones"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=8bYvCSfd72A",
+    "debut": 160,
+    "fin": 172,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Paramount Movies « Indiana Jones Boulder Chase Escape ft. Harrison Ford | Paramount Movies », via YouTube",
+   "info": "La boule était en fibre de verre, mais lourde quand même. Harrison Ford a couru devant elle dix fois."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel cinéaste raconte un souvenir d’école bouleversant dans « Au revoir les enfants » ?",
+   "duree": 15,
+   "choix": [
+    "François Truffaut",
+    "Louis Malle",
+    "Claude Berri",
+    "Bertrand Tavernier"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Un camarade juif caché dans son internat est arrêté en 1944. Le film a reçu le Lion d’or à Venise."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce robot fait la cuisine à sa façon. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Short Circuit",
+    "Electric Dreams",
+    "RoboCop",
+    "Wall-E"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=OaAKxTj6tx0",
+    "debut": 8,
+    "fin": 21,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Joana Paulo Pardal « Short Circuit movie clip », via YouTube",
+   "info": "Le robot Numéro 5 a été l’élément le plus cher du film. Il en existait plusieurs versions, selon les scènes."
+  },
+  {
+   "type": "quiz",
+   "texte": "À la fin de « Police Story », quelle cascade Jackie Chan fait-il lui-même ?",
+   "duree": 15,
+   "choix": [
+    "Il traverse un lac à moto",
+    "Il glisse le long d’un mât couvert de lampes",
+    "Il saute d’un avion",
+    "Il court sur un train"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Il s’est brûlé les mains et blessé au dos. C’est l’une de ses cascades les plus célèbres."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui attend ce drôle de bus sous la pluie ?",
+   "duree": 15,
+   "choix": [
+    "Porco Rosso",
+    "Ponyo",
+    "Kiki",
+    "Totoro"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=vPOgiR5aUWE",
+    "debut": 8,
+    "fin": 21,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "HBO Max Family « Totoro Takes The Cat Bus | My Neighbor Totoro | Max Family », via YouTube",
+   "info": "Le personnage est devenu le logo du studio Ghibli. Il ne prononce presque aucun mot."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Splash », d’où vient le prénom de la sirène, Madison ?",
+   "duree": 15,
+   "choix": [
+    "D’un panneau de rue",
+    "D’un bateau",
+    "D’une chanson",
+    "D’un parfum"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle le lit sur Madison Avenue, à New York. Presque personne ne s’appelait ainsi : c’est devenu un prénom très courant."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une course-poursuite dans un centre commercial : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Un fauteuil pour deux",
+    "The Blues Brothers",
+    "Le Flic de Beverly Hills",
+    "Police Academy"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=IIdGxR-aU6o",
+    "debut": 114,
+    "fin": 128,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Blues Brothers (1980) - Mall Chase Scene (2/9) | Movieclips », via YouTube",
+   "info": "Le centre commercial était vrai, mais fermé. L’équipe l’a loué pendant huit semaines pour pouvoir tout casser."
+  },
+  {
+   "type": "quiz",
+   "texte": "Où James Cameron a-t-il tourné les scènes sous-marines d’« Abyss » ?",
+   "duree": 15,
+   "choix": [
+    "Dans la mer Rouge",
+    "Dans une piscine olympique",
+    "Dans un lac gelé",
+    "Dans une centrale nucléaire inachevée"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Une cuve géante remplie de 28 millions de litres d’eau. Les acteurs ont dû passer un brevet de plongée."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel dessin animé japonais a rendu cette glissade célèbre ?",
+   "duree": 15,
+   "choix": [
+    "Akira",
+    "Goldorak",
+    "Nausicaä",
+    "Ghost in the Shell"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=DJdgJZTgrfE",
+    "debut": 17,
+    "fin": 28,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FilmClips « Akira 1988 Motorcycle slide 4K HDR », via YouTube",
+   "info": "Plus de 160 000 dessins et 327 couleurs, dont une cinquantaine créées pour le film. L’action se passe en 2019."
+  },
+  {
+   "type": "multi",
+   "texte": "Qui joue dans « S.O.S. Fantômes » ?",
+   "duree": 20,
+   "choix": [
+    "Bill Murray",
+    "Sigourney Weaver",
+    "Eddie Murphy",
+    "Dan Aykroyd"
+   ],
+   "bonnes": [
+    0,
+    1,
+    3
+   ],
+   "info": "Dan Aykroyd avait imaginé l’histoire avec son ami John Belushi. Après sa mort, il a fallu revoir toute la bande."
+  },
+  {
+   "type": "quiz",
+   "texte": "Christophe Lambert en blond platine, sous terre. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Highlander",
+    "Diva",
+    "Nikita",
+    "Subway"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=vh70CGjjqU4",
+    "debut": 60,
+    "fin": 72,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Gaumont « Subway - Bande annonce », via YouTube",
+   "info": "Luc Besson a tourné dans le vrai métro de Paris, souvent la nuit. Le rôle a valu un César à Christophe Lambert."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quels bonbons attirent E.T. hors de sa cachette ?",
+   "duree": 15,
+   "choix": [
+    "Des Skittles",
+    "Des Reese’s Pieces",
+    "Des Smarties",
+    "Des M&M’s"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "La marque M&M’s avait refusé d’apparaître dans le film. Les ventes de l’autre confiseur ont bondi après la sortie."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un homme caché sous une cagoule dans une gare. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Les Ailes du désir",
+    "Elephant Man",
+    "Le Nom de la rose",
+    "Brazil"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=sF19L00KbAI",
+    "debut": 78,
+    "fin": 92,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "milkypirate99 « The Elephant Man - Train Station Scene », via YouTube",
+   "info": "David Lynch raconte la vie de Joseph Merrick. Le maquillage de John Hurt demandait sept à huit heures chaque jour."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Retour vers le futur », en quelle année Marty atterrit-il ?",
+   "duree": 15,
+   "choix": [
+    "1955",
+    "1945",
+    "1965",
+    "1885"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le 5 novembre 1955 : le jour où Doc glisse dans sa salle de bains, se cogne la tête et imagine le voyage dans le temps."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un bébé débarque chez trois célibataires. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Trois hommes et un couffin",
+    "Papy fait de la résistance",
+    "Tenue de soirée",
+    "Les Compères"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HbwJDimpFbo",
+    "debut": 44,
+    "fin": 57,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Flach Film Production « TROIS HOMMES ET UN COUFFIN - Bande annonce », via YouTube",
+   "info": "Il a reçu trois César, dont celui du meilleur film. La suite, dix-huit ans plus tard, a eu bien moins de succès."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel festival de cinéma naît à Bruxelles en 1983 ?",
+   "duree": 15,
+   "choix": [
+    "Le festival du western",
+    "Le festival du film fantastique (BIFFF)",
+    "Le festival du film muet",
+    "Le festival du péplum"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Monstres, maquillages et public très bruyant : crier pendant la séance y fait partie du jeu."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des milliers de figurants devant un palais immense. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Ran",
+    "Le Dernier Empereur",
+    "Tigre et Dragon",
+    "Gandhi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=pRAfwtUAjdc",
+    "debut": 389,
+    "fin": 403,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Prepped Pixels Cinema « Imperial Ritualism & Coronation | The Last Emperor », via YouTube",
+   "info": "Environ 19 000 figurants ont participé au tournage. Une partie du film se passe dans la vraie Cité interdite, à Pékin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Au vidéoclub, quel format de cassette gagne la guerre contre le Betamax ?",
+   "duree": 15,
+   "choix": [
+    "Le DVD",
+    "Le LaserDisc",
+    "Le Super 8",
+    "La VHS"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Le Betamax de Sony avait une image un peu meilleure, mais la VHS enregistrait plus longtemps et coûtait moins cher."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un casque sur les oreilles, un slow : quel film ?",
+   "duree": 15,
+   "choix": [
+    "La Boum",
+    "L’Étudiante",
+    "Diabolo menthe",
+    "L’Effrontée"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=7QR2dKs8wDM",
+    "debut": 22,
+    "fin": 33,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "GenerationSouvenirs « La Boum - extrait scène du slow (1980) », via YouTube",
+   "info": "La chanson du slow, « Reality », a été écrite par Vladimir Cosma et chantée par Richard Sanderson."
+  },
+  {
+   "type": "ordre",
+   "texte": "Remets les aventures d’Indiana Jones dans l’ordre de leur sortie.",
+   "duree": 40,
+   "choix": [
+    "Les Aventuriers de l’arche perdue",
+    "Le Temple maudit",
+    "La Dernière Croisade",
+    "Le Royaume du crâne de cristal"
+   ],
+   "info": "1981, 1984, 1989 et 2008. Dans l’histoire, « Le Temple maudit » se passe pourtant un an avant l’arche perdue."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel musicien éclate de rire devant tout le monde ?",
+   "duree": 15,
+   "choix": [
+    "Beethoven",
+    "Salieri",
+    "Mozart",
+    "Vivaldi"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=6HXhWU81xpA",
+    "debut": 102,
+    "fin": 117,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Amadeus (1984) 4K - Mozart UPSTAGES Salieri (3/8) | Movieclips », via YouTube",
+   "info": "« Amadeus » a reçu huit Oscars en 1985. Le film a été tourné en grande partie à Prague."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel était le premier titre annoncé pour « Le Retour du Jedi » ?",
+   "duree": 15,
+   "choix": [
+    "La Colère du Jedi",
+    "La Revanche du Jedi",
+    "Le Secret du Jedi",
+    "Le Dernier Jedi"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Des affiches étaient déjà imprimées. George Lucas a changé d’avis : un Jedi ne cherche pas à se venger."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ces coureurs sur la plage ouvrent quel film ?",
+   "duree": 15,
+   "choix": [
+    "Le Dernier Métro",
+    "Gallipoli",
+    "Les Chariots de feu",
+    "Le Cercle des poètes disparus"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=9UcFX1HmfMM",
+    "debut": 60,
+    "fin": 73,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Jérôme Labbé « Chariots of Fire, by Hugh Hudson (1981) - Opening scene », via YouTube",
+   "info": "Il raconte l’histoire vraie de deux athlètes britanniques aux Jeux olympiques de Paris, en 1924."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que veut dire « Carpe diem », la devise du « Cercle des poètes disparus » ?",
+   "duree": 15,
+   "choix": [
+    "Cueille le jour",
+    "Lève-toi",
+    "Tous pour un",
+    "Ose rêver"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Deux mots du poète latin Horace. Une façon de dire : profite d’aujourd’hui."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un film projeté sur un mur du village : quelle histoire ?",
+   "duree": 15,
+   "choix": [
+    "Cinema Paradiso",
+    "La Nuit de San Lorenzo",
+    "Jean de Florette",
+    "Le Facteur"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Jrvw0iml5Eg",
+    "debut": 227,
+    "fin": 241,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movie Remixer « Cinema Paradiso - movie on a building wall scene », via YouTube",
+   "info": "Grand Prix à Cannes, puis Oscar du meilleur film étranger. L’histoire vient des souvenirs du réalisateur, en Sicile."
+  }
+ ]
+}

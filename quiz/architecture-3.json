@@ -1,0 +1,431 @@
+{
+ "id": "architecture-3",
+ "titre": "Architecture - Partie 3",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Qui a restauré cette cathédrale au XIXe siècle et lui a donné une nouvelle flèche ?",
+   "duree": 15,
+   "choix": [
+    "Eugène Viollet-le-Duc",
+    "Hector Guimard",
+    "Charles Garnier",
+    "Jules Hardouin-Mansart"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Notre-Dame_de_Paris_2013-07-24.jpg/960px-Notre-Dame_de_Paris_2013-07-24.jpg",
+   "credit": "Photo : P e z i, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Il y a aussi ajouté ses célèbres chimères. La flèche, tombée dans l’incendie du 15 avril 2019, a été reconstruite à l’identique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel matériau « moderne » la Rome antique utilisait-elle déjà ?",
+   "duree": 15,
+   "choix": [
+    "L’aluminium",
+    "Le plastique",
+    "Le béton",
+    "L’acier"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Fait de chaux et de cendres volcaniques, il tient encore, même dans l’eau de mer."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a posé une coupole de verre sur ce parlement, à Berlin ?",
+   "duree": 15,
+   "choix": [
+    "Daniel Libeskind",
+    "Renzo Piano",
+    "Norman Foster",
+    "Walter Gropius"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Berlin_reichstag_west_panorama_2.jpg/1280px-Berlin_reichstag_west_panorama_2.jpg",
+   "credit": "Photo : Matthew Field, retouche Waugsberg, GFDL 1.2, via Wikimedia Commons",
+   "info": "Depuis 1999, le public se promène dans la coupole du Reichstag, au-dessus des députés."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Bruxelles, dans quel ancien bâtiment le musée KANAL s’installe-t-il ?",
+   "duree": 15,
+   "choix": [
+    "Une gare",
+    "Une prison",
+    "Un garage Citroën",
+    "Une patinoire"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Ce grand garage de verre des années 1930, au bord du canal, était une cathédrale de l’automobile."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné ces entrées du métro parisien ?",
+   "duree": 15,
+   "choix": [
+    "Hector Guimard",
+    "Gustave Eiffel",
+    "Victor Horta",
+    "Henri Sauvage"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/M%C3%A9tro_P%C3%A8re_Lachaise_sous_la_neige_01.jpg/1280px-M%C3%A9tro_P%C3%A8re_Lachaise_sous_la_neige_01.jpg",
+   "credit": "Photo : Coyau, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Installées à partir de 1900, elles sont en fonte peinte en vert, couleur de vieux bronze."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte romain a écrit le plus ancien traité d’architecture conservé ?",
+   "duree": 15,
+   "choix": [
+    "Vitruve",
+    "Imhotep",
+    "Palladio",
+    "Sinan"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Pour lui, un bâtiment doit être solide, utile et beau. Léonard de Vinci a dessiné son « Homme de Vitruve » d’après ce livre."
+  },
+  {
+   "type": "quiz",
+   "texte": "En combien de temps ce gratte-ciel de 381 mètres a-t-il été construit ?",
+   "duree": 15,
+   "choix": [
+    "Un peu plus d’un an",
+    "Huit ans",
+    "Trois ans",
+    "Cinq ans"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Empire_State_Building_%28aerial_view%29.jpg",
+   "credit": "Photo : Sam Valadi, domaine public, via Wikimedia Commons",
+   "info": "L’Empire State Building, du bureau Shreve, Lamb & Harmon, a ouvert le 1er mai 1931 après 410 jours de chantier."
+  },
+  {
+   "type": "quiz",
+   "texte": "Selon la légende, avec quoi Brunelleschi a-t-il gagné le concours de la coupole ?",
+   "duree": 15,
+   "choix": [
+    "Un verre d’eau",
+    "Une pièce d’or",
+    "Un château de cartes",
+    "Un œuf"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il aurait fait tenir un œuf debout en cassant un peu sa base. L’histoire est racontée par Giorgio Vasari."
+  },
+  {
+   "type": "quiz",
+   "texte": "En Chine, quel bureau de Rotterdam a imaginé cette bibliothèque ondulée ?",
+   "duree": 15,
+   "choix": [
+    "OMA",
+    "Snøhetta",
+    "MVRDV",
+    "SANAA"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Binhai_library_bookshelves.jpg",
+   "credit": "Photo : Muzzleflash, CC0, via Wikimedia Commons",
+   "info": "La bibliothèque de Tianjin Binhai (2017). Tout en haut, beaucoup de « livres » sont en fait des images imprimées."
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment ce monument de Petra, en Jordanie, a-t-il été fait ?",
+   "duree": 15,
+   "choix": [
+    "Taillé dans du bois",
+    "Moulé dans le sable",
+    "Creusé dans la falaise",
+    "Monté en briques"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Al_Deir_Petra.JPG/1280px-Al_Deir_Petra.JPG",
+   "credit": "Photo : Azurfrog, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Les Nabatéens l’ont sculpté de haut en bas dans le grès, il y a environ 2 000 ans. On l’appelle le Trésor."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Barcelone, on l’appelle « la maison des os ». De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Josep Lluís Sert",
+    "Antoni Gaudí",
+    "Lluís Domènech i Montaner",
+    "Josep Puig i Cadafalch"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Casa_Batllo_Overview_Barcelona_Spain_cut.jpg/960px-Casa_Batllo_Overview_Barcelona_Spain_cut.jpg",
+   "credit": "Photo : ChristianSchd, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Gaudí a transformé la Casa Batlló entre 1904 et 1906 : balcons en forme de masques, toit comme le dos d’un dragon."
+  },
+  {
+   "type": "quiz",
+   "texte": "En quoi est faite cette grande mosquée du Mali ?",
+   "duree": 15,
+   "choix": [
+    "En béton",
+    "En bois",
+    "En terre crue",
+    "En marbre"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Djenne_great_mud_mosque.jpg/1280px-Djenne_great_mud_mosque.jpg",
+   "credit": "Photo : Ruud Zwart, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "Chaque année, les habitants de Djenné refont ensemble l’enduit. Les morceaux de bois qui dépassent servent d’échafaudage."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Berlin, qui a dessiné le bâtiment de zinc, à droite ?",
+   "duree": 15,
+   "choix": [
+    "David Chipperfield",
+    "Daniel Libeskind",
+    "Zaha Hadid",
+    "Peter Eisenman"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Berlin_J%C3%BCdisches_Museum_und_der_Libeskind-Bau.jpg/1280px-Berlin_J%C3%BCdisches_Museum_und_der_Libeskind-Bau.jpg",
+   "credit": "Photo : Marek Śliwecki, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le Musée juif de Berlin a ouvert en 2001. Vu du ciel, il dessine un zigzag ; ses fenêtres ressemblent à des entailles."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Tour & Taxis, à Bruxelles, que trouve-t-on dans l’ancienne Gare Maritime ?",
+   "duree": 15,
+   "choix": [
+    "Des pavillons en bois",
+    "Une piscine",
+    "Des trains à vapeur",
+    "Une piste de karting"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le bureau Neutelings Riedijk y a glissé une petite ville en bois, terminée en 2020. Les pavillons peuvent se démonter."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce magasin bruxellois abrite le Musée des instruments. Qui l’a dessiné ?",
+   "duree": 15,
+   "choix": [
+    "Victor Horta",
+    "Ernest Blerot",
+    "Paul Hankar",
+    "Paul Saintenoy"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Old_England_facade%2C_Brussels_%28DSCF7544%29.jpg/960px-Old_England_facade%2C_Brussels_%28DSCF7544%29.jpg",
+   "credit": "Photo : Trougnouf (Benoit Brummer), CC BY 4.0, via Wikimedia Commons",
+   "info": "Old England, 1899, tout en fer et en verre. Le Musée des instruments de musique (MIM) s’y est installé en 2000."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte burkinabè a reçu le prix Pritzker en 2022 ?",
+   "duree": 15,
+   "choix": [
+    "Hassan Fathy",
+    "David Adjaye",
+    "Balkrishna Doshi",
+    "Francis Kéré"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "C’est le premier Africain récompensé. Il a commencé par l’école de son village, Gando, construite en terre avec les habitants."
+  },
+  {
+   "type": "quiz",
+   "texte": "Au Canada, on surnomme ces tours « Marilyn Monroe ». Qui les a dessinées ?",
+   "duree": 15,
+   "choix": [
+    "Frank Gehry",
+    "Ma Yansong",
+    "Jeanne Gang",
+    "Moshe Safdie"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Absolute_Towers_Mississauga._South-west_view.jpg/960px-Absolute_Towers_Mississauga._South-west_view.jpg",
+   "credit": "Photo : Sarbjit Bahga, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Absolute World, à Mississauga, près de Toronto (2012). Chaque étage tourne un peu par rapport à celui du dessous."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte égyptien a remis à l’honneur la terre crue et les voûtes ?",
+   "duree": 15,
+   "choix": [
+    "Imhotep",
+    "Moshe Safdie",
+    "Hassan Fathy",
+    "Sinan"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Dans les années 1940, il a bâti le village de New Gourna, près de Louxor, avec des techniques anciennes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Tuyaux et ascenseurs à l’extérieur : de qui est cette tour de Londres ?",
+   "duree": 15,
+   "choix": [
+    "James Stirling",
+    "Norman Foster",
+    "Richard Rogers",
+    "Jean Nouvel"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Lloyds_building_taken_2011.jpg",
+   "credit": "Photo : Stephen Richards, CC BY-SA 2.0, via Wikimedia Commons",
+   "info": "Le Lloyd’s Building (1986). Rogers avait déjà sorti les tuyaux au Centre Pompidou, avec Renzo Piano."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle ville indienne Le Corbusier a-t-il aidé à créer ?",
+   "duree": 15,
+   "choix": [
+    "Mumbai",
+    "Chandigarh",
+    "Calcutta",
+    "Jaipur"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Dans les années 1950, il en trace le plan et dessine ses grands bâtiments. L’emblème de la ville est une main ouverte."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un éclat de verre de 310 mètres, à Londres. Qui l’a dessiné ?",
+   "duree": 15,
+   "choix": [
+    "Moshe Safdie",
+    "Norman Foster",
+    "Richard Rogers",
+    "Renzo Piano"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/The_Shard_at_sunset_2017_%28cropped%29.jpg/960px-The_Shard_at_sunset_2017_%28cropped%29.jpg",
+   "credit": "Photo : Colin, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "The Shard a été inauguré en 2012. Renzo Piano raconte l’avoir d’abord croqué au dos d’un menu de restaurant."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que récupère Rotor, à Bruxelles, dans les bâtiments qu’on va démolir ?",
+   "duree": 15,
+   "choix": [
+    "Des vieux plans",
+    "Des meubles volés",
+    "Du cuivre à fondre",
+    "Des matériaux à réutiliser"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Carrelages, portes, lampes, éviers : tout est démonté, nettoyé et revendu. On parle de « réemploi »."
+  },
+  {
+   "type": "quiz",
+   "texte": "En Suède, cette tour tourne sur elle-même. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Snøhetta",
+    "Santiago Calatrava",
+    "Jeanne Gang",
+    "Bjarke Ingels"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Turning_Torso2.jpg/960px-Turning_Torso2.jpg",
+   "credit": "Photo : Amjad Sheikh, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Turning Torso (2005), à Malmö, pivote d’un quart de tour entre le bas et le haut. Elle vient d’une sculpture de Calatrava."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle capitale, vue du ciel, a la forme d’un avion ?",
+   "duree": 15,
+   "choix": [
+    "Astana",
+    "Brasilia",
+    "Ottawa",
+    "Canberra"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "L’urbaniste Lúcio Costa en a dessiné le plan en 1957. La ville est inscrite au patrimoine mondial depuis 1987."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une maison de verre au bord d’une rivière, près de Chicago. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Richard Neutra",
+    "Marcel Breuer",
+    "Philip Johnson",
+    "Ludwig Mies van der Rohe"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Farnsworth_House_by_Mies_Van_Der_Rohe_-_exterior-8.jpg/1280px-Farnsworth_House_by_Mies_Van_Der_Rohe_-_exterior-8.jpg",
+   "credit": "Photo : Victor Grigas, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "La maison Farnsworth (1951). Posée sur des poteaux d’acier, elle est belle… mais sa propriétaire, Edith Farnsworth, s’y sentait observée."
+  }
+ ]
+}

@@ -11,7 +11,7 @@ import { DE_BASE, pack, famille, membres, nomDe, chargerPacks } from './packs/ch
 import { connu, trouver } from './packs/connus.js';
 import { GROUPES } from './packs/reglages.js';
 import { TENUES_LIEU, pourLeLieu, pourLeCours } from './packs/tenues-lieu.js';
-import { MOODS, SUPERS } from './moods.js';
+import { MOODS, SUPERS, MAX_FAVORIS, basculerFavori, enTete, lireFavoris } from './moods.js';
 import { chargerSupers } from './avatar/perso.js';
 import { jouer, voix, couperVoix, reveiller, prechauffer, bruitages, manieres, son } from './son.js';
 import { boutonSon } from './reglages.js';
@@ -59,7 +59,7 @@ function agrandir() {
   const tourner = (sens) => { jouer('clic'); vibrer(8); cote.textContent = COTES[vitrine.tourner(sens)]; }, fleche = (sens, i, t) => h('button.pastille', { type: 'button', 'aria-label': t, title: t, onclick: () => tourner(sens) }, ico(i)), touche = (e) => { if (e.key === 'Escape') retour(); else if (e.key === 'ArrowLeft') tourner(-1); else if (e.key === 'ArrowRight') tourner(1); };
   // Ici on essaie : pas d'attente, le mood touché remplace aussitôt celui qui joue, son compris
   const essai = (jouerIci, dessin, nom, c = '') => h('button.mood', { type: 'button', class: c, onclick: (e) => { vibrer(10); couperVoix(); vitrine.perso.finirMood(); jouerIci(); e.currentTarget.parentElement.querySelectorAll('.lance').forEach((b) => b.classList.remove('lance')); e.currentTarget.classList.add('lance'); } }, dessin, h('span', {}, nom));
-  const essais = h('div.essais', { role: 'group', 'aria-label': 'Essayer un mood' }, [[TIC, 'mood'], [BIS, 'aura'], [SALUT, 'main']].map(([[q, t], i]) => essai(() => vitrine.perso.faire(q), ico(i), nomGeste(t))), enSobre() ? REACTIONS.map(([id, t, i]) => essai(() => vitrine.perso.mood(id), ico(i), t)) : [mesSupers().map((id) => essai(() => vitrine.perso.mood(id), image(id), SUPERS[id].nom, 'or')), Object.entries(MOODS).map(([id, x]) => essai(() => vitrine.perso.mood(id), image(id), x.nom))]);
+  const essais = h('div.essais', { role: 'group', 'aria-label': 'Essayer un mood' }, [[TIC, 'mood'], [BIS, 'aura'], [SALUT, 'main']].map(([[q, t], i]) => essai(() => vitrine.perso.faire(q), ico(i), nomGeste(t))), enSobre() ? REACTIONS.map(([id, t, i]) => essai(() => vitrine.perso.mood(id), ico(i), t)) : enTete([...mesSupers(), ...Object.keys(MOODS)], moodsAimes).map((id) => essai(() => vitrine.perso.mood(id), [image(id), moodsAimes.includes(id) && h('i.aime', {}, ico('coeurplein'))], nomMood(id), Object.hasOwn(SUPERS, id) ? 'or' : '')));
   const suivre = setInterval(() => { vitrine.recul = vitrine.perso.humeur ? 1.45 : 1.16; if (!vitrine.perso.humeur && !vitrine.perso.geste) essais.querySelector('.lance')?.classList.remove('lance'); if (vitrine.but === null) cote.textContent = COTES[((Math.round(vitrine.angle / (Math.PI / 2)) % 4) + 4) % 4]; }, 200); // tourné au doigt, le mot suit aussi
   // Retour aux personnages sans quitter le plein écran : la liste monte par-dessus, on en touche un et il prend la scène
   const titre = h('b', {}, PERSONNAGES[fiche.p].nom), liste = h('div.zoom-liste', { hidden: true, onclick: (e) => { if (e.target.closest('.vignette:not(.close)')) ouvrir(false); } }), autre = pastille('personnes', 'Choisir un autre personnage', () => ouvrir(liste.hidden)), retour = () => (liste.hidden ? finZoom?.() : ouvrir(false));
@@ -215,7 +215,10 @@ const gestes = (c = 'si-mood') => { setTimeout(reposer); return h('div.emotes', 
 const jouerMood = (id) => envoyerMood({ t: 'mood', q: id }, () => vitrine.perso.mood(id, { fort: !!vue?.fort }));
 const image = (id) => h('img', { src: `img/moods/${id}.webp`, alt: '', loading: 'lazy', decoding: 'async', onerror: (x) => x.target.remove() });
 const mesSupers = () => Object.keys(SUPERS).filter((id) => acquis.has(`mood:${id}`)); let neufs = new Set();
-const boutonMood = (id, nom, c = '') => h('button.mood', { type: 'button', class: c, onclick: (e) => { if (!jouerMood(id)) return; neufs.delete(id); e.currentTarget.classList.add('lance'); } }, image(id), h('span', {}, nom));
+// Les moods favoris restent sur ce GSM d'une partie à l'autre. Un super mood n'y paraît que si on l'a gagné, et si la partie les accepte.
+let moodsAimes = []; try { moodsAimes = lireFavoris(JSON.parse(lire('kwizz-moods'))); } catch { /* aucun encore */ }
+const nomMood = (id) => (MOODS[id] || SUPERS[id]).nom, moodsEnTete = () => moodsAimes.filter((id) => Object.hasOwn(MOODS, id) || (vue?.supers !== false && acquis.has(`mood:${id}`)));
+const boutonMood = (id, nom, c = '') => h('button.mood', { type: 'button', class: c, onclick: (e) => { if (!jouerMood(id)) return; neufs.delete(id); e.currentTarget.classList.add('lance'); } }, image(id), h('span', {}, nom), c.includes('prefere') && h('i.aime', {}, ico('coeurplein')));
 // La collection : ce qu'on a gagné, et le défi à relever pour chaque scène encore fermée
 function collection() {
   const L = mesSupers(), reste = Object.keys(SUPERS).filter((id) => !L.includes(id)); neufs.forEach((id) => L.sort((a) => (a === id ? -1 : 0)));
@@ -224,9 +227,21 @@ function collection() {
 // Style sobre : six réactions, dessinées au trait. Une pièce les joue avec un geste et un anneau de lumière.
 const REACTIONS = [['bravo', 'Bravo', 'coche'], ['joie', 'Satisfaction', 'sourire'], ['idee', 'Une idée', 'ampoule'], ['question', 'Une question', 'bulle'], ['reflexion', 'À réfléchir', 'sablier'], ['fierte', 'Fierté', 'etoile']];
 const reactions = (classe) => { const e = h('div.moods.reactions', { role: 'group', 'aria-label': 'Envoyer une réaction', class: classe }, REACTIONS.map(([id, t, i]) => h('button.mood', { type: 'button', onclick: (x) => { if (jouerMood(id)) x.currentTarget.classList.add('lance'); } }, ico(i), h('span', {}, t)))); setTimeout(reposer); return [jauge(), e]; };
+// Le choix des favoris : tous les moods, un cœur chacun. Rien ne part au grand écran d'ici.
+function choisirMoods() {
+  const compte = h('p.compte', { role: 'status' }), cases = [...Object.keys(MOODS), ...mesSupers()].map((id) => [id, h('button.mood', { type: 'button', class: Object.hasOwn(SUPERS, id) ? 'or' : '', onclick: () => toucher(id) }, image(id), h('span', {}, nomMood(id)), h('i.aime'))]);
+  const dire = () => { const n = moodsAimes.length; compte.textContent = n === MAX_FAVORIS ? `${n} sur ${MAX_FAVORIS} : retire un cœur pour changer.` : `${n} sur ${MAX_FAVORIS}`; cases.forEach(([id, b]) => { const oui = moodsAimes.includes(id); b.setAttribute('aria-pressed', String(oui)); b.lastChild.replaceChildren(ico(oui ? 'coeurplein' : 'coeur')); }); };
+  const toucher = (id) => { const l = basculerFavori(moodsAimes, id); if (!l) { vibrer(8); compte.classList.remove('encore'); void compte.offsetWidth; compte.classList.add('encore'); return; } jouer(l.length > moodsAimes.length ? 'pop' : 'clic'); vibrer(12); moodsAimes = l; ecrire('kwizz-moods', JSON.stringify(l)); dire(); };
+  dire(); feuillet('Mes moods favoris', [h('p.aide', {}, 'Touche tes préférés : ils passent en premier dans ta liste.'), compte, h('div.collection-choix', {}, cases.map(([, b]) => b))], { surFermer: () => { document.querySelectorAll('.moods:not(.reactions)').forEach((e) => { e.replaceChildren(...rangeeMoods()); e.scrollLeft = 0; }); reposer(); } });
+}
+// La rangée : les favoris, les deux cases qui ouvrent une feuille, les super moods tout juste gagnés, puis les autres
+function rangeeMoods() {
+  const A = moodsEnTete(), or = (id) => (Object.hasOwn(SUPERS, id) ? 'or ' : ''), caseFeuille = (c, i, t, n, max, ouvrir) => h('button.mood.tous', { type: 'button', class: c, onclick: ouvrir }, ico(i), h('span', {}, t), h('small', {}, `${n} sur ${max}`));
+  return [...A.map((id) => boutonMood(id, nomMood(id), `${or(id)}prefere`)), caseFeuille('choisir', 'coeurplein', 'Mes favoris', moodsAimes.length, MAX_FAVORIS, choisirMoods), ...(vue?.supers !== false ? [caseFeuille('or', 'cadeau', 'Super moods', mesSupers().length, Object.keys(SUPERS).length, collection), ...[...neufs].reverse().filter((id) => !A.includes(id)).map((id) => boutonMood(id, SUPERS[id].nom, 'or neuf'))] : []), ...Object.keys(MOODS).filter((id) => !A.includes(id)).map((id) => boutonMood(id, MOODS[id].nom))];
+}
 function moods(classe = '') {
   if (enSobre()) return reactions(classe);
-  const e = h('div.moods', { role: 'group', 'aria-label': 'Montre ton mood', class: classe }, vue?.supers !== false && [h('button.mood.or.tous', { type: 'button', onclick: collection }, ico('cadeau'), h('span', {}, 'Super moods'), h('small', {}, `${mesSupers().length} sur ${Object.keys(SUPERS).length}`)), [...neufs].reverse().map((id) => boutonMood(id, SUPERS[id].nom, 'or neuf'))], Object.entries(MOODS).map(([id, m]) => boutonMood(id, m.nom))); setTimeout(reposer); return [jauge(), e];
+  const e = h('div.moods', { role: 'group', 'aria-label': 'Montre ton mood', class: classe }, rangeeMoods()); setTimeout(reposer); return [jauge(), e];
 }
 const TIC = ['tic', 'Mon tic'], BIS = ['bis', 'Mon show'], SALUT = ['salut', 'Saluer'], nomGeste = (t) => (enSobre() ? { 'Mon tic': 'Pivoter', 'Mon show': 'Tour complet' }[t] || t : t);
 function salon() {

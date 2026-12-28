@@ -1,0 +1,426 @@
+{
+ "id": "architecture-5",
+ "titre": "Architecture - Partie 5",
+ "sujet": "25 questions d’architecture : des bâtiments du monde entier à reconnaître, et les secrets de ceux qui les imaginent",
+ "decor": "atelierarchi",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "architectes",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "À Saint-Louis, aux États-Unis, qui a dessiné cette arche de 192 mètres ?",
+   "duree": 15,
+   "choix": [
+    "Eero Saarinen",
+    "Frank Lloyd Wright",
+    "Philip Johnson",
+    "Buckminster Fuller"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/St_Louis_night_expblend_cropped.jpg/1280px-St_Louis_night_expblend_cropped.jpg",
+   "credit": "Photo : Daniel Schwen et fetchcomms, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "La Gateway Arch est aussi large que haute. De petites cabines montent jusqu’au sommet, à l’intérieur de l’arche."
+  },
+  {
+   "type": "quiz",
+   "texte": "On l’appelle « la cathédrale du rail ». Dans quelle ville est cette gare ?",
+   "duree": 15,
+   "choix": [
+    "Liège",
+    "Anvers",
+    "Gand",
+    "Bruges"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/BEL_Antwerpen%2C_Antwerpen-Centraal_014.jpg/1280px-BEL_Antwerpen%2C_Antwerpen-Centraal_014.jpg",
+   "credit": "Photo : wuppertaler, CC BY 4.0, via Wikimedia Commons",
+   "info": "Anvers-Central, inaugurée en 1905, est l’œuvre de Louis Delacenserie. Ses trains circulent sur plusieurs étages."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Vancouver, cette tour est plus large en haut qu’en bas. De qui est-elle ?",
+   "duree": 15,
+   "choix": [
+    "Jeanne Gang",
+    "Bjarke Ingels",
+    "Thomas Heatherwick",
+    "Norman Foster"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Vancouver_House_-_22.jpg/960px-Vancouver_House_-_22.jpg",
+   "credit": "Photo : Haatu, CC BY 2.0, via Wikimedia Commons",
+   "info": "Vancouver House (2020). Un pont passe tout près : la tour s’élargit quand elle le dépasse."
+  },
+  {
+   "type": "ordre",
+   "texte": "Du plus ancien au plus récent : range ces monuments.",
+   "duree": 40,
+   "choix": [
+    "La pyramide de Djéser",
+    "Le Parthénon",
+    "Notre-Dame de Paris",
+    "Le palais de justice de Bruxelles"
+   ],
+   "info": "Environ 2650 avant notre ère, Ve siècle avant notre ère, chantier dès 1163, et 1883 : plus de 4 500 ans d’architecture."
+  },
+  {
+   "type": "quiz",
+   "texte": "À São Paulo, qui a suspendu ce musée à deux poutres rouges ?",
+   "duree": 15,
+   "choix": [
+    "Oscar Niemeyer",
+    "Paulo Mendes da Rocha",
+    "Roberto Burle Marx",
+    "Lina Bo Bardi"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_05.jpg/1280px-Vista_a%C3%A9rea_de_la_Avenida_Paulista_de_S%C3%A3o_Paulo_05.jpg",
+   "credit": "Photo : ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le MASP a ouvert en 1968. Dessous, plus de 70 mètres sans colonne servent de place publique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel architecte a dessiné les Serres royales de Laeken ?",
+   "duree": 15,
+   "choix": [
+    "Victor Horta",
+    "Alphonse Balat",
+    "Joseph Poelaert",
+    "Paul Saintenoy"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Construites pour Léopold II à partir des années 1870. Le jeune Victor Horta a travaillé dans son bureau."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Vienne, des arbres sortent par les fenêtres de cet immeuble. De qui est-il ?",
+   "duree": 15,
+   "choix": [
+    "Hundertwasser",
+    "Otto Wagner",
+    "Adolf Loos",
+    "Josef Hoffmann"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Wien_-_Hundertwasserhaus_%2803%29.JPG/960px-Wien_-_Hundertwasserhaus_%2803%29.JPG",
+   "credit": "Photo : C.Stadler/Bwag, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Ce peintre détestait les lignes droites : ici, même certains sols ondulent. Les arbres sont des « arbres locataires »."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Abu Dhabi, comment Jean Nouvel crée-t-il une « pluie de lumière » ?",
+   "duree": 15,
+   "choix": [
+    "Avec des miroirs",
+    "Avec des bougies",
+    "Avec un dôme percé d’étoiles",
+    "Avec des lasers"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Au Louvre Abu Dhabi (2017), le soleil traverse huit couches de métal, comme entre des feuilles de palmier."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dessiné ces galeries couvertes de Bruxelles, ouvertes en 1847 ?",
+   "duree": 15,
+   "choix": [
+    "Jean-Pierre Cluysenaer",
+    "Victor Horta",
+    "Alphonse Balat",
+    "Joseph Poelaert"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Galeries_Royales_Saint-Hubert_%28Brussels%29_-_Interior_view_of_the_Italianate_arcade_with_a_glass-paned_barrel-vaulted_roof_%283%29.jpg/1280px-Galeries_Royales_Saint-Hubert_%28Brussels%29_-_Interior_view_of_the_Italianate_arcade_with_a_glass-paned_barrel-vaulted_roof_%283%29.jpg",
+   "credit": "Photo : iMahesh, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Les Galeries royales Saint-Hubert. En 1896, on y a montré les films des frères Lumière."
+  },
+  {
+   "type": "quiz",
+   "texte": "En 1958, pour quelle marque Le Corbusier signe-t-il un pavillon à Bruxelles ?",
+   "duree": 15,
+   "choix": [
+    "Sabena",
+    "Solvay",
+    "Philips",
+    "Côte d’Or"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Pendant l’Expo 58, on y jouait le « Poème électronique » d’Edgard Varèse. Iannis Xenakis a dessiné les formes du pavillon."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette lanterne de Bruxelles accueille les sommets européens. Qui l’a dessinée ?",
+   "duree": 15,
+   "choix": [
+    "Philippe Samyn",
+    "Luc Schuiten",
+    "Jean Nouvel",
+    "Norman Foster"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Europa_building_February_2016_%28cropped%29.jpg",
+   "credit": "Photo : Samyn and Partners, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Le bâtiment Europa. Sa façade réunit d’anciens châssis de fenêtres en bois venus de toute l’Union européenne."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Ixelles, à quoi compare-t-on le bâtiment de la place Flagey ?",
+   "duree": 15,
+   "choix": [
+    "À un paquebot",
+    "À un piano",
+    "À un gâteau",
+    "À une baleine"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Il a été construit dans les années 1930 pour la radio nationale, par Joseph Diongre. Ses studios ont un son réputé."
+  },
+  {
+   "type": "quiz",
+   "texte": "À New York, sur quoi ce parc est-il posé, au-dessus de l’eau ?",
+   "duree": 15,
+   "choix": [
+    "Un vieux navire",
+    "Des bouées",
+    "Des tulipes de béton",
+    "Un iceberg"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Little_Island_at_Pier_55.jpg/1280px-Little_Island_at_Pier_55.jpg",
+   "credit": "Photo : Praneeth Thalla, CC BY-SA 4.0, via Wikimedia Commons",
+   "info": "Little Island (2021), de Thomas Heatherwick : 132 grands pots de béton portent le jardin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle BD belge imagine des villes à l’architecture fantastique ?",
+   "duree": 15,
+   "choix": [
+    "Les Cités obscures",
+    "Largo Winch",
+    "Boule et Bill",
+    "Les Schtroumpfs"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "François Schuiten la dessine avec Benoît Peeters. Son frère Luc, architecte, rêve de villes végétales."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quatre façades identiques, près de Vicence. De qui est cette villa ?",
+   "duree": 15,
+   "choix": [
+    "Michel-Ange",
+    "Filippo Brunelleschi",
+    "Le Bernin",
+    "Andrea Palladio"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Larotonda2009.JPG",
+   "credit": "Photo : Marco Bagarella, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "La Villa Rotonda, XVIe siècle. Son style, le palladianisme, a gagné l’Angleterre puis les États-Unis."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville est né Victor Horta ?",
+   "duree": 15,
+   "choix": [
+    "Namur",
+    "Bruxelles",
+    "Liège",
+    "Gand"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il est né en 1861. Sa maison et son atelier, à Saint-Gilles, sont devenus le musée Horta."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Istanbul, qui a construit cette mosquée pour Soliman le Magnifique ?",
+   "duree": 15,
+   "choix": [
+    "Isidore de Milet",
+    "Ustad Ahmad Lahori",
+    "Sinan",
+    "Vitruve"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg/1280px-S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg",
+   "credit": "Photo : Hunanuk, CC0, via Wikimedia Commons",
+   "info": "La Süleymaniye est terminée en 1557. Architecte en chef de l’Empire ottoman, Sinan a dirigé plus de 300 constructions."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel pays veut bâtir « The Line », une ville tout en ligne droite ?",
+   "duree": 15,
+   "choix": [
+    "Le Canada",
+    "Le Japon",
+    "L’Australie",
+    "L’Arabie saoudite"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Le projet annonçait 170 kilomètres de long et 200 mètres de large, dans le désert. Il a depuis été fortement réduit."
+  },
+  {
+   "type": "quiz",
+   "texte": "Au Vatican, qui a dessiné ces colonnes qui ouvrent les bras ?",
+   "duree": 15,
+   "choix": [
+    "Bramante",
+    "Borromini",
+    "Michel-Ange",
+    "Le Bernin"
+   ],
+   "bonnes": [
+    3
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/St_Peter%27s_Square%2C_Vatican_City_-_April_2007.jpg/1280px-St_Peter%27s_Square%2C_Vatican_City_-_April_2007.jpg",
+   "credit": "Photo : Diliff, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "284 colonnes sur quatre rangs. Depuis deux points précis de la place Saint-Pierre, on n’en voit plus qu’un seul rang."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville est né Frank Gehry ?",
+   "duree": 15,
+   "choix": [
+    "Prague",
+    "Bilbao",
+    "Toronto",
+    "Los Angeles"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Né en 1929 au Canada, il est mort en décembre 2025, à 96 ans. Enfant, il bâtissait des villes avec des chutes de bois de la quincaillerie de son grand-père."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Lisbonne, on se promène sur le toit de ce musée. Quelle architecte ?",
+   "duree": 15,
+   "choix": [
+    "Zaha Hadid",
+    "Jeanne Gang",
+    "Amanda Levete",
+    "Odile Decq"
+   ],
+   "bonnes": [
+    2
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Exterior_of_Museu_de_Arte%2C_Arquitetura_e_Tecnologia_67.jpg/1280px-Exterior_of_Museu_de_Arte%2C_Arquitetura_e_Tecnologia_67.jpg",
+   "credit": "Photo : Kent Wang, CC BY 4.0, via Wikimedia Commons",
+   "info": "Le MAAT (2016), au bord du Tage. Sa façade ondulée compte près de 15 000 carreaux de céramique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle est la plus haute tour du monde ?",
+   "duree": 15,
+   "choix": [
+    "Le Burj Khalifa",
+    "L’Empire State Building",
+    "Taipei 101",
+    "La tour de Shanghai"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle mesure 828 mètres, à Dubaï. L’architecte est l’Américain Adrian Smith."
+  },
+  {
+   "type": "quiz",
+   "texte": "Après le grand incendie de Londres, qui a rebâti cette cathédrale ?",
+   "duree": 15,
+   "choix": [
+    "Christopher Wren",
+    "Inigo Jones",
+    "John Nash",
+    "William Morris"
+   ],
+   "bonnes": [
+    0
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/St_Pauls_aerial_%28cropped%29.jpg/1280px-St_Pauls_aerial_%28cropped%29.jpg",
+   "credit": "Photo : Mark Fosh, CC BY 2.0, via Wikimedia Commons",
+   "info": "Saint-Paul est terminée vers 1710. Wren, qui était aussi astronome, a reconstruit une cinquantaine d’églises de la ville."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui est la première femme à avoir reçu le prix Pritzker, en 2004 ?",
+   "duree": 15,
+   "choix": [
+    "Odile Decq",
+    "Kazuyo Sejima",
+    "Zaha Hadid",
+    "Lina Bo Bardi"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Née à Bagdad, elle a étudié les mathématiques avant l’architecture. On la surnommait « la reine de la courbe »."
+  },
+  {
+   "type": "quiz",
+   "texte": "À Versailles, qui a dessiné la galerie des Glaces ?",
+   "duree": 15,
+   "choix": [
+    "André Le Nôtre",
+    "Jules Hardouin-Mansart",
+    "Louis Le Vau",
+    "Claude Perrault"
+   ],
+   "bonnes": [
+    1
+   ],
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Chateau_Versailles_Galerie_des_Glaces.jpg/1280px-Chateau_Versailles_Galerie_des_Glaces.jpg",
+   "credit": "Photo : Myrabella, CC BY-SA 3.0, via Wikimedia Commons",
+   "info": "357 miroirs, un luxe incroyable vers 1680. Charles Le Brun a peint le plafond."
+  }
+ ]
+}

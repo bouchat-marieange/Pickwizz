@@ -1,0 +1,505 @@
+{
+ "id": "stylisme-5",
+ "titre": "Stylisme - Partie 5",
+ "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+ "decor": "fashionweek",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "mode",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Des drones remplacent les mannequins pour montrer les sacs. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Dolce & Gabbana",
+    "Prada",
+    "Gucci",
+    "Coperni"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=iq9r96m_nE8",
+    "debut": 4.2,
+    "fin": 8,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "John Dey « Dolce & Gabbana used drones to carry handbags down the runway », via YouTube",
+   "info": "Février 2018, à Milan. On a prié le public de couper son wifi : le défilé a commencé très en retard."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans quelle ville Yves Saint Laurent a-t-il sauvé un jardin bleu ?",
+   "duree": 15,
+   "choix": [
+    "Tunis",
+    "Venise",
+    "Marrakech",
+    "Grenade"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Avec Pierre Bergé, il achète le jardin Majorelle en 1980, pour éviter qu’on y construise un hôtel."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une plage et un ponton reconstruits à New York. Quelle marque américaine ?",
+   "duree": 15,
+   "choix": [
+    "Ralph Lauren",
+    "Calvin Klein",
+    "Michael Kors",
+    "Tommy Hilfiger"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=UCLQ-FCf6do",
+    "debut": 50,
+    "fin": 62,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Pier 36 NYC « Tommy Hilfiger Fashion Show at Pier 36 », via YouTube",
+   "info": "Printemps 2016. Pour le final, tout le monde défile les pieds dans l’eau."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel peintre a inspiré à Saint Laurent des robes à carrés de couleur, en 1965 ?",
+   "duree": 15,
+   "choix": [
+    "Piet Mondrian",
+    "René Magritte",
+    "Claude Monet",
+    "Vincent van Gogh"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Les lignes noires cachent les coutures : le tissu est assemblé morceau par morceau, comme un vitrail."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un grand anneau tourne au-dessus de robes qui ondulent. De qui est-ce ?",
+   "duree": 15,
+   "choix": [
+    "Iris van Herpen",
+    "Viktor & Rolf",
+    "Guo Pei",
+    "Hussein Chalayan"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=d8_uW2CzIKU",
+    "debut": 100,
+    "fin": 111,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « IRIS VAN HERPEN Hypnosis Fall 2019 Haute Couture Paris - Fashion Channel », via YouTube",
+   "info": "« Hypnosis », 2019. L’anneau est une sculpture mobile d’Anthony Howe, poussée par le vent."
+  },
+  {
+   "type": "quiz",
+   "texte": "En France, qui peut parler de « haute couture » ?",
+   "duree": 15,
+   "choix": [
+    "Les magasins chers",
+    "Les écoles de mode",
+    "Les maisons agréées",
+    "Tout le monde"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le terme est protégé depuis 1945. Il faut, entre autres, un atelier à Paris et des pièces faites sur mesure."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des mannequins luttent contre une tempête de neige. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Fendi",
+    "Rick Owens",
+    "Moncler",
+    "Balenciaga"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=dI_mVvVheI0",
+    "debut": 565,
+    "fin": 576,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "fashionvideos « Balenciaga winter 2022 fashion show », via YouTube",
+   "info": "Mars 2022. Demna, qui a fui la guerre en Géorgie enfant, a dédié ce défilé aux personnes réfugiées d’Ukraine."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que veut dire « prêt-à-porter » ?",
+   "duree": 15,
+   "choix": [
+    "Loué pour un soir",
+    "Déjà porté",
+    "Fait en série, par tailles",
+    "Cousu à la main"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "C’est le contraire du sur-mesure. Presque tout ce que nous achetons en magasin est du prêt-à-porter."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des robes brodées de princesse, signées par un créateur libanais. Qui est-ce ?",
+   "duree": 15,
+   "choix": [
+    "Elie Saab",
+    "Azzedine Alaïa",
+    "Guo Pei",
+    "Valentino"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=_hoZzmdof_s",
+    "debut": 716,
+    "fin": 728,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Elie Saab | Haute Couture Fall Winter 2024/2025 | Full Show », via YouTube",
+   "info": "Né à Beyrouth, il coud dès l’enfance. En 2002, Halle Berry porte une de ses robes pour recevoir son Oscar."
+  },
+  {
+   "type": "quiz",
+   "texte": "En couture, qu’est-ce qu’un patron ?",
+   "duree": 15,
+   "choix": [
+    "Un gros nœud",
+    "Le chef de l’atelier",
+    "Un bouton de réserve",
+    "Un modèle en papier"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "On pose ses morceaux sur le tissu, on trace, on coupe. Il y a un patron par taille."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des mannequins sous une table et des chaises géantes. Quel créateur new-yorkais ?",
+   "duree": 15,
+   "choix": [
+    "Marc Jacobs",
+    "Thom Browne",
+    "Ralph Lauren",
+    "Alexander Wang"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HzWHmhhwYl0",
+    "debut": 176,
+    "fin": 187,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "fashionvideos « Marc Jacobs fall 2024 fashion show », via YouTube",
+   "info": "Février 2024, pour les 40 ans de sa marque. Les meubles sont une sculpture de Robert Therrien."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui transforme le dessin de mode en patron ?",
+   "duree": 15,
+   "choix": [
+    "Le mannequin",
+    "Le ou la photographe",
+    "Le ou la modéliste",
+    "Le régisseur"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Le ou la styliste imagine, le ou la modéliste trouve comment construire le vêtement."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des tableaux décrochés du mur deviennent des robes. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Moschino",
+    "Maison Margiela",
+    "Viktor & Rolf",
+    "Schiaparelli"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=kO5YzMDIrn0",
+    "debut": 92,
+    "fin": 104,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Viktor & Rolf | Haute Couture Fall Winter 2015/2016 | Full Show », via YouTube",
+   "info": "« Wearable Art », haute couture 2015 : cadres cassés compris, chaque toile se porte et se raccroche."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans un atelier, qu’est-ce qu’une « toile » ?",
+   "duree": 15,
+   "choix": [
+    "Un tableau",
+    "Un essai en coton",
+    "Une araignée",
+    "Une nappe"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "On coud d’abord le vêtement dans un tissu simple, pour le corriger avant de couper la belle étoffe."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un public en carton dans un opéra ! Quel créateur américain, roi du costume gris ?",
+   "duree": 15,
+   "choix": [
+    "Marc Jacobs",
+    "Thom Browne",
+    "Ralph Lauren",
+    "Tom Ford"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=m_-GCyqsMSc",
+    "debut": 98,
+    "fin": 110,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "VRAI Magazine « Thom Browne Haute Couture Fall/Winter 2023 Runway | Haute Couture Week | VRAI Magazine », via YouTube",
+   "info": "Juillet 2023, à l’opéra Garnier : 2 000 silhouettes en carton occupaient les fauteuils, et le vrai public était sur scène."
+  },
+  {
+   "type": "quiz",
+   "texte": "En coulisses, qui aide les mannequins à se changer ?",
+   "duree": 15,
+   "choix": [
+    "Les habilleurs et habilleuses",
+    "Les vigiles",
+    "Les cascadeurs",
+    "Les invités"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Parfois, il y a moins d’une minute entre deux tenues. Tout est rangé dans l’ordre, avec une photo."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle maison japonaise fait danser ses mannequins dans des vêtements plissés ?",
+   "duree": 15,
+   "choix": [
+    "Comme des Garçons",
+    "Yohji Yamamoto",
+    "Issey Miyake",
+    "Kenzo"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=sc9bPdyxFxw",
+    "debut": 225,
+    "fin": 235,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "à la mode « ISSEY MIYAKE | SPRING-SUMMER 2022 », via YouTube",
+   "info": "Issey Miyake cherchait des vêtements légers et joyeux, qui bougent avec le corps."
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de temps dure en général un défilé ?",
+   "duree": 15,
+   "choix": [
+    "1 heure",
+    "10 à 15 minutes",
+    "Toute la soirée",
+    "2 heures"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Des mois de travail pour un quart d’heure ! Les invités attendent souvent plus longtemps que le défilé lui-même."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quatre top models, bras dessus bras dessous, en 1991. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Armani",
+    "Versace",
+    "Chanel",
+    "Gucci"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=9WZWjJZ_Ug0",
+    "debut": 112,
+    "fin": 124,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Videofashion « UNCUT: Iconic Super Model finale walk of the Versace Fall 1991 show (\"Freedom\") », via YouTube",
+   "info": "Linda, Cindy, Naomi et Christy marchent en mimant « Freedom! ’90 » de George Michael. L’âge d’or des top models."
+  },
+  {
+   "type": "quiz",
+   "texte": "En anglais, quel animal se cache dans le mot qui veut dire « podium » ?",
+   "duree": 15,
+   "choix": [
+    "Un cheval",
+    "Un chat",
+    "Un canard",
+    "Un tigre"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "« Catwalk » : le chemin du chat, étroit comme une corniche. On dit aussi « runway », la piste d’avion."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une tête de panthère des neiges sort de la robe ! Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Balmain",
+    "Roberto Cavalli",
+    "Versace",
+    "Schiaparelli"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=SHesYWX11Cs",
+    "debut": 128,
+    "fin": 140,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Schiaparelli « SCHIAPARELLI HAUTE COUTURE SPRING SUMMER 2023 », via YouTube",
+   "info": "Printemps 2023. La panthère, le lion et la louve viennent de « L’Enfer » de Dante. Tout est en mousse et en fausse fourrure."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel gala new-yorkais a lieu le premier lundi de mai ?",
+   "duree": 15,
+   "choix": [
+    "Le bal des débutantes",
+    "Le Met Gala",
+    "Les Oscars",
+    "Le gala des Fleurs"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Il finance le département de la mode du Metropolitan Museum. Chaque année, les tenues suivent un thème."
+  },
+  {
+   "type": "quiz",
+   "texte": "Noir, blanc et poésie sombre : quelle créatrice anversoise a fondé cette maison ?",
+   "duree": 15,
+   "choix": [
+    "Sonia Rykiel",
+    "Ann Demeulemeester",
+    "Rei Kawakubo",
+    "Marina Yee"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=UaTIkrWz4WA",
+    "debut": 328,
+    "fin": 339,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Ann Demeulemeester | Fall Winter 2023/2024 | Full Show », via YouTube",
+   "info": "Elle a quitté sa marque en 2013. Elle dessine depuis de la vaisselle et des lampes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a dirigé le Vogue américain de 1988 à 2025 ?",
+   "duree": 15,
+   "choix": [
+    "Diana Vreeland",
+    "Suzy Menkes",
+    "Grace Coddington",
+    "Anna Wintour"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Carré court et lunettes noires : elle a inspiré, dit-on, le film « Le diable s’habille en Prada »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Tout le défilé est joué par des marionnettes, public compris. Quelle marque ?",
+   "duree": 15,
+   "choix": [
+    "Dolce & Gabbana",
+    "Viktor & Rolf",
+    "Dior",
+    "Moschino"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=7dpNzuRda0Y",
+    "debut": 60,
+    "fin": 72,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Moschino | Spring Summer 2021 | Digital », via YouTube",
+   "info": "Septembre 2020 : pas de public à cause du covid. Les tenues, de 75 centimètres environ, ont été cousues comme des vraies."
+  }
+ ]
+}

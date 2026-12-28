@@ -1,0 +1,504 @@
+{
+ "id": "cinema80-1",
+ "titre": "Cinéma 80’s - Partie 1",
+ "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+ "decor": "videoclub",
+ "theme": "cinema",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "stars80",
+  "annees80",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Une voiture, une route mouillée, un compteur qui s’affole : quel film ?",
+   "duree": 15,
+   "choix": [
+    "WarGames",
+    "S.O.S. Fantômes",
+    "K 2000",
+    "Retour vers le futur"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=QyrV3UbSdDQ",
+    "debut": 100,
+    "fin": 110,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Back to the Future (1985) - Back In Time Scene | Movieclips », via YouTube",
+   "info": "À 88 miles à l’heure, soit environ 142 km/h, la DeLorean change d’époque. Le compteur d’origine s’arrêtait à 85 : l’équipe en a fabriqué un autre."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui reçoit à 21 ans l’Oscar de la meilleure actrice, pour « Les Enfants du silence » ?",
+   "duree": 15,
+   "choix": [
+    "Molly Ringwald",
+    "Marlee Matlin",
+    "Kim Basinger",
+    "Jodie Foster"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "C’est la première personne sourde à gagner un Oscar. Elle reste la plus jeune lauréate de cette catégorie."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ce crabe chef d’orchestre vient de quel dessin animé ?",
+   "duree": 15,
+   "choix": [
+    "Rox et Rouky",
+    "Oliver et Compagnie",
+    "La Petite Sirène",
+    "Basil, détective privé"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=hbpshJTI-qo",
+    "debut": 28,
+    "fin": 41,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Animation Society « The Little Mermaid Song Clip - “Under The Sea” (1989) », via YouTube",
+   "info": "Sa chanson a reçu un Oscar. Presque toutes les bulles d’air ont été dessinées à la main : il y en avait plus d’un million."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel acteur de série télé aurait dû jouer Indiana Jones ?",
+   "duree": 15,
+   "choix": [
+    "Tom Selleck",
+    "Don Johnson",
+    "Burt Reynolds",
+    "Kurt Russell"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Il était pris par le tournage de « Magnum ». Harrison Ford a été engagé quelques semaines à peine avant le premier clap."
+  },
+  {
+   "type": "quiz",
+   "texte": "Tom Cruise jongle avec les bouteilles dans quel film ?",
+   "duree": 15,
+   "choix": [
+    "Rain Man",
+    "Risky Business",
+    "Top Gun",
+    "Cocktail"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=gyAxE2vS318",
+    "debut": 28,
+    "fin": 41,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "louie1066 « Hippy Hippy Shakes - Cocktail », via YouTube",
+   "info": "Les deux acteurs se sont entraînés avec de vrais barmen avant le tournage. Bouteilles et verres ont souffert."
+  },
+  {
+   "type": "quiz",
+   "texte": "« Jean de Florette » est tiré d’un roman de quel écrivain ?",
+   "duree": 15,
+   "choix": [
+    "Marcel Pagnol",
+    "Alphonse Daudet",
+    "Frédéric Mistral",
+    "Jean Giono"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Fait rare, il avait d’abord tourné l’histoire au cinéma, en 1952, avant d’en faire un roman."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un landau dévale l’escalier d’une gare. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Cotton Club",
+    "Il était une fois en Amérique",
+    "Les Incorruptibles",
+    "Scarface"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=QJpRSf4q-hI",
+    "debut": 74,
+    "fin": 87,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Stairway Shootout - The Untouchables (8/10) Movie CLIP (1987) HD », via YouTube",
+   "info": "C’est un hommage au « Cuirassé Potemkine », un film muet de 1925."
+  },
+  {
+   "type": "quiz",
+   "texte": "« Le Dernier Empereur » a été nommé neuf fois aux Oscars. Combien en a-t-il gagné ?",
+   "duree": 15,
+   "choix": [
+    "Zéro",
+    "Neuf",
+    "Cinq",
+    "Trois"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Neuf sur neuf ! L’équipe avait pu tourner dans la Cité interdite, à Pékin, ce qui était exceptionnel."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un chasseur australien perdu dans New York : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Crocodile Dundee",
+    "Indiana Jones",
+    "Mad Max",
+    "Un prince à New York"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HxlV_hoAnXI",
+    "debut": 22,
+    "fin": 35,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Madman Films « Crocodile Dundee 4K - That's Not A Knife », via YouTube",
+   "info": "Paul Hogan, star de la télé, a coécrit le film. C’est l’un des plus grands succès de l’histoire du cinéma australien."
+  },
+  {
+   "type": "multi",
+   "texte": "Lesquels de ces films sont réalisés par Steven Spielberg ?",
+   "duree": 20,
+   "choix": [
+    "E.T. l’extra-terrestre",
+    "Les Aventuriers de l’arche perdue",
+    "Gremlins",
+    "Les Goonies"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "info": "Le piège : il a produit les deux autres, mais ne les a pas réalisés. « Gremlins » est de Joe Dante, « Les Goonies » de Richard Donner."
+  },
+  {
+   "type": "quiz",
+   "texte": "Deux frères au casino : quel film a réuni ces deux acteurs ?",
+   "duree": 15,
+   "choix": [
+    "La Couleur de l’argent",
+    "Cocktail",
+    "Rain Man",
+    "Tootsie"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=wAadouGkwMQ",
+    "debut": 18,
+    "fin": 30,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Rain Man (9/11) Movie CLIP - Let's Play Some Cards (1988) HD », via YouTube",
+   "info": "Pour préparer son rôle, Dustin Hoffman a passé des mois avec des personnes autistes et leurs familles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle star née à Bruxelles perce en 1988 avec « Bloodsport » ?",
+   "duree": 15,
+   "choix": [
+    "Matthias Schoenaerts",
+    "Benoît Poelvoorde",
+    "Jean-Claude Van Damme",
+    "Jan Decleir"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Né à Berchem-Sainte-Agathe, il s’appelle en vrai Jean-Claude Van Varenberg. Il a pratiqué le karaté et la danse classique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel film se termine par ce coup de pied en équilibre ?",
+   "duree": 15,
+   "choix": [
+    "Karaté Kid",
+    "Rocky 4",
+    "Bloodsport",
+    "Police Story"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=8cPM8DaOSFk",
+    "debut": 140,
+    "fin": 151,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Karate Kid (1984) - The Crane Kick Scene | Movieclips », via YouTube",
+   "info": "Le vieux maître Miyagi est joué par Pat Morita, un comique connu pour la télévision. Il a été nommé aux Oscars."
+  },
+  {
+   "type": "quiz",
+   "texte": "« Out of Africa » raconte la vie de quelle écrivaine ?",
+   "duree": 15,
+   "choix": [
+    "Karen Blixen",
+    "Virginia Woolf",
+    "Doris Lessing",
+    "Agatha Christie"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Une Danoise partie cultiver du café au Kenya. On lui doit aussi « Le Festin de Babette », filmé en 1987."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des pilotes en uniforme chantent dans un bar. Dans quel film ?",
+   "duree": 15,
+   "choix": [
+    "Officier et Gentleman",
+    "Police Academy",
+    "Top Gun",
+    "Cocktail"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Y7YyC3Z1dbg",
+    "debut": 36,
+    "fin": 48,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fandango (Stream) « Top Gun Movie CLIP - Lost That Lovin' Feelin' (1986) - Tom Cruise Movie », via YouTube",
+   "info": "Après le film, la marine américaine a installé des stands de recrutement à la sortie de certains cinémas."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel écrivain a inventé le langage des tribus de « La Guerre du feu » ?",
+   "duree": 15,
+   "choix": [
+    "Isaac Asimov",
+    "J. R. R. Tolkien",
+    "Anthony Burgess",
+    "Umberto Eco"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "L’auteur d’« Orange mécanique » a créé les mots. Un zoologue, Desmond Morris, s’est occupé des gestes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un tricycle dans un couloir d’hôtel vide : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Poltergeist",
+    "Elephant Man",
+    "Shining",
+    "Beetlejuice"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=CMbI7DmLCNI",
+    "debut": 20,
+    "fin": 32,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Shining (1980) - Come Play With Us Scene (2/7) | Movieclips », via YouTube",
+   "info": "Une caméra portée sur le corps, le steadicam, glisse au ras du sol derrière l’enfant. L’invention avait à peine quelques années."
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien de fois Isabelle Adjani a-t-elle reçu le César de la meilleure actrice ?",
+   "duree": 15,
+   "choix": [
+    "Cinq fois",
+    "Une fois",
+    "Sept fois",
+    "Trois fois"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "C’est un record. Le troisième, en 1989, récompense son rôle dans « Camille Claudel »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel conte plein d’humour contient ce duel à l’épée ?",
+   "duree": 15,
+   "choix": [
+    "Princess Bride",
+    "Ladyhawke",
+    "Willow",
+    "Highlander"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=rUczpTPATyU",
+    "debut": 98,
+    "fin": 111,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Princess Bride (3/12) Movie CLIP - I Am Not Left-Handed (1987) HD », via YouTube",
+   "info": "Les deux acteurs ont appris l’escrime pendant des mois. Ils font presque tout eux-mêmes, de la main droite et de la main gauche."
+  },
+  {
+   "type": "ordre",
+   "texte": "Remets ces films dans l’ordre de leur sortie.",
+   "duree": 40,
+   "choix": [
+    "L’Empire contre-attaque",
+    "E.T. l’extra-terrestre",
+    "S.O.S. Fantômes",
+    "Retour vers le futur"
+   ],
+   "info": "1980, 1982, 1984 et 1985. Une histoire de galaxie, puis de vélo, de gelée verte et de voiture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une ville immense, des flammes, des voitures volantes. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Akira",
+    "Tron",
+    "Blade Runner",
+    "Brazil"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=XxRV2ZPAYYY",
+    "debut": 212,
+    "fin": 224,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "El extranjero « Blade Runner (1982) Opening Scene Clip #1 HD », via YouTube",
+   "info": "Cette ville tient sur une table : une maquette de quelques mètres, pleine de fumée et de fibres optiques."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pour quel film Coluche reçoit-il le César du meilleur acteur en 1984 ?",
+   "duree": 15,
+   "choix": [
+    "Inspecteur la Bavure",
+    "Tchao Pantin",
+    "Banzaï",
+    "Le Maître d’école"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Un rôle grave, loin de ses sketchs. L’année suivante, il lance les Restos du Cœur."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui s’entraîne ainsi, seul dans la neige ?",
+   "duree": 15,
+   "choix": [
+    "Conan",
+    "Karaté Kid",
+    "Rocky",
+    "Rambo"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=XJPkwF-485w",
+    "debut": 80,
+    "fin": 95,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "The Better Youtuber Named Logan « Rocky Running in the Snow | Rocky IV Training Montage », via YouTube",
+   "info": "L’action se passe en Sibérie, mais les scènes de neige ont été tournées dans le Wyoming, aux États-Unis."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle est la chanson de la dernière danse de « Dirty Dancing » ?",
+   "duree": 15,
+   "choix": [
+    "(I’ve Had) The Time of My Life",
+    "She’s Like the Wind",
+    "Hungry Eyes",
+    "Be My Baby"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle a reçu l’Oscar de la meilleure chanson. « She’s Like the Wind », elle, est chantée par Patrick Swayze lui-même."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle école accepte ces élèves très maladroits ?",
+   "duree": 15,
+   "choix": [
+    "Police Academy",
+    "Top Gun",
+    "Officier et Gentleman",
+    "Taps"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=7a3vbSR4qWU",
+    "debut": 36,
+    "fin": 49,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Police Academy (1984) - Come With Me! Scene (5/9) | Movieclips », via YouTube",
+   "info": "Sept films au total, six rien que dans les années 1980 : un par an."
+  }
+ ]
+}

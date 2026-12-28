@@ -1,0 +1,498 @@
+{
+ "id": "stylisme-6",
+ "titre": "Stylisme - Partie 6",
+ "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+ "decor": "fashionweek",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "mode",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Un chemin de bois dans un champ de blé. Quelle marque ?",
+   "duree": 15,
+   "choix": [
+    "A.P.C.",
+    "Lacoste",
+    "Kenzo",
+    "Jacquemus"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=5JtvxJi3Ttg",
+    "debut": 556,
+    "fin": 567,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Jacquemus | Spring Summer 2021 | Full Show », via YouTube",
+   "info": "Juillet 2020, en pleine pandémie. Une centaine d’invités seulement, bien espacés, dans le Vexin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle plante a fait la richesse de la région de Courtrai ?",
+   "duree": 15,
+   "choix": [
+    "Le chanvre",
+    "Le coton",
+    "L’ortie",
+    "Le lin"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "On le faisait tremper dans la Lys. La Belgique est toujours réputée pour son lin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Bijoux, trous de serrure et formes étranges : quelle maison surréaliste ?",
+   "duree": 15,
+   "choix": [
+    "Moschino",
+    "Mugler",
+    "Maison Margiela",
+    "Schiaparelli"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=HWDjam3DNYE",
+    "debut": 324,
+    "fin": 336,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Schiaparelli « SCHIAPARELLI HAUTE COUTURE SPRING SUMMER 2024 », via YouTube",
+   "info": "Elsa Schiaparelli avait fermé sa maison en 1954. Elle a rouvert soixante ans plus tard, place Vendôme."
+  },
+  {
+   "type": "quiz",
+   "texte": "D’où vient la soie ?",
+   "duree": 15,
+   "choix": [
+    "D’une fleur",
+    "D’un mouton",
+    "Du cocon d’une chenille",
+    "D’une algue"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Un seul cocon de ver à soie peut donner plus de 800 mètres de fil. La Chine a longtemps gardé le secret."
+  },
+  {
+   "type": "quiz",
+   "texte": "Créatures marines et chaussures « tatou » : de qui est ce défilé ?",
+   "duree": 15,
+   "choix": [
+    "Iris van Herpen",
+    "Thierry Mugler",
+    "Alexander McQueen",
+    "John Galliano"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=-9_NsHqL0CY",
+    "debut": 496,
+    "fin": 507,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Alexander McQueen | Spring Summer 2010 Full Show | Exclusive », via YouTube",
+   "info": "« Plato’s Atlantis », printemps 2010 : son dernier défilé montré de son vivant. Lady Gaga y a lancé une chanson."
+  },
+  {
+   "type": "quiz",
+   "texte": "De quelle ville vient le mot « denim » ?",
+   "duree": 15,
+   "choix": [
+    "Denver",
+    "Dinant",
+    "Nîmes",
+    "Dinard"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "C’est la « serge de Nîmes ». Le mot « jean », lui, viendrait de Gênes, en Italie."
+  },
+  {
+   "type": "quiz",
+   "texte": "Noir, velours et lignes pures : quelle maison italienne, en haute couture ?",
+   "duree": 15,
+   "choix": [
+    "Gucci",
+    "Versace",
+    "Armani",
+    "Dolce & Gabbana"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=GH73O4zb_dc",
+    "debut": 1134,
+    "fin": 1145,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Armani Prive | Haute Couture Fall Winter 2025/2026 | Paris », via YouTube",
+   "info": "Juillet 2025 : la dernière collection couture présentée avant la mort de Giorgio Armani, en septembre."
+  },
+  {
+   "type": "quiz",
+   "texte": "En 1873, qu’ajoute-t-on au pantalon de travail pour créer le jean ?",
+   "duree": 15,
+   "choix": [
+    "Des rivets",
+    "Une doublure",
+    "Des bretelles",
+    "Un ourlet"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le tailleur Jacob Davis renforce les poches avec du cuivre. Il dépose le brevet avec Levi Strauss."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des robes faites de plaques assemblées. Quel créateur des années 1960 ?",
+   "duree": 15,
+   "choix": [
+    "Emanuel Ungaro",
+    "André Courrèges",
+    "Pierre Cardin",
+    "Paco Rabanne"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=kHiCcv5g0n8",
+    "debut": 64,
+    "fin": 75,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "British Pathé « Paco Rabanne Metal Dresses (1969 Original Footage) », via YouTube",
+   "info": "Il travaillait à la pince plutôt qu’à l’aiguille. Coco Chanel l’appelait « le métallurgiste »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce que le pied-de-poule ?",
+   "duree": 15,
+   "choix": [
+    "Une chaussure",
+    "Un motif",
+    "Un point de broderie",
+    "Une recette"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "De petites formes brisées en noir et blanc, venues des tissus de laine écossais. Dior et Chanel l’adoraient."
+  },
+  {
+   "type": "quiz",
+   "texte": "Cette robe « jungle » verte revient sur le podium. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Roberto Cavalli",
+    "Pucci",
+    "Versace",
+    "Dolce & Gabbana"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=cq7Yzp4Q4_A",
+    "debut": 1096,
+    "fin": 1108,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "World Fashion Channel « Versace spring-summer 2020 Milan fashion week », via YouTube",
+   "info": "Printemps 2020. Jennifer Lopez l’avait portée en 2000 : tant de monde a cherché la photo que Google a créé Google Images."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce que la « fast fashion » ?",
+   "duree": 15,
+   "choix": [
+    "Un magasin en ligne",
+    "Une mode produite vite et à bas prix",
+    "Une mode pour le sport",
+    "Un défilé rapide"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Des dizaines de nouveautés par semaine : pour l’environnement et pour les gens qui cousent, la facture est lourde."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un défilé dans la boue. Quelle maison a osé ?",
+   "duree": 15,
+   "choix": [
+    "Diesel",
+    "Burberry",
+    "Balenciaga",
+    "Rick Owens"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=U4JrSNr5f5Q",
+    "debut": 440,
+    "fin": 450,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Bayoucool2 « Balenciaga Spring/Summer 2023 », via YouTube",
+   "info": "Printemps 2023. L’artiste Santiago Sierra a rempli la salle de tourbe. Demna dirigeait alors la création."
+  },
+  {
+   "type": "quiz",
+   "texte": "Combien d’eau faut-il pour produire un t-shirt en coton ?",
+   "duree": 15,
+   "choix": [
+    "Environ 270 litres",
+    "Environ 5 litres",
+    "Environ 2 700 litres",
+    "Environ 27 litres"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "C’est ce qu’une personne boit en deux ans et demi, selon le WWF. L’eau sert surtout à faire pousser le coton."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des fleurs et des papillons vivants dans des jupes lumineuses. Quelle marque japonaise ?",
+   "duree": 15,
+   "choix": [
+    "Issey Miyake",
+    "Sacai",
+    "Undercover",
+    "Comme des Garçons"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=4eqJPW4zWXY",
+    "debut": 638,
+    "fin": 649,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Undercover | Spring Summer 2024 | Full Show », via YouTube",
+   "info": "Septembre 2023, par Jun Takahashi. Ces robes-terrariums éclairaient la salle à la fin du défilé."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel drame de 2013 a changé le regard sur nos vêtements ?",
+   "duree": 15,
+   "choix": [
+    "L’incendie d’un musée",
+    "L’effondrement du Rana Plaza",
+    "Une tempête à Milan",
+    "Une grève à Paris"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Au Bangladesh, cet immeuble d’ateliers textiles s’écroule : plus de 1 100 morts. Des accords de sécurité ont suivi."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un défilé sur la Grande Muraille de Chine. Quelle maison italienne ?",
+   "duree": 15,
+   "choix": [
+    "Gucci",
+    "Prada",
+    "Versace",
+    "Fendi"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=fQ3eeWi-4vA",
+    "debut": 432,
+    "fin": 444,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "TeamAudasee « Fendi - Great Wall of China Fashion Show 2007 », via YouTube",
+   "info": "Octobre 2007 : 88 mannequins, un chiffre porte-bonheur en Chine, et un podium de 88 mètres."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce que l’« upcycling » ?",
+   "duree": 15,
+   "choix": [
+    "Louer une robe",
+    "Copier une marque",
+    "Laver à froid",
+    "Faire mieux avec du vieux"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "En français, on dit « surcyclage ». Martin Margiela faisait déjà des vestes avec de vieux gants ou des foulards."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des robes de princesse avec des messages géants. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Off-White",
+    "Vetements",
+    "Moschino",
+    "Viktor & Rolf"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=6Txg25u_KTM",
+    "debut": 96,
+    "fin": 106,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Viktor & Rolf | Haute Couture Spring Summer 2019 | Full Show », via YouTube",
+   "info": "Haute couture printemps 2019. « No photos please », disait l’une d’elles… Les photos ont envahi Internet."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un tissu « tartan », c’est quoi ?",
+   "duree": 15,
+   "choix": [
+    "Un tissu transparent",
+    "Un tissu doré",
+    "Un tissu écossais à carreaux",
+    "Un tissu à pois"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "En Écosse, beaucoup de clans ont le leur. Un registre officiel en compte des milliers."
+  },
+  {
+   "type": "quiz",
+   "texte": "Du sable et de vraies vagues dans le Grand Palais. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Dior",
+    "Lacoste",
+    "Chanel",
+    "Hermès"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Nsuup9cmh8Q",
+    "debut": 690,
+    "fin": 701,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "CHANEL « The Spring-Summer 2019 Ready-to-Wear Show — CHANEL Shows », via YouTube",
+   "info": "Printemps 2019. Les mannequins marchent pieds nus au bord de l’eau, chaussures à la main."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pendant un défilé, qui s’assied au « front row » ?",
+   "duree": 15,
+   "choix": [
+    "Les couturières",
+    "Les invités les plus importants",
+    "Le public qui paie",
+    "Les photographes"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "C’est le premier rang : presse, acheteurs, vedettes. Les photographes, eux, sont au bout du podium."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un bloc opératoire… et des mannequins qui portent leur propre tête. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Prada",
+    "Gucci",
+    "Versace",
+    "Moschino"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=rTiziX53Czc",
+    "debut": 75,
+    "fin": 86,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Gucci | Fall Winter 2018/2019 Full Fashion Show | Exclusive », via YouTube",
+   "info": "Automne 2018, par Alessandro Michele. Les fausses têtes ont demandé des mois de travail à un atelier d’effets spéciaux."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel Belge formé à La Cambre crée pour Chanel depuis 2025 ?",
+   "duree": 15,
+   "choix": [
+    "Raf Simons",
+    "Olivier Theyskens",
+    "Matthieu Blazy",
+    "Anthony Vaccarello"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Né à Paris, franco-belge, il était avant chez Bottega Veneta. Son premier défilé Chanel a eu lieu en octobre 2025."
+  },
+  {
+   "type": "multi",
+   "texte": "Qui a étudié la mode à Anvers ?",
+   "duree": 20,
+   "choix": [
+    "Dries Van Noten",
+    "Ann Demeulemeester",
+    "Miuccia Prada",
+    "Valentino"
+   ],
+   "bonnes": [
+    0,
+    1
+   ],
+   "info": "Dans les années 1980, les « Six d’Anvers » louent une camionnette pour montrer leurs collections à Londres. Le succès est immédiat."
+  }
+ ]
+}

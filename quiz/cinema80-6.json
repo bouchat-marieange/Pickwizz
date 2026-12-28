@@ -1,0 +1,504 @@
+{
+ "id": "cinema80-6",
+ "titre": "Cinéma 80’s - Partie 6",
+ "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+ "decor": "videoclub",
+ "theme": "cinema",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "stars80",
+  "annees80",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "À quel héros appartient cette voiture ?",
+   "duree": 15,
+   "choix": [
+    "Superman",
+    "Mad Max",
+    "James Bond",
+    "Batman"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=-ucS3Mw0sFA",
+    "debut": 84,
+    "fin": 97,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Warner Bros. UK & Ireland « Batman - Batmobile Scene - Warner Bros. UK & Ireland », via YouTube",
+   "info": "La voiture faisait plus de six mètres de long. Elle était montée sur le châssis d’une Chevrolet Impala."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que pensait Stephen King du « Shining » de Stanley Kubrick ?",
+   "duree": 15,
+   "choix": [
+    "Il l’avait coécrit",
+    "Il ne l’a jamais vu",
+    "Il ne l’aimait pas",
+    "C’était son film préféré"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il trouvait le film trop froid. En 1997, il a écrit sa propre version pour la télévision."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle héroïne de Miyazaki vole sur cette aile blanche ?",
+   "duree": 15,
+   "choix": [
+    "Mononoké",
+    "Nausicaä",
+    "Kiki",
+    "Chihiro"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=6zhLBe319KE",
+    "debut": 24,
+    "fin": 32,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Crunchyroll Store Australia « Nausicaä of the Valley of the Wind - Official Trailer », via YouTube",
+   "info": "C’est le succès de ce film, en 1984, qui a permis de créer le studio Ghibli."
+  },
+  {
+   "type": "quiz",
+   "texte": "Pourquoi les combats de « Highlander » étaient-ils risqués pour Christophe Lambert ?",
+   "duree": 15,
+   "choix": [
+    "Il avait un bras cassé",
+    "Il était gaucher",
+    "Il avait le vertige",
+    "Il est très myope"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il ne supporte pas les lentilles. Ses partenaires devaient être très précis, et lui très attentif."
+  },
+  {
+   "type": "quiz",
+   "texte": "La mer, la nuit, un dauphin : quel film de 1988 ?",
+   "duree": 15,
+   "choix": [
+    "L’Ours",
+    "Abyss",
+    "Les Dents de la mer",
+    "Le Grand Bleu"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=OwjA_3Yqk14",
+    "debut": 10,
+    "fin": 22,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Digital Ciné « Le Grand Bleu (Version longue - 1988) - Teaser d'époque HD », via YouTube",
+   "info": "Près de 9,2 millions d’entrées en France. Jean Reno y devient célèbre dans le rôle d’Enzo."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans « Rocky 4 », quel boxeur soviétique affronte Rocky ?",
+   "duree": 15,
+   "choix": [
+    "Igor Petrov",
+    "Sergueï Orlov",
+    "Ivan Drago",
+    "Dimitri Volkov"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Dolph Lundgren, diplômé en génie chimique, frappait pour de vrai : Sylvester Stallone a fini en soins intensifs."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle petite bête mignonne vient de sortir de la boîte ?",
+   "duree": 15,
+   "choix": [
+    "Un Mogwai",
+    "Un Ewok",
+    "Un Critter",
+    "Un Fraggle"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=kgfgiLlW-yw",
+    "debut": 104,
+    "fin": 113,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Gremlins (1/6) Movie CLIP - Billy Meets Gizmo (1984) HD », via YouTube",
+   "info": "Gizmo devait devenir méchant dès le milieu du film. Steven Spielberg l’a trouvé trop attachant et l’a fait changer."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle chanson de « Top Gun » a gagné un Oscar ?",
+   "duree": 15,
+   "choix": [
+    "Take My Breath Away",
+    "Danger Zone",
+    "Great Balls of Fire",
+    "Mighty Wings"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le slow du groupe Berlin a été écrit par Giorgio Moroder, déjà récompensé trois ans plus tôt pour « Flashdance »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui sèche les cours et finit sur un char de carnaval ?",
+   "duree": 15,
+   "choix": [
+    "Ferris Bueller",
+    "Marty McFly",
+    "Daniel LaRusso",
+    "Duckie"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=vmYZ4-nAq04",
+    "debut": 60,
+    "fin": 74,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Parachute Adams « Twist and Shout | Ferris Beuler's Day Off (1986) », via YouTube",
+   "info": "Une vraie parade avait lieu ce jour-là à Chicago. Une autre a été tournée avec 10 000 personnes, attirées par une annonce à la radio."
+  },
+  {
+   "type": "multi",
+   "texte": "Quels films ont reçu l’Oscar du meilleur film ?",
+   "duree": 20,
+   "choix": [
+    "Amadeus",
+    "E.T. l’extra-terrestre",
+    "Rain Man",
+    "Top Gun"
+   ],
+   "bonnes": [
+    0,
+    2
+   ],
+   "info": "« Amadeus » en 1985, « Rain Man » en 1989. « E.T. » a été battu par « Gandhi » en 1983."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que glisse Eddie Murphy dans ce pot d’échappement ?",
+   "duree": 15,
+   "choix": [
+    "Du chewing-gum",
+    "Des bananes",
+    "Des chaussettes",
+    "Des carottes"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=6y-pdLyZPJ8",
+    "debut": 30,
+    "fin": 41,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Beverly Hills Cop (5/10) Movie CLIP - A Couple of Bananas (1984) HD », via YouTube",
+   "info": "Le rôle du « Flic de Beverly Hills » avait d’abord été proposé à Sylvester Stallone, qui voulait bien plus d’action."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui se croise pour la toute première fois dans « Qui veut la peau de Roger Rabbit » ?",
+   "duree": 15,
+   "choix": [
+    "Tintin et Astérix",
+    "Batman et Superman",
+    "Mickey et Bugs Bunny",
+    "Tom et Jerry"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Disney et Warner, grands rivaux, ont signé un accord : leurs deux vedettes devaient avoir exactement le même temps à l’écran."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel acteur choisit toujours la mauvaise chaise ?",
+   "duree": 15,
+   "choix": [
+    "Louis de Funès",
+    "Michel Blanc",
+    "Pierre Richard",
+    "Coluche"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=DW4E9iv6LmA",
+    "debut": 78,
+    "fin": 92,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "BlurayFan « La Chèvre (1/9) : Le Test de la chaise », via YouTube",
+   "info": "Dans « La Chèvre », son personnage est si malchanceux qu’on l’envoie retrouver une disparue aussi malchanceuse que lui."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle Belge gagne en 1987 l’Oscar du court métrage d’animation ?",
+   "duree": 15,
+   "choix": [
+    "Nicole Van Goethem",
+    "Marion Hänsel",
+    "Chantal Akerman",
+    "Agnès Varda"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Dans « Une tragédie grecque », trois statues en ont assez de porter leur temple sur la tête. Le film dure à peine six minutes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel héros musclé pousse cette roue ?",
+   "duree": 15,
+   "choix": [
+    "Conan le Barbare",
+    "Hercule",
+    "Mad Max",
+    "Rambo"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=z5KYZ74OAak",
+    "debut": 160,
+    "fin": 174,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "S3r3nityNow « Conan The Barbarian - The Wheel of Pain (1982 HD) », via YouTube",
+   "info": "Arnold Schwarzenegger s’est entraîné un an et demi : course, escalade, cheval, natation. Il a perdu environ 14 kilos pour le rôle."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel est le dernier film de Louis de Funès ?",
+   "duree": 15,
+   "choix": [
+    "La Soupe aux choux",
+    "L’Aile ou la Cuisse",
+    "Le Gendarme et les Gendarmettes",
+    "L’Avare"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il sort en octobre 1982, trois mois avant sa mort. L’acteur jouait le gendarme Cruchot depuis 1964."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui pilote l’avion dans cette comédie de 1980 ?",
+   "duree": 15,
+   "choix": [
+    "Un chien",
+    "Un robot",
+    "Un pilote gonflable",
+    "Un enfant"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=rQbj9uvYL8I",
+    "debut": 81,
+    "fin": 90.5,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Airplane! (2/10) Movie CLIP - Automatic Pilot (1980) HD », via YouTube",
+   "info": "« Y a-t-il un pilote dans l’avion ? » reprend presque mot pour mot un vrai film catastrophe de 1957, en version loufoque."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel compositeur italien signe « Le Professionnel » et « Mission » ?",
+   "duree": 15,
+   "choix": [
+    "Vladimir Cosma",
+    "Ennio Morricone",
+    "Vangelis",
+    "Nino Rota"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Le célèbre thème du « Professionnel », « Chi mai », existait depuis dix ans : il avait été écrit pour un autre film."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une école d’art descend danser dans la rue. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Fame",
+    "Hair",
+    "Footloose",
+    "The Blues Brothers"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=j8Ykp8zBnbI",
+    "debut": 46,
+    "fin": 57,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Trailer World « FAME Official Trailer (1980, Irene Cara, Gene Anthony Ray, Alan Parker) », via YouTube",
+   "info": "Il suit des élèves d’une école de New York, du concours d’entrée au diplôme. Une série télé a suivi."
+  },
+  {
+   "type": "ordre",
+   "texte": "Remets ces dessins animés dans l’ordre de leur sortie.",
+   "duree": 40,
+   "choix": [
+    "Rox et Rouky",
+    "Taram et le chaudron magique",
+    "Basil, détective privé",
+    "La Petite Sirène"
+   ],
+   "info": "1981, 1985, 1986 et 1989. « Taram » a coûté si cher et si peu plu que Disney a failli fermer son atelier de dessin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un pilote, une décapotable, un parachute : quel film avec Belmondo ?",
+   "duree": 15,
+   "choix": [
+    "L’Animal",
+    "Le Magnifique",
+    "L’As des as",
+    "Le Professionnel"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=8s7ibXdeZas",
+    "debut": 96,
+    "fin": 110,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "STUDIOCANAL France « L'AS DES AS - Extrait \"Prends le volant p'tit\" - Jean-Paul Belmondo », via YouTube",
+   "info": "Plus de 5 millions d’entrées en 1982. Le héros y sauve un enfant juif pendant les Jeux olympiques de Berlin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel acteur joue le méchant de « Piège de cristal », son tout premier film ?",
+   "duree": 15,
+   "choix": [
+    "Alan Rickman",
+    "Gary Oldman",
+    "Ian McKellen",
+    "Jeremy Irons"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Il venait du théâtre. Treize ans plus tard, il enfilera la cape du professeur Rogue dans « Harry Potter »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Une course de motos dans un ordinateur : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Akira",
+    "WarGames",
+    "Tron",
+    "Electric Dreams"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=LspBF-OeKgo",
+    "debut": 33,
+    "fin": 46,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Romeo Five Hotel | 4K Movie Clips and More! « TRON (1982) First Light Cycle Scene - 4K | 2160P60FPS », via YouTube",
+   "info": "C’est l’un des premiers films à utiliser autant d’images de synthèse : une quinzaine de minutes."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui joue le père d’Indiana Jones en 1989 ?",
+   "duree": 15,
+   "choix": [
+    "Gene Hackman",
+    "Roger Moore",
+    "Sean Connery",
+    "Kirk Douglas"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Dans la vraie vie, il n’a que douze ans de plus que son « fils » Harrison Ford."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ces machines géantes attaquent dans la neige. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Dune",
+    "Tron",
+    "Le Retour du Jedi",
+    "L’Empire contre-attaque"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=s5-ccUfW9eI",
+    "debut": 70,
+    "fin": 82,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Star Wars UK « Imperial walkers... from The Empire Strikes Back, Star Wars: The Digital Movie Collection », via YouTube",
+   "info": "Les marcheurs sont des maquettes animées image par image, comme des marionnettes. La neige de la maquette, c’est de la poudre."
+  }
+ ]
+}

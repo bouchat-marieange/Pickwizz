@@ -79,4 +79,8 @@ export const SUPERS = {
   micro: { nom: 'Micro lâché', d: 4.6, cri: 'content', vu: { p: 'gecko' }, defi: { t: 'Monte sur le podium à la fin', si: (j, c) => c.fin && j.rang <= 3 } },
   barbare: { nom: 'Mode barbare', d: 5.4, coup: 'ecraser', cri: 'appel', vu: { p: 'minotaure' }, defi: { t: 'Gagne la partie', si: (j, c) => c.fin && j.rang === 1 } },
 };
+// Les moods favoris : cinq au plus, rangés dans l'ordre où on les a choisis, et toujours en tête de liste
+export const MAX_FAVORIS = 5, enTete = (ids, aimes) => [...aimes.filter((x) => ids.includes(x)), ...ids.filter((x) => !aimes.includes(x))];
+export const lireFavoris = (l) => [...new Set(Array.isArray(l) ? l : [])].filter((x) => typeof x === 'string' && (Object.hasOwn(MOODS, x) || Object.hasOwn(SUPERS, x))).slice(0, MAX_FAVORIS);
+export const basculerFavori = (aimes, id) => (aimes.includes(id) ? aimes.filter((x) => x !== id) : aimes.length < MAX_FAVORIS ? [...aimes, id] : null); // null : c'est complet
 export const superDe = (x) => (x.startsWith('mood:') && Object.hasOwn(SUPERS, x.slice(5)) ? SUPERS[x.slice(5)] : null);

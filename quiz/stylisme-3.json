@@ -1,0 +1,505 @@
+{
+ "id": "stylisme-3",
+ "titre": "Stylisme - Partie 3",
+ "sujet": "25 questions sur la mode : des extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+ "decor": "fashionweek",
+ "theme": "arts",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "mode",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "tete:couronne",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Une partie d’échecs avec des mannequins comme pièces. De qui est-ce ?",
+   "duree": 15,
+   "choix": [
+    "Vivienne Westwood",
+    "Thom Browne",
+    "Alexander McQueen",
+    "Viktor & Rolf"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=5F5ol6wQzEs",
+    "debut": 750,
+    "fin": 760,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FashionStock « Alexander McQueen SS2005 - “It’s Only a Game” | Iconic Chessboard Runway Show | Fashion Archives », via YouTube",
+   "info": "« It’s Only a Game », printemps 2005 : une voix de robot annonce les coups et les pièces se déplacent."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel créateur a fourni à Steve Jobs ses cols roulés noirs ?",
+   "duree": 15,
+   "choix": [
+    "Calvin Klein",
+    "Yohji Yamamoto",
+    "Issey Miyake",
+    "Giorgio Armani"
+   ],
+   "bonnes": [
+    2
+   ],
+   "info": "Il lui en a fait une centaine. Son atelier est aussi connu pour ses plis qui ne se défont jamais."
+  },
+  {
+   "type": "quiz",
+   "texte": "Sirènes et marinières en haute couture. Quel créateur ?",
+   "duree": 15,
+   "choix": [
+    "Thierry Mugler",
+    "Jean Paul Gaultier",
+    "Christian Lacroix",
+    "Azzedine Alaïa"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=8jZsLXdvNyU",
+    "debut": 192,
+    "fin": 203,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Videofashion « Jean Paul Gaultier does \"The Little Mermaid\" | Videofashion Library », via YouTube",
+   "info": "Printemps 2008. La marinière est son vêtement fétiche : il en porte une depuis l’enfance."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle créatrice japonaise a fondé Comme des Garçons ?",
+   "duree": 15,
+   "choix": [
+    "Rei Kawakubo",
+    "Yoko Ono",
+    "Kazuyo Sejima",
+    "Hanae Mori"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elle a fondé sa marque en 1969, sans avoir étudié la mode. Le nom vient d’une chanson de Françoise Hardy."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des rayures sur fond noir et une reine du tricot. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Sonia Rykiel",
+    "Missoni",
+    "Agnès b.",
+    "Chanel"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=VQmhCTgtFnY",
+    "debut": 1076,
+    "fin": 1087,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « SONIA RYKIEL Full Show SS 1995 Paris by Fashion Channel », via YouTube",
+   "info": "Sonia Rykiel, avec ses cheveux roux flamboyants, saluait elle-même à la fin."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel créateur belge n’a presque jamais montré son visage ?",
+   "duree": 15,
+   "choix": [
+    "Martin Margiela",
+    "Dries Van Noten",
+    "Raf Simons",
+    "Dirk Bikkembergs"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Il répondait par fax et signait « nous ». L’étiquette de ses vêtements était blanche, cousue par quatre points visibles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Vaches, renards et crocodiles saluent avec les mannequins. Quelle créatrice sans cuir ni fourrure ?",
+   "duree": 15,
+   "choix": [
+    "Vivienne Westwood",
+    "Stella McCartney",
+    "Phoebe Philo",
+    "Miuccia Prada"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Y2W5u3oqtZc",
+    "debut": 596,
+    "fin": 607,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "SCMP Style « Stella McCartney | Fall Winter 2020/2021 - Full Show », via YouTube",
+   "info": "Mars 2020, à l’opéra Garnier. Elle est la fille de Paul McCartney, des Beatles, et de Linda, photographe et végétarienne engagée."
+  },
+  {
+   "type": "quiz",
+   "texte": "À quoi reconnaît-on les chaussures « tabi » de Margiela ?",
+   "duree": 15,
+   "choix": [
+    "L’orteil est séparé",
+    "Elles s’allument",
+    "Elles sont en bois",
+    "Elles n’ont pas de semelle"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Elles s’inspirent de chaussettes japonaises traditionnelles. Dès 1988, elles laissent des traces de peinture rouge sur le podium."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des manteaux d’hiver pour homme : quelle maison britannique ?",
+   "duree": 15,
+   "choix": [
+    "Barbour",
+    "Paul Smith",
+    "Alexander McQueen",
+    "Burberry"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=J_mUEzPVLrc",
+    "debut": 273,
+    "fin": 285,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « BURBERRY PRORSUM Fall Winter 2011-12 - Fashion Channel », via YouTube",
+   "info": "Thomas Burberry a inventé la gabardine en 1879 : un tissu qui arrête la pluie et laisse respirer."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que mettait Virgil Abloh autour des mots, sur ses créations ?",
+   "duree": 15,
+   "choix": [
+    "Des guillemets",
+    "Des flammes",
+    "Des étoiles",
+    "Des parenthèses"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Un sac pouvait porter le mot « SCULPTURE », des bottines « FOR WALKING ». Il avait un diplôme d’architecture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Ces robes changent de forme toutes seules. Qui les a créées ?",
+   "duree": 15,
+   "choix": [
+    "Alexander McQueen",
+    "Issey Miyake",
+    "Hussein Chalayan",
+    "Iris van Herpen"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=LG414o3LSpg",
+    "debut": 188,
+    "fin": 200,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Style.com « Fashion Show - Hussein Chalayan: Spring 2007 Ready-to-Wear », via YouTube",
+   "info": "Printemps 2007. De petits moteurs cachés font passer chaque robe d’une époque à l’autre."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle technique Iris van Herpen fait-elle défiler dès 2010 ?",
+   "duree": 15,
+   "choix": [
+    "L’impression 3D",
+    "La sculpture sur glace",
+    "Le tricot géant",
+    "Le papier mâché"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "La créatrice néerlandaise travaille avec des scientifiques et des architectes. Elle a fait de la danse classique."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un podium de feuilles d’argent pour un dernier défilé. Quel créateur anversois ?",
+   "duree": 15,
+   "choix": [
+    "Dirk Bikkembergs",
+    "Martin Margiela",
+    "Dries Van Noten",
+    "Raf Simons"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=sp4XoWSKwvE",
+    "debut": 838,
+    "fin": 850,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "fashionvideos « Dries Van Noten men's spring summer 2025 fashion show », via YouTube",
+   "info": "Juin 2024. Après 38 ans de collections, il laisse sa maison à une nouvelle équipe. Il aime autant les jardins que les tissus."
+  },
+  {
+   "type": "quiz",
+   "texte": "Où Alexander McQueen a-t-il commencé, à 16 ans ?",
+   "duree": 15,
+   "choix": [
+    "Dans une boulangerie",
+    "Dans un cirque",
+    "À la radio",
+    "Chez un tailleur"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il apprend la coupe à Savile Row, la rue des grands tailleurs de Londres. Son père conduisait un taxi."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un escalier de Central Park pour fêter 50 ans de mode. Quelle marque ?",
+   "duree": 15,
+   "choix": [
+    "Ralph Lauren",
+    "Coach",
+    "Tommy Hilfiger",
+    "Calvin Klein"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=93SrJDZrQmc",
+    "debut": 672,
+    "fin": 684,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Ralph Lauren « RALPH LAUREN | The 50th Anniversary Show », via YouTube",
+   "info": "Septembre 2018, à la terrasse Bethesda. Tout a commencé en 1967 avec des cravates larges."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel mouvement musical Vivienne Westwood a-t-elle habillé dans les années 1970 ?",
+   "duree": 15,
+   "choix": [
+    "Le disco",
+    "Le jazz",
+    "Le rap",
+    "Le punk"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Dans sa boutique de King’s Road, à Londres, on trouvait épingles, chaînes et tissus écossais."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des cœurs, des fleurs et du rose partout. Quelle créatrice espagnole ?",
+   "duree": 15,
+   "choix": [
+    "Carolina Herrera",
+    "Paloma Picasso",
+    "Agatha Ruiz de la Prada",
+    "Sybilla"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=OO8fmzTXWA8",
+    "debut": 266,
+    "fin": 277,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "AGENCIA EFE « Ágatha Ruiz de la Prada llena de color y alegría la pasarela de Madrid », via YouTube",
+   "info": "Elle dessine aussi des cahiers, des lunettes et du carrelage. Elle ne porte presque jamais de noir."
+  },
+  {
+   "type": "quiz",
+   "texte": "Avec quel outil Paco Rabanne assemblait-il ses robes de métal ?",
+   "duree": 15,
+   "choix": [
+    "Une agrafeuse",
+    "Une pince",
+    "Un fer à souder",
+    "Une aiguille"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "En 1966, il présente « 12 robes importables en matériaux contemporains ». Pas un seul fil !"
+  },
+  {
+   "type": "quiz",
+   "texte": "En 1969, une cape bleue comme une soucoupe. Quel couturier ?",
+   "duree": 15,
+   "choix": [
+    "Yves Saint Laurent",
+    "Cristóbal Balenciaga",
+    "Hubert de Givenchy",
+    "Pierre Cardin"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=BkohXSY-OVQ",
+    "debut": 26,
+    "fin": 38,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "AP Archive « SYND 26/02/69 PIERRE CARDIN PRESENTS HIS SPRING COLLECTION IN PARIS », via YouTube",
+   "info": "Né en Italie, il aimait les cercles et l’espace. Il a aussi mis son nom sur des centaines d’objets, des stylos aux poêles."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qu’est-ce qui inspire Courrèges et Cardin, au milieu des années 1960 ?",
+   "duree": 15,
+   "choix": [
+    "La conquête de l’espace",
+    "Les pirates",
+    "La cuisine",
+    "La vie à la ferme"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Blanc, argent, casques, hublots : on rêvait de la Lune, où l’on a marché en 1969."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des robes plates comme celles de poupées en papier. Quelle marque ?",
+   "duree": 15,
+   "choix": [
+    "Prada",
+    "Viktor & Rolf",
+    "Marc Jacobs",
+    "Moschino"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=EI94EKaOYwA",
+    "debut": 1046,
+    "fin": 1053.5,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "FF Channel « Moschino | Spring Summer 2017 Full Fashion Show | Exclusive », via YouTube",
+   "info": "Printemps 2017, par Jeremy Scott. On voit même les languettes blanches qui servent à accrocher les habits."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel vêtement a rendu Sonia Rykiel célèbre ?",
+   "duree": 15,
+   "choix": [
+    "La cravate",
+    "Le pull",
+    "Le manteau",
+    "Le maillot de bain"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "On l’appelait « la reine du tricot ». Coutures à l’envers, rayures, mots tricotés : elle a changé le pull de tous les jours."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des mannequins reliées par un même tissu rouge. Quel créateur japonais ?",
+   "duree": 15,
+   "choix": [
+    "Junya Watanabe",
+    "Kenzo Takada",
+    "Yohji Yamamoto",
+    "Issey Miyake"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=tH4GVOoD6ww",
+    "debut": 1478,
+    "fin": 1490,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion show archives « Issey Miyake - 1999 / Paris / Spring & Summer / Ready To Wear », via YouTube",
+   "info": "C’est « A-POC » : un tube de tissu sort de la machine, chaque personne y découpe ses vêtements, sans couture."
+  },
+  {
+   "type": "quiz",
+   "texte": "Comment Kenzo Takada est-il arrivé en France, à la fin de 1964 ?",
+   "duree": 15,
+   "choix": [
+    "En train de nuit",
+    "En montgolfière",
+    "À vélo",
+    "En bateau"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Il débarque à Marseille après un long voyage depuis le Japon. En 1970, il ouvre à Paris une boutique peinte comme une jungle."
+  },
+  {
+   "type": "quiz",
+   "texte": "Les mannequins marchent sur l’eau de la fontaine de Trevi. Quelle maison ?",
+   "duree": 15,
+   "choix": [
+    "Fendi",
+    "Bulgari",
+    "Valentino",
+    "Versace"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=91OY9Fj_3s0",
+    "debut": 154,
+    "fin": 166,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Fashion Channel « FENDI Legends & Fairy Tales Fashion Show at the Trevi Fountain in Rome by Fashion Channel », via YouTube",
+   "info": "Juillet 2016. Pour ses 90 ans, la maison romaine, qui avait payé la restauration de la fontaine, y a posé un podium transparent."
+  }
+ ]
+}

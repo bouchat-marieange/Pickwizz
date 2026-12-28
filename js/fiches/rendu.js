@@ -3,7 +3,7 @@
 import { h, ico, typo } from '../ui.js';
 import { image, video } from '../medias.js';
 import { youtube } from '../partie.js';
-import { enBlocs, enLigne, media, plein, vide } from './modele.js';
+import { enBlocs, enLigne, lienSur, media, plein, vide } from './modele.js';
 import { formule } from './formules.js';
 import { tracer, decrire, nettoyerPortee, ecouter, taire } from './portee.js';
 import { nettoyerReperes } from './modele.js';
@@ -23,9 +23,13 @@ export const paragraphes = (t) => enBlocs(t).map((b) => (b.p ? paragraphe(b.p) :
 // ---------- images, vidéos et sons ----------
 const attente = (t, i) => h('div.fi-attente', {}, ico(i), h('span', {}, t));
 export const vignette = (b) => { const id = b.video && youtube(b.video.src); return id ? h('img', { src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, alt: '' }) : null; };
+// Une adresse qu'on peut lire : sans « https:// », et avec ses accents
+export const adresseLisible = (u) => { try { u = decodeURI(u); } catch { /* mal écrite : on la montre telle quelle */ } return u.replace(/^https?:\/\/(www\.)?/, ''); };
+// D'où vient ce média : toujours juste dessous, avec un lien vers sa page quand on la connaît
+export const provenance = (b, balise = 'small') => { const u = lienSur(b.lien), qui = (b.credit || '').replace(/^(?:photo|dessin|image|vidéo|son|illustration)\s*:\s*/i, ''); return b.credit || u ? h(`${balise}.fi-source`, {}, 'Source : ', u ? h('a', { href: u, target: '_blank', rel: 'noopener noreferrer', onclick: (e) => e.stopPropagation() }, qui || adresseLisible(u).split(/[/?#]/)[0]) : qui) : null; };
 // Un média dans un cadre blanc, comme une photo collée. « lecteurs » : on peut l'écouter ou le regarder ici ; sinon, une vignette
 function cadre(b, { lecteurs, surSouci, F }) {
-  const c = h('div.fi-cadre'), fig = h('figure.fi-media', { 'data-genre': b.video ? (b.video.son ? 'son' : 'video') : 'image' }, h('div.fi-zone', {}, c, b.legende && h('figcaption', {}, texteCourt(b.legende)))), rate = (t) => { c.replaceChildren(attente(t, b.video ? 'film' : 'image')); surSouci?.(t); }, forme = (r) => fig.style.setProperty('--ra', Math.min(3, Math.max(0.5, r)));
+  const c = h('div.fi-cadre'), fig = h('figure.fi-media', { 'data-genre': b.video ? (b.video.son ? 'son' : 'video') : 'image' }, h('div.fi-zone', {}, c, b.legende && h('figcaption', {}, texteCourt(b.legende)), !vide(b) && provenance(b))), rate = (t) => { c.replaceChildren(attente(t, b.video ? 'film' : 'image')); surSouci?.(t); }, forme = (r) => fig.style.setProperty('--ra', Math.min(3, Math.max(0.5, r)));
   if (vide(b)) { c.append(attente(b.t === 'son' ? 'Son à choisir' : b.t === 'video' ? 'Vidéo à choisir' : 'Image à choisir', b.t === 'son' ? 'note' : b.t === 'video' ? 'film' : 'image')); return fig; }
   if (b.image) { const l = image(b.image, { surRatio: (r) => { forme(r); F.surTaille?.(); }, surRate: rate }); l.el.alt = b.alt || b.legende || ''; c.append(l.el); if (b.t === 'schema') { const R = nettoyerReperes(b.reperes); fig.classList.add('fi-schema'); c.append(...R.map((r, i) => h('i.fi-point', { 'aria-hidden': 'true', style: { left: `${r.x}%`, top: `${r.y}%` } }, i + 1))); if (R.length) { fig.classList.add('a-reperes'); fig.append(h('ol.fi-reperes', { style: { '--n': R.length } }, R.map((r) => h('li', {}, h('span', {}, r.t ? texteCourt(r.t) : h('u.fi-trou', { 'aria-label': 'à compléter' })))))); } } }
   else {
@@ -76,7 +80,8 @@ export function rendreFiche(fiche, { titre = fiche?.titre || '', numero = '', le
   const tailler = () => { for (let k = 60; k > 26; k -= 2) { H.style.fontSize = `${k / 10}cqh`; if (H.scrollHeight <= H.parentElement.clientHeight + 1 && H.scrollWidth <= H.parentElement.clientWidth + 1) break; } };
   function regler() {
     if (!textes.length) { Object.assign(etat, { e: 1, serre: false, plein: 0, deborde: false, dehors: [] }); surTaille?.(etat); } if (!T.clientHeight) return textes.length ? etat : (tailler(), etat); T.querySelectorAll('.cache').forEach((x) => x.classList.remove('cache')); suite.hidden = true;
-    tailler(); if ((medias.length > 2 || medias.some((b) => b.t === 'schema' && b.reperes?.length)) && textes.length) { el.classList.add('en-bas'); if (![2.8, 1.35].some((k) => { el.style.setProperty('--bas', `${k}fr`); return PALIERS.slice(0, 5).some(poser); })) el.classList.remove('en-bas'); } // trois médias et peu de texte : ils passent dessous, côte à côte, donc en plus grand. Un schéma légendé aussi : sa légende tient alors à sa droite
+    tailler(); el.classList.remove('en-bas', 'duo'); if (medias.length === 1 && textes.length && medias[0].t === 'schema' && medias[0].reperes?.length) { el.classList.add('duo'); if (!PALIERS.slice(0, 5).some(poser)) el.classList.remove('duo'); } // un schéma légendé et peu de texte : l'image prend toute la hauteur, le texte et la légende se rangent à sa droite
+    if (!el.classList.contains('duo') && (medias.length > 2 || medias.some((b) => b.t === 'schema' && b.reperes?.length)) && textes.length) { el.classList.add('en-bas'); if (![2.8, 1.35].some((k) => { el.style.setProperty('--bas', `${k}fr`); return PALIERS.slice(0, 5).some(poser); })) el.classList.remove('en-bas'); } // trois médias et peu de texte : ils passent dessous, côte à côte, donc en plus grand. Un schéma légendé aussi : sa légende tient alors à sa droite
     const bas = poser(PALIERS.at(-1)), f = dernier(); etat.plein = f ? (f.offsetTop + f.offsetHeight) / T.clientHeight : 0; etat.deborde = !bas; etat.dehors = bas ? [] : textes.filter((b) => { const e = elements.get(b); return e.offsetTop + e.offsetHeight > T.clientHeight + 2; });
     let p = PALIERS.at(-1); if (bas) p = PALIERS.find(poser) || p; etat.e = p[0]; etat.serre = !p[1];
     // En jeu, jamais d'ascenseur : une fiche trop remplie (elle vient d'ailleurs) se réduit encore un peu, puis s'arrête proprement au dernier bloc entier

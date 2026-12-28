@@ -1,0 +1,504 @@
+{
+ "id": "cinema80-2",
+ "titre": "Cinéma 80’s - Partie 2",
+ "sujet": "25 questions sur les films des années 80 : des scènes à reconnaître, et les petits secrets des tournages",
+ "decor": "videoclub",
+ "theme": "cinema",
+ "niveau": 3,
+ "ages": [
+  15,
+  18
+ ],
+ "auteur": "Pickwizz",
+ "packs": [
+  "stars80",
+  "annees80",
+  "humain"
+ ],
+ "musique": "lieu",
+ "verrous": [
+  "main:trophee",
+  "yeux:vr"
+ ],
+ "deblocage": "defi",
+ "gagnants": "trois",
+ "questions": [
+  {
+   "type": "quiz",
+   "texte": "Des vélos devant la lune : de quel film vient cette image ?",
+   "duree": 15,
+   "choix": [
+    "L’Histoire sans fin",
+    "E.T. l’extra-terrestre",
+    "Les Goonies",
+    "Explorers"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=gTVoFCP1BLg",
+    "debut": 64,
+    "fin": 74,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Across the Moon - E.T.: The Extra-Terrestrial (7/10) Movie CLIP (1982) HD », via YouTube",
+   "info": "Cette silhouette est devenue le logo d’Amblin, la société de production de Steven Spielberg."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel âge avait Sophie Marceau pendant le tournage de « La Boum » ?",
+   "duree": 15,
+   "choix": [
+    "13 ans",
+    "11 ans",
+    "16 ans",
+    "18 ans"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Des centaines de jeunes avaient passé les essais. Le slow « Reality » a été numéro un dans une quinzaine de pays."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel est le métier de cette petite sorcière ?",
+   "duree": 15,
+   "choix": [
+    "Pilote",
+    "Boulangère",
+    "Fleuriste",
+    "Livreuse"
+   ],
+   "bonnes": [
+    3
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=t6-fT0hjTvc",
+    "debut": 22,
+    "fin": 27.5,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "GKIDS Films « KIKI'S DELIVERY SERVICE | Official English Trailer », via YouTube",
+   "info": "Les décors de « Kiki la petite sorcière » s’inspirent de Stockholm et de l’île de Gotland, en Suède."
+  },
+  {
+   "type": "quiz",
+   "texte": "« Le Grand Bleu » s’inspire de la vie de quel plongeur ?",
+   "duree": 15,
+   "choix": [
+    "Jacques Mayol",
+    "Alain Bombard",
+    "Éric Tabarly",
+    "Jacques-Yves Cousteau"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "En 1976, ce Français devient le premier à descendre à 100 mètres en apnée. Il a participé à l’écriture du film."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un détective menotté à un lapin de dessin animé. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Space Jam",
+    "Qui veut la peau de Roger Rabbit",
+    "Cool World",
+    "Fievel et le Nouveau Monde"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=0tyyb9VTXTA",
+    "debut": 20,
+    "fin": 34,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Animation 4K « WHO FRAMED ROGER RABBIT? Movie Clip - Benny Car Chase (1988) Bob Hoskins Classic Animated Movie HD », via YouTube",
+   "info": "Les acteurs jouaient dans le vide. Bob Hoskins a raconté qu’après le tournage, il voyait encore des lapins."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle star de la pop a signé un album entier pour « Batman », en 1989 ?",
+   "duree": 15,
+   "choix": [
+    "Prince",
+    "George Michael",
+    "David Bowie",
+    "Michael Jackson"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le tournage n’était pas fini : il a écrit en quelques semaines, après une visite sur le plateau."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un ange veille sur Berlin. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Les Ailes du désir",
+    "Diva",
+    "Paris, Texas",
+    "Le Dernier Métro"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=liAOEb5rnbA",
+    "debut": 28,
+    "fin": 38,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Madman Films « Wings of Desire - Official Trailer », via YouTube",
+   "info": "Les anges voient en noir et blanc, les humains en couleurs. Deux ans après sa sortie, le Mur tombait."
+  },
+  {
+   "type": "quiz",
+   "texte": "Que ne faut-il jamais faire avec un Mogwai après minuit ?",
+   "duree": 15,
+   "choix": [
+    "Lui parler",
+    "Lui donner à manger",
+    "Allumer la télé",
+    "Le réveiller"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Les deux autres règles : pas de lumière vive et jamais d’eau. Sinon, bonjour les Gremlins."
+  },
+  {
+   "type": "quiz",
+   "texte": "Des enfants, un bateau pirate, une chasse au trésor : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Les Goonies",
+    "L’Histoire sans fin",
+    "Stand by Me",
+    "Hook"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=KhhavBqoXRI",
+    "debut": 120,
+    "fin": 134,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "All Things Gen X « The Goonies (Pirate Ship) », via YouTube",
+   "info": "Le bateau a été construit en grandeur nature et caché aux jeunes acteurs : leur surprise devait être vraie."
+  },
+  {
+   "type": "multi",
+   "texte": "Dans quels films des années 1980 voit-on Tom Hanks ?",
+   "duree": 20,
+   "choix": [
+    "Splash",
+    "Cocktail",
+    "Big",
+    "Tootsie"
+   ],
+   "bonnes": [
+    0,
+    2
+   ],
+   "info": "Amoureux d’une sirène en 1984, enfant dans un corps d’adulte en 1988. « Big » lui vaut sa première nomination aux Oscars."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel film a pour vedettes deux ours ?",
+   "duree": 15,
+   "choix": [
+    "L’Ours",
+    "La Guerre du feu",
+    "Croc-Blanc",
+    "Le Grand Bleu"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=Zl1Z_K6lV8I",
+    "debut": 6,
+    "fin": 19,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Digital Ciné « L'Ours (1988) - Bande annonce (Rep. 2022) HD », via YouTube",
+   "info": "Six ans de préparation. La grande vedette, un ours nommé Bart, pesait plus de 600 kilos."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quelle troupe a créé « Le père Noël est une ordure », d’abord au théâtre ?",
+   "duree": 15,
+   "choix": [
+    "Les Inconnus",
+    "Le Splendid",
+    "Le Café de la Gare",
+    "Les Nuls"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Le titre a tellement choqué que le métro de Paris a refusé les affiches du film."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui se cache sous cette perruque ?",
+   "duree": 15,
+   "choix": [
+    "Bill Murray",
+    "Robin Williams",
+    "Dustin Hoffman",
+    "Dan Aykroyd"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=V5S0bL4hS20",
+    "debut": 58,
+    "fin": 72,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « Tootsie (1982) - Dustin Hoffman is Dorothy Michaels Scene | Movieclips », via YouTube",
+   "info": "Dans « Tootsie », un acteur au chômage se fait passer pour une actrice. Jessica Lange y a gagné un Oscar."
+  },
+  {
+   "type": "quiz",
+   "texte": "Dans la première fin tournée pour « Rambo », que devient le héros ?",
+   "duree": 15,
+   "choix": [
+    "Il meurt",
+    "Il ouvre un restaurant",
+    "Il part en bateau",
+    "Il devient shérif"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "Le public des projections d’essai a détesté. On a gardé une autre fin, et Rambo a eu quatre suites."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un lycéen a piraté l’ordinateur de l’armée. Quel film ?",
+   "duree": 15,
+   "choix": [
+    "Tron",
+    "WarGames",
+    "D.A.R.Y.L.",
+    "Short Circuit"
+   ],
+   "bonnes": [
+    1
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=9RRGvAB4HF8",
+    "debut": 34,
+    "fin": 46,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « WarGames (7/11) Movie CLIP - DEFCON 1 (1983) HD », via YouTube",
+   "info": "Le président Ronald Reagan l’a vu et a demandé si c’était possible. Une première règle de sécurité informatique a suivi."
+  },
+  {
+   "type": "quiz",
+   "texte": "D’où vient le prénom d’Indiana Jones ?",
+   "duree": 15,
+   "choix": [
+    "De son grand-père",
+    "D’un cheval de course",
+    "D’un train",
+    "Du chien de George Lucas"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Un gros malamute, qui s’asseyait à l’avant de la voiture. Il a aussi donné l’idée du copilote poilu de « Star Wars »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un dîner qui tourne à la danse forcée : quel film ?",
+   "duree": 15,
+   "choix": [
+    "S.O.S. Fantômes",
+    "La Famille Addams",
+    "Beetlejuice",
+    "Gremlins"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=bGCczmXuIMs",
+    "debut": 130,
+    "fin": 144,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "TNT « The Haunted Dinner Scene feat. Day-O (The Banana Boat Song) [CLIP] | Beetlejuice | TNT », via YouTube",
+   "info": "Michael Keaton, dans le rôle-titre, n’apparaît que 17 minutes environ. On jurerait qu’il est là tout le temps."
+  },
+  {
+   "type": "quiz",
+   "texte": "Où Miloš Forman a-t-il tourné « Amadeus » ?",
+   "duree": 15,
+   "choix": [
+    "À Salzbourg",
+    "À Vienne",
+    "À Paris",
+    "À Prague"
+   ],
+   "bonnes": [
+    3
+   ],
+   "info": "Les rues y ressemblaient encore à celles du XVIIIe siècle. Des scènes sont tournées dans le théâtre où Mozart a créé « Don Giovanni »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quel film met Sigourney Weaver aux commandes de cette machine ?",
+   "duree": 15,
+   "choix": [
+    "Aliens, le retour",
+    "S.O.S. Fantômes",
+    "Abyss",
+    "RoboCop"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=rGJvEs1Q5-8",
+    "debut": 44,
+    "fin": 58,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Movie Clips « ALIENS Clip - \"Ripley vs. Alien Queen\" (1986) Sci-Fi », via YouTube",
+   "info": "Un costaud caché derrière elle faisait bouger la machine. L’actrice a été nommée aux Oscars, ce qui est rare pour un film d’action."
+  },
+  {
+   "type": "ordre",
+   "texte": "Remets ces films de danse dans l’ordre de leur sortie.",
+   "duree": 40,
+   "choix": [
+    "Fame",
+    "Flashdance",
+    "Footloose",
+    "Dirty Dancing"
+   ],
+   "info": "1980, 1983, 1984 et 1987. Fame et Flashdance ont tous deux reçu l’Oscar de la meilleure chanson, avec la même chanteuse : Irene Cara."
+  },
+  {
+   "type": "quiz",
+   "texte": "Un saut du toit, une explosion : quel film d’action de 1988 ?",
+   "duree": 15,
+   "choix": [
+    "RoboCop",
+    "Rambo 3",
+    "Piège de cristal",
+    "L’Arme fatale"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=TsuVJ9tTLWc",
+    "debut": 80,
+    "fin": 92,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "The Best Film One Liners « Die Hard (1988) - Jumping off the roof », via YouTube",
+   "info": "C’est l’un des premiers grands rôles de Bruce Willis. On le connaissait surtout pour une série comique, « Clair de lune »."
+  },
+  {
+   "type": "quiz",
+   "texte": "Qui a réalisé « Trois hommes et un couffin » ?",
+   "duree": 15,
+   "choix": [
+    "Josiane Balasko",
+    "Coline Serreau",
+    "Diane Kurys",
+    "Agnès Varda"
+   ],
+   "bonnes": [
+    1
+   ],
+   "info": "Plus de dix millions d’entrées en France. Le remake américain a été réalisé par Leonard Nimoy, le Spock de « Star Trek »."
+  },
+  {
+   "type": "quiz",
+   "texte": "À quelle bande d’humoristes doit-on ces poissons ?",
+   "duree": 15,
+   "choix": [
+    "Les Nuls",
+    "Le Splendid",
+    "Les Monty Python",
+    "Les Inconnus"
+   ],
+   "bonnes": [
+    2
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=UGBZnfB46es",
+    "debut": 90,
+    "fin": 104,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "Movieclips « The Meaning of Life (7/11) Movie CLIP - Find The Fish (1983) HD », via YouTube",
+   "info": "« Le Sens de la vie » est leur dernier film ensemble. Il a reçu le Grand Prix du jury à Cannes, en 1983."
+  },
+  {
+   "type": "quiz",
+   "texte": "À quel prix James Cameron a-t-il vendu les droits de « Terminator » ?",
+   "duree": 15,
+   "choix": [
+    "Un dollar",
+    "Mille dollars",
+    "Un million de dollars",
+    "Une voiture"
+   ],
+   "bonnes": [
+    0
+   ],
+   "info": "En échange, il exigeait de réaliser le film lui-même. C’est ce qui a lancé sa carrière."
+  },
+  {
+   "type": "quiz",
+   "texte": "Quatre copains et un train qui arrive : quel film ?",
+   "duree": 15,
+   "choix": [
+    "Stand by Me",
+    "Les Goonies",
+    "Explorers",
+    "E.T. l’extra-terrestre"
+   ],
+   "bonnes": [
+    0
+   ],
+   "video": {
+    "src": "https://www.youtube.com/watch?v=SEh3wXxYFes",
+    "debut": 172,
+    "fin": 185,
+    "rideau": true,
+    "muet": true
+   },
+   "credit": "JoBlo Movie Clips « Train Scene | STAND BY ME (1986) Movie CLIP HD », via YouTube",
+   "info": "Le train paraît tout proche grâce à une longue focale. En vrai, il était loin derrière les deux acteurs."
+  }
+ ]
+}

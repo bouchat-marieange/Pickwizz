@@ -77,3 +77,5 @@
 @media (prefers-reduced-motion: reduce) { .sobre * { animation-duration: .01ms !important; } }
 /* un seul rayon de décors : pas de colonne de gauche. Le lien de la barre de musique et ceux des fenêtres sont posés sur un fond clair */
 .decors-fen.seul .feuillet-c { grid-template-columns: minmax(0, 1fr); } .sobre :is(.mus-barre, .feuillet) .btn.discret, .sobre :is(.mus-barre, .feuillet) .btn.discret:hover { color: #1B262D; }
+/* Au salon, le conseil des quiz à fiches */
+.sobre .conseil { background: rgb(27 38 45 / .94); border-radius: .5em; font-weight: 500; }
