@@ -42,6 +42,8 @@ const BRAS0 = 1.0; // angle des bras au moment où la peau est taillée
 const NIVEAUX = [{ pas: 0.04, couches: 11, fin: 1 }, { pas: 0.052, couches: 5, fin: 0.7 }, { pas: 0.07, couches: 3, fin: 0.45 }];
 
 const poseNeutre = () => ({ e: 1, px: 0, pz: 0, to: 0, dy: 0, dx: 0, ry: 0, rx: 0, rz: 0, tx: 0, ty: 0, tz: 0, g: [0.42, 0.35, 0, 1], d: [0.42, 0.35, 0, 1], jg: [0.05, 0, 0, 1], jd: [0.05, 0, 0, 1], yeux: 'ouvert', bouche: 'repos', o: 1, b: 1, gx: null, gy: null, or: 0, qu: 0, ai: 0, z: 1, sx: 1, sy: 1, pivot: 0 });
+// Un seul nombre impossible dans la pose suffirait à effacer la peau et les vêtements (les accessoires, eux, resteraient) : on le remplace par la valeur neutre
+const NEUTRE = poseNeutre(), assainir = (p) => { for (const k in p) { const v = p[k]; if (typeof v === 'number') { if (!Number.isFinite(v)) p[k] = NEUTRE[k] ?? 0; } else if (Array.isArray(v) && !v.every(Number.isFinite)) p[k] = v.map((n, i) => (Number.isFinite(n) ? n : NEUTRE[k]?.[i] ?? 0)); } };
 
 export class Perso {
   constructor(fiche, { hd = true, niveau = hd ? 0 : 1, tout = false } = {}) { this.niveau = niveau; this.fin = NIVEAUX[niveau].fin; finesse(this.fin, () => this.batir(fiche, tout)); }
@@ -286,7 +288,7 @@ export class Perso {
   // mode : ce que fait le personnage en continu (repos, pense, repondu, joie, peine)
   passer(mode) { if (mode === this.mode) return this; this.mode = mode; this.tMode = 0; this.faitsMode = new Set(); this.geste = null; this.def.choc(0.35); return this; }
   // geste : une petite scène unique (salut, tic, joie…) qui prend le dessus puis s'efface
-  faire(nom, d) { const f = this.car.gestes[nom] || GENERIQUES[nom]; if (!f) return this; this.geste = { nom, f: f[1], d: d ?? f[0], t: 0 }; this.faits = new Set(); this.vol = null; return this; }
+  faire(nom, d) { const f = this.car.gestes[nom] || GENERIQUES[nom]; if (!f) return this; const l = d ?? f[0]; this.geste = { nom, f: f[1], d: l > 0 ? l : 2.2, t: 0 }; this.faits = new Set(); this.vol = null; return this; }
   // mood : des éléments apparaissent autour du personnage pendant qu'il joue l'émotion, puis s'en vont
   mood(id, { elements = true, d = HUMEUR, fort = false } = {}) {
     if (Object.hasOwn(SUPERS, id)) return this.superMood(id, elements, fort); const m = MOODS[id]; if (!m) return this; this.finirMood();
@@ -345,6 +347,7 @@ export class Perso {
       this.prochain -= dt; if (this.prochain < 0) { this.prochain = (car.rythme || 6) * (0.6 + Math.random() * 0.9); this.faire(car.gestes.bis && Math.random() < 0.45 ? 'bis' : 'tic'); }
 
     }
+    assainir(p);
     if (this.plat) { const P = this.plat; P.t += dt; if (P.t > 0) { const k = P.t < 0.09 ? P.t / 0.09 : P.t < P.d - 0.25 ? 1 : Math.max(0, (P.d - P.t) / 0.25); p.sy *= 1 - 0.8 * k; p.sx *= 1 + 0.45 * k; p.yeux = 'croix'; p.bouche = 'langue'; p.dy = 0; if (P.t < 0.09 + dt) this.emettre('etoile', 3); if (P.t >= P.d) { this.plat = null; d.elan(1.1); this.dire('pop'); } } }
     // Vol : trajectoire du saut, écrasement à l'arrivée
     let dy = p.dy;

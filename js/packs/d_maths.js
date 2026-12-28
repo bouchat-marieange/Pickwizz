@@ -11,7 +11,7 @@ D.gens('ma_theo', 'robe=p8 taille=t2 corpulence=menue coupe=raie cheveux=noir re
   tic: geste(3, (e, p, x, k, s) => { p.ry = TAU * Math.min(1, max(0, (k - 0.2) / 0.55)) ; p.d = va(p.d, devant(x, 0.5, 0.3, 0.6, -0.3), e); p.g = va(p.g, [1.2, 0.2, 0, 1], e); p.pz = 0.12 * e; p.yeux = 'mi'; p.gy = -0.8; x.une('r', k > 0.2, () => x.dire('couic')); x.une('v', k > 0.78, () => x.dire('clic')); void s; }), // un cercle parfait, dont il est le centre
 });
 D.gens('ma_addie', 'robe=p2 taille=t0 corpulence=moyenne coupe=macarons cheveux=rose regard=grands iris=bleu habit=losanges bas=tutu pieds=toile yeux=papillon main=calculatrice', {
-  f: 360, v: 'ieio', vit: 1.3, repos: REPOS.presse(3.6), pense: PENSE.marche(1.5, 0.28), repondu: ATTEND.danse(5), joie: JOIE.saute('etoile', 5.8), peine: PEINE.larmes(), tic: TIC.tape('g', 2.6), bis: TIC.compte('g'), salut: SALUT.main('g', 1.5),
+  f: 360, v: 'ieio', vit: 1.3, repos: REPOS.presse(3.6), pense: PENSE.marche(1.5, 0.28), repondu: ATTEND.danse(5), joie: JOIE.saute('etoile', 5.8), peine: PEINE.larmes(), tic: TIC.tape(2.6), bis: TIC.compte('g'), salut: SALUT.main('g', 1.5),
 });
 // ================= Sophie Germain : la robe taille haute, les boucles, et la plaque où le sable dessine des figures =================
 D.fiche('ma_germain', (v) => ({

@@ -387,3 +387,12 @@ test('enregistrer puis rouvrir un quiz garde le rideau, le son coupé, les cache
   const src = 'https://www.youtube.com/watch?v=No26JKQKZNE', v = verifierQuiz({ titre: 'T', questions: [{ ...Q.questions[0], video: { src, debut: 14, fin: 23.5, rideau: true, muet: true } }, { ...Q.questions[0], image: 'img/a.png', caches: [[10, 20, 30, 40]] }] }).quiz, z = verifierQuiz(JSON.parse(JSON.stringify(await enFichier(v)))).quiz.questions;
   assert.deepEqual(z[0].video, { src, debut: 14, fin: 23.5, rideau: true, muet: true }); assert.deepEqual(z[1].caches, [[10, 20, 30, 40]]);
 });
+
+test('gestes communs : chaque pack donne un nombre là où il faut une durée, un mot là où il faut un côté', () => {
+  // Une lettre à la place d'une durée effaçait tout le corps du personnage (Yves Saint Laurent, décembre 2026)
+  const lu = (f) => readFileSync(`js/packs/${f}`, 'utf8'), source = lu('vedettes.js') + '\n' + lu('atelier.js'), LISTES = {}; let appels = 0; const faux = [];
+  for (const [, nom, corps] of source.matchAll(/export const (REPOS|JOIE|TIC|PENSE|ATTEND|PEINE|SALUT) = \{([\s\S]*?)\n\};/g)) LISTES[nom] = Object.fromEntries([...corps.matchAll(/^ {2}(\w+): \(([^)]*)\) =>/gm)].map(([, g, p]) => [g, p.split(',').map((x) => x.split('=')[1]?.trim()).map((x) => (x === undefined ? '' : /^'/.test(x) ? 'mot' : /^-?[\d.]+$/.test(x) ? 'nombre' : ''))]));
+  assert.ok(Object.keys(LISTES).length === 7 && LISTES.TIC.coeur[0] === 'nombre' && LISTES.TIC.lunettes[0] === 'mot');
+  for (const f of readdirSync('js/packs').filter((x) => x.endsWith('.js'))) for (const [tout, liste, geste, args] of lu(f).matchAll(/\b(REPOS|JOIE|TIC|PENSE|ATTEND|PEINE|SALUT)\.(\w+)\(([^()]*)\)/g)) { const attendu = LISTES[liste][geste]; if (!attendu) continue; appels++; args.split(',').map((x) => x.trim()).filter(Boolean).forEach((a, i) => { const t = /^'/.test(a) ? 'mot' : /^-?[\d.]+$/.test(a) ? 'nombre' : ''; if (t && attendu[i] && t !== attendu[i]) faux.push(`${f} : ${tout}`); }); }
+  assert.ok(appels > 400, `${appels} appels`); assert.deepEqual(faux, []);
+});
