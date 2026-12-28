@@ -8,7 +8,7 @@ import { lieux, DEPART } from './version.js';
 import { DE_BASE, famille, pack } from './packs/charger.js';
 
 export const etoiles = (n) => h('span.etoiles', { role: 'img', 'aria-label': n ? `Difficulté : ${NIVEAUX[n].nom}, ${pluriel(n, 'étoile')} sur 5` : 'Difficulté à préciser' }, [1, 2, 3, 4, 5].map((k) => h('i', { class: k <= n ? 'oui' : '' }, ico('etoile'))));
-// Une affiche ne montre rien de l'autre version : en Corporate, un lieu sobre et un pion ; en Gamification, jamais de pion. Un quiz garde toujours les mêmes
+// Une affiche ne montre rien de l'autre version : en Corporate, un lieu sobre et un pion ; en Fun, jamais de pion. Un quiz garde toujours les mêmes
 const tirer = (q, L) => L[[...`${q.id || q.titre || ''}`].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length], idsDe = (packs) => packs.flatMap((k) => pack(k).ids);
 export const lieuAffiche = (q) => [q.vue, q.decor, theme(q.theme)?.decor].find((x) => lieux().includes(x)) || (enSobre() ? tirer(q, lieux()) : DEPART.gamification);
 export const vedetteAffiche = (q) => { const f = q.vedette; if (!f || PACKS_SOBRES.includes(famille(f.p)) === enSobre()) return f; return { p: tirer(q, idsDe(enSobre() ? PACKS_SOBRES : DE_BASE)), ...(f.pose?.place && { pose: { place: f.pose.place } }) }; };

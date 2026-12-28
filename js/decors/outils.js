@@ -47,13 +47,15 @@ class Pinceau {
   halo(x, y, r, f, a = 0.6, b = r) { const c = this.c; c.save(); c.globalCompositeOperation = 'screen'; c.globalAlpha *= a; c.translate(x, this.sens * y); c.scale(1, b / r); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, f); g.addColorStop(0.35, voile(f, 0.42)); g.addColorStop(1, voile(f, 0)); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore(); return this; }
   ombre(x, y, r, a = 0.4, b = r, f = '#0A0620') { const c = this.c; c.save(); c.globalAlpha *= a; c.translate(x, this.sens * y); c.scale(1, b / r); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, f); g.addColorStop(0.55, voile(f, 0.6)); g.addColorStop(1, voile(f, 0)); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore(); return this; }
   txt(t, x, y, h, f, { police = TITRE, large, contour, ep = 0.12, a = 'center', rot = 0, gras = '' } = {}) {
-    const c = this.c, k = h / 100; c.save(); c.translate(x, this.sens * y); c.rotate(rot); c.scale(k, k); c.font = `${gras} 100px ${police}`; c.textAlign = a; c.textBaseline = 'middle'; const l = large ? large / k : undefined;
+    if (this.nomme(t, x, y, h, large)) return this; const c = this.c, k = h / 100; c.save(); c.translate(x, this.sens * y); c.rotate(rot); c.scale(k, k); c.font = `${gras} 100px ${police}`; c.textAlign = a; c.textBaseline = 'middle'; const l = large ? large / k : undefined;
     if (contour) { c.strokeStyle = contour; c.lineWidth = ep * 100; c.strokeText(t, 0, 0, l); } if (f) { c.fillStyle = f; c.fillText(t, 0, 0, l); } c.restore(); return this;
   }
+  // Le mot qu'on allait écrire est le nom du jeu : on retient sa place, logo.js y posera le logo
+  nomme(t, x, y, h, large = 1e4) { if (!this.nom || t !== this.nom) return false; this.place = { x, y, l: min(5.75 * h, large) }; return true; }
   // Tube de néon : une lueur large, une couleur, un cœur presque blanc
   neon(f, dessin, e = 0.09, vif = 1) { const c = this.c; c.save(); c.globalCompositeOperation = 'screen'; for (const [k, a] of [[7, 0.1], [4, 0.17], [2.2, 0.3]]) { c.strokeStyle = voile(f, a * vif); c.lineWidth = e * k; dessin(c); c.stroke(); } c.restore(); c.strokeStyle = vif > 0.5 ? f : teinte(f, -0.25); c.lineWidth = e; dessin(c); c.stroke(); if (vif > 0.5) { c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = e * 0.4; dessin(c); c.stroke(); } return this; }
   neonTxt(t, x, y, h, f, { police = TITRE, large, vif = 1, rot = 0 } = {}) {
-    const c = this.c, k = h / 100; c.save(); c.translate(x, this.sens * y); c.rotate(rot); c.scale(k, k); c.font = `100px ${police}`; c.textAlign = 'center'; c.textBaseline = 'middle'; const l = large ? large / k : undefined;
+    if (this.nomme(t, x, y, h, large)) return this; const c = this.c, k = h / 100; c.save(); c.translate(x, this.sens * y); c.rotate(rot); c.scale(k, k); c.font = `100px ${police}`; c.textAlign = 'center'; c.textBaseline = 'middle'; const l = large ? large / k : undefined;
     c.save(); c.globalCompositeOperation = 'screen'; for (const [e, a] of [[44, 0.1], [26, 0.16], [13, 0.3]]) { c.strokeStyle = voile(f, a * vif); c.lineWidth = e; c.strokeText(t, 0, 0, l); } c.restore(); c.strokeStyle = f; c.lineWidth = 5; c.strokeText(t, 0, 0, l); c.fillStyle = vif > 0.5 ? 'rgba(255,255,255,.92)' : voile(f, 0.35); c.fillText(t, 0, 0, l); c.restore(); return this;
   }
   grain(a = 0.06, x = -40, y = -20, w = 80, h = 40) {

@@ -10,9 +10,9 @@ Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/
 
 Les GSM des joueurs passent par la page publiée du jeu, même quand le grand écran tourne sur ton ordinateur. Ils ont donc la dernière version **publiée**, pas forcément celle de ton dossier.
 
-À l'ouverture, deux boutons : **Gamification** ou **Corporate**. Ce choix lance l'animation de la version, puis son accueil. Gamification garde les personnages, 134 décors et toutes les musiques ; Corporate n'a que ses onze lieux, ses pièces et les musiques calmes. Le bouton « Version du jeu » (la palette, à l'accueil, ou « Préparer » au salon) passe de l'une à l'autre. Un lien direct vers un quiz ou un décor, ou `index.html?sansintro`, saute ce choix.
+À l'ouverture, deux boutons : **Fun** ou **Corporate**. Ce choix lance l'animation de la version, puis son accueil. Fun garde les personnages, 134 décors et toutes les musiques ; Corporate n'a que ses onze lieux, ses pièces et les musiques calmes. Le bouton « Version du jeu » (la palette, à l'accueil, ou « Préparer » au salon) passe de l'une à l'autre. Un clic sur le logo de l'accueil ramène aussi à cet écran de choix, sans perdre le plein écran ; la touche Échap annule. Un lien direct vers un quiz ou un décor, ou `index.html?sansintro`, saute ce choix.
 
-En Gamification, l'animation du logo est calée sur la signature sonore du jeu (« Les huit rebonds »). En Corporate, un court film montre le logo sculpté en laiton, qui vient ensuite se poser sur l'accueil. Une balle qui rebondit patiente pendant le chargement. Les navigateurs interdisent le son avant un premier geste : quand c'est le cas, la balle devient un bouton « Commencer », qui lance l'image et le son ensemble. Un clic ou une touche passe l'animation.
+En Fun, l'animation du logo est calée sur la signature sonore du jeu (« Les huit rebonds »). En Corporate, un court film montre le logo sculpté en laiton, qui vient ensuite se poser sur l'accueil. Une balle qui rebondit patiente pendant le chargement. Les navigateurs interdisent le son avant un premier geste : quand c'est le cas, la balle devient un bouton « Commencer », qui lance l'image et le son ensemble. Un clic ou une touche passe l'animation.
 
 L'icône **plein écran**, en haut à droite, est là dès la première image. Un navigateur n'accepte le plein écran qu'après un geste : si tu l'as choisi une fois, il revient au premier clic des ouvertures suivantes.
 
@@ -127,7 +127,7 @@ Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moon
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec les lieux de la version en cours : onze en Corporate, 134 en Gamification, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec les lieux de la version en cours : onze en Corporate, 134 en Fun, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
 
 Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
 
@@ -142,7 +142,7 @@ Pour une réunion, une formation ou un événement. Elle se choisit à l'ouvertu
 - **Des sons feutrés** : quelques notes de vibraphone, le bruit de la pièce posée selon sa matière, et une musique propre à chaque lieu (jazz, piano, guitare classique, Bach). La bibliothèque musicale ne montre que les 63 morceaux calmes, et le choix fait ici est retenu à part.
 - **Un texte au vouvoiement** sur les GSM, et des mots de salle de réunion plutôt que de cirque.
 
-Ces lieux et ces pièces n'apparaissent pas dans la version Gamification. Leurs musiques, si.
+Ces lieux et ces pièces n'apparaissent pas dans la version Fun. Leurs musiques, si.
 
 ## Écrire ou modifier un questionnaire
 
@@ -229,7 +229,7 @@ Au-delà de 22 joueurs (ou de 12 si l'ordinateur peine), la piste passe en **mod
 
 Les cris des personnages, les bruitages et les fonds sonores sont de vrais enregistrements, réglés au même volume. Seul le robot garde une voix fabriquée. Un fond ou un cri déplaît ? Coupe « Fond sonore du lieu » dans « Son et musique », ou retire la ligne dans `js/cris.js` ou `js/ambiances.js`.
 
-Par défaut, la version Gamification s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique, avec les personnages et la salle à 20 %. La version Corporate joue les musiques calmes de chaque lieu. Le bouton haut-parleur mène à la **bibliothèque musicale** : les 189 morceaux du jeu, y compris ceux des décors, rangés en 15 styles (réflexion, nappes douces, piano, classique, guitare, lo-fi, jazz, voyages, aventure, mystère, électro, funk et rock, jeux vidéo, film muet, fêtes) et trois rythmes (calme, modéré, entraînant). On y cherche un titre, un musicien, un instrument ou un décor. Un clic fait entendre et choisit à la fois : un seul morceau en boucle, une sélection comme « Étangs d'Ixelles », ou tout un style dans le désordre. On peut aussi suivre les musiques du décor, laisser le jeu varier ou couper la musique. Un morceau interrompu reprend plus tard là où il s'était arrêté.
+Par défaut, la version Fun s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique, avec les personnages et la salle à 20 %. La version Corporate joue les musiques calmes de chaque lieu. Le bouton haut-parleur mène à la **bibliothèque musicale** : les 189 morceaux du jeu, y compris ceux des décors, rangés en 15 styles (réflexion, nappes douces, piano, classique, guitare, lo-fi, jazz, voyages, aventure, mystère, électro, funk et rock, jeux vidéo, film muet, fêtes) et trois rythmes (calme, modéré, entraînant). On y cherche un titre, un musicien, un instrument ou un décor. Un clic fait entendre et choisit à la fois : un seul morceau en boucle, une sélection comme « Étangs d'Ixelles », ou tout un style dans le désordre. On peut aussi suivre les musiques du décor, laisser le jeu varier ou couper la musique. Un morceau interrompu reprend plus tard là où il s'était arrêté.
 
 La musique se choisit à trois moments : à tout instant avec le bouton haut-parleur, dans « Préparer » avant de lancer la partie, et dans l'éditeur, sous le titre du quiz. Dans ce dernier cas, elle reste attachée au quiz et part avec lui dans le fichier enregistré. Pendant la partie, elle passe devant le réglage de l'ordinateur ; on peut encore en changer, pour cette partie seulement.
 
@@ -295,5 +295,6 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/fiches/` : fiches de matière, formules, symboles et PDF
 - `js/invitation.js` et `js/loin.js` : l'invitation et l'écran des joueurs à distance
 - `js/intro.js` : le choix de la version et l'animation colorée du logo ; `js/intro-corporate.js` : le film du logo de laiton (`img/ouverture-corporate.mp4`)
+- `js/decors/logo.js` : dans les décors, le logo sur une ligne à la place du nom du jeu (`img/logo-ligne.svg` en Fun, `img/logo-ligne-corporate.webp` en Corporate)
 - `js/partie.js` : règles et points, testés par `npm test`
 - `outils/planche.html`, `outils/scene.html` et `outils/sons.html` : voir les avatars, voir les décors, mesurer le volume des sons

@@ -218,7 +218,7 @@ test('décors : la recherche ne craint ni les accents ni les majuscules', async 
   assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 134); assert.deepEqual(trouve('entreprise').filter((d) => ['conseil', 'atrium'].includes(d)), []);
   const { habiller } = await import('../js/style.js'); habiller('conseil'); try { assert.equal(trouve('  ').length, 11); assert.ok(trouve('entreprise').includes('conseil')); assert.equal(trouve('sobre').length, 11); assert.deepEqual(trouve('foot'), []); } finally { habiller('chapiteau'); }
 });
-test('Gamification et Corporate : ni décor, ni avatar en commun ; à eux deux, tout le jeu', async () => {
+test('Fun et Corporate : ni décor, ni avatar en commun ; à eux deux, tout le jeu', async () => {
   const { LIEUX_DE, DEPART, lieux, categories, packsDe, versionDe, decorDe, lieuDe } = await import('../js/version.js'), { habiller, PACKS_SOBRES } = await import('../js/style.js'), { LIEUX } = await import('../js/decors-liste.js'), { TOUS } = await import('../js/packs/charger.js');
   assert.deepEqual([...LIEUX_DE.gamification, ...LIEUX_DE.corporate].sort(), [...LIEUX].sort()); assert.equal(LIEUX_DE.corporate.length, 11); assert.ok(LIEUX_DE.gamification.every((d) => !LIEUX_DE.corporate.includes(d)));
   assert.deepEqual([...packsDe(TOUS, true)].sort(), [...PACKS_SOBRES].sort()); assert.deepEqual([...packsDe(TOUS, false), ...packsDe(TOUS, true)].sort(), [...TOUS].sort()); assert.ok(packsDe(TOUS, false).every((k) => !PACKS_SOBRES.includes(k)));
@@ -229,12 +229,23 @@ test('Gamification et Corporate : ni décor, ni avatar en commun ; à eux deux, 
   assert.equal(decorDe({ sobre: 'atrium', festif: 'jungle' }, 'corporate'), 'atrium'); assert.equal(decorDe({ sobre: 'atrium', festif: 'jungle' }, 'gamification'), 'jungle'); assert.equal(decorDe({ festif: 'atrium', sobre: 'jungle' }, 'gamification'), ''); assert.equal(decorDe({ sobre: 'jungle' }, 'corporate'), 'conseil'); assert.equal(decorDe({ festif: 'surprise' }, 'gamification'), 'surprise');
   assert.equal(lieuDe('corporate', '', 'jungle'), 'conseil'); assert.equal(lieuDe('gamification', '', 'jungle'), 'jungle'); assert.equal(lieuDe('gamification', 'atrium', 'atrium'), 'chapiteau'); assert.equal(lieuDe('corporate', 'atrium', 'conseil'), 'atrium');
 });
-test('musiques : tout en Gamification, rien que du calme en Corporate', async () => {
+test('musiques : tout en Fun, rien que du calme en Corporate', async () => {
   const { morceauxDe, musiqueValable, airsDe, permis, STYLES } = await import('../js/phonotheque.js'), { AMBIANCES } = await import('../js/ambiances.js'), { DECORS_SOBRES } = await import('../js/style.js'), tous = airsDe('tout', 0, false), calmes = airsDe('tout', 0, true);
   assert.equal(tous.length, 189); assert.ok(calmes.length >= 40 && calmes.length < tous.length); assert.ok(calmes.every((a) => a.rythme === 1 && !['epopee', 'mystere', 'pixels', 'fete'].includes(a.style)));
-  for (const id of DECORS_SOBRES) { const L = AMBIANCES[id].musiques.morceaux; assert.ok(L.length >= 3, id); for (const m of L) { assert.ok(permis(m[0], true), `${id} : ${m[1]}`); assert.ok(tous.some((a) => a.f === m[0]), `${m[1]} manque en Gamification`); } }
+  for (const id of DECORS_SOBRES) { const L = AMBIANCES[id].musiques.morceaux; assert.ok(L.length >= 3, id); for (const m of L) { assert.ok(permis(m[0], true), `${id} : ${m[1]}`); assert.ok(tous.some((a) => a.f === m[0]), `${m[1]} manque en Fun`); } }
   assert.ok(morceauxDe('serres', true) && morceauxDe('liste:nappes', true)); const vif = tous.find((a) => a.rythme === 3); assert.ok(musiqueValable(`air:${vif.f}`, false)); assert.ok(!musiqueValable(`air:${vif.f}`, true)); assert.ok(morceauxDe('liste:tout', true).every((m) => permis(m[0], true))); assert.equal(morceauxDe('liste:tout', false).length, 189);
   assert.ok(Object.keys(PISTES).filter((id) => morceauxDe(id, true)).length >= 4, 'de quoi varier'); assert.ok(STYLES.some((s) => airsDe(s.id, 0, true).length >= 10));
+});
+test('le nom du jeu : « Fun » et « Corporate » à l’écran, et le logo sur les enseignes', async () => {
+  const lire = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), page = lire('index.html'); for (const f of ['index.html', 'js/ecran.js', 'README.md']) assert.ok(!lire(f).includes('Gamification'), f);
+  assert.match(page, /voie-logo" src="img\/logo\.svg"[^>]*><span class="voie-b">Fun</); assert.match(page, /voie-logo" src="img\/logo-corporate\.webp"[^>]*><span class="voie-b">Corporate</);
+  const vues = []; globalThis.Image = class { set src(s) { vues.push(s); assert.ok(existsSync(new URL(s)), s); queueMicrotask(() => this.onload()); } };
+  try {
+    const { logoPret, peindreEnseigne } = await import('../js/decors/logo.js'), essai = (sobre, titre) => { const dit = [], pose = [], c = { save() {}, restore() {}, drawImage: (i, x, y, l, h) => pose.push({ x, y, l, h }) }, P = { c, sens: -1, nomme(t, x, y, h, l) { if (t !== this.nom) return false; this.place = { x, y, l }; return true; } }; peindreEnseigne({ sobre, h: 2, peindre: (p, t) => p.nomme(t, 0, 1, 1, 6) || dit.push(t) }, P, titre); return { dit, pose }; };
+    assert.deepEqual(essai(false, 'Pickwizz !').dit, ['Pickwizz !'], 'sans image, le nom reste écrit'); assert.equal(await logoPret(false), true); assert.equal(await logoPret(true), true); await logoPret(true); assert.equal(vues.length, 2, 'chaque logo ne se charge qu’une fois');
+    for (const [s, t] of [[false, 'Pickwizz !'], [true, 'Pickwizz']]) { const { dit, pose: [m] } = essai(s, t); assert.deepEqual(dit, []); assert.ok(m.l > 3 && m.l <= 6 && m.y >= -2 && m.y + m.h <= 0, 'le logo tient dans l’enseigne'); assert.ok(Math.abs(m.x + m.l / 2) < 1e-9, 'centré'); }
+    assert.deepEqual(essai(false, 'Sans-faute !').dit, ['Sans-faute !']); assert.equal(essai(true, 'AB12').pose.length, 0);
+  } finally { delete globalThis.Image; }
 });
 test('affiches : chaque version montre ses lieux et ses avatars, toujours les mêmes pour un quiz', async () => {
   const { lieuAffiche, vedetteAffiche } = await import('../js/affiche.js'), { habiller, PACKS_SOBRES } = await import('../js/style.js'), { LIEUX_DE } = await import('../js/version.js'), { famille } = await import('../js/packs/charger.js');

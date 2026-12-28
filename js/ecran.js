@@ -13,6 +13,7 @@ import { direMusique } from './phonotheque.js';
 import { panneauMusique } from './musique-choix.js';
 import { tension, fenetre } from './musique.js';
 import { panneauSon, boutonSon } from './reglages.js';
+import { rechoisir } from './intro.js';
 import { resteSignature, reglerSignature, depart } from './signature.js';
 import { lit, dire, taire, duree as dureeVoix, marge as margeVoix, reponse as direReponse, avancerVoix, preparerQuiz, panneauVoix } from './voix.js';
 import { image, video, dessin, prevoir, illustrer, emporter, panneauIllustrations } from './medias.js';
@@ -34,7 +35,7 @@ import { enSobre, estSobre, habiller, selon, teinteDe, VERDICTS, PACKS_SOBRES } 
 
 const ICI = ['localhost', '127.0.0.1'].includes(location.hostname); // sur l'ordinateur même, sans publication
 const params = new URLSearchParams(location.search), scene = $('#scene'), barre = $('#barre');
-// Le lieu : celui choisi avec le bouton « Décor », sinon celui du questionnaire, sinon celui de départ, toujours parmi ceux de la version (Gamification ou Corporate). « surprise » en tire un nouveau à chaque partie.
+// Le lieu : celui choisi avec le bouton « Décor », sinon celui du questionnaire, sinon celui de départ, toujours parmi ceux de la version (Fun ou Corporate). « surprise » en tire un nouveau à chaque partie.
 let tirage = null; const version = () => versionDe(params.get('decor') ? { decor: params.get('decor') } : reglages), lieu = (quiz = jeu.partie?.quiz) => { const c = params.get('decor') || reglages.decor, L = LIEUX_DE[version()]; if (c === 'surprise') return (tirage ||= L[Math.floor(Math.random() * L.length)]); return lieuDe(version(), c, quiz?.decor); };
 // Chaque version retient son dernier décor
 const prendreVersion = (v) => { if (!estVersion(reglages.version) && reglages.decor) reglages[estSobre(reglages.decor) ? 'sobre' : 'festif'] ??= reglages.decor; reglages.version = v; reglages.decor = decorDe(reglages, v); params.delete('decor'); tirage = null; };
@@ -62,7 +63,7 @@ const photo = (fiche, o = {}) => { o.hd ??= !jeu.partie || jeu.partie.joueurs.si
 
 // ================= barre d'outils =================
 const bSon = boutonSon({ exemple: () => piste.lieu?.D.bruits.juste }), bVue = pastille('affichage', 'Affichage', () => menuVue.togglePopover?.()), bMaison = pastille('maison', 'Retour à l’accueil', quitter), bPause = pastille('pause', 'Mettre en pause (touche P)', () => jeu.partie?.pauser()), bQR = pastille('qr', 'Afficher le code QR (touche Q)', () => montrerCarton(carton.hidden));
-const bDecor = pastille('decor', 'Choisir le décor', () => panneauDecor()), bStyle = pastille('palette', 'Version du jeu : Gamification ou Corporate', () => panneauStyle()), bChrono = pastille('sablier', 'Chrono d’atelier : un compte à rebours pour la classe', () => ouvrirAtelier()); bPause.hidden = bQR.hidden = bDecor.hidden = bStyle.hidden = bChrono.hidden = true; barre.append(bPause, bQR, bMaison, bChrono, bStyle, bDecor, bSon, bVue);
+const bDecor = pastille('decor', 'Choisir le décor', () => panneauDecor()), bStyle = pastille('palette', 'Version du jeu : Fun ou Corporate', () => panneauStyle()), bChrono = pastille('sablier', 'Chrono d’atelier : un compte à rebours pour la classe', () => ouvrirAtelier()); bPause.hidden = bQR.hidden = bDecor.hidden = bStyle.hidden = bChrono.hidden = true; barre.append(bPause, bQR, bMaison, bChrono, bStyle, bDecor, bSon, bVue);
 
 // ================= affichage =================
 // Deux façons de voir le jeu, en plus du plein écran : piste et GSM côte à côte, ou piste seule. Le GSM du volet est un vrai GSM : il joue avec les autres.
@@ -112,7 +113,7 @@ function rejoindre() {
 async function accueil() {
   if (!lieuActuel) allerAu(lieu(null)); // dès l'accueil, le décor retenu a son fond sonore, ses musiques et ses manières
   piste.oublier(); piste.vider(); piste.annoncer('Pickwizz !'); piste.chrono(1, { regime: 'fete' }); piste.feux.cible = 1; piste.noms(false); piste.vue('accueil'); bMaison.hidden = true;
-  montrer('accueil', h('div.panneau-accueil', {}, h('h1', {}, h('img.logo.fete', { src: 'img/logo.svg', alt: 'Pickwizz !' }), h('img.logo.noble', { src: 'img/logo-corporate.webp', alt: 'Pickwizz' })), h('div.portes', {}, porte('Jouer', 'Choisis un quiz et lance la partie', 'lecture', 'var(--framboise)', () => biblio(), 'grande'), porte('Créer un quiz', 'Tes questions, tes images, ton décor', 'ecrire', 'var(--roi)', () => creer(accueil)),
+  montrer('accueil', h('div.panneau-accueil', {}, h('h1', {}, h('button.vers-choix', { type: 'button', title: 'Changer de version : Fun ou Corporate', 'aria-label': 'Pickwizz. Changer de version : Fun ou Corporate', onclick: retourAuChoix }, h('img.logo.fete', { src: 'img/logo.svg', alt: '' }), h('img.logo.noble', { src: 'img/logo-corporate.webp', alt: '' }))), h('div.portes', {}, porte('Jouer', 'Choisis un quiz et lance la partie', 'lecture', 'var(--framboise)', () => biblio(), 'grande'), porte('Créer un quiz', 'Tes questions, tes images, ton décor', 'ecrire', 'var(--roi)', () => creer(accueil)),
     porte('Rejoindre une partie', 'Avec le code affiché à l’écran', 'gsm', 'var(--menthe-f)', rejoindre, 'ami'))));
   const ouverture = intro3D; if (ouverture) dispatchEvent(new Event('accueil-visible')); const pretes = figurants(); if (ouverture) pretes.then(() => piste.preparer()).catch(() => {}).then(() => dispatchEvent(new Event('accueil-pret'))); // à l'ouverture, les portes d'abord, les personnages ensuite
 }
@@ -248,7 +249,7 @@ async function salon() {
 }
 // Tout ce qui se règle avant de jouer, à un seul endroit. Rien n'est obligatoire : le quiz arrive prêt.
 function panneauPreparer() {
-  const q = jeu.partie.quiz, n = q.questions.filter((x) => x.image || x.video).length, L = [['palette', 'Version du jeu', enSobre() ? 'Corporate : pions, lieux sobres' : 'Gamification : personnages et fête', panneauStyle], ['corps', enSobre() ? 'Pions' : 'Personnages', pluriel(q.packs.length, 'pack au choix', 'packs au choix'), () => panneauPacks(q, changerPacks, lieuActuel)], ['decor', 'Décor', NOMS_DECORS[lieuActuel].nom, panneauDecor], ['note', 'Musique', direMusique(pisteChoisie()).nom, panneauMusique], ['voix', 'Lecture à voix haute', 'Qui lit les questions, et avec quelle voix', () => panneauVoix({ question: q.questions[0], questions: q.questions, surFermer: enregistrerVoix })], ['reglages', 'Règles du jeu', 'Points, temps, ordre des réponses', panneauReglages],
+  const q = jeu.partie.quiz, n = q.questions.filter((x) => x.image || x.video).length, L = [['palette', 'Version du jeu', enSobre() ? 'Corporate : pions, lieux sobres' : 'Fun : personnages et fête', panneauStyle], ['corps', enSobre() ? 'Pions' : 'Personnages', pluriel(q.packs.length, 'pack au choix', 'packs au choix'), () => panneauPacks(q, changerPacks, lieuActuel)], ['decor', 'Décor', NOMS_DECORS[lieuActuel].nom, panneauDecor], ['note', 'Musique', direMusique(pisteChoisie()).nom, panneauMusique], ['voix', 'Lecture à voix haute', 'Qui lit les questions, et avec quelle voix', () => panneauVoix({ question: q.questions[0], questions: q.questions, surFermer: enregistrerVoix })], ['reglages', 'Règles du jeu', 'Points, temps, ordre des réponses', panneauReglages],
     ['image', 'Illustrations', n ? pluriel(n, 'image ou vidéo', 'images et vidéos') : 'Aucune pour l’instant', () => panneauIllustrations(q)], ['ecrire', 'Questions', `Relire ou modifier les ${q.questions.length}`, modifierCelui], avecFiches(q) && ['fiche', 'Fiches en PDF', 'À imprimer ou à distribuer', fichesPDF]].filter(Boolean);
   const d = feuillet('Préparer la partie', h('div.prep-l', {}, L.map(([i, nom, aide, f]) => h('button', { type: 'button', onclick: () => { jouer('clic'); d.fermer(); setTimeout(f, 170); } }, ico(i), h('span', {}, h('b', {}, nom), h('small', {}, aide))))), { classe: 'prep' });
 }
@@ -271,7 +272,7 @@ function panneauJoueurs() {
   maj(); feuillet('Joueurs', [L, verrou, h('div.rang', {}, bouton('Ajouter 5 robots', () => { ajouterRobots(5); setTimeout(maj, 1700); }, { icone: 'plus', classe: 'papier' })), h('p.aide', {}, 'Les robots servent à répéter seul·e : ils répondent plus ou moins bien, comme une vraie classe.')]);
 }
 // ================= décor =================
-let tenueDuLieu = null; function allerAu(id) { piste.decorer(id); ambiance(id); lieuActuel = id; tenueDuLieu = manieres(id); if (jeu.partie) jeu.partie.lieu = id; }
+let tenueDuLieu = null; function allerAu(id) { const pose = piste.decorer(id); ambiance(id); lieuActuel = id; tenueDuLieu = manieres(id); if (jeu.partie) jeu.partie.lieu = id; return pose; }
 // Un quiz se joue du début à la fin dans le même décor : il ne change que si on en choisit un autre
 let lieuActuel = ''; const gains = [];
 // ================= ce qui vient d'être gagné =================
@@ -284,11 +285,16 @@ function annoncerGains() {
   const e = h('div.gains-piste', { role: 'status', class: droite ? 'a-droite' : '', style: T && !droite ? { top: `${T.offsetTop + T.offsetHeight + 0.7 * rem()}px` } : {} }, l.slice(0, n).map(carte), l.length > n && h('p.gain-reste', {}, `et ${pluriel(l.length - n, 'autre surprise', 'autres surprises')} sur les GSM`)); scene.append(e);
 }
 function poserDecor(id) { reglages.version = version(); reglages.decor = reglages[reglages.version === 'corporate' ? 'sobre' : 'festif'] = id; params.delete('decor'); tirage = null; garder(); allerAu(lieu()); suivreLieu(); }
-function poserVersion(v) { prendreVersion(v); garder(); allerAu(lieu()); suivreLieu(); }
+function poserVersion(v) { prendreVersion(v); garder(); return Promise.all([allerAu(lieu()), suivreLieu()]); }
+// Un clic sur le logo de l'accueil ramène au choix de l'ouverture. Pendant ce temps, la piste se repose et l'autre lieu arrive déjà
+async function retourAuChoix() {
+  const avant = version(), autre = avant === 'corporate' ? 'gamification' : 'corporate'; if (intro3D || scene.inert) return; jouer('choix'); scene.inert = barre.inert = true; chargerDecor(lieuDe(autre, decorDe(reglages, autre)));
+  await rechoisir(avant, async (v) => { if (v !== avant) await poserVersion(v); piste.coulisse = false; }, () => { piste.coulisse = true; }); piste.coulisse = scene.inert = barre.inert = false; $('.vers-choix')?.focus({ preventScroll: true });
+}
 function panneauDecor() { panneauDecors({ choisi: lieux().includes(reglages.decor) || reglages.decor === 'surprise' ? reglages.decor : '', prevu: jeu.partie?.quiz.decor, choisir: poserDecor }); }
-// Gamification ou Corporate : le décor, les pièces, les musiques, les sons, l'écran et les téléphones changent ensemble. C'est le même choix qu'à l'ouverture.
+// Fun ou Corporate : le décor, les pièces, les musiques, les sons, l'écran et les téléphones changent ensemble. C'est le même choix qu'à l'ouverture.
 function panneauStyle() {
-  const carte = (v, phrase, c, oui = (v === 'corporate') === enSobre(), d = decorDe(reglages, v)) => h('button.lieu', { type: 'button', role: 'radio', 'aria-checked': String(oui), style: { '--c': c }, onclick: () => { jouer('choix'); if (!oui) poserVersion(v); f.fermer(); } }, h('span.lieu-vue', {}, h('img', { src: `img/decors/${lieuDe(v, d)}.webp`, alt: '', width: 440, height: 248 })), h('b', {}, v === 'corporate' ? 'Corporate' : 'Gamification'), h('small', {}, phrase));
+  const carte = (v, phrase, c, oui = (v === 'corporate') === enSobre(), d = decorDe(reglages, v)) => h('button.lieu', { type: 'button', role: 'radio', 'aria-checked': String(oui), style: { '--c': c }, onclick: () => { jouer('choix'); if (!oui) poserVersion(v); f.fermer(); } }, h('span.lieu-vue', {}, h('img', { src: `img/decors/${lieuDe(v, d)}.webp`, alt: '', width: 440, height: 248 })), h('b', {}, v === 'corporate' ? 'Corporate' : 'Fun'), h('small', {}, phrase));
   const f = feuillet('Version du jeu', [h('div.lieux.deux-styles', { role: 'radiogroup', 'aria-label': 'Version du jeu' }, carte('gamification', `Personnages animés, ${LIEUX_DE.gamification.length} décors pleins de surprises, toutes les musiques. Pour la classe et les amis.`, '#E8384F'), carte('corporate', `Pions de bois, de verre, de métal ou de pierre, ${LIEUX_DE.corporate.length} lieux sobres, musiques calmes. Pour une réunion, une formation ou un événement.`, '#2C3A44')), h('p.aide', {}, 'Chaque version a ses décors et ses avatars, et retient le dernier décor choisi.')], { classe: 'large' });
 }
 function panneauReglages() {

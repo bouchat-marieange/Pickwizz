@@ -1,4 +1,4 @@
-// Deux versions du même jeu, choisies à l'ouverture. « Gamification » : des personnages, la fête, tous les décors hauts en couleur, toutes les musiques.
+// Deux versions du même jeu, choisies à l'ouverture. « Fun » (gamification dans le code) : des personnages, la fête, tous les décors hauts en couleur, toutes les musiques.
 // « Corporate » : des pions, onze lieux sobres, des musiques calmes. Aucun décor ni aucun avatar ne passe de l'une à l'autre.
 import { LIEUX, CATEGORIES } from './decors-liste.js';
 import { estSobre, enSobre, DECORS_SOBRES, PACKS_SOBRES } from './style.js';

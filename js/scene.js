@@ -148,7 +148,7 @@ export class Piste {
   async decorer(id, { net = false } = {}) {
     if (!Object.hasOwn(NOMS_DECORS, id) || id === this.decor) return; this.vise = id; if (!(await chargerDecor(id))) { if (this.vise === id) this.vise = this.lieu.id; return; } if (this.vise !== id) return; const s = this.canvas.style, dodo = (ms) => new Promise((r) => setTimeout(r, ms)), fondu = !net && !calme() && !document.hidden, L = (this.titre = sobrement(this.titre), this.construire(id)), perdu = () => { if (this.vise === id) return false; L.detruire(); return true; };
     if (!net) { for (const t of [...L.K.toiles]) { await dodo(24); if (perdu()) return; this.rendu.initTexture(t); } try { await this.rendu.compileAsync(L.g, this.cam, this.scene); } catch { /* les matières se prépareront à la première image */ } if (perdu()) return; }
-    if (fondu) { s.transition = 'opacity .18s'; s.opacity = 0; await dodo(190); if (perdu()) return; } this.installer(id, L); this.sursaut = 1; this.surBruit?.('changement'); this.image(0.001, 0);
+    if (fondu) { s.transition = 'opacity .18s'; s.opacity = 0; await dodo(190); if (perdu()) return; } this.installer(id, L); this.sursaut = 1; this.surBruit?.('changement'); if (this.coulisse) await this.preparer(); else this.image(0.001, 0); // caché derrière l'écran de choix : tout se prépare sans figer la page
     if (fondu) { await dodo(30); s.transition = 'opacity .35s'; } s.opacity = 1;
   }
 

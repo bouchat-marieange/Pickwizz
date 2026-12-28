@@ -1,5 +1,6 @@
 // Haute horlogerie : on joue sur un cadran soleillé, les soixante lumières font la minuterie, et le mouvement tourne en grand derrière.
 import { grandLieu, studio, noble, brut, bloc, pose, cannele, soleil, lumineux, nappe, lavis, assise, autour, vif, voile, filet, tour, THREE, geo, PI, TAU, S, C, abs, lerp, mergeGeometries, POLICE } from './noble.js';
+import { poserLogo } from './logo.js';
 import { facettes, extruder, forme } from '../avatar/pions.js';
 const ACIER = '#C9CED3', OR = '#CDAE74', FROID = '#BFD3EA';
 // Une roue : jante, bras fins, denture. n dents, r au sommet, b bras
@@ -20,7 +21,7 @@ export default grandLieu({
   piste(P) {
     for (let i = 0; i < 300; i++) { const a = (i / 300) * TAU, m = i % 5 === 0, h = i % 25 === 0; P.trait([[C(a) * 5.72, S(a) * 5.72], [C(a) * (h ? 5.4 : m ? 5.52 : 5.62), S(a) * (h ? 5.4 : m ? 5.52 : 5.62)]], voile(m ? '#F2F5FA' : '#A9B8D2', m ? 0.95 : 0.55), h ? 0.05 : m ? 0.026 : 0.012); }
     filet(P, 5.74, voile('#F2F5FA', 0.6), 0.014); filet(P, 3.55, voile(ACIER, 0.22), 0.014); for (let i = 1; i <= 12; i++) { const a = (i / 12) * TAU - PI / 2; P.txt(String(i * 5).padStart(2, '0'), C(a) * 5.08, S(a) * 5.08, 0.3, voile('#E8EDF6', 0.92), { police: POLICE, gras: '500' }); }
-    P.txt('Pickwizz', 0, -2.55, 0.46, voile('#F2F5FA', 0.95), { police: POLICE, gras: '500' }); const c = P.c; c.save(); c.translate(0, 2.45); c.scale(0.0021, 0.0021); c.font = `500 100px ${POLICE}`; c.textAlign = 'center'; if ('letterSpacing' in c) c.letterSpacing = '26px'; c.fillStyle = voile('#CBD6E8', 0.85); c.fillText('SOIXANTE SECONDES', 0, 0); c.restore();
+    poserLogo(P, true, 0, -2.5, 3) || P.txt('Pickwizz', 0, -2.55, 0.46, voile('#F2F5FA', 0.95), { police: POLICE, gras: '500' }); const c = P.c; c.save(); c.translate(0, 2.45); c.scale(0.0021, 0.0021); c.font = `500 100px ${POLICE}`; c.textAlign = 'center'; if ('letterSpacing' in c) c.letterSpacing = '26px'; c.fillStyle = voile('#CBD6E8', 0.85); c.fillText('SOIXANTE SECONDES', 0, 0); c.restore();
     P.rond(0, 0, 0.2, ['r', '#F4F7FB', [0.6, '#AEB7C2'], '#5E6771']); P.rond(0, 0, 6.1, ['r', 'rgba(0,0,0,0)', [0.72, 'rgba(0,0,0,0)'], 'rgba(0,0,8,.42)']);
   },
   chant: { bois: '#AEB6BE', filet: null, veine: false, rug: 0.16, metal: 1, mini: ['#8E979F', '#C9CED3'] }, traits: { c: '#E6F0FF', eteinte: '#2C3442', halo: 0.4 }, socle: { massif: () => noble('laquenuit', 0), lueur: 0.5 }, onde: '#CFE0FF', devanture: { y: 6.75, z: -11.55, l: 7.6, h: 1.3, t: 0.36, encre: '#141A22' },

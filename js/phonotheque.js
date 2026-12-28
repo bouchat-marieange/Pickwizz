@@ -52,7 +52,7 @@ const capitale = (t) => t[0].toUpperCase() + t.slice(1);
 export const AIRS = STYLES.flatMap((s) => s.airs.map(([t, rythme, dit]) => { const m = parTitre.get(t); return m && { f: m[0], m, titre: m[1], qui: m[4], style: s.id, rythme, phrase: capitale(m[5] === 'pw' ? dit : `${dit}, ${m[4].split(' (')[0]}`) }; })).filter(Boolean);
 const parFichier = new Map(AIRS.map((a) => [a.f, a]));
 export const airDe = (f) => parFichier.get(f);
-// En version Corporate, rien que du calme, sans les rayons qui racontent autre chose qu'une salle de réunion. La version Gamification garde tout
+// En version Corporate, rien que du calme, sans les rayons qui racontent autre chose qu'une salle de réunion. La version Fun garde tout
 const BRUYANTS = ['epopee', 'mystere', 'pixels', 'fete', 'comique'], pose = (a) => !!a && a.rythme === 1 && !BRUYANTS.includes(a.style); export const permis = (f, sobre = enSobre()) => !sobre || pose(parFichier.get(f));
 export const styleDe = (id) => STYLES.find((s) => s.id === id), airsDe = (style, rythme = 0, sobre = enSobre()) => AIRS.filter((a) => (!sobre || pose(a)) && (style === 'tout' || a.style === style) && (!rythme || a.rythme === rythme));
 

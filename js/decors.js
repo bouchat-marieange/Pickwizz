@@ -2,6 +2,7 @@
 // scene.js s'occupe des avatars et de la caméra ; ici : la liste des lieux déjà chargés, et la machine qui en monte un.
 import { THREE, jeter, N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet, PI, TAU, S, C, abs, min, floor, hypot, borne, lerp, R_FOND, L_FOND, H_FOND, teinte, voile, Pinceau, tour, Kit } from './decors/outils.js';
 import { NOMS_DECORS } from './decors-liste.js';
+import { logoPret, peindreEnseigne } from './decors/logo.js';
 import { Miroir } from './decors/miroir.js';
 
 export { N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet };
@@ -10,7 +11,7 @@ const demandes = new Map();
 // Va chercher un lieu (une seule fois). Rend sa fiche, ou null si le fichier manque.
 export function chargerDecor(id) {
   if (!Object.hasOwn(NOMS_DECORS, id)) return Promise.resolve(null);
-  if (!demandes.has(id)) demandes.set(id, import(`./decors/${id}.js`).then((m) => (DECORS[id] = Object.assign(m.default, { id, ...NOMS_DECORS[id] })), (e) => { demandes.delete(id); console.warn(`Décor « ${id} » introuvable :`, e.message); return null; }));
+  if (!demandes.has(id)) demandes.set(id, import(`./decors/${id}.js`).then(async (m) => { await logoPret(m.default.sobre); return (DECORS[id] = Object.assign(m.default, { id, ...NOMS_DECORS[id] })); }).catch((e) => { demandes.delete(id); console.warn(`Décor « ${id} » introuvable :`, e.message); return null; }));
   return demandes.get(id);
 }
 
@@ -37,7 +38,7 @@ export class Lieu {
     const pos = [], col = []; for (let i = 0; i < N_AMPOULES; i++) { const a = -PI / 2 + ((i + 0.5) / N_AMPOULES) * TAU; pos.push(C(a) * (RAYON + 0.2), this.yAmpoule + 0.03, S(a) * (RAYON + 0.2)); col.push(1, 1, 1); } const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     this.halos = new THREE.Points(hg, new THREE.PointsMaterial({ map: K.rond, size: 2.6, opacity: 0.5, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false })); this.halos.frustumCulled = false; K.g.add(this.halos);
     // l'enseigne
-    const E = D.enseigne, el = E.l || 8, eh = E.h || 2.25; this.enseigne = K.panneau(el, eh, K.toile(el, eh, 1024 / el, (P) => E.peindre(P, this.titre)), { p: [0, E.y ?? 6.55, E.z ?? -9.7] }); this.enseigne.material.alphaTest = 0.04; this.enseigne.renderOrder = 2; this.ye = this.enseigne.position.y;
+    const E = D.enseigne, el = E.l || 8, eh = E.h || 2.25; this.enseigne = K.panneau(el, eh, K.toile(el, eh, 1024 / el, (P) => peindreEnseigne(E, P, this.titre)), { p: [0, E.y ?? 6.55, E.z ?? -9.7] }); this.enseigne.material.alphaTest = 0.04; this.enseigne.renderOrder = 2; this.ye = this.enseigne.position.y;
     this.tE = D.entree?.(K, this); this.tB = D.batir?.(K, this);
     if (!Lieu.polices) { const L = ['100px Shrikhand', '100px Gabarito', '600 100px "Instrument Sans"']; Promise.all(L.map((f) => document.fonts.load(f))).then(() => { Lieu.polices = true; if (this.K.toiles.length) K.repeindre(); }).catch(() => {}); }
   }
@@ -67,7 +68,7 @@ export async function vignetteDecor(id, { l = 320, h = 180 } = {}) {
     const e = document.createElement('canvas'); e.width = l; e.height = h; const c = e.getContext('2d'), u = l / 21, y0 = h * 0.6, yc = h * 0.82, k = 0.3, sol = () => { c.setTransform(u, 0, 0, u * k, l / 2, yc); };
     D.fond(new Pinceau(c, { u, ox: l / 2, oy: y0, q: 0.16 }));
     c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.rect(0, y0, l, h); c.clip(); const P = new Pinceau(c, { u, sens: 1, q: 0.1 }); sol(); D.sol(P); P.ombre(0, 0.4, 8.2, 0.6); c.restore(); c.setTransform(1, 0, 0, 1, 0, 0); const fg = c.createLinearGradient(0, y0 - 6, 0, y0 + 12); fg.addColorStop(0, voile(D.brume[0], 0)); fg.addColorStop(0.35, voile(D.brume[0], 0.55)); fg.addColorStop(1, voile(D.brume[0], 0)); c.fillStyle = fg; c.fillRect(0, y0 - 6, l, 18);
-    const u2 = u * 0.8, M = new Pinceau(c, { u: u2, ox: l / 2, oy: y0 + 3, q: 0.3 }); D.mini?.(M); c.setTransform(u2, 0, 0, u2, l / 2, y0 + 3 - (D.enseigne.miniY ?? 5.35) * u2); D.enseigne.peindre(M, 'Pickwizz !');
+    const u2 = u * 0.8, M = new Pinceau(c, { u: u2, ox: l / 2, oy: y0 + 3, q: 0.3 }); D.mini?.(M); c.setTransform(u2, 0, 0, u2, l / 2, y0 + 3 - (D.enseigne.miniY ?? 5.35) * u2); peindreEnseigne(D.enseigne, M, 'Pickwizz !');
     const Q = new Pinceau(c, { u, sens: 1, q: 0.1 }); c.save(); sol(); c.beginPath(); c.arc(0, 0, 6.1, 0, TAU); c.clip(); D.piste(Q); c.restore();
     // banc et lumières, l'arrière puis l'avant
     const [a, b] = D.banc.mini, arc = (dy, ep, f, tirets) => { c.setTransform(1, 0, 0, 1, 0, 0); c.beginPath(); c.ellipse(l / 2, yc + dy, 6.4 * u, 6.4 * u * k, 0, 0, TAU); c.lineWidth = ep; c.strokeStyle = f; c.lineCap = 'butt'; c.setLineDash(tirets || []); c.stroke(); c.setLineDash([]); };

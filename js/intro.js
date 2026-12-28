@@ -1,4 +1,4 @@
-// L'ouverture : deux boutons, « Gamification » et « Corporate ». Chacun lance son animation, puis son accueil. Celle du Corporate est dans intro-corporate.js.
+// L'ouverture : deux boutons, « Fun » et « Corporate ». Chacun lance son animation, puis son accueil. Celle du Corporate est dans intro-corporate.js.
 // Ici, celle de la fête. Une balle rebondit : à chaque bond une lettre sort de terre, elle laisse un point sur le premier i,
 // repart se poser sur le second, et l'équilibriste arrive en roulant. Un clic ou une touche, et on passe. Avant elle, un petit chargeur attend la signature sonore ; le décor se prépare après le départ.
 //
@@ -21,14 +21,25 @@ const visible = new Promise((ok) => { addEventListener('accueil-visible', ok, { 
 export const PARTITION = { lettres: [260, 430, 600, 770, 1110, 1280, 1450, 1620], point: 1960, roule: 1310, chapeau: 2300, eclat: 2470, fin: 3450 };
 
 const dodo = (ms) => new Promise((r) => setTimeout(r, ms));
+const modele = boite?.querySelector('.versions')?.cloneNode(true); let rouvert = false;
 if (boite && !directe) debut().catch((e) => { console.error(e); choisirVersion(globalThis.versionVoulue || 'gamification'); annoncerDepart(); document.documentElement.classList.remove('intro-cache'); boite.remove(); dispatchEvent(new Event('intro-finie')); }); else { boite?.remove(); annoncerDepart(); }
 
 // ---------- le choix : l'univers cliqué balaie l'écran, puis laisse la place à son animation ----------
-async function demander(choix) {
-  const V = [...choix.children], libre = (globalThis.requestIdleCallback || setTimeout); libre(() => precharger()); // le film du Corporate arrive pendant qu'on choisit
+async function demander(choix, film = true) {
+  const V = [...choix.children], libre = (globalThis.requestIdleCallback || setTimeout); if (film) libre(() => precharger()); // le film du Corporate arrive pendant qu'on choisit
   const fleche = (e) => { const i = { ArrowLeft: 0, ArrowUp: 0, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (i === undefined) return; e.preventDefault(); V[i].focus(); }; addEventListener('keydown', fleche);
   if (!globalThis.versionVoulue) await new Promise((ok) => addEventListener('version-voulue', ok, { once: true })); removeEventListener('keydown', fleche);
   const v = globalThis.versionVoulue; choix.classList.add('pris'); choix.dataset.pris = v; V.forEach((b) => { b.disabled = true; }); return v;
+}
+// Le logo de l'accueil ramène au même choix, sans recharger la page : le plein écran et la musique restent. prendre(version) prépare l'accueil derrière l'image choisie. Échap : on garde la version en cours
+export async function rechoisir(actuelle, prendre, couvert = () => {}) {
+  if (!modele || rouvert) return; rouvert = true; document.documentElement.classList.remove('direct'); globalThis.versionVoulue = undefined;
+  const voile = document.createElement('div'), choix = modele.cloneNode(true), dire = (v) => { if (globalThis.versionVoulue) return; globalThis.versionVoulue = v; dispatchEvent(new Event('version-voulue')); }, echap = (e) => { if (e.key !== 'Escape') return; e.preventDefault(); dire(actuelle); };
+  voile.className = 'intro retour'; voile.append(choix); document.body.append(voile); choix.addEventListener('click', (e) => { const b = e.target.closest('[data-version]'); if (b) dire(b.dataset.version); }); addEventListener('keydown', echap);
+  const fondu = (de, a, ms) => voile.animate([{ opacity: de }, { opacity: a }], { duration: calme ? 1 : ms, easing: 'ease', fill: 'both' }).finished.catch(() => {}), attendu = demander(choix, false);
+  await fondu(0, 1, 280); couvert(); if (!globalThis.versionVoulue) choix.querySelector(`[data-version=${actuelle}]`).focus({ preventScroll: true });
+  const v = await attendu; removeEventListener('keydown', echap); await dodo(calme ? 60 : 640); const lent = setTimeout(() => { const s = document.createElement('span'); s.className = `retour-attente ${v}`; s.setAttribute('role', 'status'); s.textContent = 'Chargement…'; voile.append(s); }, 900); try { await Promise.race([prendre(v), dodo(9000)]); } catch (e) { console.error(e); } clearTimeout(lent);
+  await fondu(1, 0, 380); voile.remove(); rouvert = false;
 }
 async function debut() {
   document.documentElement.classList.add('intro-cache'); const choix = boite.querySelector('.versions'), decor = q.get('decor'), v = decor || !choix ? versionDe({ decor }) : await demander(choix);
