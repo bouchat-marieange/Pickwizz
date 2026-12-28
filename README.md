@@ -10,7 +10,7 @@ Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/
 
 Les GSM des joueurs passent par la page publiée du jeu, même quand le grand écran tourne sur ton ordinateur. Ils ont donc la dernière version **publiée**, pas forcément celle de ton dossier.
 
-À l'ouverture, deux boutons : **Fun** ou **Corporate**. Ce choix lance l'animation de la version, puis son accueil. Fun garde les personnages, 134 décors et toutes les musiques ; Corporate n'a que ses onze lieux, ses pièces et les musiques calmes. Le bouton « Version du jeu » (la palette, à l'accueil, ou « Préparer » au salon) passe de l'une à l'autre. Un clic sur le logo de l'accueil ramène aussi à cet écran de choix, sans perdre le plein écran ; la touche Échap annule. Un lien direct vers un quiz ou un décor, ou `index.html?sansintro`, saute ce choix.
+À l'ouverture, deux boutons : **Fun** ou **Corporate**. Ce choix lance l'animation de la version, puis son accueil. Fun garde les personnages, 136 décors et toutes les musiques ; Corporate n'a que ses onze lieux, ses pièces et les musiques calmes. Le bouton « Version du jeu » (la palette, à l'accueil, ou « Préparer » au salon) passe de l'une à l'autre. Un clic sur le logo de l'accueil ramène aussi à cet écran de choix, sans perdre le plein écran ; la touche Échap annule. Un lien direct vers un quiz ou un décor, ou `index.html?sansintro`, saute ce choix.
 
 En Fun, l'animation du logo est calée sur la signature sonore du jeu (« Les huit rebonds »). En Corporate, un court film montre le logo sculpté en laiton, qui vient ensuite se poser sur l'accueil. Une balle qui rebondit patiente pendant le chargement. Les navigateurs interdisent le son avant un premier geste : quand c'est le cas, la balle devient un bouton « Commencer », qui lance l'image et le son ensemble. Un clic ou une touche passe l'animation.
 
@@ -43,7 +43,7 @@ Il faut une connexion Internet : la 3D et les polices viennent d'un CDN. Ouvrir 
 | Page | Rôle |
 |---|---|
 | `index.html` | grand écran : questionnaires, décors, partie, chrono d'atelier |
-| `joueur.html` | GSM des joueurs (adresse courte à taper : `j`) |
+| `joueur.html` | GSM des joueurs (adresse courte à taper : `j` en Fun, `c` en Corporate) |
 | `labo.html` | répétition générale, sur un seul ordinateur |
 
 ## Jouer en classe
@@ -80,7 +80,7 @@ Pour écarter quelqu'un : « Joueurs », puis la croix à côté du surnom. Le j
 
 ## Les quiz fournis
 
-Dix questions chacun, sauf les deux derniers (50 questions de 10 secondes), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ».
+Dix questions chacun, sauf les quatre derniers (50 questions de 10 secondes, puis 150 et 190 questions de 15 secondes), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ».
 
 | Quiz | Thème | Décor | À voir ou à écouter |
 |---|---|---|---|
@@ -94,10 +94,12 @@ Dix questions chacun, sauf les deux derniers (50 questions de 10 secondes), avec
 | Drôles de bêtes | animaux | jungle | 1 cri mystère, 7 photos |
 | Logos sans leur nom | marques | plateau de tournage | 50 logos, le nom masqué jusqu'à la réponse |
 | Une page de pub ! | publicités télé | cinéma | 50 extraits de 10 secondes au plus |
+| De fil en défilé | mode | Fashion week | 75 extraits de défilés, sans le son, en alternance avec 75 questions |
+| Qui a dessiné ça ? | architecture | atelier d'architecte | 112 photos de bâtiments, des pyramides à l'Expo 2025 |
 
 Les extraits et les photos viennent de Wikimedia Commons, en direct : il faut une connexion sur le grand écran. Ils sont dans le domaine public ou sous licence Creative Commons, et leur auteur s'affiche avec la réponse. Les quatre films datent de 1895 à 1923. Pour un usage hors de la classe, vérifie la durée des droits dans ton pays.
 
-Les logos restent des marques déposées. Les publicités sont lues sur YouTube, dans son lecteur, et la plupart viennent de chaînes d'archives non officielles : une vidéo peut disparaître un jour.
+Les logos restent des marques déposées. Les publicités et les défilés sont lus sur YouTube, dans son lecteur, et beaucoup viennent de chaînes non officielles : une vidéo peut disparaître un jour.
 
 Pour un film récent, ajoute toi-même un extrait avec « Illustrations » ou dans l'éditeur, sur ton ordinateur. En Belgique, l'exception d'enseignement vaut pour une classe et un accès protégé, pas pour un site ouvert à tous.
 
@@ -107,15 +109,16 @@ Les 57 personnages de base (fourrure, plumes, écailles, métal…) s'habillent 
 
 **Humains sur mesure** : coiffure, maquillage, faux cils, yeux, peau, silhouette et taille, vêtements, chaussures et objets à tenir. Dans un décor de sport ou de cours, le groupe « Pour ce lieu » met en tête les tenues qui vont avec : maillots, kimonos, crampons, raquettes, blouses.
 
-**Quarante et un packs à thème**, 365 personnages déjà habillés, avec des variantes de couleur :
+**Quarante-trois packs à thème**, 463 personnages déjà habillés, avec des variantes de couleur :
 
 - fêtes et vacances, objets drôles, contes, mythologie, plats, bonbons, génies, écrivaines et écrivains ;
 - les visages de l'IA, les géants de l'informatique, les robots des IA et des mèmes d'Internet ;
+- 42 créateurs et créatrices de mode, de Rose Bertin à Iris van Herpen, et 56 architectes, d'Imhotep à Luc Schuiten ;
 - vingt packs par discipline, de cinq personnages chacun : français, langues, latin, maths, sciences, géographie, histoire, économie, sciences humaines, philo et morale, musique, arts, médias, numérique, sport.
 
 Le jeu ne reprend aucun personnage de série ou de film protégé.
 
-Les packs « Les visages de l'IA » et « Les géants de l'informatique » montrent aussi des personnes vivantes, sous forme de figurines affectueuses. Le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique, jusqu'à vingt ans après le décès). Les robots des IA portent des logos déposés, et certains mèmes ont un auteur. Pour s'en passer, supprime `js/packs/prives.js` : le jeu marche sans ces packs.
+Les packs « Les visages de l'IA », « Les géants de l'informatique », « Créateurs et créatrices de mode » et « Les grands architectes » montrent aussi des personnes vivantes ou mortes depuis peu, sous forme de figurines affectueuses. Le droit à l'image s'applique (en Belgique, article XI.174 du Code de droit économique, jusqu'à vingt ans après le décès). Les robots des IA portent des logos déposés, et certains mèmes ont un auteur. Pour s'en passer, supprime `js/packs/prives.js` : le jeu marche sans eux, et garde les figures historiques.
 
 « Personnages », au salon, choisit les packs du quiz, rangés par groupe, avec une recherche par nom. Les GSM ne chargent que ceux-là : moins il y en a, plus vite la partie commence. « Ouvrir le pack » montre tous les personnages d'un pack à thème : on les prend tous, ou on touche seulement ceux qu'on veut garder. Les familles de base et les humains sur mesure s'ajoutent toujours en entier. Dans chaque pack, un cadenas réserve un personnage à qui le gagnera, à chaque question ou au podium. On peut aussi verrouiller des accessoires. Un personnage gagné s'affiche cinq secondes : on le choisit, ou on garde le sien. Il reste acquis sur le GSM pour les parties suivantes.
 
@@ -127,13 +130,13 @@ Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moon
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec les lieux de la version en cours : onze en Corporate, 134 en Fun, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec les lieux de la version en cours : onze en Corporate, 136 en Fun, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). À l'accueil, ce choix ne concerne que l'accueil. **Un quiz se joue toujours dans le décor de son affiche** : le sien (`"decor": "noel"` dans le fichier), sinon celui de son thème ; en Corporate, un des onze lieux, toujours le même pour un quiz. Au salon, « Décor » en change pour cette partie seulement. « Surprise », choisie à l'accueil, tire un lieu au sort à chaque partie. Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
 
 Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
 
 ## Version Corporate
 
-Pour une réunion, une formation ou un événement. Elle se choisit à l'ouverture, ou avec le bouton « Version du jeu ». Chaque version retient son dernier décor. Un quiz prévu pour l'autre version se joue quand même : le jeu prend un lieu et des avatars de la version en cours.
+Pour une réunion, une formation ou un événement. Elle se choisit à l'ouverture, ou avec le bouton « Version du jeu ». Chaque version retient le décor de son accueil. Un quiz prévu pour l'autre version se joue quand même : le jeu prend un lieu et des avatars de la version en cours.
 
 - **Onze lieux** : salle du conseil, salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau, atrium, dernier étage la nuit, studio blanc, jardin minéral, auditorium.
 - **Cinq d'entre eux sont plus travaillés** (salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau) : architecture en 3D, marbre, onyx, chêne, laiton et velours, sols qui reflètent la salle, et un morceau composé pour chacun. Ils demandent plus à la carte graphique : sur une puce d'entrée de gamme, le jeu calcule une image un peu moins fine pour garder les reflets et la fluidité.
@@ -188,7 +191,7 @@ Dès le salon, les questions et les réponses s'enregistrent avec la voix choisi
 
 ## Images, vidéos et sons
 
-« Illustrations », au salon, ajoute une image, une courte vidéo ou un son à chaque question : fichier de l'ordinateur, lien direct ou lien YouTube, avec un début et une fin au choix. Un son se joue sur un tourne-disque : le bras se pose, le vinyle tourne, sans rien dévoiler. L'image s'affiche en grand, réponses juste en dessous. Pour une vidéo, la musique et les bruitages s'effacent, le chrono attend, puis le son revient. L'extrait de la question suivante se charge à l'avance. Les ajouts restent dans ce navigateur ; « Enregistrer le questionnaire complet » en fait un fichier à garder.
+« Illustrations », au salon, ajoute une image, une courte vidéo ou un son à chaque question : fichier de l'ordinateur, lien direct ou lien YouTube, avec un début et une fin au choix. Un son se joue sur un tourne-disque : le bras se pose, le vinyle tourne, sans rien dévoiler. L'image s'affiche en grand, réponses juste en dessous. Pour une vidéo, la musique et les bruitages s'effacent, le chrono attend, puis le son revient. Si l'extrait est sans son, la musique du lieu continue. L'extrait de la question suivante se charge à l'avance. Les ajouts restent dans ce navigateur ; « Enregistrer le questionnaire complet » en fait un fichier à garder.
 
 Le titre d'une vidéo YouTube donne parfois la réponse. Coche « Cacher le titre YouTube » : l'extrait se prépare derrière un rideau de scène, qui s'ouvre une fois le titre parti (5 à 7 secondes). Et si c'est la voix ou la chanson qui dit la réponse, coche « Couper le son de l'extrait ».
 
@@ -284,7 +287,7 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/moods.js` : les émotions et leurs objets
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
-- `js/decors/` : les 145 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
+- `js/decors/` : les 147 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
 - `js/version.js` : les deux versions, leurs lieux et leurs avatars ; `js/style.js` et `css/sobre.css` : l'allure Corporate, qui suit le décor ; `js/decors/sobre.js` : la boîte à outils de ses lieux ; `js/decors/noble.js` et `js/decors/miroir.js` : architecture en 3D, matières nobles et sols qui reflètent, pour cinq d'entre eux ; `js/avatar/pions.js` : pièces, matières et gestes ; `js/packs/finitions.js` : les 53 finitions
 - `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
 - `js/medias.js` : images, vidéos et sons d'illustration, caches et rideau

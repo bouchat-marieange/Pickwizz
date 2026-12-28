@@ -221,5 +221,43 @@
    18
   ],
   "auteur": "Pickwizz"
+ },
+ {
+  "id": "mode",
+  "titre": "De fil en défilé",
+  "sujet": "150 questions sur la mode : 75 extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
+  "n": 150,
+  "duree": 2305,
+  "vedette": {
+   "p": "chanel"
+  },
+  "couleur": "#D81E6A",
+  "decor": "fashionweek",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
+ },
+ {
+  "id": "architecture",
+  "titre": "Qui a dessiné ça ?",
+  "sujet": "190 questions d’architecture : des bâtiments du monde entier, et les secrets de ceux qui les imaginent",
+  "n": 190,
+  "duree": 2930,
+  "vedette": {
+   "p": "gaudi"
+  },
+  "couleur": "#B4552A",
+  "decor": "atelierarchi",
+  "theme": "arts",
+  "niveau": 3,
+  "ages": [
+   15,
+   18
+  ],
+  "auteur": "Pickwizz"
  }
 ]

@@ -44,6 +44,18 @@
 
 /* ---------- téléphone ---------- */
 .sobre .gsm { background: #121B21; } .sobre #app h1 { font-size: 1.85rem; } .sobre .champ.code { font-weight: 600; } .sobre #app .aide { color: #B4C0C6; } .sobre .gsm #app .consigne { color: #C6D0D5; } .sobre .champ-de { background: var(--doux); border-radius: .4rem; } .sobre .champ-de:hover { background: #DDE3E5; } .sobre .entree label { font-weight: 550; } .sobre .champ::placeholder { color: #6B7880; }
+/* L'entrée Corporate. Sur un téléphone : le logo, une pièce, deux champs. Sur un grand écran : la salle à gauche, coupée en biais comme à l'ouverture, et le formulaire à droite */
+.entree-vue, .entree-titre { display: none; }
+@media (min-width: 56rem) and (min-aspect-ratio: 11/10) {
+  .sobre #app.entree { --biais: 9dvh; --part: 56vw; max-width: none; padding: 0; display: block; overflow: hidden; }
+  .sobre .entree-vue { display: block; position: absolute; inset: 0 auto 0 0; width: var(--part); background: linear-gradient(90deg, #0A1412 50%, #C9A659 0); clip-path: polygon(0 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%); animation: sobre-fondu .5s; }
+  .sobre .entree-vue img { width: calc(100% - .14rem); height: 100%; object-fit: cover; object-position: 50% 50%; clip-path: polygon(0 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%); }
+  .sobre .entree-vue::after { content: ''; position: absolute; inset: 40% .14rem 0 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); background: linear-gradient(transparent, rgb(6 14 16 / .86)); }
+  .sobre .entree form { position: absolute; inset: 0 0 0 calc(var(--part) - var(--biais) / 2); width: auto; align-items: stretch; justify-content: safe center; gap: .8rem; padding: 5rem max(3rem, 6vw) 3rem; overflow: hidden auto; text-align: left; }
+  .sobre .entree .logo { position: fixed; left: 4vw; bottom: 7dvh; } .sobre .entree .logo img { width: min(27vw, 46dvh); } .sobre .entree .scene3d { display: none; }
+  .sobre .entree-titre { display: block; margin-bottom: .9rem; } .sobre .entree-titre h2 { font-size: 2.3rem; margin: 0 0 .5rem; text-wrap: balance; } .sobre #app .entree-titre p { margin: 0; max-width: 26rem; color: #B4C0C6; }
+  .sobre .entree label, .sobre #app.entree .btn.grand { width: min(100%, 25rem); } .sobre #app.entree .aide { max-width: 25rem; margin: 0 0 .5rem; } .sobre .entree .champ.code { text-align: left; padding-inline: .5em; }
+}
 .sobre .qui b { font-weight: 600; font-size: 1.6rem; letter-spacing: -.02em; } .sobre .qui span { font-weight: 500; opacity: .86; } .sobre .qui q { opacity: .72; } .sobre .meuble { border-radius: .9rem .9rem 0 0; } .sobre .vignette:active { transform: none; } .sobre .vignette[aria-checked=true] { background: #DCE8EC; box-shadow: inset 0 0 0 .16rem var(--roi); } .sobre .vignette { font-weight: 550; } .sobre .onglets button[aria-selected=true] { border-radius: .5rem; }
 .sobre .robe::before { box-shadow: none; border-color: rgb(255 255 255 / .85); border-width: .1rem; } .sobre .robe[aria-checked=true]::before { outline-width: .13rem; outline-offset: .14rem; transform: scale(1.08); }
 .sobre #app.question h1 { font-weight: 600; } .sobre .minuteur { height: .35rem; border-radius: 0; background: rgb(255 255 255 / .14); } .sobre .minuteur.presse i { background: #E59A5C; } .sobre .reps { gap: .6rem; } .sobre .gsm .rep { border-left-width: .55rem; border-radius: .5rem; } .sobre .gsm .rep-l { font-size: 2.1rem; } .sobre .gsm .rep:hover { transform: none; box-shadow: none; } .sobre .gsm .rep::before { display: none; }
@@ -63,5 +75,5 @@
 .robes.finitions { flex-direction: column; gap: .15rem; padding: .3rem 0 0; } .matieres { display: flex; gap: .35rem; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: .1rem 1rem; } .matieres::-webkit-scrollbar { display: none; } .matieres button { flex: none; padding: .38rem .75rem .42rem; border-radius: 1.2rem; font-size: .9rem; font-weight: 600; color: var(--creme); background: rgb(12 16 40 / .34); white-space: nowrap; } .matieres button[aria-checked=true] { background: var(--creme); color: var(--marine); } .sobre .matieres button { border-radius: .4rem; background: rgb(255 255 255 / .09); } .sobre .matieres button[aria-checked=true] { background: var(--creme); }
 .pastilles { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: .15rem 1rem; } .pastilles::-webkit-scrollbar { display: none; } .pastilles .robe { flex: none; width: 2.5rem; } .robes.finitions > .finition { min-width: 0; padding: 0; text-align: center; font-size: .92rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .sobre * { animation-duration: .01ms !important; } }
-/* un seul rayon de décors : pas de colonne de gauche. Le lien de la barre de musique est posé sur un fond clair */
-.decors-fen.seul .feuillet-c { grid-template-columns: minmax(0, 1fr); } .sobre .mus-barre .btn.discret, .sobre .mus-barre .btn.discret:hover { color: #1B262D; }
+/* un seul rayon de décors : pas de colonne de gauche. Le lien de la barre de musique et ceux des fenêtres sont posés sur un fond clair */
+.decors-fen.seul .feuillet-c { grid-template-columns: minmax(0, 1fr); } .sobre :is(.mus-barre, .feuillet) .btn.discret, .sobre :is(.mus-barre, .feuillet) .btn.discret:hover { color: #1B262D; }

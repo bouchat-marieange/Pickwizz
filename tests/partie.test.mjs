@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube, choixPacks, packsDuLieu, DU_LIEU, PACKS_DEPART } from '../js/partie.js';
 import { pack, TOUS, membres, detaillable, DE_BASE, famille } from '../js/packs/charger.js';
 import { PACKS } from '../js/packs/liste.js';
+import { sansAccent } from '../js/identite.js';
 import { son, rajeunir, PISTE_DEPART, pisteChoisie, choisirPiste, imposer, musiqueImposee } from '../js/son.js';
 import { AMBIANCES } from '../js/ambiances.js';
 import { AIRS, STYLES, RYTHMES, SPECIAUX, morceauxDe, airsDe, musiqueValable, direMusique } from '../js/phonotheque.js';
@@ -151,8 +152,8 @@ test('lieux nobles : chacun ouvre sur le morceau composé pour lui, et le fichie
   assert.deepEqual([...L].sort(), ['horlogerie', 'pavillon', 'resultats', 'reunion', 'soiree']); assert.equal(new Set(premiers.map((m) => m[0])).size, 5); for (const id of L) assert.ok(NOMS_DECORS[id].sobre, id);
   for (const m of premiers) { assert.ok(m[0].startsWith('son/') && m[5] === 'pw', m[1]); assert.ok(readFileSync(new URL('../' + m[0], import.meta.url)).length > 5e5, m[1]); assert.equal(fiche(m[0]), null); }
 });
-test('décors : cent quarante-cinq lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
-  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 145);
+test('décors : cent quarante-sept lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
+  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 147);
   const ranges = new Set(CATEGORIES.flatMap((c) => c.lieux)); assert.deepEqual(LIEUX.filter((id) => !ranges.has(id)), [], 'sans catégorie'); assert.deepEqual([...ranges].filter((id) => !LIEUX.includes(id)), [], 'catégorie sans lieu');
   for (const id of LIEUX) {
     assert.ok(NOMS_DECORS[id].nom && NOMS_DECORS[id].phrase, id); assert.ok(existsSync(new URL(`../js/decors/${id}.js`, import.meta.url)), `fichier ${id}`); assert.ok(existsSync(new URL(`../img/decors/${id}.webp`, import.meta.url)), `vignette ${id}`); const A = AMBIANCES[id]; assert.ok(A.musiques.morceaux.length >= 3, id);
@@ -215,7 +216,7 @@ test('style corporate : un lieu sobre habille le jeu, propose des pions et range
 });
 test('décors : la recherche ne craint ni les accents ni les majuscules', async () => {
   const { chercher } = await import('../js/decors-choix.js'), trouve = (t) => chercher(t);
-  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 134); assert.deepEqual(trouve('entreprise').filter((d) => ['conseil', 'atrium'].includes(d)), []);
+  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 136); assert.deepEqual(trouve('entreprise').filter((d) => ['conseil', 'atrium'].includes(d)), []);
   const { habiller } = await import('../js/style.js'); habiller('conseil'); try { assert.equal(trouve('  ').length, 11); assert.ok(trouve('entreprise').includes('conseil')); assert.equal(trouve('sobre').length, 11); assert.deepEqual(trouve('foot'), []); } finally { habiller('chapiteau'); }
 });
 test('Fun et Corporate : ni décor, ni avatar en commun ; à eux deux, tout le jeu', async () => {
@@ -247,6 +248,14 @@ test('le nom du jeu : « Fun » et « Corporate » à l’écran, et le logo sur
     assert.deepEqual(essai(false, 'Sans-faute !').dit, ['Sans-faute !']); assert.equal(essai(true, 'AB12').pose.length, 0);
   } finally { delete globalThis.Image; }
 });
+test('chaque quiz se joue dans le décor de son affiche, et chaque version a son entrée', async () => {
+  const { lieuAffiche } = await import('../js/affiche.js'), { LIEUX_DE } = await import('../js/version.js'), lire = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), L = JSON.parse(lire('quiz/index.json'));
+  for (const q of L) { const { quiz } = verifierQuiz(JSON.parse(lire(`quiz/${q.id}.json`))); assert.equal(lieuAffiche(quiz, LIEUX_DE.gamification), q.decor, q.id); for (const l of Object.values(LIEUX_DE)) { assert.ok(l.includes(lieuAffiche(quiz, l)), q.id); assert.equal(lieuAffiche(quiz, l), lieuAffiche(q, l), `${q.id} : l'affiche et la partie`); } }
+  assert.ok(new Set(L.map((q) => lieuAffiche(q, LIEUX_DE.corporate))).size >= 5, 'des lieux variés en Corporate');
+  assert.equal(lieuAffiche({ id: 'x', theme: 'numerique' }, LIEUX_DE.gamification), 'ia'); assert.equal(lieuAffiche({ id: 'x', decor: 'atrium', theme: 'numerique' }, LIEUX_DE.gamification), 'ia'); assert.equal(lieuAffiche({ id: 'x', decor: 'atrium' }, LIEUX_DE.corporate), 'atrium'); assert.equal(lieuAffiche({ id: 'x' }, LIEUX_DE.gamification), 'chapiteau');
+  const s = lire('js/ecran.js'); assert.match(s, /quiz && lieuAffiche\(quiz, L\)/); for (const f of ['ajouterGsm', 'rejoindre']) assert.ok(s.slice(s.indexOf(`function ${f}(`), s.indexOf(`function ${f}(`) + 420).includes('style()'), `${f} annonce la version au GSM`);
+  assert.match(lire('c/index.html'), /joueur\.html\?lieu=conseil/); assert.ok(!lire('j/index.html').includes('lieu=')); for (const d of ['c', 'j']) assert.match(lire('.gitignore'), new RegExp('^!/' + d + '/?\\r?$', 'm'), 'publié : ' + d);
+});
 test('affiches : chaque version montre ses lieux et ses avatars, toujours les mêmes pour un quiz', async () => {
   const { lieuAffiche, vedetteAffiche } = await import('../js/affiche.js'), { habiller, PACKS_SOBRES } = await import('../js/style.js'), { LIEUX_DE } = await import('../js/version.js'), { famille } = await import('../js/packs/charger.js');
   const fete = { id: 'cinema', decor: 'cinema', theme: 'cinema', vedette: { p: 'renard', pose: { place: 'gauche' } } }, noble = { id: 'bilan', decor: 'atrium', vedette: { p: 'echec_roi' } };
@@ -261,9 +270,15 @@ test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
 });
 test('quiz publiés : dix questions variées, une anecdote partout, chaque illustration créditée', () => {
   for (const f of JSON.parse(readFileSync('quiz/index.json', 'utf8')).filter((x) => x.id !== 'chauffe')) {
-    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); const long = ['logos', 'pubs'].includes(f.id); assert.equal(quiz.questions.length, long ? 50 : 10, f.id); assert.equal(f.n, quiz.questions.length, f.id); if (!long) assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
+    const { quiz } = verifierQuiz(JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8'))); const long = { logos: 50, pubs: 50, mode: 150, architecture: 190 }[f.id]; assert.equal(quiz.questions.length, long || 10, f.id); assert.equal(f.n, quiz.questions.length, f.id); if (long !== 50) assert.ok(new Set(quiz.questions.map((q) => q.type)).size >= 3, f.id); assert.equal(quiz.questions.reduce((s, q) => s + q.duree, 0), f.duree, f.id);
     for (const q of quiz.questions) { assert.ok(q.info.length > 20 && q.info.length < (long ? 200 : 170), q.texte); assert.ok(!(q.video || /^http/.test(q.image || '')) || q.credit, `crédit manquant : ${q.texte}`); assert.equal(new Set(q.choix).size, q.choix.length); }
   }
+});
+
+test('quiz mode et architecture : une image sur deux, dans leur lieu, sans le son des défilés', () => {
+  const lire = (id) => JSON.parse(readFileSync(`quiz/${id}.json`, 'utf8')), M = lire('mode'), A = lire('architecture'); assert.equal(M.decor, 'fashionweek'); assert.equal(A.decor, 'atelierarchi');
+  M.questions.forEach((q, i) => { assert.equal(!!q.video, i % 2 === 0, q.texte); if (!q.video) return; const { debut, fin, rideau, muet } = q.video; assert.ok(rideau && muet && fin - debut >= 3 && fin - debut <= 15, q.texte); assert.ok(!sansAccent(q.texte).includes(sansAccent(q.choix[q.bonnes[0]])), `la question donne la réponse : ${q.texte}`); });
+  A.questions.forEach((q, i) => i % 2 || assert.ok(q.image, `photo manquante : ${q.texte}`)); for (const { questions: Q } of [M, A]) { assert.equal(new Set(Q.map((q) => q.texte)).size, Q.length); for (const q of Q) if (q.type === 'quiz') assert.ok(q.choix.length === 4 && q.bonnes.length === 1, q.texte); }
 });
 
 test('avatars : rien à enlever au départ, le dé habille et met parfois quelque chose autour', async () => {

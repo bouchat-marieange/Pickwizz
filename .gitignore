@@ -14,6 +14,7 @@
 !/package.json
 !/css/
 !/j/
+!/c/
 !/js/
 !/son/
 !/outils/
@@ -33,6 +34,8 @@
 !/quiz/animaux.json
 !/quiz/logos.json
 !/quiz/pubs.json
+!/quiz/mode.json
+!/quiz/architecture.json
 !/tests/
 __pycache__/
 *.csv

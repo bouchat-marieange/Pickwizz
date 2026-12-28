@@ -9,7 +9,7 @@ export const THEMES = [
   { id: 'nature', nom: 'Nature et animaux', c: '#17783F', i: 'feuille', decor: 'jungle', mots: 'océan mer plantes écologie environnement climat bêtes' },
   { id: 'histoire', nom: 'Histoire et géographie', c: '#8A5A14', i: 'globe', decor: 'histoire', mots: 'pays villes capitales passé dates cartes voyage monde' },
   { id: 'livres', nom: 'Langues et littérature', c: '#0F766E', i: 'livre', decor: 'bibliotheque', mots: 'français anglais néerlandais lecture romans contes orthographe grammaire écrivains poésie' },
-  { id: 'arts', nom: 'Arts et musique', c: '#6D3BD1', i: 'note', decor: 'museeart', mots: 'peinture dessin chanson instruments théâtre danse photo architecture' },
+  { id: 'arts', nom: 'Arts et musique', c: '#6D3BD1', i: 'note', decor: 'museeart', mots: 'peinture dessin chanson instruments théâtre danse photo architecture bâtiments mode couture défilés' },
   { id: 'cinema', nom: 'Cinéma et séries', c: '#C81E3A', i: 'film', decor: 'cinema', mots: 'films acteurs actrices télé télévision animation' },
   { id: 'societe', nom: 'Société et citoyenneté', c: '#2446B8', i: 'personnes', decor: 'sociologie', mots: 'droit politique économie philosophie morale religion actualité médias communication' },
   { id: 'sante', nom: 'Santé et social', c: '#A3247B', i: 'coeur', decor: 'psychologie', mots: 'corps psychologie aide travail social soins bien-être cpas' },

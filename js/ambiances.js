@@ -40,7 +40,7 @@ const FONDS = {
 };
 const AIRS = {
 lin: ['son/lin.mp3', 'Lin et travertin', 0, 0, 'composé pour Pickwizz', 'pw'],
-cristal: ['son/cristal.mp3', 'Cristal', 0, 0, 'composé pour Pickwizz', 'pw'], jasmin: ['son/jasmin.mp3', 'Thé au jasmin', 0, 0, 'composé pour Pickwizz', 'pw'], dimanche: ['son/dimanche.mp3', 'Dimanche lent', 0, 0, 'composé pour Pickwizz', 'pw'], rue: ['son/rue.mp3', 'Rue calme', 0, 0, 'composé pour Pickwizz', 'pw'],
+cristal: ['son/cristal.mp3', 'Cristal', 0, 0, 'composé pour Pickwizz', 'pw'], jasmin: ['son/jasmin.mp3', 'Thé au jasmin', 0, 0, 'composé pour Pickwizz', 'pw'], dimanche: ['son/dimanche.mp3', 'Dimanche lent', 0, 0, 'composé pour Pickwizz', 'pw'], rue: ['son/rue.mp3', 'Rue calme', 0, 0, 'composé pour Pickwizz', 'pw'], verriere: ['son/verriere.mp3', 'Verrière', 0, 0, 'composé pour Pickwizz', 'pw'], matin: ['son/matin.mp3', 'Petit matin', 0, 0, 'composé pour Pickwizz', 'pw'], valse: ['son/valse.mp3', 'Valse du soir', 0, 0, 'composé pour Pickwizz', 'pw'], fil: ['son/fil.mp3', 'Le fil des idées', 0, 0, 'composé pour Pickwizz', 'pw'], page: ['son/page.mp3', 'Page blanche', 0, 0, 'composé pour Pickwizz', 'pw'], galets: ['son/galets.mp3', 'Galets', 0, 0, 'composé pour Pickwizz', 'pw'],
 ligne: ['son/ligne.mp3', 'Ligne claire', 0, 0, 'composé pour Pickwizz', 'pw'],
 echappement: ['son/echappement.mp3', 'Échappement', 0, 0, 'composé pour Pickwizz', 'pw'],
 reflets: ['son/reflets.mp3', 'Reflets', 0, 0, 'composé pour Pickwizz', 'pw'],
@@ -628,6 +628,8 @@ export const AMBIANCES = {
   galerie: { fond: FONDS.galerie, musiques: { morceaux: [AIRS.bossaAntigua, AIRS.misterExposition, AIRS.casaBossaNova, AIRS.gymnopedie3] } },
   museeart: { fond: FONDS.pas, musiques: { morceaux: [AIRS.debussyClairLune, AIRS.haendelSarabandeLaccordeon, AIRS.schumannReverie, AIRS.aria] } },
   museenature: { fond: FONDS.oiseaux, musiques: { morceaux: [AIRS.spyGlass, AIRS.amazingPlan, AIRS.pachelbelCanon, AIRS.crescentMoon] } },
+  fashionweek: { fond: FONDS.galerie, musiques: { morceaux: [AIRS.jasmin, AIRS.valse, AIRS.cristal, AIRS.matin, AIRS.gymnopedie1, AIRS.rue] } },
+  atelierarchi: { fond: FONDS.etude, musiques: { morceaux: [AIRS.verriere, AIRS.fil, AIRS.dimanche, AIRS.ligne, AIRS.page, AIRS.lin] } },
   architecture: { fond: FONDS.etude, fond2: FONDS.craie, musiques: { morceaux: [AIRS.studyAndRelax, AIRS.n12Mornings, AIRS.casaBossaNova, AIRS.greenLeaves] } },
   foret: { fond: FONDS.oiseaux, musiques: { morceaux: [AIRS.musicBoxPleasant, AIRS.teddyBearWaltz, AIRS.forgetMeNot, AIRS.merfolkMusicBox] } },
   chateau: { fond: FONDS.jardin, musiques: { morceaux: [AIRS.debussyDanseSacree, AIRS.debussyClairLune, AIRS.musicBoxPleasant, AIRS.waldteufelSirenesLaccordeon] } },

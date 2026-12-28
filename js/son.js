@@ -508,6 +508,8 @@ const LIEU = {
   museenature_oeuf: [['croque', 1.2, 0.24, 0], ['canards', 1.6, 0.18, 0.9]],
   coffeeshop_barista: [['vapeur', 1, 0.2, 0], ['tasses', 1.1, 0.16, 0.7]],
   coffeeshop_chat: [['chat', 1, 0.18, 0]],
+  fashionweek_faux: [['#boing', 0.8, 0.3, 0], ['souffle', 1.1, 0.4, 0.25]], fashionweek_juste: [['appareils', 1, 0.45, 0], ['flash_photo', 1.1, 0.4, 0.2], ['applaudissements', 1.15, 0.35, 0.4]], fashionweek_flash: [['flash_photo', 1.2, 0.16, 0]], fashionweek_couture: [['tapotis', 1.5, 0.16, 0], ['cliquetis', 1.4, 0.12, 0.3]],
+  atelierarchi_faux: [['chute_objets', 1.1, 0.4, 0], ['pages', 0.9, 0.4, 0.3]], atelierarchi_juste: [['ding', 1.1, 0.45, 0], ['tapotis', 1.2, 0.3, 0.15]], atelierarchi_maquette: [['tapotis', 1.3, 0.16, 0], ['#pop', 1.3, 0.12, 0.35]], atelierarchi_lampe: [['grincement', 1.5, 0.12, 0]],
   architecture_faux: [['chute_objets', 1, 0.45, 0], ['#boing', 0.7, 0.3, 0.3]],
   architecture_juste: [['ding', 1.1, 0.5, 0], ['tapotis', 1.2, 0.3, 0.15]],
   architecture_ville: [['tapotis', 1.3, 0.2, 0], ['#pop', 1.2, 0.16, 0.4], ['#pop', 1.5, 0.16, 0.7]],

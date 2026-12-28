@@ -64,6 +64,7 @@ function derriereRideau(v, o) {
   return { ...l, el, pause: () => { if (ouvert) { fige = l.ou(); baisser(); l.geler(); } else if (fige !== null) l.preparer(fige); }, rejouer: () => { fige = null; baisser(); l.rejouer(); }, arreter: () => { fige = null; baisser(); l.arreter(); }, fermer: () => { baisser(); l.fermer(); el.remove(); } };
 }
 // YouTube : le cadre officiel, sans cookies avant la lecture, commandé par messages. Avec surPret, il se prépare en cachette.
+// Sans le son, YouTube ajoute ses sous-titres automatiques : ils pourraient souffler la réponse, on les retire.
 function lecteurYoutube(v, { surRate, surFin, surGeste, surPret }) {
   const HOTE = 'https://www.youtube-nocookie.com', debut = v.debut || 0; let actif = true, vu = false, joue = false, cache = !!surPret, attend = cache, but = debut, allure = 1, depuis = 0, ici = debut, repos = 0, voulu = false;
   // Partir assez tôt pour laisser au titre le temps de s'en aller. Si l'extrait commence tout au début du film, on avance au ralenti.
@@ -80,7 +81,7 @@ function lecteurYoutube(v, { surRate, surFin, surGeste, surPret }) {
   const ecouter = (e) => {
     if (e.source !== el.contentWindow || e.origin !== HOTE) return; let m; try { m = JSON.parse(e.data); } catch { return; } const etat = m.event === 'onStateChange' ? m.info : m.info?.playerState, t = m.info?.currentTime;
     if (m.event === 'onError') return surRate('YouTube refuse de lire cette vidéo ici.');
-    if (typeof etat === 'number') { const avant = joue; joue = etat === 1; if (joue) vu = true; if (joue && !avant && attend) { depuis = performance.now(); ordre('setPlaybackRate', allure); } if (etat === 0 && vu && !cache) finir(); }
+    if (typeof etat === 'number') { const avant = joue; joue = etat === 1; if (joue) vu = true; if (joue && !avant && (surPret || v.muet)) ordre('unloadModule', 'captions'); if (joue && !avant && attend) { depuis = performance.now(); ordre('setPlaybackRate', allure); } if (etat === 0 && vu && !cache) finir(); }
     if (typeof t === 'number') ici = t; if (actif && voulu && attend && joue && ici >= but - 0.1 && performance.now() - depuis >= TITRE) ouvrir(); else if (actif && vu && !cache && v.fin && t >= v.fin) { geler(); finir(); }
   };
   addEventListener('message', ecouter); const attente = setTimeout(() => { if (!vu && actif) surGeste(); }, 6000);
