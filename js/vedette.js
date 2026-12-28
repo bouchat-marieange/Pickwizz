@@ -5,17 +5,18 @@ import { jouer } from './son.js';
 import { sansAccent } from './identite.js';
 import { MOODS } from './moods.js';
 import { PERSONNAGES, EMPLACEMENTS, ROBES, TRAITS, EQUIPES, MOTIFS_SPORT, SPORT, COURS, DEPARTS, LISTES, colorable, deSport, habillable, listeDe, simple, hasard, vedetteSure } from './avatar/catalogue.js';
-import { DE_BASE, TOUS, pack, famille, nomDe, chargerPack } from './packs/charger.js';
+import { DE_BASE, TOUS as TOUS_PACKS, pack, famille, nomDe, chargerPack } from './packs/charger.js';
 import { GROUPES as RAYONS, PACKS } from './packs/liste.js';
 import { GROUPES as TRAITS_PAR } from './packs/reglages.js';
 import { trouver } from './packs/connus.js';
+import { packsDe } from './version.js';
 import { ACCESSOIRES } from './avatar/accessoires.js';
 import { CORPS } from './avatar/perso.js';
 import { portrait } from './avatar/studio.js';
 
 const au = (l) => l[Math.floor(Math.random() * l.length)], VETEMENTS = ['habit', 'bas', 'pieds'];
 // Une vedette tirée au sort dans tous les packs. Un personnage de pack arrive dans son costume ; les autres reçoivent quelques accessoires.
-export async function vedetteAuHasard(avant) { for (let i = 0; i < 4; i++) { const k = au(TOUS), p = au(pack(k).ids); if (p !== avant?.p && (await chargerPack(k)) && PERSONNAGES[p]) return habillable(p) ? hasard(p) : simple(p); } return hasard(); }
+export async function vedetteAuHasard(avant) { const TOUS = packsDe(TOUS_PACKS); for (let i = 0; i < 4; i++) { const k = au(TOUS), p = au(pack(k).ids); if (p !== avant?.p && (await chargerPack(k)) && PERSONNAGES[p]) return habillable(p) ? hasard(p) : simple(p); } return hasard(); }
 
 // Où chercher un personnage : son nom, son espèce, son pack
 const INDEX = new Map(), infos = (p) => PERSONNAGES[p] || PACKS[famille(p)]?.persos[p] || {}, texteDe = (p) => { if (!INDEX.has(p)) INDEX.set(p, ` ${sansAccent(`${nomDe(p)} ${infos(p).espece || ''} ${pack(famille(p))?.nom || ''}`).replace(/[^a-z0-9]+/g, ' ')}`); return INDEX.get(p); };
@@ -27,7 +28,7 @@ let dernier = { onglet: 'perso', pack: '' };
 
 // montrer(vedette) : la vignette de l'affiche ; garder(vedette) quand on valide
 export function atelierVedette(depart, { montrer, garder }) {
-  let f = { ...depart }, pose = { ...depart?.pose }, onglet = dernier.onglet, rayon = '', cherche = '', file = [], occupe = false, tour = 0, attente = 0; const ids = TOUS.flatMap((k) => pack(k).ids);
+  const TOUS = packsDe(TOUS_PACKS); let f = { ...depart }, pose = { ...depart?.pose }, onglet = dernier.onglet, rayon = '', cherche = '', file = [], occupe = false, tour = 0, attente = 0; const ids = TOUS.flatMap((k) => pack(k).ids); if (!ids.includes(f.p)) f = simple(ids[0]);
   const vue = h('div.vd-vue', { 'aria-hidden': 'true' }), nom = h('div.vd-nom', { 'aria-live': 'polite' }), robes = h('div.vd-robes', { role: 'radiogroup', 'aria-label': 'Couleur' }), onglets = h('div.vd-onglets', { role: 'tablist' }), rail = h('nav.decors-rayons', { 'aria-label': 'Rayons' }), zone = h('div.vd-zone', { tabindex: -1 }), etat = h('p.decors-etat', { role: 'status' });
   const complete = () => vedetteSure({ ...f, pose }), costume = () => !habillable(f.p) && !!(typeof CORPS[f.p] === 'function' ? CORPS[f.p](f, {}) : CORPS[f.p])?.humain; // une personne déjà habillée : un vêtement de plus ne se verrait pas
   const places = () => EMPLACEMENTS.filter((e) => !(costume() && VETEMENTS.includes(e.id))), traits = () => TRAITS_PAR.filter((g) => g.traits.some((t) => TRAITS[f.p]?.some((x) => x.id === t))), teintable = () => EMPLACEMENTS.some((e) => colorable(e.id, f[e.id]));

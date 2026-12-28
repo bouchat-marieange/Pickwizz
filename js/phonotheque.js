@@ -2,6 +2,7 @@
 // Un choix de musique est un simple texte : « lieu », « melange », « aucune », le nom d'une ambiance de musique.js, « liste:style:rythme » (tout un rayon, dans le désordre) ou « air:fichier » (un seul morceau, en boucle).
 import { PISTES } from './musique.js';
 import { AMBIANCES } from './ambiances.js';
+import { enSobre } from './style.js';
 
 export const RYTHMES = [null, { nom: 'Calme', pluriel: 'Calmes', phrase: 'pour réfléchir' }, { nom: 'Modéré', pluriel: 'Modérés', phrase: 'pour avancer' }, { nom: 'Entraînant', pluriel: 'Entraînants', phrase: 'pour s’amuser' }];
 
@@ -51,17 +52,19 @@ const capitale = (t) => t[0].toUpperCase() + t.slice(1);
 export const AIRS = STYLES.flatMap((s) => s.airs.map(([t, rythme, dit]) => { const m = parTitre.get(t); return m && { f: m[0], m, titre: m[1], qui: m[4], style: s.id, rythme, phrase: capitale(m[5] === 'pw' ? dit : `${dit}, ${m[4].split(' (')[0]}`) }; })).filter(Boolean);
 const parFichier = new Map(AIRS.map((a) => [a.f, a]));
 export const airDe = (f) => parFichier.get(f);
-export const styleDe = (id) => STYLES.find((s) => s.id === id), airsDe = (style, rythme = 0) => AIRS.filter((a) => (style === 'tout' || a.style === style) && (!rythme || a.rythme === rythme));
+// En version Corporate, rien que du calme, sans les rayons qui racontent autre chose qu'une salle de réunion. La version Gamification garde tout
+const BRUYANTS = ['epopee', 'mystere', 'pixels', 'fete', 'comique'], pose = (a) => !!a && a.rythme === 1 && !BRUYANTS.includes(a.style); export const permis = (f, sobre = enSobre()) => !sobre || pose(parFichier.get(f));
+export const styleDe = (id) => STYLES.find((s) => s.id === id), airsDe = (style, rythme = 0, sobre = enSobre()) => AIRS.filter((a) => (!sobre || pose(a)) && (style === 'tout' || a.style === style) && (!rythme || a.rythme === rythme));
 
 // ================= les choix =================
 const decouper = (id) => { const [quoi, style, r] = String(id).split(':'); return quoi === 'liste' ? { style, rythme: Number(r) || 0 } : null; };
 // Les morceaux d'un choix, dans l'ordre où ils se suivent ; null si ce choix n'existe pas (ou plus)
-export function morceauxDe(id) {
-  if (typeof id !== 'string') return null; if (Object.hasOwn(PISTES, id)) return PISTES[id].morceaux; if (id.startsWith('air:')) { const a = parFichier.get(id.slice(4)); return a ? [a.m] : null; }
-  const l = decouper(id); if (!l) return null; const L = airsDe(l.style, l.rythme).map((a) => a.m); return L.length ? L : null;
+export function morceauxDe(id, sobre = enSobre()) {
+  if (typeof id !== 'string') return null; if (Object.hasOwn(PISTES, id)) { const L = PISTES[id].morceaux, P = sobre ? L.filter((m) => permis(m[0], true)) : L; return P.length ? P : null; } if (id.startsWith('air:')) { const a = parFichier.get(id.slice(4)); return a && permis(a.f, sobre) ? [a.m] : null; }
+  const l = decouper(id); if (!l) return null; const L = airsDe(l.style, l.rythme, sobre).map((a) => a.m); return L.length ? L : null;
 }
 export const SPECIAUX = { lieu: { nom: 'Les musiques du décor', phrase: 'Elles changent avec le lieu' }, melange: { nom: 'Au choix du jeu', phrase: 'Une ambiance différente à chaque fois' }, aucune: { nom: 'Pas de musique', phrase: 'Les bruitages restent' } };
-export const musiqueValable = (id) => Object.hasOwn(SPECIAUX, id) || !!morceauxDe(id);
+export const musiqueValable = (id, sobre = enSobre()) => Object.hasOwn(SPECIAUX, id) || !!morceauxDe(id, sobre);
 // Le nom d'un choix, et ce qu'on en dit en quelques mots
 export function direMusique(id) {
   if (Object.hasOwn(SPECIAUX, id)) return SPECIAUX[id]; if (Object.hasOwn(PISTES, id)) return { nom: PISTES[id].nom, phrase: `${PISTES[id].style}, ${PISTES[id].ambiance}` };

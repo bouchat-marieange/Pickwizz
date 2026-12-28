@@ -2,12 +2,13 @@
 import { h, ico, bouton, feuillet, interrupteur, choix, pluriel, typo } from '../ui.js';
 import { jouer } from '../son.js';
 import { choixPacks, packsDuLieu, PACKS_DEPART, QUAND, GAGNANTS } from '../partie.js';
-import { TOUS, DE_BASE, pack, nomDe, famille, membres, detaillable } from './charger.js';
+import { TOUS as TOUS_PACKS, DE_BASE, pack, nomDe, famille, membres, detaillable } from './charger.js';
 import { trouver } from './connus.js';
 import { TRESORS, PACKS, GROUPES } from './liste.js';
 import { NOMS_DECORS } from '../decors-liste.js';
 import { emporter } from '../medias.js';
-import { estSobre } from '../style.js';
+import { estSobre, PACKS_SOBRES } from '../style.js';
+import { packsDe } from '../version.js';
 
 // Le choix reste dans ce navigateur, questionnaire par questionnaire ; il voyage aussi dans le fichier enregistré
 const CLE = 'kwizz-packs', lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; } };
@@ -21,7 +22,7 @@ export const photo = (p, attrs = {}) => h('img', { src: `img/persos/${p}.webp`, 
 
 const AIDES = { Corporate: 'Des pièces sans visage. Chaque personne choisit sa forme, sa matière et sa couleur sur le téléphone : laque, bois, verre, métal ou pierre.', 'Toujours prêts': 'Ceux-là s’habillent de la tête aux pieds sur le GSM.', 'Par discipline': 'Dans chaque pack : une personne qui enseigne, des élèves, une figure d’autrefois et une mascotte. Les tenues des trois premiers se changent encore sur le GSM.' };
 export function panneauPacks(quiz, surChange, lieu = null) {
-  const depart = JSON.stringify(choixPacks(quiz)), etat = choixPacks(quiz), P = new Set(etat.packs), V = new Set(etat.verrous), bilan = h('p.bilan', { 'aria-live': 'polite' }), zone = h('div.zone-packs'); let hauteur = 0;
+  const corporate = estSobre(lieu), TOUS = packsDe(TOUS_PACKS, corporate), RAYONS = GROUPES.filter((g) => (g === 'Corporate') === corporate), depart = JSON.stringify(choixPacks(quiz)), etat = choixPacks(quiz), P = new Set(etat.packs), V = new Set(etat.verrous), bilan = h('p.bilan', { 'aria-live': 'polite' }), zone = h('div.zone-packs'); let hauteur = 0;
   const M = new Map(TOUS.filter(detaillable).map((id) => [id, new Set(membres(etat, id))])), gardes = (id) => (M.has(id) ? pack(id).ids.filter((p) => M.get(id).has(p)) : pack(id).ids); // M : les personnages gardés dans chaque pack à thème, même quand le pack est décoché
   const fermes = (id) => gardes(id).filter((x) => V.has(x)).length, persos = () => [...P].flatMap(gardes);
   const compter = () => { const n = persos().length, v = persos().filter((x) => V.has(x)).length, a = TRESORS.filter((x) => V.has(x)).length; bilan.textContent = `${pluriel(P.size, 'pack choisi', 'packs choisis')} : ${pluriel(n - v, 'personnage')} dès le départ${v ? `, ${v} à gagner` : ''}${a ? `, et ${pluriel(a, 'accessoire')} à gagner` : ''}.`; };
@@ -32,12 +33,12 @@ export function panneauPacks(quiz, surChange, lieu = null) {
   };
   // Vue d'ensemble : tous les packs, puis la façon de gagner
   const ensemble = () => {
-    const rayon = (k) => (GROUPES.includes(PACKS[k]?.groupe) ? PACKS[k].groupe : DE_BASE.includes(k) ? GROUPES[0] : GROUPES[2]), ids = [...Object.keys(PACKS).filter((k) => PACKS[k].mesure), ...TOUS.filter((k) => !PACKS[k]?.mesure)], rayons = (estSobre(lieu) ? ['Corporate', ...GROUPES.filter((g) => g !== 'Corporate')] : GROUPES).map((g) => ({ g, l: ids.filter((k) => rayon(k) === g).map(carte) })).filter((r) => r.l.length).map((r) => ({ ...r, titre: h('h3', { tabindex: '-1', style: { 'scroll-margin-top': '3.6rem', outline: 'none' } }, r.g) })), toutes = rayons.flatMap((r) => r.l), tout = () => { toutes.forEach((c) => c.maj()); compter(); majGain(); };
+    const rayon = (k) => (GROUPES.includes(PACKS[k]?.groupe) ? PACKS[k].groupe : DE_BASE.includes(k) ? GROUPES[0] : GROUPES[2]), ids = [...TOUS.filter((k) => PACKS[k]?.mesure), ...TOUS.filter((k) => !PACKS[k]?.mesure)], rayons = RAYONS.map((g) => ({ g, l: ids.filter((k) => rayon(k) === g).map(carte) })).filter((r) => r.l.length).map((r) => ({ ...r, titre: h('h3', { tabindex: '-1', style: { 'scroll-margin-top': '3.6rem', outline: 'none' } }, r.g) })), toutes = rayons.flatMap((r) => r.l), tout = () => { toutes.forEach((c) => c.maj()); compter(); majGain(); };
     const prendre = (l) => () => { P.clear(); l.forEach((k) => P.add(k)); tout(); };
     const fermerMoitie = () => { V.forEach((x) => !x.includes(':') && V.delete(x)); for (const id of P) if (!pack(id).mesure) gardes(id).toSorted(() => Math.random() - 0.5).slice(0, Math.floor(gardes(id).length / 2)).forEach((x) => V.add(x)); tout(); };
     const qui = h('div.ligne', {}, h('h3', {}, 'Qui gagne à chaque question ?'), choix(Object.entries(GAGNANTS).map(([v, t]) => ({ v, t })), etat.gagnants, (v) => { etat.gagnants = v; }, { nom: 'Qui gagne à chaque question' })), majGain = () => { qui.hidden = etat.deblocage === 'manche'; };
-    zone.replaceChildren(h('div.rang.debut', {}, bouton('L’essentiel', prendre(PACKS_DEPART), { classe: 'papier' }), bouton('Tous les packs', () => { M.forEach((s, id) => pack(id).ids.forEach((p) => s.add(p))); prendre(TOUS)(); }, { classe: 'papier' })),
-      h('p.aide', {}, 'Coche un pack entier, ou ouvre-le pour n’y prendre que certains personnages.'), h('div.rang.debut', { role: 'group', 'aria-label': 'Aller à un rayon de packs' }, rayons.map((r) => bouton(r.g, () => { r.titre.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); r.titre.focus({ preventScroll: true }); }, { classe: 'papier' }))),
+    zone.replaceChildren(h('div.rang.debut', {}, !corporate && bouton('L’essentiel', prendre(PACKS_DEPART), { classe: 'papier' }), bouton('Tous les packs', () => { M.forEach((s, id) => pack(id).ids.forEach((p) => s.add(p))); prendre(TOUS)(); }, { classe: 'papier' })),
+      h('p.aide', {}, 'Coche un pack entier, ou ouvre-le pour n’y prendre que certains personnages.'), rayons.length > 1 && h('div.rang.debut', { role: 'group', 'aria-label': 'Aller à un rayon de packs' }, rayons.map((r) => bouton(r.g, () => { r.titre.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); r.titre.focus({ preventScroll: true }); }, { classe: 'papier' }))),
       ...rayons.flatMap((r) => [r.titre, AIDES[r.g] && h('p.aide', {}, AIDES[r.g]), h('div.packs', {}, r.l)]).filter(Boolean),
       h('section.gagner', {}, h('h2', {}, 'À gagner en jouant'), h('p', {}, 'Un personnage verrouillé apparaît en ombre sur les GSM. Il s’ouvre pour la personne qui le gagne, qui le retrouvera aux prochaines parties.'),
         h('div.rang.debut', {}, bouton('Verrouiller la moitié, au hasard', fermerMoitie, { icone: 'cadenas', classe: 'papier' }), bouton('Tout ouvrir', () => { V.forEach((x) => !x.includes(':') && V.delete(x)); tout(); }, { icone: 'ouvert', classe: 'papier' })),

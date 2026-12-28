@@ -66,8 +66,9 @@ test('la tension : cinq dernières minutes d’un long chrono, dernier tiers d�
 test('au départ, une musique paisible et des personnages discrets ; les anciens réglages suivent, les vrais choix restent', () => {
   assert.equal(son.piste, 'serres'); assert.ok(PISTES[PISTE_DEPART].morceaux.length >= 4, 'assez de morceaux pour ne pas lasser'); assert.equal(son.joueurs, 0.2); assert.equal(son.decor, 0.2); assert.ok(son.musique <= 0.4 && son.jeu > 0.5);
   const vieux = rajeunir({ musique: 0.5, joueurs: 0.75, decor: 0.75, jeu: 0.75, piste: 'lieu', fond: true, muet: false }); assert.deepEqual({ ...son, ...vieux }, { ...son });
-  assert.deepEqual(rajeunir({ musique: 0.3, joueurs: 0, decor: 0.1, piste: 'canal', muet: true }), { v: 2, musique: 0.3, joueurs: 0, decor: 0.1, piste: 'canal', muet: true });
-  const remis = { v: 2, joueurs: 0.8, piste: 'lieu' }; assert.equal(rajeunir(remis), remis, 'un choix fait depuis ne bouge plus');
+  assert.deepEqual(rajeunir({ musique: 0.3, joueurs: 0, decor: 0.1, piste: 'canal', muet: true }), { v: 3, musique: 0.3, joueurs: 0, decor: 0.1, muet: true }, 'une musique animée cède la place, un volume plus bas reste');
+  for (const piste of ['liste:reflexion', 'aucune']) assert.equal(rajeunir({ v: 2, piste, decor: 0.6 }).piste, piste, 'une musique calme déjà choisie reste');
+  const remis = { v: 3, joueurs: 0.8, piste: 'lieu' }; assert.equal(rajeunir(remis), remis, 'un choix fait depuis ne bouge plus');
 });
 
 test('chaque musique a son musicien, sa licence, une adresse sûre et un volume raisonnable', () => {
@@ -214,7 +215,32 @@ test('style corporate : un lieu sobre habille le jeu, propose des pions et range
 });
 test('décors : la recherche ne craint ni les accents ni les majuscules', async () => {
   const { chercher } = await import('../js/decors-choix.js'), trouve = (t) => chercher(t);
-  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 145); assert.ok(trouve('entreprise').includes('conseil')); assert.ok(trouve('sobre').length >= 11);
+  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 134); assert.deepEqual(trouve('entreprise').filter((d) => ['conseil', 'atrium'].includes(d)), []);
+  const { habiller } = await import('../js/style.js'); habiller('conseil'); try { assert.equal(trouve('  ').length, 11); assert.ok(trouve('entreprise').includes('conseil')); assert.equal(trouve('sobre').length, 11); assert.deepEqual(trouve('foot'), []); } finally { habiller('chapiteau'); }
+});
+test('Gamification et Corporate : ni décor, ni avatar en commun ; à eux deux, tout le jeu', async () => {
+  const { LIEUX_DE, DEPART, lieux, categories, packsDe, versionDe, decorDe, lieuDe } = await import('../js/version.js'), { habiller, PACKS_SOBRES } = await import('../js/style.js'), { LIEUX } = await import('../js/decors-liste.js'), { TOUS } = await import('../js/packs/charger.js');
+  assert.deepEqual([...LIEUX_DE.gamification, ...LIEUX_DE.corporate].sort(), [...LIEUX].sort()); assert.equal(LIEUX_DE.corporate.length, 11); assert.ok(LIEUX_DE.gamification.every((d) => !LIEUX_DE.corporate.includes(d)));
+  assert.deepEqual([...packsDe(TOUS, true)].sort(), [...PACKS_SOBRES].sort()); assert.deepEqual([...packsDe(TOUS, false), ...packsDe(TOUS, true)].sort(), [...TOUS].sort()); assert.ok(packsDe(TOUS, false).every((k) => !PACKS_SOBRES.includes(k)));
+  for (const [v, d] of Object.entries(DEPART)) { habiller(d); try { assert.deepEqual(lieux(), LIEUX_DE[v]); assert.deepEqual([...new Set(categories().flatMap((c) => c.lieux))].sort(), [...LIEUX_DE[v]].sort()); } finally { habiller('chapiteau'); } }
+  assert.ok(!packsDuLieu(['mer', 'echecs'], 'jungle').includes('echecs')); assert.deepEqual(packsDuLieu(['echecs'], 'chapiteau'), PACKS_DEPART); assert.deepEqual(packsDuLieu(['echecs'], null), PACKS_DEPART);
+  // Les réglages d'avant l'écran de choix, puis ceux d'après
+  assert.equal(versionDe({ decor: 'atrium' }), 'corporate'); assert.equal(versionDe({ decor: 'jungle' }), 'gamification'); assert.equal(versionDe({}), 'gamification'); assert.equal(versionDe({ version: 'gamification', decor: 'atrium' }), 'gamification'); assert.equal(versionDe({ version: 'constructor' }), 'gamification');
+  assert.equal(decorDe({ sobre: 'atrium', festif: 'jungle' }, 'corporate'), 'atrium'); assert.equal(decorDe({ sobre: 'atrium', festif: 'jungle' }, 'gamification'), 'jungle'); assert.equal(decorDe({ festif: 'atrium', sobre: 'jungle' }, 'gamification'), ''); assert.equal(decorDe({ sobre: 'jungle' }, 'corporate'), 'conseil'); assert.equal(decorDe({ festif: 'surprise' }, 'gamification'), 'surprise');
+  assert.equal(lieuDe('corporate', '', 'jungle'), 'conseil'); assert.equal(lieuDe('gamification', '', 'jungle'), 'jungle'); assert.equal(lieuDe('gamification', 'atrium', 'atrium'), 'chapiteau'); assert.equal(lieuDe('corporate', 'atrium', 'conseil'), 'atrium');
+});
+test('musiques : tout en Gamification, rien que du calme en Corporate', async () => {
+  const { morceauxDe, musiqueValable, airsDe, permis, STYLES } = await import('../js/phonotheque.js'), { AMBIANCES } = await import('../js/ambiances.js'), { DECORS_SOBRES } = await import('../js/style.js'), tous = airsDe('tout', 0, false), calmes = airsDe('tout', 0, true);
+  assert.equal(tous.length, 189); assert.ok(calmes.length >= 40 && calmes.length < tous.length); assert.ok(calmes.every((a) => a.rythme === 1 && !['epopee', 'mystere', 'pixels', 'fete'].includes(a.style)));
+  for (const id of DECORS_SOBRES) { const L = AMBIANCES[id].musiques.morceaux; assert.ok(L.length >= 3, id); for (const m of L) { assert.ok(permis(m[0], true), `${id} : ${m[1]}`); assert.ok(tous.some((a) => a.f === m[0]), `${m[1]} manque en Gamification`); } }
+  assert.ok(morceauxDe('serres', true) && morceauxDe('liste:nappes', true)); const vif = tous.find((a) => a.rythme === 3); assert.ok(musiqueValable(`air:${vif.f}`, false)); assert.ok(!musiqueValable(`air:${vif.f}`, true)); assert.ok(morceauxDe('liste:tout', true).every((m) => permis(m[0], true))); assert.equal(morceauxDe('liste:tout', false).length, 189);
+  assert.ok(Object.keys(PISTES).filter((id) => morceauxDe(id, true)).length >= 4, 'de quoi varier'); assert.ok(STYLES.some((s) => airsDe(s.id, 0, true).length >= 10));
+});
+test('affiches : chaque version montre ses lieux et ses avatars, toujours les mêmes pour un quiz', async () => {
+  const { lieuAffiche, vedetteAffiche } = await import('../js/affiche.js'), { habiller, PACKS_SOBRES } = await import('../js/style.js'), { LIEUX_DE } = await import('../js/version.js'), { famille } = await import('../js/packs/charger.js');
+  const fete = { id: 'cinema', decor: 'cinema', theme: 'cinema', vedette: { p: 'renard', pose: { place: 'gauche' } } }, noble = { id: 'bilan', decor: 'atrium', vedette: { p: 'echec_roi' } };
+  assert.equal(lieuAffiche(fete), 'cinema'); assert.equal(vedetteAffiche(fete), fete.vedette); assert.ok(LIEUX_DE.gamification.includes(lieuAffiche(noble))); assert.ok(!PACKS_SOBRES.includes(famille(vedetteAffiche(noble).p)));
+  habiller('conseil'); try { assert.equal(lieuAffiche(noble), 'atrium'); assert.equal(vedetteAffiche(noble), noble.vedette); assert.ok(LIEUX_DE.corporate.includes(lieuAffiche(fete))); const f = vedetteAffiche(fete); assert.ok(PACKS_SOBRES.includes(famille(f.p))); assert.equal(f.pose.place, 'gauche'); assert.deepEqual(vedetteAffiche(fete), f); } finally { habiller('chapiteau'); }
 });
 test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
   const lire = (x) => verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0], ...x }] }).quiz.questions[0];

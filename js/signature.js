@@ -4,7 +4,7 @@ export const RETARD = 210; // millisecondes entre le départ de l'image et celui
 // Tenue quand l'image et le son sont partis (ou que l'intro est passée) : le décor attend ce moment-là pour se fabriquer, la page reste ainsi toute prête pour le clic
 export let annoncerDepart; export const depart = new Promise((r) => { annoncerDepart = r; });
 const C = globalThis.AudioContext || globalThis.webkitAudioContext; let ctx, gain, son = null, jouee = false, fin = 0;
-const volume = () => { try { const s = JSON.parse(localStorage.getItem('kwizz-son') || '{}'); return s.muet ? 0 : (s.jeu ?? 0.75) ** 2 * 1.5; } catch { return 0.8; } };
+export const volume = () => { try { const s = JSON.parse(localStorage.getItem('kwizz-son') || '{}'); return s.muet ? 0 : (s.jeu ?? 0.75) ** 2 * 1.5; } catch { return 0.8; } };
 const tampon = C ? fetch('son/signature.mp3').then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((o) => { ctx = new C(); gain = ctx.createGain(); gain.connect(ctx.destination); return ctx.decodeAudioData(o); }).then((b) => (son = b)).catch(() => null) : Promise.resolve(null);
 const patience = (ms) => new Promise((r) => setTimeout(r, ms, false));
 // Après un geste, le son s'ouvre en un instant
@@ -18,5 +18,6 @@ export function signature(quand) {
   if (jouee || !son) return; jouee = true; gain.gain.value = volume(); const s = ctx.createBufferSource(), dans = (quand - performance.now() - latence()) / 1000;
   s.buffer = son; s.connect(gain); s.start(ctx.currentTime + Math.max(0, dans), Math.max(0, -dans)); fin = quand + 2900;
 }
+export const noterFin = (quand) => { fin = quand; };
 export const resteSignature = () => Math.max(0, fin - performance.now()); // la musique attend que l'accord final ait sonné
 export const reglerSignature = () => { if (gain) gain.gain.setTargetAtTime(volume(), ctx.currentTime, 0.04); };

@@ -2,6 +2,7 @@
 // Le texte reste du texte, les formules restent des formules. Chaque page porte le logo, le nom du quiz et son numéro : on les pose nous-mêmes, pour ne dépendre d'aucun réglage d'impression.
 import { h, ico, bouton, feuillet, choix, interrupteur, avis, typo, pluriel } from '../ui.js';
 import { youtube } from '../partie.js';
+import { selon } from '../style.js';
 import { media, plein } from './modele.js';
 import { rendreBloc, texteCourt, titreDe, vignette, adresse } from './rendu.js';
 
@@ -53,7 +54,7 @@ async function composer(quiz, fiches, r) {
 // ---------- des morceaux aux pages ----------
 function mettreEnPages(doc, quiz, L, r) {
   const pages = [], cols = []; let col = null;
-  const page = () => { const C = Array.from({ length: r.sens === 'paysage' ? 2 : 1 }, () => h('div.p-col')), p = h('section.page', { class: r.sens }, h('header.p-tete', {}, h('img.p-logo', { src: 'img/logo.svg', alt: 'Pickwizz' }), h('p', {}, typo(quiz.titre || 'Mes fiches'))), h('div.p-corps', {}, C), h('footer.p-pied', {}, h('span', {}, 'Fiches créées avec Pickwizz'), h('b'))); doc.body.append(p); pages.push(p); cols.push(...C); return C; };
+  const page = () => { const C = Array.from({ length: r.sens === 'paysage' ? 2 : 1 }, () => h('div.p-col')), p = h('section.page', { class: r.sens }, h('header.p-tete', {}, h('img.p-logo', { src: selon('img/logo.svg', 'img/logo-corporate.webp'), alt: 'Pickwizz' }), h('p', {}, typo(quiz.titre || 'Mes fiches'))), h('div.p-corps', {}, C), h('footer.p-pied', {}, h('span', {}, 'Fiches créées avec Pickwizz'), h('b'))); doc.body.append(p); pages.push(p); cols.push(...C); return C; };
   const suivante = () => { const i = cols.indexOf(col); col = cols[i + 1] || page()[0]; return col; }, neuve = () => { if (pages.at(-1).querySelector('.p-col > *')) col = page()[0]; }; col = page()[0];
   const bas = (e) => e.offsetTop + e.offsetHeight + 4 + 0.35 * e.querySelectorAll('tr').length, // à l'impression, les traits d'un tableau s'arrondissent un peu plus haut qu'à l'écran
     tient = (c = col) => !c.lastElementChild || bas(c.lastElementChild) <= c.clientHeight + 1;

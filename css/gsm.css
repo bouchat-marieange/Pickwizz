@@ -6,7 +6,7 @@ html { font-size: clamp(14px, min(4.3vw, 2.35dvh), 22px); } .gsm { background: #
 .scene3d { flex: 1 1 0; min-height: 8rem; width: 100%; position: relative; } .vitrine { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 .btn { max-width: 100%; } .btn.grand { font-size: 1.32rem; width: min(100%, 21rem); padding-block: .75em .82em; } .clair { color: var(--creme); }
 
-.logo { line-height: 0; } .logo img { width: min(62vw, 15rem); aspect-ratio: 3761 / 2450; } @media (max-height: 640px) { .logo img { width: 9rem; } }
+.logo { line-height: 0; } .logo img { width: min(62vw, 15rem); aspect-ratio: 3761 / 2450; } .logo .noble { display: none; aspect-ratio: 1192 / 616; } @media (max-height: 640px) { .logo img { width: 9rem; } }
 /* le dé qui tire un pseudo au hasard, au bout du champ */
 .avec-de { position: relative; display: block; } .avec-de .champ { padding-right: 3.4rem; } .champ-de { position: absolute; right: .3rem; top: 50%; width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; padding: 0; display: grid; place-items: center; border: 0; border-radius: .65rem; background: var(--jaune); color: var(--marine); cursor: pointer; }
 .champ-de .ico { width: 1.7rem; height: 1.7rem; rotate: var(--t, 0deg); transition: rotate .45s cubic-bezier(.3, 1.4, .5, 1); } .champ-de:active { scale: .92; } .champ-de:focus-visible { outline: .2rem solid var(--roi); outline-offset: .12rem; } @media (hover: hover) { .champ-de:hover { background: #FFD35C; } } @media (prefers-reduced-motion: reduce) { .champ-de .ico { transition: none; } }

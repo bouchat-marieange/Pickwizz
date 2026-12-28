@@ -47,7 +47,7 @@ export const PACKS_DEPART = [...DE_BASE, 'humain'];
 export const DU_LIEU = { cinema: [], bibliotheque: ['ecrivains', 'lettres'] };
 const GENS = ['genies', 'ecrivains', 'lettres', 'humain'];
 // Un lieu sobre se joue avec des pions : ceux que le quiz a déjà choisis, sinon les cinq collections
-export const packsDuLieu = (packs, lieu) => (estSobre(lieu) ? ((l) => (l.length ? l : [...PACKS_SOBRES]))(packs.filter((k) => PACKS_SOBRES.includes(k))) : Object.hasOwn(DU_LIEU, lieu ?? '') ? [...new Set([...DU_LIEU[lieu], ...packs.filter((k) => GENS.includes(k)), 'humain'])] : packs);
+export const packsDuLieu = (packs, lieu) => (estSobre(lieu) ? ((l) => (l.length ? l : [...PACKS_SOBRES]))(packs.filter((k) => PACKS_SOBRES.includes(k))) : Object.hasOwn(DU_LIEU, lieu ?? '') ? [...new Set([...DU_LIEU[lieu], ...packs.filter((k) => GENS.includes(k)), 'humain'])] : packs.some((k) => PACKS_SOBRES.includes(k)) ? ((l) => (l.length ? l : [...PACKS_DEPART]))(packs.filter((k) => !PACKS_SOBRES.includes(k))) : packs); // et les pions ne sortent pas du corporate
 export const QUAND = { defi: 'À chaque question', manche: 'Au podium', deux: 'Les deux' };
 export const GAGNANTS = { meilleur: 'La meilleure réponse', trois: 'Les trois meilleures', justes: 'Toutes les bonnes réponses' };
 const estAccessoire = (x) => /^[a-z]+:[a-z0-9]+$/i.test(x) && EMPLACEMENTS.some((e) => x.startsWith(`${e.id}:`));

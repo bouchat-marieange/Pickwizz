@@ -3,12 +3,19 @@
 import { h, ico, bouton, pastille, calme, pluriel, typo } from './ui.js';
 import { jouer } from './son.js';
 import { THEMES, NIVEAUX, AGES, theme, publicDe, dureeDe, enPhrase } from './identite.js';
+import { enSobre, PACKS_SOBRES } from './style.js';
+import { lieux, DEPART } from './version.js';
+import { DE_BASE, famille, pack } from './packs/charger.js';
 
 export const etoiles = (n) => h('span.etoiles', { role: 'img', 'aria-label': n ? `Difficulté : ${NIVEAUX[n].nom}, ${pluriel(n, 'étoile')} sur 5` : 'Difficulté à préciser' }, [1, 2, 3, 4, 5].map((k) => h('i', { class: k <= n ? 'oui' : '' }, ico('etoile'))));
+// Une affiche ne montre rien de l'autre version : en Corporate, un lieu sobre et un pion ; en Gamification, jamais de pion. Un quiz garde toujours les mêmes
+const tirer = (q, L) => L[[...`${q.id || q.titre || ''}`].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % L.length], idsDe = (packs) => packs.flatMap((k) => pack(k).ids);
+export const lieuAffiche = (q) => [q.vue, q.decor, theme(q.theme)?.decor].find((x) => lieux().includes(x)) || (enSobre() ? tirer(q, lieux()) : DEPART.gamification);
+export const vedetteAffiche = (q) => { const f = q.vedette; if (!f || PACKS_SOBRES.includes(famille(f.p)) === enSobre()) return f; return { p: tirer(q, idsDe(enSobre() ? PACKS_SOBRES : DE_BASE)), ...(f.pose?.place && { pose: { place: f.pose.place } }) }; };
 // portraitDe(fiche) : l'image de la vedette, que le grand écran sait fabriquer
 export function affiche(q, portraitDe) {
-  const t = theme(q.theme), lieu = q.vue || q.decor || t?.decor || 'chapiteau';
-  return h('span.aff', { style: { '--c': t?.c || '#5B5670' } }, h('span.aff-vue', {}, h('img.aff-lieu', { src: `img/decors/${lieu}.webp`, alt: '', decoding: 'async', onerror: (e) => e.target.remove() }), q.vedette && h('span.aff-perso', { class: q.vedette.pose?.place || '' }, portraitDe(q.vedette))),
+  const t = theme(q.theme), lieu = lieuAffiche(q), f = vedetteAffiche(q);
+  return h('span.aff', { style: { '--c': t?.c || '#5B5670' } }, h('span.aff-vue', {}, h('img.aff-lieu', { src: `img/decors/${lieu}.webp`, alt: '', decoding: 'async', onerror: (e) => e.target.remove() }), f && h('span.aff-perso', { class: f.pose?.place || '' }, portraitDe(f))),
     h('span.aff-theme', {}, t ? ico(t.i) : null, h('span', {}, t ? t.nom : 'Thème à préciser')),
     h('span.aff-corps', {}, h('b.aff-titre', {}, typo(q.titre || 'Ton titre ici')), h('span.aff-sujet', {}, typo(q.sujet || '')), h('span.aff-bas', {}, q.niveau || q.ages?.length ? [q.niveau ? etoiles(q.niveau) : h('span', {}, 'Difficulté à préciser'), h('span', {}, publicDe(q.ages) || 'Public à préciser')] : h('span', {}, 'Fiche à compléter')), q.n ? h('span.aff-n', {}, q.manque ? 'À compléter' : `${pluriel(q.n, 'question')}, ${dureeDe(q)} min`) : null));
 }
@@ -35,6 +42,6 @@ export function ficheQuiz(z, { montrer, portraitDe, nouveau = false, fin = 'Écr
     function avancer() { const m = PAS[pas].manque(); if (m.length) { jouer('couic'); const t = enPhrase(m); manque.textContent = `Pour continuer, ${t}.`; if (!pas && !z.titre?.trim()) corps.querySelector('input').focus(); return; } jouer('choix'); if (pas < PAS.length - 1) { pas++; dessiner(); } else finir(true); }
     corps.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); avancer(); } });
     const auHasard = bouton('Vedette aléatoire', async () => { auHasard.disabled = true; try { const { vedetteAuHasard } = await import('./vedette.js'); z.vedette = await vedetteAuHasard(z.vedette); coller(); } finally { auHasard.disabled = false; auHasard.focus({ preventScroll: true }); } }, { icone: 'de', classe: 'papier' });
-    montrer('identite', h('div.id-ecran', {}, corps, h('aside.id-cote', {}, pose, h('div.id-vedette', {}, h('h2', {}, 'Sa vedette'), auHasard, bouton('Vedette personnalisée', async () => { const { atelierVedette } = await import('./vedette.js'); atelierVedette(z.vedette, { montrer: (v, ou) => ou.replaceChildren(affiche({ ...z, vedette: v }, portraitDe).firstChild), garder: (v) => { z.vedette = v; coller(); } }); }, { icone: 'corps', classe: 'papier' }))), h('footer.id-pied', {}, retour, etape, manque, suite))); coller(false); dessiner();
+    montrer('identite', h('div.id-ecran', {}, corps, h('aside.id-cote', {}, pose, h('div.id-vedette', {}, h('h2', {}, 'Sa vedette'), auHasard, bouton('Vedette personnalisée', async () => { const { atelierVedette } = await import('./vedette.js'); atelierVedette(vedetteAffiche(z), { montrer: (v, ou) => ou.replaceChildren(affiche({ ...z, vedette: v }, portraitDe).firstChild), garder: (v) => { z.vedette = v; coller(); } }); }, { icone: 'corps', classe: 'papier' }))), h('footer.id-pied', {}, retour, etape, manque, suite))); coller(false); dessiner();
   });
 }

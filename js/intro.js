@@ -1,4 +1,5 @@
-// L'intro du logo, avant la page d'accueil. Une balle rebondit : à chaque bond une lettre sort de terre, elle laisse un point sur le premier i,
+// L'ouverture : deux boutons, « Gamification » et « Corporate ». Chacun lance son animation, puis son accueil. Celle du Corporate est dans intro-corporate.js.
+// Ici, celle de la fête. Une balle rebondit : à chaque bond une lettre sort de terre, elle laisse un point sur le premier i,
 // repart se poser sur le second, et l'équilibriste arrive en roulant. Un clic ou une touche, et on passe. Avant elle, un petit chargeur attend la signature sonore ; le décor se prépare après le départ.
 //
 // Ce qui la garde fluide : chaque mouvement est calculé d'avance avec de vraies lois (gravité, ressorts, roulement), puis confié en une fois à la
@@ -6,10 +7,12 @@
 // (d'où l'emballage de chaque morceau), et une seule animation à la fois par boîte et par propriété.
 import { VUE, MORCEAUX } from './logo-morceaux.js';
 import { RETARD, attendre, ouvrir, latence, signature, depart, annoncerDepart } from './signature.js';
+import { versionDe, choisirVersion } from './version.js';
+import { jouerCorporate, precharger } from './intro-corporate.js';
 
 const boite = document.getElementById('intro'), q = new URLSearchParams(location.search), [VX, VY, VL, VH] = VUE, { PI, min, max, exp, sin, cos, sqrt, hypot } = Math;
 // Pas d'intro quand on arrive droit sur un quiz, ni dans un cadre ; en mouvement réduit, le logo se montre simplement
-const directe = q.has('quiz') || q.has('sansintro') || self !== top || document.documentElement.classList.contains('sobre'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const directe = q.has('quiz') || q.has('sansintro') || self !== top, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pretAccueil = document.body.dataset.etape === 'accueil';
 const pret = new Promise((ok) => { if (pretAccueil) ok(); addEventListener('accueil-pret', () => { pretAccueil = true; ok(); }, { once: true }); depart.then(() => setTimeout(ok, 15000)); });
 const visible = new Promise((ok) => { addEventListener('accueil-visible', ok, { once: true }); pret.then(ok); }); let presser; const presse = new Promise((ok) => { presser = ok; }); // « Passer » n'attend que les questionnaires, pas le décor
@@ -17,10 +20,29 @@ const visible = new Promise((ok) => { addEventListener('accueil-visible', ok, { 
 // ---------- la partition (en millisecondes) : quand la balle touche chaque lettre, quand elle se pose, quand le chapeau tombe, quand tout éclate ----------
 export const PARTITION = { lettres: [260, 430, 600, 770, 1110, 1280, 1450, 1620], point: 1960, roule: 1310, chapeau: 2300, eclat: 2470, fin: 3450 };
 
-if (boite && !directe) jouer().catch((e) => { console.error(e); annoncerDepart(); document.documentElement.classList.remove('intro-cache'); boite.remove(); dispatchEvent(new Event('intro-finie')); }); else { boite?.remove(); annoncerDepart(); }
+const dodo = (ms) => new Promise((r) => setTimeout(r, ms));
+if (boite && !directe) debut().catch((e) => { console.error(e); choisirVersion(globalThis.versionVoulue || 'gamification'); annoncerDepart(); document.documentElement.classList.remove('intro-cache'); boite.remove(); dispatchEvent(new Event('intro-finie')); }); else { boite?.remove(); annoncerDepart(); }
+
+// ---------- le choix : l'univers cliqué balaie l'écran, puis laisse la place à son animation ----------
+async function demander(choix) {
+  const V = [...choix.children], libre = (globalThis.requestIdleCallback || setTimeout); libre(() => precharger()); // le film du Corporate arrive pendant qu'on choisit
+  const fleche = (e) => { const i = { ArrowLeft: 0, ArrowUp: 0, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (i === undefined) return; e.preventDefault(); V[i].focus(); }; addEventListener('keydown', fleche);
+  if (!globalThis.versionVoulue) await new Promise((ok) => addEventListener('version-voulue', ok, { once: true })); removeEventListener('keydown', fleche);
+  const v = globalThis.versionVoulue; choix.classList.add('pris'); choix.dataset.pris = v; V.forEach((b) => { b.disabled = true; }); return v;
+}
+async function debut() {
+  document.documentElement.classList.add('intro-cache'); const choix = boite.querySelector('.versions'), decor = q.get('decor'), v = decor || !choix ? versionDe({ decor }) : await demander(choix);
+  if (choix && !decor) await dodo(calme ? 60 : 640); choisirVersion(v); // le décor ne commence à se préparer qu'une fois l'écran balayé : le mouvement reste fluide
+  if (choix) {
+    boite.dataset.version = v;
+    // Le même clic rend parfois le plein écran : on attend que la page ait sa vraie taille pour mesurer le logo
+    if (globalThis.pleinEnCours) { await Promise.race([globalThis.pleinEnCours, dodo(1500)]); for (let a = 0; a !== innerWidth * innerHeight;) { a = innerWidth * innerHeight; await dodo(80); } }
+    if (!decor && !calme) choix.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => choix.remove(), () => choix.remove()); else choix.remove();
+  }
+  return v === 'corporate' ? jouerCorporate({ boite, calme, pret, visible, estPret: () => pretAccueil }) : jouer();
+}
 
 async function jouer() {
-  document.documentElement.classList.add('intro-cache');
   const E = (cls, dans) => { const e = document.createElement('div'); e.className = cls; dans.append(e); return e; };
   const ciel = E('intro-ciel', boite), rayons = E('intro-rayons', boite), nuit = E('intro-nuit', boite), logo = E('intro-logo', boite), coeur = E('etage', logo); logo.setAttribute('role', 'img'); logo.setAttribute('aria-label', 'Pickwizz !');
   const pc = (v, t) => `${((v / t) * 100).toFixed(3)}%`, placer = (e, [x, y, l, h]) => { Object.assign(e.style, { left: pc(x - VX, VL), top: pc(y - VY, VH), width: pc(l, VL), height: pc(h, VH) }); return e; };
@@ -31,7 +53,7 @@ async function jouer() {
   const AX = 2921, AY = -250, troupe = E('etage', coeur), ballon = svg(de('ballon')[0], 'ballon', troupe), berce = pivot(E('etage', troupe), AX, AY), buste = pivot(E('etage', berce), AX, AY); svg(de('corps')[0], 'corps', buste); const chapeau = svg(de('chapeau')[0], 'chapeau', buste);
   logo.style.visibility = 'hidden'; // il attend le départ : d'ici là, on ne voit que le chargeur
 
-  let fini = false; const anim = [], va = (e, k, o) => { const a = e.animate(k, { fill: 'both', ...o }); anim.push(a); return a; }, dodo = (ms) => new Promise((r) => setTimeout(r, ms));
+  let fini = false; const anim = [], va = (e, k, o) => { const a = e.animate(k, { fill: 'both', ...o }); anim.push(a); return a; };
   const P = PARTITION, n2 = (v) => +v.toFixed(2), n4 = (v) => +v.toFixed(4);
   // Un film : l'état du mouvement tous les soixantièmes de seconde, joué tel quel par la carte graphique
   const film = (e, debut, fin, f) => { const n = max(1, Math.round((fin - debut) * 0.06)), K = []; for (let i = 0; i <= n; i++) K.push(f(debut + i / 0.06)); return va(e, K, { delay: debut, duration: n / 0.06, easing: 'linear' }); };
@@ -48,7 +70,7 @@ async function jouer() {
     if (vite) { boite.classList.add('fini'); visible.then(presser); } if (fini) return; fini = true; annoncerDepart(); attente?.remove(); logo.style.visibility = ''; if (vite) anim.forEach((a) => { try { a.finish(); } catch { a.cancel(); } });
     if (!pretAccueil) { if (!calme) bercer(); await Promise.race([pret, presse]); }
     boite.classList.add('fini'); removeEventListener('keydown', touche, true);
-    const but = document.querySelector('.panneau-accueil .logo')?.getBoundingClientRect(), r = logo.getBoundingClientRect(), d = calme ? 250 : 780;
+    const but = document.querySelector('.panneau-accueil .logo.fete')?.getBoundingClientRect(), r = logo.getBoundingClientRect(), d = calme ? 250 : 780;
     const pose = getComputedStyle(berce).transform; berce.getAnimations().forEach((a) => a.cancel()); if (pose !== 'none') va(berce, [{ transform: pose }, { transform: 'none' }], { duration: d * 0.7, easing: 'ease-out' });
     boite.style.background = 'none'; for (const x of [ciel, rayons, nuit]) va(x, [{ opacity: 1 }, { opacity: 0 }], { duration: d * 0.8, easing: 'cubic-bezier(.4,0,.6,1)' });
     if (but?.width && !calme) await va(logo, [{ transform: 'none' }, { transform: `translate(${n2(but.left - r.left)}px, ${n2(but.top - r.top)}px) scale(${n4(but.width / r.width)}, ${n4(but.height / r.height)})` }], { duration: d, easing: 'cubic-bezier(.6,0,.16,1)' }).finished.catch(() => {}); else await va(logo, [{ opacity: 1 }, { opacity: 0 }], { duration: d }).finished.catch(() => {});
@@ -63,7 +85,6 @@ async function jouer() {
     await Promise.race([new Promise((ok) => balleAttente.addEventListener('animationiteration', ok, { once: true })), dodo(800)]); if (fini) return; // elle se pose avant de grandir
     attente.classList.add('pret'); balleAttente.disabled = false; balleAttente.setAttribute('aria-label', 'Commencer'); attente.querySelector('.intro-mot').textContent = 'Commencer'; balleAttente.focus({ preventScroll: true });
     await geste; await dodo(0); sonore = (await ouvrir()) ? 'oui' : 'non';
-    // Le même geste rend parfois le plein écran : on attend que la page ait sa vraie taille pour mesurer le logo
     if (globalThis.pleinEnCours) { await Promise.race([globalThis.pleinEnCours, dodo(1500)]); for (let a = 0; a !== innerWidth * innerHeight;) { a = innerWidth * innerHeight; await dodo(80); } }
     if (fini) return;
   }

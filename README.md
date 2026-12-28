@@ -10,7 +10,9 @@ Les icônes manquent, ou le dossier a changé de place ? Clic droit sur `outils/
 
 Les GSM des joueurs passent par la page publiée du jeu, même quand le grand écran tourne sur ton ordinateur. Ils ont donc la dernière version **publiée**, pas forcément celle de ton dossier.
 
-Une courte animation du logo joue à l'ouverture, calée sur la signature sonore du jeu (« Les huit rebonds »). Une balle qui rebondit patiente pendant le chargement. Les navigateurs interdisent le son avant un premier geste : quand c'est le cas, la balle devient un bouton « Commencer », qui lance l'image et le son ensemble. Un clic ou une touche passe l'animation ; `index.html?sansintro` l'évite.
+À l'ouverture, deux boutons : **Gamification** ou **Corporate**. Ce choix lance l'animation de la version, puis son accueil. Gamification garde les personnages, 134 décors et toutes les musiques ; Corporate n'a que ses onze lieux, ses pièces et les musiques calmes. Le bouton « Version du jeu » (la palette, à l'accueil, ou « Préparer » au salon) passe de l'une à l'autre. Un lien direct vers un quiz ou un décor, ou `index.html?sansintro`, saute ce choix.
+
+En Gamification, l'animation du logo est calée sur la signature sonore du jeu (« Les huit rebonds »). En Corporate, un court film montre le logo sculpté en laiton, qui vient ensuite se poser sur l'accueil. Une balle qui rebondit patiente pendant le chargement. Les navigateurs interdisent le son avant un premier geste : quand c'est le cas, la balle devient un bouton « Commencer », qui lance l'image et le son ensemble. Un clic ou une touche passe l'animation.
 
 L'icône **plein écran**, en haut à droite, est là dès la première image. Un navigateur n'accepte le plein écran qu'après un geste : si tu l'as choisi une fois, il revient au premier clic des ouvertures suivantes.
 
@@ -125,22 +127,22 @@ Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moon
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec 145 lieux, rangés en treize catégories : Corporate, Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec les lieux de la version en cours : onze en Corporate, 134 en Gamification, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
 
 Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
 
-## Style corporate
+## Version Corporate
 
-Pour une réunion, une formation ou un événement, le bouton « Style du jeu » (la palette, à l'accueil, ou « Préparer » au salon) bascule tout le jeu en version sobre. Le bouton ramène au style festif de la même façon, et le jeu retient le dernier choix.
+Pour une réunion, une formation ou un événement. Elle se choisit à l'ouverture, ou avec le bouton « Version du jeu ». Chaque version retient son dernier décor. Un quiz prévu pour l'autre version se joue quand même : le jeu prend un lieu et des avatars de la version en cours.
 
-- **Onze lieux** : salle du conseil, salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau, atrium, dernier étage la nuit, studio blanc, jardin minéral, auditorium. Choisir l'un d'eux dans « Décor » suffit aussi à changer de style.
+- **Onze lieux** : salle du conseil, salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau, atrium, dernier étage la nuit, studio blanc, jardin minéral, auditorium.
 - **Cinq d'entre eux sont plus travaillés** (salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau) : architecture en 3D, marbre, onyx, chêne, laiton et velours, sols qui reflètent la salle, et un morceau composé pour chacun. Ils demandent plus à la carte graphique : sur une puce d'entrée de gamme, le jeu calcule une image un peu moins fine pour garder les reflets et la fluidité.
 - **36 pièces sans visage**, en cinq packs : pions de jeu, pièces d'échecs, formes pures, silhouettes, emblèmes. Sur son GSM, chaque personne choisit la forme, puis la matière et la teinte parmi 53 finitions : laque, bois, verre transparent, verre dépoli, métal, métaux précieux, pierre.
 - **Des gestes posés** : les pièces se soulèvent, glissent et se reposent. Une mauvaise réponse descend, la bonne se lève. Ni confettis pendant le jeu, ni super moods : six réactions au trait à la place.
-- **Des sons feutrés** : quelques notes de vibraphone, le bruit de la pièce posée selon sa matière, et une musique propre à chaque lieu (jazz, piano, guitare classique, Bach). La musique choisie en style corporate est retenue à part de celle du style festif.
+- **Des sons feutrés** : quelques notes de vibraphone, le bruit de la pièce posée selon sa matière, et une musique propre à chaque lieu (jazz, piano, guitare classique, Bach). La bibliothèque musicale ne montre que les 63 morceaux calmes, et le choix fait ici est retenu à part.
 - **Un texte au vouvoiement** sur les GSM, et des mots de salle de réunion plutôt que de cirque.
 
-Les pions existent aussi dans le style festif : ils sont au bout du panneau « Personnages ».
+Ces lieux et ces pièces n'apparaissent pas dans la version Gamification. Leurs musiques, si.
 
 ## Écrire ou modifier un questionnaire
 
@@ -227,7 +229,7 @@ Au-delà de 22 joueurs (ou de 12 si l'ordinateur peine), la piste passe en **mod
 
 Les cris des personnages, les bruitages et les fonds sonores sont de vrais enregistrements, réglés au même volume. Seul le robot garde une voix fabriquée. Un fond ou un cri déplaît ? Coupe « Fond sonore du lieu » dans « Son et musique », ou retire la ligne dans `js/cris.js` ou `js/ambiances.js`.
 
-Par défaut, le jeu s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique. Le bouton haut-parleur mène à la **bibliothèque musicale** : les 189 morceaux du jeu, y compris ceux des décors, rangés en 15 styles (réflexion, nappes douces, piano, classique, guitare, lo-fi, jazz, voyages, aventure, mystère, électro, funk et rock, jeux vidéo, film muet, fêtes) et trois rythmes (calme, modéré, entraînant). On y cherche un titre, un musicien, un instrument ou un décor. Un clic fait entendre et choisit à la fois : un seul morceau en boucle, une sélection comme « Étangs d'Ixelles », ou tout un style dans le désordre. On peut aussi suivre les musiques du décor, laisser le jeu varier ou couper la musique. Un morceau interrompu reprend plus tard là où il s'était arrêté.
+Par défaut, la version Gamification s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique, avec les personnages et la salle à 20 %. La version Corporate joue les musiques calmes de chaque lieu. Le bouton haut-parleur mène à la **bibliothèque musicale** : les 189 morceaux du jeu, y compris ceux des décors, rangés en 15 styles (réflexion, nappes douces, piano, classique, guitare, lo-fi, jazz, voyages, aventure, mystère, électro, funk et rock, jeux vidéo, film muet, fêtes) et trois rythmes (calme, modéré, entraînant). On y cherche un titre, un musicien, un instrument ou un décor. Un clic fait entendre et choisit à la fois : un seul morceau en boucle, une sélection comme « Étangs d'Ixelles », ou tout un style dans le désordre. On peut aussi suivre les musiques du décor, laisser le jeu varier ou couper la musique. Un morceau interrompu reprend plus tard là où il s'était arrêté.
 
 La musique se choisit à trois moments : à tout instant avec le bouton haut-parleur, dans « Préparer » avant de lancer la partie, et dans l'éditeur, sous le titre du quiz. Dans ce dernier cas, elle reste attachée au quiz et part avec lui dans le fichier enregistré. Pendant la partie, elle passe devant le réglage de l'ordinateur ; on peut encore en changer, pour cette partie seulement.
 
@@ -283,7 +285,7 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
 - `js/decors/` : les 145 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
-- `js/style.js` et `css/sobre.css` : le style corporate, qui suit le décor ; `js/decors/sobre.js` : la boîte à outils de ses lieux ; `js/decors/noble.js` et `js/decors/miroir.js` : architecture en 3D, matières nobles et sols qui reflètent, pour cinq d'entre eux ; `js/avatar/pions.js` : pièces, matières et gestes ; `js/packs/finitions.js` : les 53 finitions
+- `js/version.js` : les deux versions, leurs lieux et leurs avatars ; `js/style.js` et `css/sobre.css` : l'allure Corporate, qui suit le décor ; `js/decors/sobre.js` : la boîte à outils de ses lieux ; `js/decors/noble.js` et `js/decors/miroir.js` : architecture en 3D, matières nobles et sols qui reflètent, pour cinq d'entre eux ; `js/avatar/pions.js` : pièces, matières et gestes ; `js/packs/finitions.js` : les 53 finitions
 - `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
 - `js/medias.js` : images, vidéos et sons d'illustration, caches et rideau
 - `js/bibliotheque.js` : recherche, filtres et fiches des quiz ; `js/identite.js` : thèmes, niveaux et âges ; `js/affiche.js` et `js/vedette.js` : l'affiche et sa vedette
@@ -292,6 +294,6 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/pseudos.js` : les pseudos tirés au dé ; `js/signature.js` : la signature sonore
 - `js/fiches/` : fiches de matière, formules, symboles et PDF
 - `js/invitation.js` et `js/loin.js` : l'invitation et l'écran des joueurs à distance
-- `js/intro.js` : l'animation du logo à l'ouverture
+- `js/intro.js` : le choix de la version et l'animation colorée du logo ; `js/intro-corporate.js` : le film du logo de laiton (`img/ouverture-corporate.mp4`)
 - `js/partie.js` : règles et points, testés par `npm test`
 - `outils/planche.html`, `outils/scene.html` et `outils/sons.html` : voir les avatars, voir les décors, mesurer le volume des sons

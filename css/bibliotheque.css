@@ -2,7 +2,7 @@
 
 /* ---------- l'accueil : le logo et trois portes ---------- */
 .panneau-accueil { left: 3.6rem; top: 0; bottom: 0; width: 29rem; display: grid; align-content: center; gap: 1.5rem; }
-.panneau-accueil .logo { display: block; width: 20rem; aspect-ratio: 3761 / 2450; margin: 0 0 .2rem -.4rem; }
+.panneau-accueil .logo { display: block; width: 20rem; aspect-ratio: 3761 / 2450; margin: 0 0 .2rem -.4rem; } .panneau-accueil .logo.noble { display: none; width: 23rem; aspect-ratio: 1192 / 616; margin: 0 0 .5rem -.3rem; filter: drop-shadow(0 .5rem .9rem rgba(4, 10, 13, .45)); }
 .portes { display: grid; gap: .85rem; filter: drop-shadow(0 .32rem 0 rgb(10 13 51 / .5)); }
 .porte { --r: .75rem; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); align-items: center; gap: 1.1rem; min-height: 5.7rem; padding: .5rem 1.8rem .55rem 1.7rem; transition: transform .45s var(--rebond); }
 .porte > .i { width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--c); color: #fff; justify-self: center; } .porte .ico { width: 2rem; height: 2rem; }
@@ -10,7 +10,7 @@
 .porte:hover { transform: translateX(.5rem) scale(1.015, 1.03); } .porte:active { transform: scale(1.03, .92); transition-duration: .06s; }
 .porte.grande { background: var(--jaune); min-height: 7rem; grid-template-columns: 5.6rem minmax(0, 1fr); } .porte.grande > .i { width: 5rem; height: 5rem; } .porte.grande .ico { width: 3rem; height: 3rem; } .porte.grande b { font-size: 2.9rem; } .porte.grande small { color: var(--marine); font-size: 1.12rem; }
 @media (max-aspect-ratio: 5/4) { .panneau-accueil { left: 0; right: 0; width: auto; max-width: 34rem; margin: 0 auto; padding: 1.5rem; } }
-@media (max-width: 40rem) { .panneau-accueil { gap: 1.2rem; } .panneau-accueil .logo { width: 17rem; justify-self: center; margin: 0; } .porte b { font-size: 1.7rem; } .porte.grande b { font-size: 2.4rem; } .porte small { font-size: 1.15rem; } .porte.ami { order: -1; } }
+@media (max-width: 40rem) { .panneau-accueil { gap: 1.2rem; } .panneau-accueil .logo { width: 17rem; justify-self: center; margin: 0; } .panneau-accueil .logo.noble { width: 19rem; margin: 0; } .porte b { font-size: 1.7rem; } .porte.grande b { font-size: 2.4rem; } .porte small { font-size: 1.15rem; } .porte.ami { order: -1; } }
 
 /* ---------- l'affiche ---------- */
 .etoiles { display: inline-flex; gap: .06em; color: #D5C6A6; vertical-align: -.16em; } .etoiles i { display: grid; } .etoiles .oui { color: #DE9200; } .etoiles .ico { width: 1.12em; height: 1.12em; }

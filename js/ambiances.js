@@ -40,7 +40,7 @@ const FONDS = {
 };
 const AIRS = {
 lin: ['son/lin.mp3', 'Lin et travertin', 0, 0, 'composé pour Pickwizz', 'pw'],
-cristal: ['son/cristal.mp3', 'Cristal', 0, 0, 'composé pour Pickwizz', 'pw'],
+cristal: ['son/cristal.mp3', 'Cristal', 0, 0, 'composé pour Pickwizz', 'pw'], jasmin: ['son/jasmin.mp3', 'Thé au jasmin', 0, 0, 'composé pour Pickwizz', 'pw'], dimanche: ['son/dimanche.mp3', 'Dimanche lent', 0, 0, 'composé pour Pickwizz', 'pw'], rue: ['son/rue.mp3', 'Rue calme', 0, 0, 'composé pour Pickwizz', 'pw'],
 ligne: ['son/ligne.mp3', 'Ligne claire', 0, 0, 'composé pour Pickwizz', 'pw'],
 echappement: ['son/echappement.mp3', 'Échappement', 0, 0, 'composé pour Pickwizz', 'pw'],
 reflets: ['son/reflets.mp3', 'Reflets', 0, 0, 'composé pour Pickwizz', 'pw'],
@@ -614,14 +614,14 @@ export const AMBIANCES = {
   montage: { fond: FONDS.ville, musiques: { morceaux: [AIRS.drivingNight, AIRS.studyAndRelax, AIRS.backedVibes, AIRS.nightOnDocks] } },
   labophoto: { fond: FONDS.eau, musiques: { morceaux: [AIRS.gymnopedie1, AIRS.bathedLight, AIRS.nightOnDocks, AIRS.gnossienne1] } },
   // Le rayon « Corporate » : une couleur de musique par lieu, jamais de voix ni de percussion appuyée
-  conseil: { fond: FONDS.etude, musiques: { morceaux: [AIRS.nightOnDocks, AIRS.backedVibes, AIRS.lobbyTime, AIRS.bossaAntigua] } },
+  conseil: { fond: FONDS.etude, musiques: { morceaux: [AIRS.jasmin, AIRS.nightOnDocks, AIRS.rue, AIRS.cristal] } },
   atrium: { fond: FONDS.pas, musiques: { morceaux: [AIRS.aria, AIRS.schumannGensPays, AIRS.debussyDanseSacree, AIRS.variation13] } },
-  horizon: { fond: FONDS.etude, musiques: { morceaux: [AIRS.crescentMoon, AIRS.nightOwl, AIRS.newWorld, AIRS.dayBird] } },
+  horizon: { fond: FONDS.etude, musiques: { morceaux: [AIRS.crescentMoon, AIRS.newWorld, AIRS.studyAndRelax, AIRS.forgetMeNot] } },
   studioblanc: { fond: FONDS.etude, musiques: { morceaux: [AIRS.september, AIRS.behindYourWindow, AIRS.april, AIRS.sunset] } },
   mineral: { fond: FONDS.eau, musiques: { morceaux: [AIRS.gymnopedie1, AIRS.riverMeditation, AIRS.gymnopedie3, AIRS.acousticMeditation] } },
   auditorium: { fond: FONDS.etude, musiques: { morceaux: [AIRS.daysGoneBy, AIRS.newWorld, AIRS.september, AIRS.studyAndRelax] } },
   reunion: { fond: FONDS.etude, musiques: { morceaux: [AIRS.lin, AIRS.september, AIRS.aria, AIRS.april] } },
-  soiree: { fond: FONDS.etude, musiques: { morceaux: [AIRS.cristal, AIRS.lobbyTime, AIRS.nightOnDocks, AIRS.bossaAntigua] } },
+  soiree: { fond: FONDS.etude, musiques: { morceaux: [AIRS.cristal, AIRS.dimanche, AIRS.nightOnDocks, AIRS.iKnewGuy] } },
   resultats: { fond: FONDS.etude, musiques: { morceaux: [AIRS.ligne, AIRS.newWorld, AIRS.daysGoneBy, AIRS.lin] } },
   horlogerie: { fond: FONDS.etude, musiques: { morceaux: [AIRS.echappement, AIRS.debussyDanseSacree, AIRS.variation13, AIRS.reflets] } },
   pavillon: { fond: FONDS.eau, musiques: { morceaux: [AIRS.reflets, AIRS.riverMeditation, AIRS.gymnopedie1, AIRS.acousticMeditation] } },

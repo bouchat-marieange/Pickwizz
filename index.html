@@ -20,8 +20,8 @@
 <link rel="stylesheet" href="css/fiches.css">
 <link rel="stylesheet" href="css/sobre.css">
 <script>
-  // Le dernier décor choisi est sobre : la page s'ouvre tout de suite dans ce style, sans l'animation de fête (la liste suit js/decors-liste.js)
-  try { var d = new URLSearchParams(location.search).get('decor') || JSON.parse(localStorage.getItem('kwizz-reglages') || '{}').decor; if (['conseil', 'reunion', 'soiree', 'resultats', 'horlogerie', 'pavillon', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'].indexOf(d) >= 0) document.documentElement.classList.add('sobre'); } catch (e) { /* navigation privée */ }
+  // Un lien qui mène droit à un quiz ou à un décor passe l'écran de choix : la page s'ouvre dans la version de ce décor, ou dans la dernière choisie (la liste suit js/decors-liste.js)
+  try { var q = new URLSearchParams(location.search), r = JSON.parse(localStorage.getItem('kwizz-reglages') || '{}'), d = q.get('decor'), direct = d || q.has('quiz') || q.has('sansintro') || self !== top; if (direct) document.documentElement.classList.add('direct'); if (direct && (!d && r.version ? r.version === 'corporate' : ['conseil', 'reunion', 'soiree', 'resultats', 'horlogerie', 'pavillon', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'].indexOf(d || r.decor) >= 0)) document.documentElement.classList.add('sobre'); } catch (e) { /* navigation privée */ }
 </script>
 <script type="importmap">
 {
@@ -43,7 +43,15 @@
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous" defer></script>
 </head>
 <body class="ecran sombre">
-<div id="intro" class="intro"><div class="intro-attente"><button class="intro-balle" type="button" disabled aria-label="Chargement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="#141B4D" stroke="#141B4D" stroke-width="2.4" stroke-linejoin="round"/></svg></button><i class="intro-ombre"></i><span class="intro-mot" role="status">Chargement…</span></div></div>
+<div id="intro" class="intro"><div class="intro-attente"><button class="intro-balle" type="button" disabled aria-label="Chargement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.2v13.6L19 12z" fill="#141B4D" stroke="#141B4D" stroke-width="2.4" stroke-linejoin="round"/></svg></button><i class="intro-ombre"></i><span class="intro-mot" role="status">Chargement…</span></div>
+  <div class="versions" role="group" aria-label="Choisis la version de Pickwizz">
+    <button class="voie fete" type="button" data-version="gamification"><img class="voie-vue" src="img/version-gamification.webp" alt="" width="1320" height="1080" fetchpriority="high"><span class="voie-c"><span class="voie-b">Gamification</span><span class="voie-p">Personnages, décors en fête et toutes les musiques</span></span></button>
+    <button class="voie noble" type="button" data-version="corporate"><img class="voie-vue" src="img/version-corporate.webp" alt="" width="1320" height="1080" fetchpriority="high"><span class="voie-c"><span class="voie-b">Corporate</span><span class="voie-p">Pions, lieux sobres et musiques calmes</span></span></button>
+  </div></div>
+<script>
+  // Un clic donné avant que le jeu soit arrivé n'est pas perdu
+  document.querySelector('.versions').addEventListener('click', function (e) { var b = e.target.closest('[data-version]'); if (b && !window.versionVoulue) { window.versionVoulue = b.dataset.version; dispatchEvent(new Event('version-voulue')); } });
+</script>
 <button id="plein" class="pastille" type="button" aria-label="Plein écran" title="Plein écran (touche F)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="ouvre" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="ferme" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>
 <script>
   // Le plein écran, prêt dès la première image. Aucun navigateur ne l'ouvre sans un geste : une fois choisi, il revient tout seul au premier clic des ouvertures suivantes.
