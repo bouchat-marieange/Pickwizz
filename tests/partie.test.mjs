@@ -305,6 +305,27 @@ test('pause : à tout moment, chaque horloge repart où elle en était', () => {
   p.pauser(); p.suite(); assert.equal(p.gel, null); assert.equal(p.phase, 'question'); assert.deepEqual(vus.filter((x) => ['gel', 'reprise'].includes(x)).length, 9);
 });
 
+test('info après la réponse : on a le temps de la lire, et la durée annoncée en tient compte', async () => {
+  const { tempsVerdict, tempsInfos, dureeDe } = await import('../js/identite.js'), jouer = (info) => {
+    let t = 1e6; const { quiz } = verifierQuiz({ questions: [1, 2].map((n) => ({ texte: `Un ${n} ?`, choix: ['a', 'b'], bonnes: [0], duree: 20, ...(info && { info }) })) }), p = new Partie({ quiz, horloge: () => t, reglages: { auto: true } }); p.rejoindre(pid(1), 'Ada', {}); p.suite(); p.suite(); p.suite(); assert.equal(p.phase, 'resultat');
+    const debut = t; while (p.phase === 'resultat' && t - debut < 60000) { t += 100; p.tic(); } assert.equal(p.phase, 'classement'); return (t - debut) / 1000;
+  };
+  const sans = jouer(''), moyenne = jouer('x'.repeat(105)), longue = jouer('x'.repeat(186)); assert.ok(sans > 8 && sans < 9, `sans info : ${sans}`); assert.ok(moyenne > 16 && moyenne < 18, `info moyenne : ${moyenne}`); assert.ok(longue > 24 && longue < 25, `info longue : ${longue}`);
+  for (const f of JSON.parse(readFileSync('quiz/index.json', 'utf8'))) {
+    const L = JSON.parse(readFileSync(`quiz/${f.id}.json`, 'utf8')).questions; assert.equal(f.infos || 0, tempsInfos(L), f.id); if (f.infos) assert.ok(dureeDe(f) > dureeDe({ ...f, infos: 0 }), f.id);
+    for (const q of L.filter((x) => x.info)) assert.ok(q.info.length / (tempsVerdict(q) - 3.6) < 11, `${f.id} : ${q.texte}`); // jamais plus de 11 signes à la seconde
+  }
+});
+
+test('info après la réponse : sur un ordinateur lent, le temps de lecture part de son affichage', () => {
+  let t = 1e6; const { quiz } = verifierQuiz({ questions: [1, 2].map((n) => ({ texte: `Un ${n} ?`, choix: ['a', 'b'], bonnes: [0], duree: 20, info: 'x'.repeat(110) })) }), p = new Partie({ quiz, horloge: () => t, reglages: { auto: true } }), avancer = (s) => { for (let k = 0; k < s * 10; k++) { t += 100; p.tic(); } };
+  const reponse = () => { p.suite(); p.suite(); p.suite(); assert.equal(p.phase, 'resultat'); p.attendreInfo(); }; p.rejoindre(pid(1), 'Ada', {}); reponse();
+  avancer(12); p.infoLisible(); avancer(13.5); assert.equal(p.phase, 'resultat', 'affichée tard, l’info garde ses 14 secondes'); avancer(1); assert.equal(p.phase, 'classement');
+  p.suite(); p.suite(); p.suite(); assert.equal(p.phase, 'resultat'); p.attendreInfo(); avancer(4); p.infoLisible(); avancer(5); p.pauser(); avancer(300); p.pauser(); avancer(8.5); assert.equal(p.phase, 'resultat', 'la pause ne mange pas la lecture'); avancer(1); assert.equal(p.phase, 'podium');
+  p.recommencer(); reponse(); avancer(43); assert.equal(p.phase, 'resultat'); avancer(2); assert.equal(p.phase, 'classement', 'si l’écran ne dit rien, la partie avance quand même');
+  const s = readFileSync('js/ecran.js', 'utf8'); assert.match(s, /if \(q\.info\) p\.attendreInfo\(\);/); assert.match(s, /classList\.remove\('attend'\); p\.infoLisible\(\);/);
+});
+
 test('pause : l’extrait et la lecture à voix haute gardent leur attente', () => {
   let t = 1e6; const { quiz } = verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0], duree: 20, video: { src: 'https://exemple.be/a.mp4' } }] }), p = new Partie({ quiz, horloge: () => t }); p.rejoindre(pid(1), 'Ada', {}); p.suite(); p.suite(); assert.equal(p.extrait, true);
   t += 4000; p.pauser(); t += 60000; p.pauser(); assert.equal(p.extrait, true); assert.equal(p.reste(), 20); t += 3000; p.finExtrait(); assert.equal(p.reste(), 20);

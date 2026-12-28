@@ -28,7 +28,7 @@ import { rendreFiche, titreDe } from './fiches/rendu.js';
 import { avecFiches, plein as remplis, dit, media as estMedia } from './fiches/modele.js';
 import { panneauInvitation, repondre } from './invitation.js';
 import { atelier as ecrire, neuf, vierge, manque, copier, ouvrirMien, jeterMien, garderMien, mesQuestionnaires } from './editeur.js';
-import { identite } from './identite.js';
+import { identite, tempsInfos } from './identite.js';
 import { ficheQuiz, lieuAffiche } from './affiche.js';
 import { bibliotheque, apercu } from './bibliotheque.js';
 import { enSobre, estSobre, habiller, selon, teinteDe, VERDICTS, PACKS_SOBRES } from './style.js';
@@ -160,7 +160,7 @@ const fichier = h('input', { type: 'file', accept: '.json,application/json', hid
 } }); document.body.append(fichier);
 async function ouvrirQuiz(q) {
   choisiIci = null;   const { erreurs, quiz } = verifierQuiz(q); if (!quiz) return feuillet('Ce quiz a besoin d’un coup de main', [h('ul', {}, erreurs.slice(0, 12).map((e) => h('li', {}, e)))]); await illustrer(quiz);
-  if (q.vedette?.p) await chargerPacks([famille(q.vedette.p)]); const vu = { ...quiz, vedette: q.vedette?.p && PERSONNAGES[q.vedette.p] ? vedetteSure(q.vedette) : hasard(), n: quiz.questions.length, duree: quiz.questions.reduce((s, x) => s + x.duree, 0) };
+  if (q.vedette?.p) await chargerPacks([famille(q.vedette.p)]); const vu = { ...quiz, vedette: q.vedette?.p && PERSONNAGES[q.vedette.p] ? vedetteSure(q.vedette) : hasard(), n: quiz.questions.length, duree: quiz.questions.reduce((s, x) => s + x.duree, 0), infos: tempsInfos(quiz.questions) };
   apercu(vu, { portraitDe, lancer: async () => demarrer(await preparerPacks(quiz)), questions: async () => quiz.questions, actions: [{ t: 'Garder dans « Mes quiz »', i: 'plus', f: async () => { const z = await copier({ ...quiz, vedette: vu.vedette }); z.titre = quiz.titre; await garderMien(z); biblio('miens'); avis('Ce quiz est rangé dans « Mes quiz ».', { icone: 'coche' }); } }] });
 }
 const lireQuiz = async (q) => { if (q.mien) return ouvrirMien(q.id); const r = await fetch(q.fichier ? encodeURI(q.fichier) : `quiz/${q.id}.json`, { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); return r.json(); };
@@ -403,10 +403,11 @@ function resultat() {
   montrer('resultat attend', h('div.question-haut.ticket', {}, h('p.num', {}, `${p.i + 1} sur ${p.quiz.questions.length}`), h('div.cadre-texte', {}, t), q.caches?.length > 0 && !q.reserve && h('div.devoile', {}, image(q.image, { surRatio: () => {}, surRate: () => $('.devoile')?.remove(), caches: q.caches }).el), q.info && h('p.savais', {}, h('b', {}, selon('Le savais-tu ?', 'À savoir')), ' ', typo(q.info), q.credit && !q.reserve && h('small.credit', {}, ' ', q.credit)), !q.info && q.credit && !q.reserve && h('small.credit', {}, q.credit)), titres && h('div.titres', { style: { '--n': n } }, titres.map((x, i) => h('p', { style: { '--c': groupes[i].c } }, h('b', {}, x), h('span', {}, pluriel(groupes[i].ids.length, 'joueur'))))), h('div.reponses.colonnes', { style: { '--n': cartes.length } }, cartes), pied(bSuite(p.fiche ? 'Voir la fiche' : p.derniere ? 'Voir le podium' : 'Suite')));
   scene.classList.remove('attend'); ajuster(t, { max: haut() * (q.info ? 0.042 : 0.05) }); egaliser(0.044); const rem = haut() / 45, plafond = Math.min(0.16, Math.max(0, ($('.question-haut').offsetTop + $('.question-haut').offsetHeight) / rem - 7.4) / 45); scene.classList.add('attend'); // le ticket est mesuré déplié : l'anecdote n'arrive qu'avec la réponse
   if (q.type !== 'sondage') jouer('roulement', 2.4); const juste = J.filter((j) => j.part === 1).length;
+  if (q.info) p.attendreInfo();
   piste.verdict(groupes, absents, {
     plafond,
     surTrappe: () => { if (groupes.some((g) => g.bon === false && g.ids.length)) jouer('trappe'); },
-    surBon: () => { scene.classList.remove('attend'); if (q.type === 'sondage') { jouer('bonne'); return; } jouer(juste ? 'bonne' : 'perdu'); piste.annoncer(juste === J.length ? 'Sans-faute !' : juste ? `${juste} sur ${J.length}` : 'Aïe !'); if (juste) { if (gains.length) patienter(() => etape === 'resultat' && annoncerGains(), 1300); confettis({ n: 40 + 100 * (juste / J.length), y: 0.5, couleurs: ['#2EBD6B', '#FFC233', '#FFF4E0'] }); if (juste >= 3) jouer('bravo'); } },
+    surBon: () => { scene.classList.remove('attend'); p.infoLisible(); if (q.type === 'sondage') { jouer('bonne'); return; } jouer(juste ? 'bonne' : 'perdu'); piste.annoncer(juste === J.length ? 'Sans-faute !' : juste ? `${juste} sur ${J.length}` : 'Aïe !'); if (juste) { if (gains.length) patienter(() => etape === 'resultat' && annoncerGains(), 1300); confettis({ n: 40 + 100 * (juste / J.length), y: 0.5, couleurs: ['#2EBD6B', '#FFC233', '#FFF4E0'] }); if (juste >= 3) jouer('bravo'); } },
   });
 }
 

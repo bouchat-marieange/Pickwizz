@@ -1,6 +1,6 @@
 // Les règles du jeu, sans écran ni réseau : phases, réponses, points, classement.
 // Le grand écran est seul maître ; un GSM ne reçoit jamais la bonne réponse avant la fin du chrono.
-import { identite } from './identite.js';
+import { identite, tempsVerdict, lectureInfo } from './identite.js';
 import { valider, simple, hasard, PERSONNAGES, EMPLACEMENTS } from './avatar/catalogue.js';
 import { TENUES_LIEU } from './packs/tenues-lieu.js';
 import { MOODS, SUPERS } from './moods.js';
@@ -203,10 +203,10 @@ export class Partie {
   verifierTous() { if (this.phase === 'question' && !this.pause && !this.gel && this.presents.length && this.presents.every((j) => j.rep)) this.tousPrets = this.t() + 900; else this.tousPrets = 0; }
   // Le bouton pause : à tout moment après le salon. À la reprise, chaque horloge repart exactement où elle en était.
   pauser() { if (this.phase === 'salon') return; if (this.gel) { this.degeler(); return this.surChange?.('reprise'); } this.gel = this.t(); this.surChange?.('gel'); }
-  degeler() { if (!this.gel) return; const d = this.t() - this.gel; this.quand += d; this.depart += d; this.fin += d; if (this.pause) this.pause += d; this.gel = null; this.verifierTous(); }
+  degeler() { if (!this.gel) return; const d = this.t() - this.gel; this.quand += d; this.depart += d; this.fin += d; if (this.pause) this.pause += d; if (this.lisible) this.lisible += d; this.gel = null; this.verifierTous(); }
   ajouter(s) { if (this.phase !== 'question') return; this.fin = Math.max(this.fige() + 1000, this.fin + s * 1000); this.surChange?.('temps'); }
   resultat() {
-    if (this.phase !== 'question') return; const q = this.q, avant = this.classement(); avant.forEach((j, i) => { j.avant = this.i ? i + 1 : null; }); this.pause = null; this.extrait = false; this.tousPrets = 0;
+    if (this.phase !== 'question') return; const q = this.q, avant = this.classement(); avant.forEach((j, i) => { j.avant = this.i ? i + 1 : null; }); this.pause = null; this.extrait = false; this.tousPrets = 0; this.lisible = null;
     for (const j of this.joueurs.values()) {
       j.part = q.type === 'sondage' ? null : juste(q, j.rep); if (j.part === null) continue;
       j.rebond = j.part === 1 && j.rates > 0; j.rates = j.part === 1 ? 0 : j.rep ? j.rates + 1 : j.rates; if (j.part === 1 && j.delai < 4000) j.eclairs++;
@@ -219,6 +219,10 @@ export class Partie {
     this.historique.push({ i: this.i, compte: n, justes: [...this.joueurs.values()].filter((j) => j.part === 1).length, repondu: [...this.joueurs.values()].filter((j) => j.rep).length, reponses: [...this.joueurs.values()].map((j) => ({ pid: j.pid, rep: j.rep, part: j.part, gain: j.gain, delai: j.delai })) });
     this.recompenser(); this.defier(); this.compte = n; this.aller('resultat');
   }
+  // Sur un ordinateur lent, le verdict se joue au ralenti : le grand écran dit quand l'info est vraiment affichée (« lisible »), et le temps de lecture part de là. En attendant, on patiente, une demi-minute au plus.
+  attendreInfo() { this.lisible = false; }
+  infoLisible() { if (this.phase === 'resultat') this.lisible = this.fige(); }
+  finVerdict() { const q = this.q; return !q.info || this.lisible === null ? this.quand + tempsVerdict(q) * 1000 : this.lisible === false ? this.quand + 30000 + lectureInfo(q) * 1000 : this.lisible + lectureInfo(q) * 1000; }
   // Le bouton « suite » : un seul geste pour faire avancer la partie
   suite() {
     if (this.gel) { if (this.phase === 'podium') return this.pauser(); this.degeler(); }
@@ -233,7 +237,7 @@ export class Partie {
     if (this.gel) return; const t = this.t();
     if (this.phase === 'intro' && t - this.quand > this.lecture * 1000) return this.ouvrir();
     if (this.phase === 'question' && !this.pause && (t > this.fin + (this.presents.every((j) => j.rep) ? 0 : 250) || (this.tousPrets && t > this.tousPrets))) return this.resultat();
-    if (this.reglages.auto && ((this.phase === 'resultat' && t - this.quand > 8500) || (this.phase === 'fiche' && t - this.quand > this.tempsFiche * 1000) || (this.phase === 'classement' && t - this.quand > 6000))) this.suite();
+    if (this.reglages.auto && ((this.phase === 'resultat' && t > this.finVerdict()) || (this.phase === 'fiche' && t - this.quand > this.tempsFiche * 1000) || (this.phase === 'classement' && t - this.quand > 6000))) this.suite();
   }
   recommencer(quiz = this.quiz) { this.quiz = quiz.packs ? quiz : Object.assign(quiz, choixPacks(quiz)); this.i = -1; this.gel = null; this.historique = []; for (const [pid, j] of this.joueurs) { if (!j.present) { this.joueurs.delete(pid); this.surJoueur?.('part', j); continue; } Object.assign(j, { score: 0, serie: 0, meilleure: 0, rep: null, gain: 0, bonus: 0, part: null, rang: null, avant: null, bonnes: 0, gagne: [], ...COMPTEURS }); } this.sortis.clear(); this.reviser(); this.aller('salon'); }
 

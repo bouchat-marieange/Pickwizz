@@ -28,6 +28,7 @@
   "sujet": "Cinéma : quatre extraits muets à reconnaître, et les coulisses des grands films",
   "n": 10,
   "duree": 217,
+  "infos": 93,
   "vedette": {
    "p": "me_clap"
   },
@@ -47,6 +48,7 @@
   "sujet": "Actrices et acteurs : records, coulisses et vies cachées des stars",
   "n": 10,
   "duree": 225,
+  "infos": 85,
   "vedette": {
    "p": "me_melies"
   },
@@ -66,6 +68,7 @@
   "sujet": "Musique : quatre extraits à reconnaître à l’oreille, des stars et des instruments étranges",
   "n": 10,
   "duree": 217,
+  "infos": 86,
   "vedette": {
    "p": "radiocassette"
   },
@@ -86,6 +89,7 @@
   "sujet": "Littérature : premières phrases, manies d’écrivain·es et héros célèbres",
   "n": 10,
   "duree": 217,
+  "infos": 92,
   "vedette": {
    "p": "shakespeare"
   },
@@ -105,6 +109,7 @@
   "sujet": "Sciences : grandes découvertes, petites manies et une expérience filmée sur la Lune",
   "n": 10,
   "duree": 217,
+  "infos": 93,
   "vedette": {
    "p": "curie"
   },
@@ -125,6 +130,7 @@
   "sujet": "Bonbons : dix faits insolites, du nez de Gand aux coups de langue des mathématiciens",
   "n": 10,
   "duree": 217,
+  "infos": 87,
   "vedette": {
    "p": "ourson"
   },
@@ -146,6 +152,7 @@
   "sujet": "Animaux marins : chants, super-pouvoirs et records sous la surface",
   "n": 10,
   "duree": 217,
+  "infos": 83,
   "vedette": {
    "p": "pieuvre"
   },
@@ -167,6 +174,7 @@
   "sujet": "Animaux : dix faits insolites, des crottes cubiques au manchot général",
   "n": 10,
   "duree": 217,
+  "infos": 91,
   "vedette": {
    "p": "paresseux"
   },
@@ -188,6 +196,7 @@
   "sujet": "50 logos connus à reconnaître en 10 secondes, sans lire le nom de la marque",
   "n": 50,
   "duree": 500,
+  "infos": 320,
   "vedette": {
    "p": "me_scoop"
   },
@@ -209,6 +218,7 @@
   "sujet": "50 extraits de pubs télé cultes : quelle marque se cache derrière ?",
   "n": 50,
   "duree": 500,
+  "infos": 577,
   "vedette": {
    "p": "patineuse"
   },
@@ -228,6 +238,7 @@
   "sujet": "150 questions sur la mode : 75 extraits de défilés à reconnaître, et les secrets de ceux qui nous habillent",
   "n": 150,
   "duree": 2305,
+  "infos": 1279,
   "vedette": {
    "p": "chanel"
   },
@@ -247,6 +258,7 @@
   "sujet": "190 questions d’architecture : des bâtiments du monde entier, et les secrets de ceux qui les imaginent",
   "n": 190,
   "duree": 2930,
+  "infos": 1708,
   "vedette": {
    "p": "gaudi"
   },

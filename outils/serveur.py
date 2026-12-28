@@ -65,7 +65,7 @@ def ranger(q):
     Q = q['questions']
     if not re.fullmatch(r'c[a-z0-9]{4,20}', q['id']) or len(Q) < 5 or not q['titre'].strip() or not re.fullmatch(r'[a-z]{3,12}', q['theme']): raise ValueError
     if q['niveau'] not in (1, 2, 3, 4, 5) or not q['ages'] or not set(q['ages']) <= {6, 9, 12, 15, 18} or not q['relecture']['par']: raise ValueError
-    ligne = {'id': q['id'], 'titre': q['titre'][:80], 'sujet': str(q.get('sujet') or '')[:140], 'n': len(Q), 'duree': sum(int(x['duree']) for x in Q)}
+    ligne = {'id': q['id'], 'titre': q['titre'][:80], 'sujet': str(q.get('sujet') or '')[:140], 'n': len(Q), 'duree': sum(int(x['duree']) for x in Q), 'infos': round(sum(max(0, len(x['info']) / 11 - 0.9) for x in Q if x.get('info')))}  # infos : le temps de les lire, comme tempsInfos dans js/identite.js
     ligne |= {k: q[k] for k in ('vedette', 'couleur', 'decor', 'theme', 'niveau', 'ages', 'auteur') if q.get(k)}
     return ligne, q
 def inscrire(dossier, ligne, contenu):

@@ -55,4 +55,7 @@ export function ranger(liste, par) {
   const pris = new Set(), g = R.map(([cle, nom, f]) => { const quiz = liste.filter(f); quiz.forEach((q) => pris.add(q)); return { cle, nom, quiz }; }), reste = liste.filter((q) => !pris.has(q));
   if (reste.length) g.push({ cle: '', nom: R.length ? 'À préciser' : '', quiz: reste }); return g.filter((x) => x.quiz.length);
 }
-export const dureeDe = (q) => Math.max(1, Math.round((q.duree + q.n * 17) / 60)); // en minutes, verdicts et classements compris
+// Avec « Enchaîner tout seul », la réponse reste à l'écran 8,5 s. Si une info l'accompagne, elle n'arrive qu'avec le verdict (3,6 s) : on laisse ensuite de quoi souffler et la lire tranquillement.
+const VERDICT = 8.5, ROULEMENT = 3.6; export const lectureInfo = (q) => Math.max(VERDICT - ROULEMENT, 4 + q.info.length / 11), tempsVerdict = (q) => (q.info ? ROULEMENT + lectureInfo(q) : VERDICT);
+export const tempsInfos = (questions) => Math.round(questions.reduce((s, q) => s + tempsVerdict(q) - VERDICT, 0)); // ce que les infos ajoutent à un quiz, en secondes
+export const dureeDe = (q) => Math.max(1, Math.round((q.duree + q.n * 17 + (q.infos || 0)) / 60)); // en minutes, verdicts, infos et classements compris

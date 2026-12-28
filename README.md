@@ -80,7 +80,7 @@ Pour écarter quelqu'un : « Joueurs », puis la croix à côté du surnom. Le j
 
 ## Les quiz fournis
 
-Dix questions chacun, sauf les quatre derniers (50 questions de 10 secondes, puis 150 et 190 questions de 15 secondes), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ».
+Dix questions chacun, sauf les quatre derniers (50 questions de 10 secondes, puis 150 et 190 questions de 15 secondes), avec un décor, des personnages et des surprises à gagner choisis pour le thème. Après chaque réponse, une anecdote s'affiche : « Le savais-tu ? ». Avec « Enchaîner tout seul », le classement attend qu'on ait eu le temps de la lire : plus elle est longue, plus elle reste (environ 17 secondes en moyenne). Le bouton « Suite » passe tout de suite au classement.
 
 | Quiz | Thème | Décor | À voir ou à écouter |
 |---|---|---|---|
@@ -266,7 +266,7 @@ Le plus simple : « Importer », dans la bibliothèque, avec un fichier `.json` 
 - `duree` : 5 à 900 secondes. `x` : 0, 1 ou 2 pour des points nuls, simples ou doubles.
 - `image` : adresse d'une image (facultatif). `caches` : des zones masquées jusqu'à la réponse, en pour cent de l'image (`[[gauche, haut, largeur, hauteur]]`).
 - `video` : `{ "src": "adresse ou lien YouTube", "debut": 12, "fin": 30 }`, en secondes (facultatif). Une adresse en `.mp3`, `.ogg` ou `.wav` devient un extrait à écouter ; ajoute `"son": true` pour cacher l'image d'une vidéo, `"rideau": true` pour cacher le titre YouTube, ou `"muet": true` pour couper le son.
-- `info` : l'anecdote affichée avec la réponse, 300 signes au plus (facultatif).
+- `info` : l'anecdote affichée avec la réponse, 300 signes au plus (facultatif). Le temps d'affichage s'adapte à sa longueur.
 - `credit` : l'auteur et la licence de l'illustration (facultatif).
 - `packs`, au même niveau que `titre` : les packs proposés, parmi ceux de `js/packs/liste.js`. `parmi` : pour un pack à thème pris en partie, les personnages gardés (`{"genies": ["curie", "darwin"]}`). `verrous` : ce qui se gagne (`"gille"`, `"tete:couronne"`). `deblocage` : `defi` (chaque question), `manche` (podium) ou `deux`. Voir `quiz/chauffe.json` (facultatif).
 - `decor`, au même niveau que `titre` : le lieu conseillé, parmi ceux de `js/decors-liste.js` (facultatif).
