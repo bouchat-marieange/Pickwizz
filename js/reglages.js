@@ -1,6 +1,6 @@
 // Le panneau « Son et musique », commun au grand écran et au GSM.
 import { h, feuillet, curseur, interrupteur, ico, pastille } from './ui.js';
-import { son, PISTE_DEPART, regler, essayer, jouer, PISTES, lancerMusique, surReglage, pisteEnCours, morceauEnCours, morceauSuivant, musiqueEnPanne } from './son.js';
+import { son, PISTE_DEPART, regler, choisirPiste, pisteChoisie, essayer, jouer, PISTES, lancerMusique, surReglage, pisteEnCours, morceauEnCours, morceauSuivant, musiqueEnPanne } from './son.js';
 import { BRUITS, LICENCES, fiche } from './musique.js';
 import { AMBIANCES } from './ambiances.js';
 import { CRIS, BRUITAGES } from './cris.js';
@@ -23,9 +23,9 @@ export function panneauSon({ musique = true, exemple } = {}) {
   const lignes = [], ligne = (i, t, ...c) => lignes.push(h('div.ligne', {}, h('h3', {}, ico(i), t), c)); let fin = null;
   ligne('son', 'Volumes', h('div.volumes', {}, (musique ? ['musique', 'joueurs', 'decor', 'jeu'] : ['joueurs', 'jeu']).map((k) => volume(k, exemple))), h('p.aide', {}, musique ? NOTE : 'Pendant une question, ton GSM reste silencieux.'));
   if (musique) {
-    const pistes = h('div.pistes', { role: 'radiogroup', 'aria-label': 'Musique de réflexion' }), ajout = (id, nom, style, ambiance) => pistes.append(h('button.piste', { type: 'button', role: 'radio', 'data-p': id, onclick: () => { regler({ piste: id }); if (id !== 'aucune') lancerMusique(); maj(); } }, h('span.disque', {}, h('i')), h('span', {}, h('b', {}, nom), h('small', {}, style, ambiance && `, ${ambiance}`))));
+    const pistes = h('div.pistes', { role: 'radiogroup', 'aria-label': 'Musique de réflexion' }), ajout = (id, nom, style, ambiance) => pistes.append(h('button.piste', { type: 'button', role: 'radio', 'data-p': id, onclick: () => { choisirPiste(id); if (id !== 'aucune') lancerMusique(); maj(); } }, h('span.disque', {}, h('i')), h('span', {}, h('b', {}, nom), h('small', {}, style, ambiance && `, ${ambiance}`))));
     const titre = h('span', { 'aria-live': 'polite' }), suivant = h('button.btn.discret', { type: 'button', onclick: () => { jouer('clic'); morceauSuivant(); } }, 'Morceau suivant'), cours = h('div.en-cours', {}, titre, suivant);
-    const maj = () => { const c = pisteEnCours(); [...pistes.children].forEach((b) => { b.setAttribute('aria-checked', String(b.dataset.p === son.piste)); b.classList.toggle('joue', b.dataset.p === c); }); const m = morceauEnCours(); cours.hidden = !m && !musiqueEnPanne(); suivant.hidden = !m; titre.textContent = m ? `En ce moment : ${m.titre}, ${m.oeuvre ? `${m.oeuvre.split(',')[0]}, joué par ` : 'par '}${m.qui}` : 'Musique injoignable : vérifie la connexion, puis choisis une ambiance.'; };
+    const maj = () => { const c = pisteEnCours(); [...pistes.children].forEach((b) => { b.setAttribute('aria-checked', String(b.dataset.p === pisteChoisie())); b.classList.toggle('joue', b.dataset.p === c); }); const m = morceauEnCours(); cours.hidden = !m && !musiqueEnPanne(); suivant.hidden = !m; titre.textContent = m ? `En ce moment : ${m.titre}, ${m.oeuvre ? `${m.oeuvre.split(',')[0]}, joué par ` : 'par '}${m.qui}` : 'Musique injoignable : vérifie la connexion, puis choisis une ambiance.'; };
     const ambiance = (id) => ajout(id, PISTES[id].nom, PISTES[id].style, PISTES[id].ambiance); ambiance(PISTE_DEPART); ajout('lieu', 'Les musiques du décor', 'Selon le lieu', 'Noël, plage, vidéo-club…'); ajout('melange', 'Une ambiance différente à chaque fois', 'Le jeu choisit', 'jamais deux fois la même à la suite'); Object.keys(PISTES).filter((id) => id !== PISTE_DEPART).forEach(ambiance); ajout('aucune', 'Pas de musique', 'Silence', 'les bruitages restent');
     maj(); fin = surReglage(maj); ligne('note', 'Musique de réflexion', cours, pistes, interrupteur('Fond sonore du lieu', son.fond, (v) => regler({ fond: v }), 'Le feu qui crépite, les vagues, la rumeur du bar… tout bas'), credits(), autres());
   }

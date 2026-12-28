@@ -23,6 +23,7 @@ import { MOODS, SUPERS, HUMEUR } from '../moods.js';
 let JEUX = null, attenteJeux = null; export const chargerSupers = () => (attenteJeux ||= import('./supermoods.js').then((m) => (JEUX = m.JEUX), () => { attenteJeux = null; }));
 import { teinteur } from './robes.js';
 import { Bouffees } from './bouffees.js';
+import { Pion } from './pions.js';
 
 // Un corps est une fiche, ou une fonction (avatar, robe) → fiche quand sa forme dépend des choix (humains). Les packs ajoutent les leurs ici.
 export const CORPS = { ...ANCIENS, ...CORPS2 };
@@ -384,6 +385,8 @@ export class Perso {
   }
   detruire() { this.jete = true; this.bouffees?.detruire(); this.def.detruire(); jeterPerso(this.objet); this.os?.dispose?.(); this.mats.forEach((m) => { if (m.map && !m.map.userData.commun) m.map.dispose(); m.dispose(); }); }
 }
+// Un personnage, ou une pièce de jeu quand la fiche en demande une
+export const creer = (fiche, o) => (CORPS[fiche?.p]?.pion ? new Pion(fiche, o) : new Perso(fiche, o));
 function jeterPerso(racine) { racine.traverse((o) => { if (o.geometry && !o.geometry.userData.partage) o.geometry.dispose(); }); racine.removeFromParent(); }
 
 // ---------- bouches ----------

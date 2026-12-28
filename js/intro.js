@@ -9,7 +9,7 @@ import { RETARD, attendre, ouvrir, latence, signature, depart, annoncerDepart } 
 
 const boite = document.getElementById('intro'), q = new URLSearchParams(location.search), [VX, VY, VL, VH] = VUE, { PI, min, max, exp, sin, cos, sqrt, hypot } = Math;
 // Pas d'intro quand on arrive droit sur un quiz, ni dans un cadre ; en mouvement réduit, le logo se montre simplement
-const directe = q.has('quiz') || q.has('sansintro') || self !== top, calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const directe = q.has('quiz') || q.has('sansintro') || self !== top || document.documentElement.classList.contains('sobre'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pretAccueil = document.body.dataset.etape === 'accueil';
 const pret = new Promise((ok) => { if (pretAccueil) ok(); addEventListener('accueil-pret', () => { pretAccueil = true; ok(); }, { once: true }); depart.then(() => setTimeout(ok, 15000)); });
 const visible = new Promise((ok) => { addEventListener('accueil-visible', ok, { once: true }); pret.then(ok); }); let presser; const presse = new Promise((ok) => { presser = ok; }); // « Passer » n'attend que les questionnaires, pas le décor

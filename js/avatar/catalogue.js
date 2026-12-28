@@ -125,14 +125,15 @@ export function vedetteSure(f) {
 }
 const un = (l) => l[Math.floor(Math.random() * l.length)];
 // Le personnage de départ : une couleur, et rien d'autre. Chacun ajoute ce qui lui plaît, sans rien devoir enlever.
-export function simple(p = un(Object.keys(PERSONNAGES))) {
+const vivants = () => Object.keys(PERSONNAGES).filter((p) => !PERSONNAGES[p].pion); // un pion ne se tire pas au sort : on le choisit, ou le décor le propose
+export function simple(p = un(vivants())) {
   if (DEPARTS[p]) return valider({ p, ...DEPARTS[p] }); // déjà en tenue
   const r = { p, robe: un(ROBES[p] || [{ id: '' }]).id }; for (const t of TRAITS[p] || []) r[t.id] = t.choix[0].id === '' ? '' : un(t.choix).id; if (TRAITS[p]?.length) r.bas = un(LISTES.bas);
   return valider(r);
 }
 // Le dé : deux à quatre accessoires, pas une avalanche, et une fois sur trois quelque chose autour. « ouvert » écarte ce qui reste à gagner.
 // « ici » : les tenues du lieu (tenues-lieu.js). Là, deux tiers des trouvailles viennent du vestiaire, avec des couleurs au hasard.
-export function hasard(p = un(Object.keys(PERSONNAGES)), ouvert = () => true, ici = null) {
+export function hasard(p = un(vivants()), ouvert = () => true, ici = null) {
   const sport = (id) => (ici?.[id] || []).filter((v) => toutDe(p, id).includes(v) && ouvert(`${id}:${v}`)), habitue = (id) => listeDe(p, id).filter((v) => ouvert(`${id}:${v}`));
   const r = simple(p), n = DEPARTS[p] ? 1 + Math.floor(Math.random() * 2) : 2 + Math.floor(Math.random() * 3), libres = (id) => { const s = sport(id); return s.length && Math.random() < 0.67 ? s : habitue(id); };
   if (ici && habillable(p)) { r.equipe = un(Object.keys(EQUIPES)); r.motif = un(Object.keys(MOTIFS_SPORT)); r.numero = `${1 + Math.floor(Math.random() * 99)}`; }

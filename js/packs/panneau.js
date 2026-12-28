@@ -7,18 +7,19 @@ import { trouver } from './connus.js';
 import { TRESORS, PACKS, GROUPES } from './liste.js';
 import { NOMS_DECORS } from '../decors-liste.js';
 import { emporter } from '../medias.js';
+import { estSobre } from '../style.js';
 
 // Le choix reste dans ce navigateur, questionnaire par questionnaire ; il voyage aussi dans le fichier enregistré
 const CLE = 'kwizz-packs', lire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch { return {}; } };
 // Au cinéma et à la bibliothèque, les personnages du lieu passent d'abord ; seul un choix fait sur place les remplace.
 export function retrouver(quiz, lieu = null) {
-  const prevu = (quiz.prevu ||= choixPacks(quiz)), m = quiz.choisi || lire()[quiz.id], c = m || prevu;
+  const prevu = (quiz.prevu ||= choixPacks(quiz)), choisi = quiz.choisi || lire()[quiz.id], m = choisi && estSobre(choisi.lieu) === estSobre(lieu) ? choisi : null, c = m || prevu; // un choix fait en style sobre ne suit pas dans la fête, et inversement
   return Object.assign(quiz, choixPacks(m && m.lieu === lieu ? m : { ...c, packs: packsDuLieu(c.packs, lieu) }));
 }
 const retenir = (quiz, lieu) => { const { packs, parmi, verrous, deblocage, gagnants } = quiz; quiz.choisi = { packs, parmi, verrous, deblocage, gagnants, lieu }; try { localStorage.setItem(CLE, JSON.stringify({ ...lire(), [quiz.id]: quiz.choisi })); } catch { /* navigation privée */ } };
 export const photo = (p, attrs = {}) => h('img', { src: `img/persos/${p}.webp`, alt: '', loading: 'lazy', decoding: 'async', onerror: (e) => { e.target.replaceWith(h('span.sans-photo', { 'aria-hidden': 'true' }, nomDe(p)[0])); }, ...attrs });
 
-const AIDES = { 'Toujours prêts': 'Ceux-là s’habillent de la tête aux pieds sur le GSM.', 'Par discipline': 'Dans chaque pack : une personne qui enseigne, des élèves, une figure d’autrefois et une mascotte. Les tenues des trois premiers se changent encore sur le GSM.' };
+const AIDES = { Corporate: 'Des pièces sans visage. Chaque personne choisit sa forme, sa matière et sa couleur sur le téléphone : laque, bois, verre, métal ou pierre.', 'Toujours prêts': 'Ceux-là s’habillent de la tête aux pieds sur le GSM.', 'Par discipline': 'Dans chaque pack : une personne qui enseigne, des élèves, une figure d’autrefois et une mascotte. Les tenues des trois premiers se changent encore sur le GSM.' };
 export function panneauPacks(quiz, surChange, lieu = null) {
   const depart = JSON.stringify(choixPacks(quiz)), etat = choixPacks(quiz), P = new Set(etat.packs), V = new Set(etat.verrous), bilan = h('p.bilan', { 'aria-live': 'polite' }), zone = h('div.zone-packs'); let hauteur = 0;
   const M = new Map(TOUS.filter(detaillable).map((id) => [id, new Set(membres(etat, id))])), gardes = (id) => (M.has(id) ? pack(id).ids.filter((p) => M.get(id).has(p)) : pack(id).ids); // M : les personnages gardés dans chaque pack à thème, même quand le pack est décoché
@@ -31,7 +32,7 @@ export function panneauPacks(quiz, surChange, lieu = null) {
   };
   // Vue d'ensemble : tous les packs, puis la façon de gagner
   const ensemble = () => {
-    const rayon = (k) => (GROUPES.includes(PACKS[k]?.groupe) ? PACKS[k].groupe : DE_BASE.includes(k) ? GROUPES[0] : GROUPES[2]), ids = [...Object.keys(PACKS).filter((k) => PACKS[k].mesure), ...TOUS.filter((k) => !PACKS[k]?.mesure)], rayons = GROUPES.map((g) => ({ g, l: ids.filter((k) => rayon(k) === g).map(carte) })).filter((r) => r.l.length).map((r) => ({ ...r, titre: h('h3', { tabindex: '-1', style: { 'scroll-margin-top': '3.6rem', outline: 'none' } }, r.g) })), toutes = rayons.flatMap((r) => r.l), tout = () => { toutes.forEach((c) => c.maj()); compter(); majGain(); };
+    const rayon = (k) => (GROUPES.includes(PACKS[k]?.groupe) ? PACKS[k].groupe : DE_BASE.includes(k) ? GROUPES[0] : GROUPES[2]), ids = [...Object.keys(PACKS).filter((k) => PACKS[k].mesure), ...TOUS.filter((k) => !PACKS[k]?.mesure)], rayons = (estSobre(lieu) ? ['Corporate', ...GROUPES.filter((g) => g !== 'Corporate')] : GROUPES).map((g) => ({ g, l: ids.filter((k) => rayon(k) === g).map(carte) })).filter((r) => r.l.length).map((r) => ({ ...r, titre: h('h3', { tabindex: '-1', style: { 'scroll-margin-top': '3.6rem', outline: 'none' } }, r.g) })), toutes = rayons.flatMap((r) => r.l), tout = () => { toutes.forEach((c) => c.maj()); compter(); majGain(); };
     const prendre = (l) => () => { P.clear(); l.forEach((k) => P.add(k)); tout(); };
     const fermerMoitie = () => { V.forEach((x) => !x.includes(':') && V.delete(x)); for (const id of P) if (!pack(id).mesure) gardes(id).toSorted(() => Math.random() - 0.5).slice(0, Math.floor(gardes(id).length / 2)).forEach((x) => V.add(x)); tout(); };
     const qui = h('div.ligne', {}, h('h3', {}, 'Qui gagne à chaque question ?'), choix(Object.entries(GAGNANTS).map(([v, t]) => ({ v, t })), etat.gagnants, (v) => { etat.gagnants = v; }, { nom: 'Qui gagne à chaque question' })), majGain = () => { qui.hidden = etat.deblocage === 'manche'; };

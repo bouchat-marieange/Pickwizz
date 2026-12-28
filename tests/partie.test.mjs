@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Partie, verifierQuiz, points, juste, ordreAffiche, pseudo, bonusSerie, nouveauCode, youtube, choixPacks, packsDuLieu, DU_LIEU, PACKS_DEPART } from '../js/partie.js';
-import { pack, TOUS, membres, detaillable, DE_BASE } from '../js/packs/charger.js';
+import { pack, TOUS, membres, detaillable, DE_BASE, famille } from '../js/packs/charger.js';
+import { PACKS } from '../js/packs/liste.js';
 import { son, rajeunir, PISTE_DEPART } from '../js/son.js';
 import { fenetre, tension, TEMPO, PISTES, BRUITS, LICENCES, adresses, fiche, gainDe } from '../js/musique.js';
 
@@ -125,8 +126,8 @@ test('illustrations : images, fichiers vidéo et liens YouTube reconnus', () => 
   for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQ?t=3', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ', 'youtube.com/shorts/dQw4w9WgXcQ']) assert.equal(youtube(u), 'dQw4w9WgXcQ', u); assert.equal(youtube('https://exemple.be/watch?v=dQw4w9WgXcQ'), null); assert.equal(youtube('https://exemple.be/?u=youtube.com/embed/dQw4w9WgXcQ'), null);
 });
 
-test('décors : cent trente-quatre lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
-  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 134);
+test('décors : cent quarante lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
+  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 140);
   const ranges = new Set(CATEGORIES.flatMap((c) => c.lieux)); assert.deepEqual(LIEUX.filter((id) => !ranges.has(id)), [], 'sans catégorie'); assert.deepEqual([...ranges].filter((id) => !LIEUX.includes(id)), [], 'catégorie sans lieu');
   for (const id of LIEUX) {
     assert.ok(NOMS_DECORS[id].nom && NOMS_DECORS[id].phrase, id); assert.ok(existsSync(new URL(`../js/decors/${id}.js`, import.meta.url)), `fichier ${id}`); assert.ok(existsSync(new URL(`../img/decors/${id}.webp`, import.meta.url)), `vignette ${id}`); const A = AMBIANCES[id]; assert.ok(A.musiques.morceaux.length >= 3, id);
@@ -136,7 +137,7 @@ test('décors : cent trente-quatre lieux, chacun avec son fichier, sa vignette, 
 });
 
 test('cris : chaque personnage a une voix enregistrée, sauf le robot ; auteurs et licences connus', async () => {
-  const { CRIS, VOIX, BRUITAGES } = await import('../js/cris.js'), connus = new Set(TOUS.flatMap((k) => pack(k).ids)), persos = readdirSync(new URL('../img/persos/', import.meta.url)).map((f) => f.replace('.webp', '')).filter((p) => connus.has(p)); assert.ok(persos.length >= 175, `${persos.length} vignettes`); assert.equal(CRIS.robot, null);
+  const { CRIS, VOIX, BRUITAGES } = await import('../js/cris.js'), connus = new Set(TOUS.flatMap((k) => pack(k).ids)), persos = readdirSync(new URL('../img/persos/', import.meta.url)).map((f) => f.replace('.webp', '')).filter((p) => connus.has(p) && !pack(famille(p)).pions); assert.ok(persos.length >= 175, `${persos.length} vignettes`); assert.equal(CRIS.robot, null);
   for (const k of ['contes', 'ia', 'informatique', 'robots', 'memes']) for (const p of pack(k)?.ids || []) assert.ok(persos.includes(p), `vignette ${p}`); // robots et memes peuvent manquer (voir js/packs/prives.js)
   for (const p of persos) { assert.ok(VOIX[p] in CRIS, p); if (p !== 'robot') assert.ok([CRIS[VOIX[p]]].flat().some((f) => f.appel?.length), p); }
   for (const f of [...Object.values(CRIS).flat(), ...Object.values(BRUITAGES)].filter(Boolean)) assert.ok(f.f && f.titre && f.qui && LICENCES[f.l], f.f);
@@ -145,7 +146,7 @@ test('cris : chaque personnage a une voix enregistrée, sauf le robot ; auteurs 
 test('packs à part : sans les vivants, les robots et les mèmes, il reste un jeu complet', async () => {
   const D = mkdtempSync(join(tmpdir(), 'pickwizz-')); // une copie des seules listes, sans packs/prives.js
   try {
-    for (const f of ['packs/liste', 'packs/charger', 'cris', 'avatar/catalogue', 'avatar/robes', 'avatar/equipes', 'moods']) cpSync(new URL(`../js/${f}.js`, import.meta.url), join(D, 'js', `${f}.js`)); writeFileSync(join(D, 'package.json'), '{"type":"module"}');
+    for (const f of ['style', 'decors-liste', 'packs/liste', 'packs/charger', 'cris', 'avatar/catalogue', 'avatar/robes', 'avatar/equipes', 'moods']) cpSync(new URL(`../js/${f}.js`, import.meta.url), join(D, 'js', `${f}.js`)); writeFileSync(join(D, 'package.json'), '{"type":"module"}');
     const m = await import(pathToFileURL(join(D, 'js/packs/charger.js'))), { VOIX, CRIS } = await import(pathToFileURL(join(D, 'js/cris.js')));
     assert.ok(!m.TOUS.includes('robots') && !m.TOUS.includes('memes')); for (const k of ['ia', 'informatique']) { const l = m.pack(k).ids; assert.ok(l.length >= 9 && l.length <= pack(k).ids.length, k); for (const p of l) assert.ok(VOIX[p] in CRIS, p); }
   } finally { rmSync(D, { recursive: true, force: true }); }
@@ -178,9 +179,18 @@ test('bruits : chaque bruit appelé par un lieu existe, et chaque enregistrement
   for (const [nom, L] of Object.entries(LIEU)) for (const [cle] of L) assert.ok(cle[0] === '=' || (cle[0] === '#' ? cle.slice(1) in BRUITAGES : cle in CRIS), `${nom} : ${cle}`);
   for (const f of readdirSync('js/decors')) for (const m of readFileSync(`js/decors/${f}`, 'utf8').matchAll(/(?:parfois\(L, |gag\(L, |surBruit\?*\.?\()'([a-z_]+)'/g)) assert.ok(m[1] in LIEU, `${f} : ${m[1]}`);
 });
+test('style corporate : un lieu sobre habille le jeu, propose des pions et range les cabrioles', async () => {
+  const { estSobre, habiller, enSobre, selon, sobrement, teinteDe, DECORS_SOBRES, PACKS_SOBRES } = await import('../js/style.js'), { FINITIONS, MATIERES_PION } = await import('../js/packs/finitions.js'); assert.equal(DECORS_SOBRES.length, 6);
+  assert.ok(estSobre('conseil') && !estSobre('chapiteau') && !estSobre(null) && !estSobre('constructor')); const page = readFileSync('index.html', 'utf8'); for (const d of DECORS_SOBRES) assert.ok(page.includes(`'${d}'`), `index.html ne connaît pas ${d}`);
+  assert.deepEqual(packsDuLieu(PACKS_DEPART, 'atrium'), PACKS_SOBRES); assert.deepEqual(packsDuLieu(['mer', 'echecs'], 'atrium'), ['echecs']); // un choix de pions déjà fait est gardé
+  for (const k of PACKS_SOBRES) for (const p of pack(k).ids) { assert.ok(existsSync(new URL(`../img/persos/${p}.webp`, import.meta.url)), `portrait ${p}`); const x = PACKS[k].persos[p]; assert.ok(x.nom && x.espece && x.trait && x.mot, p); }
+  assert.equal(new Set(FINITIONS.map((f) => f.id)).size, FINITIONS.length); for (const m of MATIERES_PION) assert.ok(FINITIONS.filter((f) => f.m === m.id).length >= 4, m.nom);
+  assert.ok(habiller('horizon') && enSobre()); assert.equal(selon('a', 'b'), 'b'); assert.equal(sobrement('Bravo Zoé !'), 'Félicitations, Zoé'); assert.notEqual(teinteDe({ l: 'A', c: '#FFC400' }, 0).c, '#FFC400'); assert.ok(!habiller('chapiteau')); assert.equal(selon('a', 'b'), 'a'); assert.equal(sobrement('Pickwizz'), 'Pickwizz !'); assert.equal(teinteDe({ l: 'A', c: '#FFC400' }, 0).c, '#FFC400');
+  const { p } = monter(); p.rejoindre(pid(1), 'Ada', {}, ['mood:lotus']); const j = p.joueurs.get(pid(1)); p.lieu = 'chapiteau'; assert.ok(p.aSuper(j, 'lotus')); assert.equal(p.vue(pid(1)).supers, true); p.lieu = 'conseil'; assert.ok(!p.aSuper(j, 'lotus')); assert.equal(p.vue(pid(1)).supers, false);
+});
 test('décors : la recherche ne craint ni les accents ni les majuscules', async () => {
   const { chercher } = await import('../js/decors-choix.js'), trouve = (t) => chercher(t);
-  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 134);
+  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 140); assert.ok(trouve('entreprise').includes('conseil')); assert.ok(trouve('sobre').length >= 6);
 });
 test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
   const lire = (x) => verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0], ...x }] }).quiz.questions[0];

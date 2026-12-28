@@ -1,7 +1,8 @@
 // Éclairage commun, vue 3D interactive et portraits « photo » des personnages.
 import { THREE } from './outils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { Perso } from './perso.js';
+import { creer } from './perso.js';
+import { surStyle } from '../style.js';
 
 export function creerRendu(canvas, { ombres = true, alpha = true, conserver = false, ratio = 2 } = {}) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha, preserveDrawingBuffer: conserver, powerPreference: 'high-performance' });
@@ -28,7 +29,7 @@ export class Vitrine {
     this.canvas = canvas; this.surTape = surTape; this.rendu = creerRendu(canvas, { ratio });
     this.scene = new THREE.Scene(); eclairer(this.scene, this.rendu, { taille: 2.2, carte: 1024 });
     this.cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }), sol = new THREE.Mesh(new THREE.CylinderGeometry(0.94, 0.98, 0.16, 64), [mat('#E8384F'), mat('#F7C98A'), mat('#E8384F')]), bord = new THREE.Mesh(new THREE.TorusGeometry(0.925, 0.032, 10, 72), mat('#FFF4E0')); sol.position.y = -0.085; sol.receiveShadow = true; bord.rotation.x = Math.PI / 2; bord.position.y = -0.005; this.scene.add(sol, bord);
+const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }), sol = new THREE.Mesh(new THREE.CylinderGeometry(0.94, 0.98, 0.16, 64), [mat('#E8384F'), mat('#F7C98A'), mat('#E8384F')]), bord = new THREE.Mesh(new THREE.TorusGeometry(0.925, 0.032, 10, 72), mat('#FFF4E0')); sol.position.y = -0.085; sol.receiveShadow = true; bord.rotation.x = Math.PI / 2; bord.position.y = -0.005; this.scene.add(sol, bord); this.finStyle = surStyle((oui) => { const [a, b, c] = oui ? ['#1B252C', '#27333B', '#B59450'] : ['#E8384F', '#F7C98A', '#FFF4E0']; sol.material[0].color.set(a); sol.material[2].color.set(a); sol.material[1].color.set(b); bord.material.color.set(c); });
     this.pivot = new THREE.Group(); this.scene.add(this.pivot);
     this.angle = 0; this.vAngle = 0; this.but = null; this.recul = 1; let x0 = null, bouge = 0;
     canvas.addEventListener('pointerdown', (e) => { x0 = e.clientX; bouge = 0; try { canvas.setPointerCapture(e.pointerId); } catch { /* */ } });
@@ -40,7 +41,7 @@ const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }),
     this.raf = requestAnimationFrame(boucle);
   }
   montrer(fiche, { geste = null } = {}) {
-    const ancien = this.perso, p = (this.perso = new Perso(fiche)); this.pivot.add(p.objet); p.surSon = (...a) => this.surSon?.(p, ...a);
+    const ancien = this.perso, p = (this.perso = creer(fiche)); this.pivot.add(p.objet); p.surSon = (...a) => this.surSon?.(p, ...a);
     if (ancien) { p.t = ancien.t; if (ancien.mode !== 'repos') p.mode = ancien.mode, p.faitsMode = new Set(); ancien.detruire(); p.def.etire.v = 0.7; p.def.choc(0.5); }
     if (geste) p.faire(geste);
     return p;
@@ -57,7 +58,7 @@ const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 }),
     this.cam.position.set(0, H * 0.52 + 0.45, this.dist); this.cam.lookAt(0, H * 0.48 - 0.12, 0); this.cam.updateProjectionMatrix();
     this.perso.tic(dt); this.rendu.render(this.scene, this.cam);
   }
-  detruire() { this.fini = true; cancelAnimationFrame(this.raf); this.perso?.detruire(); this.rendu.dispose(); this.rendu.forceContextLoss?.(); }
+  detruire() { this.fini = true; this.finStyle?.(); cancelAnimationFrame(this.raf); this.perso?.detruire(); this.rendu.dispose(); this.rendu.forceContextLoss?.(); }
 }
 
 // Portraits : une petite photo PNG par personnage, réutilisée partout dans l'interface.
@@ -73,10 +74,10 @@ const CADRES = { vedette: [0.68, 0.56], visage_vedette: [0.8, 0.4], pied_vedette
 export function portrait(fiche, { taille = 256, cadre = 'buste', mode = 'repos', angle = -0.24, mood = '', hd = true, format = 'image/png', instant = 1.2, vise = null, tout = false } = {}) {
   const cle = JSON.stringify([fiche, taille, cadre, mode, angle, mood, hd, format, instant, vise, tout]);
   if (cache.has(cle)) return cache.get(cle);
-  const a = appareil(), p = new Perso(fiche, { hd, tout }); p.calme = true; p.mode = mode; p.faitsMode = new Set();
+  const a = appareil(), p = creer(fiche, { hd, tout }); p.calme = true; p.mode = mode; p.faitsMode = new Set();
   p.objet.rotation.y = cadre === 'main' ? 0 : angle; a.scene.add(p.objet);
   p.t = 0; if (mood) p.mood(mood); for (let i = 0; i < instant / 0.03; i++) p.tic(0.03); p.clin = 2; p.tic(0.001);
-  const [ky, kd] = (fiche.p === 'champignon' && { buste: [0.6, 0.64], tete: [0.56, 0.62] }[cadre]) || CADRES[cadre] || CADRES.buste, H = p.hauteur, haut = p.f.tete && cadre.endsWith('vedette') ? 0.3 : 0, cy = vise ? vise[1] : H * ky + haut * 0.55, demi = vise ? vise[2] : H * kd + haut * 0.6, x = vise ? vise[0] : cadre === 'main' ? 0.34 : 0; // vise : [x, y, demi-hauteur] pour cadrer une scène à la main
+  const [ky, kd] = (p.pion && [0.5, Math.max(0.6, (0.68 * (p.corps.geometry.boundingBox.max.x - p.corps.geometry.boundingBox.min.x)) / p.hauteur)]) || (fiche.p === 'champignon' && { buste: [0.6, 0.64], tete: [0.56, 0.62] }[cadre]) || CADRES[cadre] || CADRES.buste, H = p.hauteur, haut = p.f.tete && cadre.endsWith('vedette') ? 0.3 : 0, cy = vise ? vise[1] : H * ky + haut * 0.55, demi = vise ? vise[2] : H * kd + haut * 0.6, x = vise ? vise[0] : cadre === 'main' ? 0.34 : 0; // vise : [x, y, demi-hauteur] pour cadrer une scène à la main
   a.rendu.setSize(taille, taille, false);
   a.cam.position.set(x, cy + demi * 0.35, demi / Math.tan((12 * Math.PI) / 180)); a.cam.lookAt(x, cy, 0); a.cam.updateProjectionMatrix();
   a.rendu.render(a.scene, a.cam);

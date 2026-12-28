@@ -1,4 +1,5 @@
 // Petits outils d'interface partagés par le grand écran et le GSM (repris de « Ça gribouille ! »).
+import { enSobre } from './style.js';
 import { icone } from './icones.js';
 import { jouer } from './son.js';
 
@@ -67,17 +68,17 @@ export function avis(texte, { icone: i = 'note', duree = 3.6 } = {}) {
 export function ajuster(el, { max = 200, min = 14 } = {}) {
   const b = el.parentElement; let a = min, z = max; for (let i = 0; i < 9; i++) { const m = (a + z) / 2; el.style.fontSize = `${m}px`; if (el.scrollWidth <= b.clientWidth + 1 && el.offsetHeight <= b.clientHeight + 1) a = m; else z = m; } el.style.fontSize = `${Math.floor(a * 2) / 2}px`;
 }
-export function secouer(el) { if (!calme()) el.animate([{ translate: '0 0' }, { translate: '-1vw .6vw' }, { translate: '.9vw -.5vw' }, { translate: '-.5vw -.4vw' }, { translate: '.3vw .3vw' }, { translate: '0 0' }], { duration: 420 }); }
+export function secouer(el) { if (!calme() && !enSobre()) el.animate([{ translate: '0 0' }, { translate: '-1vw .6vw' }, { translate: '.9vw -.5vw' }, { translate: '-.5vw -.4vw' }, { translate: '.3vw .3vw' }, { translate: '0 0' }], { duration: 420 }); }
 // Comme setTimeout, mais le compte à rebours s'arrête tant que le jeu est en pause
 export const minuterie = (gele) => (f, ms) => { let r = ms, t = performance.now(); const m = setInterval(() => { const n = performance.now(); if (!gele()) r -= n - t; t = n; if (r <= 0) { clearInterval(m); f(); } }, 60); };
 export function compter(el, de, a, d = 0.9) { if (calme() || de === a) { el.textContent = a.toLocaleString('fr-BE'); return; } const t0 = performance.now(), pas = (t) => { const k = Math.min(1, (t - t0) / (d * 1000)), q = 1 - (1 - k) ** 3; el.textContent = Math.round(de + (a - de) * q).toLocaleString('fr-BE'); if (k < 1 && el.isConnected) requestAnimationFrame(pas); }; el.textContent = de.toLocaleString('fr-BE'); requestAnimationFrame(pas); setTimeout(() => { el.textContent = a.toLocaleString('fr-BE'); }, d * 1000 + 120); }
 
 // ---------- confettis ----------
 const hasard = (a, b) => a + Math.random() * (b - a); let toile, ctx, grains = [], actif = false;
-export function confettis({ couleurs = ['#E8384F', '#FFC233', '#2EBD6B', '#F06AB5', '#22B8CF', '#FFF4E0'], n = 160, x = 0.5, y = 0.45, force = 1 } = {}) {
-  if (calme()) return; if (!toile) { toile = document.body.appendChild(h('canvas.confettis', { 'aria-hidden': 'true' })); ctx = toile.getContext('2d'); }
+export function confettis({ fin = 1, couleurs = ['#E8384F', '#FFC233', '#2EBD6B', '#F06AB5', '#22B8CF', '#FFF4E0'], n = 160, x = 0.5, y = 0.45, force = 1 } = {}) {
+  if (calme()) return; if (enSobre()) { if (n < 200) return; n = 44; fin = 0.42; force *= 0.8; couleurs = ['#D9BE84', '#F2E7CF', '#B58C3A', '#FFFFFF']; } /* style sobre : une poussière de laiton, au podium seulement */ if (!toile) { toile = document.body.appendChild(h('canvas.confettis', { 'aria-hidden': 'true' })); ctx = toile.getContext('2d'); }
   const W = (toile.width = innerWidth), H = (toile.height = innerHeight);
-  for (let i = 0; i < n; i++) { const a = hasard(-Math.PI, 0), v = hasard(0.3, 1.25) * H * 1.15 * force; grains.push({ x: x * W, y: y * H, vx: Math.cos(a) * v * 0.9, vy: Math.sin(a) * v, r: hasard(0, 6.3), vr: hasard(-9, 9), t: hasard(0.008, 0.017) * H, c: couleurs[i % couleurs.length], f: i % 3, b: hasard(0, 6), vie: hasard(2.4, 4.4) }); }
+  for (let i = 0; i < n; i++) { const a = hasard(-Math.PI, 0), v = hasard(0.3, 1.25) * H * 1.15 * force; grains.push({ x: x * W, y: y * H, vx: Math.cos(a) * v * 0.9, vy: Math.sin(a) * v, r: hasard(0, 6.3), vr: hasard(-9, 9), t: hasard(0.008, 0.017) * H * fin, c: couleurs[i % couleurs.length], f: i % 3, b: hasard(0, 6), vie: hasard(2.4, 4.4) }); }
   if (actif) return; actif = true; let av = performance.now();
   const pas = (t) => {
     const dt = Math.min(0.04, (t - av) / 1000); av = t; ctx.clearRect(0, 0, toile.width, toile.height); grains = grains.filter((g) => (g.vie -= dt) > 0 && g.y < H + 40);

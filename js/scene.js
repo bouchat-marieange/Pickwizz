@@ -2,13 +2,15 @@
 // La guirlande de soixante lumières posée sur le banc de piste EST le chrono : elle s'éteint une à une.
 import { THREE, lisse } from './avatar/outils.js';
 import { creerRendu, eclairer } from './avatar/studio.js';
-import { Perso } from './avatar/perso.js';
+import { creer } from './avatar/perso.js';
 import { Ressort } from './avatar/elastique.js';
 import { REPONSES } from './partie.js';
 import { calme } from './ui.js';
 import { DECORS, Lieu, chargerDecor, N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet, vignetteDecor } from './decors.js';
 import { NOMS_DECORS } from './decors-liste.js';
 import { SUPERS } from './moods.js';
+import { enfonce } from './decors/sobre.js';
+import { sobrement } from './style.js';
 import { Foule } from './foule.js';
 export { N_AMPOULES, DECORS, NOMS_DECORS, vignetteDecor, chargerDecor };
 
@@ -85,6 +87,8 @@ const DEPARTS = {
   geyser: { apres: 0.12, init(d) { d.h = 2.6 + d.y * 0.35; }, pas(a, d, dt) { if (d.t < 1) { const k = lisse(d.t / 0.32); a.y = d.y + d.h * k + 0.22 * S(d.t * 15 + d.i) * k; a.ry += dt * 7 * (d.i % 2 ? 1 : -1); a.rz = 0.3 * S(d.t * 9 + d.i * 1.7); return false; } d.vy = (d.vy ?? 9) + 26 * dt; a.y += d.vy * dt; a.ry += dt * 12; return a.y > 13; } },
   // le trou noir : une spirale qui rétrécit
   spirale: { apres: 0.1, init(d) { d.a = Math.atan2(d.z || 0.001, d.x - d.o.x); d.r = Math.hypot(d.x - d.o.x, d.z) + 0.25; }, pas(a, d, dt, o) { const k = borne((d.t - d.u * 0.15) / 1.05), q = 1 - k; d.a += dt * (3 + 15 * k); a.x = o.x + Math.cos(d.a) * d.r * q; a.z = S(d.a) * d.r * q; a.y = lerp(d.y, H_SUPPORT + 1.35, lisse(k)); a.rz += dt * 9 * k; a.s = d.s * (1 - k * k) + 0.001; return k >= 1; } },
+  // un lieu sobre : le socle s'enfonce, la pièce descend avec lui et reste là
+  descend: { fin: 'sol', init(d) { d.reste = Math.max(0, d.y - d.o.h); }, pas(a, d, dt, o) { a.y = enfonce(d.t + dt, o.h) + d.reste * (1 - lisse(borne(d.t / 1.15))) + 0.01; return d.t > 1.2; } },
   // animations réduites : on s'efface sans bruit
   doux: { pas(a, d) { const k = borne(d.t / 0.5); a.s = d.s * (1 - k) + 0.001; return k >= 1; } },
 };
@@ -92,6 +96,8 @@ const DEPARTS = {
 function retomber(d) { const L = d.o.places ||= places(d.n, d.o.r * 0.95, 1, 1.5, 1.25); d.c = { ...L[d.i % L.length], y: 0.02 }; d.vy = 2.2 + d.u; }
 function tomber(a, d, dt, o) { d.vy -= 24 * dt; a.y += d.vy * dt; const k = borne(d.t / 0.45); a.x = lerp(d.x, o.x + d.c.x, k); a.z = lerp(d.z, d.c.z, k); a.s = lerp(d.s, Math.min(d.s, d.c.s), k); if (a.y > d.c.y || k < 1) { a.y = Math.max(a.y, d.c.y); return false; } a.y = d.c.y; a.p.def.choc(1.6); a.p.emettre('fumee', 1, { y: 0.15 }); return true; }
 
+// Un lieu sobre : personne ne grimpe sur personne. Les pièces se rangent à plat sur le socle, sur deux ou trois rangs.
+function etal(L, r) { const p = L.every((a) => a.p.pion), n = L.length, large = p ? 1.12 : 1.45, serre = Math.min(1.12, (1.84 * r) / (n * large)), Q = n <= 3 ? L.map((_, i) => ({ x: (i - (n - 1) / 2) * large * serre, z: 0, s: serre })) : places(n, r * 0.92, 1.05, large, p ? 1.02 : 1.3); return Q.map((q, i) => ({ x: q.x, y: 0, z: q.z, s: q.s, h: 0, e: 0, p: [], i })); }
 // Le public du podium s'installe devant, au bord de la piste, sans cacher les chiffres des marches 2 et 3.
 function parterre(n) {
   for (let s = 0.66; ; s -= 0.03) { const L = []; for (let z = n > 30 ? 4.35 : 4.9; z >= 2.3; z -= 1.15 * s) { const demi = Math.min(2.3, Math.sqrt(5.75 * 5.75 - z * z) - s * 0.6); L.push({ z, cap: Math.floor((2 * demi) / (1.5 * s)) + 1 }); } const total = L.reduce((a, l) => a + l.cap, 0); if (total < n && s > 0.25) continue;
@@ -122,21 +128,22 @@ export class Piste {
     this.A = Array.from({ length: N_AMPOULES }, (_, i) => { const a = -PI / 2 + ((i + 0.5) / N_AMPOULES) * TAU; return { a, x: Math.cos(a) * (RAYON + 0.2), z: S(a) * (RAYON + 0.2), v: 1, r: new Ressort(1, 300, 8) }; }); this.allumees = N_AMPOULES; this.regime = 'fete';
     this.ouverture = new Ressort(0, 60, 11); this.feux = new Ressort(1, 12, 7); this.titre = 'Pickwizz !';
     const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 4, 32, 32, 31); g.addColorStop(0, 'rgba(45,20,45,.55)'); g.addColorStop(1, 'rgba(45,20,45,0)'); k.fillStyle = g; k.fillRect(0, 0, 64, 64);
-    this.taches = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 120); this.taches.frustumCulled = false; this.taches.renderOrder = 1; this.scene.add(this.taches);
+    this.taches = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }), 120); this.ombresSol = [this.taches.material.map, (() => { const q = k.createRadialGradient(32, 32, 3, 32, 32, 31); q.addColorStop(0, 'rgba(12,16,20,.5)'); q.addColorStop(0.5, 'rgba(12,16,20,.2)'); q.addColorStop(1, 'rgba(12,16,20,0)'); const e = document.createElement('canvas'); e.width = e.height = 64; const z = e.getContext('2d'); z.fillStyle = q; z.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(e); })()]; /* violette sur les pistes de fête, neutre dans un lieu sobre */ this.taches.frustumCulled = false; this.taches.renderOrder = 1; this.scene.add(this.taches);
   }
   // Monte un lieu et démonte le précédent. Les avatars ne bougent pas ; les supports déjà en scène sont refaits dans le nouveau style.
   construire(id) { return new Lieu(id, { lent: calme(), surBruit: (n) => this.surBruit?.(n), titre: this.titre }); }
   installer(id, L = this.construire(id)) {
     const vieux = this.lieu; this.lieu = L; if (L.titre !== this.titre) L.annoncer(this.titre); this.scene.add(L.g); const D = L.D;
-    this.scene.background.set(D.brume[0]); this.scene.fog.color.set(D.brume[0]); this.scene.fog.near = D.brume[1]; this.scene.fog.far = D.brume[2]; this.soleil.color.set(D.lumiere.soleil[0]); this.hemi.groundColor.set(D.lumiere.sol); this.enseigne = L.enseigne; this.enseigne.visible = this.vueNom !== 'atelier';
+    this.taches.material.map = this.ombresSol[D.sobre ? 1 : 0]; this.scene.background.set(D.brume[0]); this.scene.fog.color.set(D.brume[0]); this.scene.fog.near = D.brume[1]; this.scene.fog.far = D.brume[2]; this.soleil.color.set(D.lumiere.soleil[0]); this.hemi.groundColor.set(D.lumiere.sol); this.enseigne = L.enseigne; this.enseigne.visible = this.vueNom !== 'atelier';
     this.tambours = this.tambours.filter((t) => { this.scene.remove(t.g); return !t.sort; }).map((t) => { const n = this.lieu.support({ x: t.x, r: t.r, h: t.h, c: t.c, marque: t.marque }); n.g.position.copy(t.g.position); this.scene.add(n.g); return Object.assign(t, { g: n.g, v: n, tf: undefined, tj: undefined }); });
     vieux?.detruire(); this.compter?.(); return L;
   }
   get decor() { return this.vise || this.lieu.id; }
+  get sobre() { return !!this.lieu?.D.sobre; }
   // Change de lieu à chaud. Le nouveau se prépare en coulisse (une toile par image, pour ne pas figer l'écran), puis un fondu très court cache l'échange.
   // La promesse se résout quand le lieu est en place. Le dernier appel l'emporte.
   async decorer(id, { net = false } = {}) {
-    if (!Object.hasOwn(NOMS_DECORS, id) || id === this.decor) return; this.vise = id; if (!(await chargerDecor(id))) { if (this.vise === id) this.vise = this.lieu.id; return; } if (this.vise !== id) return; const s = this.canvas.style, dodo = (ms) => new Promise((r) => setTimeout(r, ms)), fondu = !net && !calme() && !document.hidden, L = this.construire(id), perdu = () => { if (this.vise === id) return false; L.detruire(); return true; };
+    if (!Object.hasOwn(NOMS_DECORS, id) || id === this.decor) return; this.vise = id; if (!(await chargerDecor(id))) { if (this.vise === id) this.vise = this.lieu.id; return; } if (this.vise !== id) return; const s = this.canvas.style, dodo = (ms) => new Promise((r) => setTimeout(r, ms)), fondu = !net && !calme() && !document.hidden, L = (this.titre = sobrement(this.titre), this.construire(id)), perdu = () => { if (this.vise === id) return false; L.detruire(); return true; };
     if (!net) { for (const t of [...L.K.toiles]) { await dodo(24); if (perdu()) return; this.rendu.initTexture(t); } try { await this.rendu.compileAsync(L.g, this.cam, this.scene); } catch { /* les matières se prépareront à la première image */ } if (perdu()) return; }
     if (fondu) { s.transition = 'opacity .18s'; s.opacity = 0; await dodo(190); if (perdu()) return; } this.installer(id, L); this.sursaut = 1; this.surBruit?.('changement'); this.image(0.001, 0);
     if (fondu) { await dodo(30); s.transition = 'opacity .35s'; } s.opacity = 1;
@@ -151,12 +158,12 @@ export class Piste {
   }
 
   // L'enseigne annonce la suite : le code, la question en cours, le bravo final
-  annoncer(texte) { if (texte === this.titre) return; this.titre = texte; this.lieu.annoncer(texte); this.sursaut = 1; }
+  annoncer(texte) { texte = sobrement(texte); if (texte === this.titre) return; this.titre = texte; this.lieu.annoncer(texte); this.sursaut = 1; }
 
   // ---------- caméra ----------
   vue(nom, o = {}, net = false) {
     const V = VUES[nom];
-    this.vueNom = nom; this.enseigne.visible = nom !== 'atelier'; const v = { x: 0, z: 0, a: 0, ...V, ...o }; for (const k in this.C) { this.C[k].cible = v[k]; if (net) this.C[k].poser?.(v[k]); } this.balance = ['accueil', 'salon', 'podium'].includes(nom) ? 0.07 : 0.015;
+    this.vueNom = nom; this.enseigne.visible = nom !== 'atelier'; const v = { x: 0, z: 0, a: 0, ...V, ...o }; for (const k in this.C) { this.C[k].cible = v[k]; if (net) this.C[k].poser?.(v[k]); } this.balance = (['accueil', 'salon', 'podium'].includes(nom) ? 0.07 : 0.015) * (this.sobre ? 0.45 : 1);
   }
   apres(s, f) { const m = { t: s, f }; this.minuteurs.push(m); return m; }
   oublier() { this.minuteurs = []; }
@@ -166,11 +173,11 @@ export class Piste {
   // ---------- acteurs ----------
   // Trois niveaux de détail : de près, en petite troupe, dans la foule. Quand la troupe grandit, les premiers arrivés s'allègent un à un.
   get niveau() { const n = this.acteurs.size; return n <= 5 ? 0 : n <= 16 ? 1 : 2; }
-  refaire(a, fiche, niveau) { const v = a.p, p = new Perso(fiche, { niveau }); p.surSon = v.surSon; Object.assign(p, { t: v.t, mode: v.mode, tMode: v.tMode, faitsMode: v.faitsMode || new Set() }); this.scene.remove(v.objet); v.detruire(); a.p = p; this.foule.perimer(a); this.foule.poser(a); p.objet.visible = v.objet.visible; this.poser(a); return p; }
+  refaire(a, fiche, niveau) { const v = a.p, p = creer(fiche, { niveau }); p.surSon = v.surSon; Object.assign(p, { t: v.t, mode: v.mode, tMode: v.tMode, faitsMode: v.faitsMode || new Set() }); this.scene.remove(v.objet); v.detruire(); a.p = p; this.foule.perimer(a); this.foule.poser(a); p.objet.visible = v.objet.visible; this.poser(a); return p; }
   affiner(dt) { if (this.vueNom === 'podium') return; if ((this.tAffine = (this.tAffine ?? 0) - dt) > 0) return; this.tAffine = 0.3; const N = this.niveau; for (const a of this.acteurs.values()) if (a.p.niveau < N && !a.saut && !a.file.length && !a.p.enAction && !a.p.humeur) { this.refaire(a, a.p.f, N); return; } }
   ajouter(id, fiche, nom = '', { entree = true, place } = {}) {
     let a = this.acteurs.get(id); if (a) { this.changer(id, fiche, nom); return a; }
-    const p = new Perso(fiche, { niveau: this.niveau }); a = { id, p, nom, x: 0, y: 0, z: -10.6, s: 1, ry: 0, rx: 0, rz: 0, etage: 0, saut: null, file: [], etat: 'sol', vy: 0 }; p.surSon = (...q) => this.surSon(p.voix, ...q); this.scene.add(p.objet);
+    const p = creer(fiche, { niveau: this.niveau }); a = { id, p, nom, x: 0, y: 0, z: -10.6, s: 1, ry: 0, rx: 0, rz: 0, etage: 0, saut: null, file: [], etat: 'sol', vy: 0 }; p.surSon = (...q) => this.surSon(p.voix, ...q); this.scene.add(p.objet);
     a.e = document.createElement('div'); a.e.className = 'nom3d'; a.e.textContent = nom; this.zone.append(a.e); this.acteurs.set(id, a); this.ombrer(a); this.fige = false;
     if (entree) { if (!this.ouverture.cible) this.surBruit?.('entree'); this.ouverture.cible = 1; clearTimeout(this.ferme); this.ferme = setTimeout(() => { this.ouverture.cible = 0; }, 1500); a.neuf = true; } else Object.assign(a, place || { x: (R() - 0.5) * 6, z: (R() - 0.5) * 4 });
     p.objet.position.set(a.x, a.y, a.z); return a;
@@ -193,10 +200,10 @@ export class Piste {
   }
   // Tout le monde dans la piste
   ronde(ids = [...this.acteurs.keys()], { r = 5, max = 1.3, net = false, etale = 0.5, mode = 'repos', z = 0 } = {}) {
-    const L = places(ids.length, r, max);
+    const pions = this.sobre && ids.every((id) => this.acteurs.get(id)?.p.pion), L = pions ? places(ids.length, r * 0.94, max * 1.22, 1.72, 2) : places(ids.length, r, max); // des pièces tiennent moins de place que des personnages
     // le plus proche prend la place la plus proche : personne ne traverse toute la piste
     const reste = [...L]; ids.map((id) => this.acteurs.get(id)).filter(Boolean).forEach((a, i) => {
-      let k = 0, m = 1e9; reste.forEach((q, j) => { const d = (q.x - a.x) ** 2 + (q.z - a.z) ** 2 + (a.neuf ? R() * 30 : 0); if (d < m) { m = d; k = j; } }); const c = reste.splice(k, 1)[0]; c.z += z; c.ry = -c.x * 0.035 + (R() - 0.5) * 0.16;
+      let k = 0, m = 1e9; reste.forEach((q, j) => { const d = (q.x - a.x) ** 2 + (q.z - a.z) ** 2 + (a.neuf ? R() * 30 : 0); if (d < m) { m = d; k = j; } }); const c = reste.splice(k, 1)[0]; c.z += z; c.ry = pions ? 0 : -c.x * 0.035 + (R() - 0.5) * 0.16;
       const bouge = Math.hypot(c.x - a.x, c.z - a.z) > 0.25 || Math.abs(c.s - a.s) > 0.05 || a.y || a.saut || a.file.length || a.etat !== 'sol'; a.p.objet.visible = true; a.file = []; a.depart = null; // un nouvel ordre remplace les bonds en attente
       if (net) { Object.assign(a, { etat: 'sol', rx: 0, rz: 0 }); }
       if (a.neuf && !net) { a.neuf = false; Object.assign(a, { x: (R() - 0.5) * 1.2, y: 0, z: -10.4, s: c.s, etat: 'sol' }); a.p.passer(mode); this.sauter(a, { x: c.x * 0.4, z: -7.6, y: 0, s: c.s, ry: 0 }, { d: 0.5, h: 1.2, retard: 0.25 }); this.sauter(a, c, { d: 0.62, h: 1.9, fin: () => { a.p.faire('salut'); a.p.dire('content'); } }); return; }
@@ -219,7 +226,7 @@ export class Piste {
   // ---------- les supports des réponses ----------
   // Un support sort du sol en rebondissant. Son dessus est plat, à la hauteur h, sur tout son rayon r.
   tambour({ x, r, h, c, marque, y0 = -h - 0.3 }) {
-    const v = this.lieu.support({ x, r, h, c, marque }), o = { g: v.g, v, r, h, x, c, marque, y: new Ressort(y0, 70, 9), ids: [] }; v.g.position.set(x, y0, 0); this.scene.add(v.g); o.y.cible = 0; this.tambours.push(o); return o;
+    const v = this.lieu.support({ x, r, h, c, marque }), o = { g: v.g, v, r, h, x, c, marque, y: this.sobre ? new Ressort(y0, 26, 10.2) : new Ressort(y0, 70, 9), ids: [] }; v.g.position.set(x, y0, 0); this.scene.add(v.g); o.y.cible = 0; this.tambours.push(o); return o;
   }
   ranger() { this.tambours.forEach((t) => { if (!t.sort) { t.sort = true; t.retrait = 0.42; } }); } // ils s'enfoncent une fois tout le monde descendu
   occupe(t) { for (const a of this.acteurs.values()) if (a.tambour === t && a.surTambour && !a.saut && a.file.length) return true; return false; } // quelqu'un attend encore pour sauter
@@ -236,7 +243,7 @@ export class Piste {
       for (let i = 0; i < n; i++) for (const j of [i - 1, i + 1]) if (j >= 0 && j < n) { const trop = rs[i] + rs[j] - (pas - 0.12); if (trop > 0) { const k = nb[i] < nb[j] || (nb[i] === nb[j] && i > j) ? i : j, q = k === i ? j : i, ote = Math.min(trop, rs[k] - petit); rs[k] -= ote; rs[q] -= trop - ote; } }
       const X = nb.map((_, i) => (i - (n - 1) / 2) * pas);
       if (n > 1) for (const [i, j, k] of [[0, 1, 1], [n - 1, n - 2, -1]]) { const a = Math.abs(X[i]), b = n > 2 ? Math.abs(X[j]) : -a, bord = l * 0.478; if (a + rs[i] * 1.07 > bord) { const x = Math.min(a, Math.max(a - 0.35, (bord + 1.07 * (b + rs[j] + 0.12)) / 2.07)); X[i] = -k * x; rs[i] = Math.max(petit, Math.min(rs[i], (bord - x) / 1.07)); } } // les deux du bord restent entiers à l'écran
-      const haut = (l / asp) * (0.475 - plafond) - 0.72 - 0.42, P = T.map((L, i) => chorale(L.length, rs[i] - 0.06, haut - (groupes[i].bon ? MONTEE + 0.12 : 0), 1.05, L.map((a) => this.taille(a)))), note = Math.min(...P.map((L) => (L.length ? L[0].s : 1.05))) / l;
+      const haut = (l / asp) * (0.475 - plafond) - 0.72 - 0.42, P = T.map((L, i) => (this.sobre ? etal(L, rs[i]) : null) || chorale(L.length, rs[i] - 0.06, haut - (groupes[i].bon ? MONTEE + 0.12 : 0), 1.05, L.map((a) => this.taille(a)))), note = Math.min(...P.map((L) => (L.length ? L[0].s : 1.05))) / l;
       if (!mieux || note > mieux.note * 1.04) mieux = { note, l, X, rs, P, T, vue: { l, y: H_SUPPORT - 0.72 + (0.135 * l) / asp } };
     }
     return mieux;
@@ -250,10 +257,10 @@ export class Piste {
       const t = this.tambour({ x: plan.X[i], r: plan.rs[i], h: H_SUPPORT, c: q.c, marque: q.marque }), L = plan.P[i], A = plan.T[i]; t.ids = q.ids; t.bon = q.bon;
       A.forEach((a, k) => { a.tambour = t; a.surTambour = false; a.file = []; a.depart = null; a.etat = 'sol'; a.p.objet.visible = true; a.p.passer('repos'); a.etage = L[k].y; a.porteurs = L[k].p.map((j) => A[j]); this.sauter(a, { x: t.x + L[k].x, z: L[k].z, y: t.h + 0.01 + L[k].y, s: L[k].s }, { d: 0.6, h: 1.7, retard: 0.45 + R() * 0.2 + L[k].e * 0.16 }); });
     });
-    const la = Math.min(1.7, 9 / absents.length); absents.forEach((id, k) => { const ax = (k - (absents.length - 1) / 2) * la, az = -Math.sqrt(6.4 * 6.4 - ax * ax); const a = this.acteurs.get(id); if (!a) return; a.muet = absents.length > 8; Object.assign(a, { file: [], depart: null, tambour: null, surTambour: false, porteurs: null, etage: 0 }); a.p.passer('repos'); this.sauter(a, { x: ax, z: az, y: 0.55, s: borne(la * 0.6, 0.4, 0.95) }, { d: 0.6, h: 1, retard: R() * 0.4, fin: () => a.p.emettre('zzz', 2) }); });
+    const la = Math.min(1.7, 9 / absents.length); absents.forEach((id, k) => { const ax = (k - (absents.length - 1) / 2) * la, az = -Math.sqrt(6.4 * 6.4 - ax * ax); const a = this.acteurs.get(id); if (!a) return; a.muet = absents.length > 8; Object.assign(a, { file: [], depart: null, tambour: null, surTambour: false, porteurs: null, etage: 0 }); a.p.passer('repos'); this.sauter(a, { x: ax, z: az, y: this.sobre ? (D.banc.haut ?? 0.55) + 0.01 : 0.55, s: borne(la * 0.6, 0.4, 0.95) }, { d: 0.6, h: 1, retard: R() * 0.4, fin: () => a.p.emettre('zzz', 2) }); });
     const juge = groupes.some((q) => q.bon !== null); if (!juge) { this.apres(1.7, () => { this.feux.cible = 1; surBon?.(); this.tous((a) => a.p.faire('bis')); }); return; }
     this.apres(1.6, () => groupes.forEach((q) => q.ids.forEach((id) => { const a = this.acteurs.get(id); if (a) a.p.passer('pense'); })));
-    this.apres(2.6, () => {
+    this.apres(this.sobre ? 2.2 : 2.6, () => {
       const faux = this.tambours.filter((t) => t.bon === false); surTrappe?.(); if (faux.some((t) => t.ids.length)) this.surBruit?.(D.bruits.faux);
       faux.forEach((t) => { t.tf = 0; t.v.faux?.(t); t.ids.forEach((id, i) => { const a = this.acteurs.get(id); if (!a) return; a.p.passer('repos'); a.p.faire('chute'); if (R() < 0.4) a.p.dire('oh'); this.partir(a, t, i, t.ids.length); }); });
     });
@@ -269,13 +276,19 @@ export class Piste {
   podium(ids, autres, { surMontee, surFin } = {}) {
     this.oublier(); this.acteurs.forEach((a) => { a.etage = 0; a.porteurs = null; a.depart = null; a.tambour = null; a.surTambour = false; a.rx = a.rz = 0; }); this.defaire(); this.vue('podium'); this.noms(false); this.feux.cible = 0.3; // (on oublie le support de la dernière question, sinon on y serait ramené)
     const L = parterre(autres.length), tous = !ids.length; if (tous) L.forEach((l) => { l.x *= 1.6; l.z = (l.z - 4.9) * 1.2 + 1.6; l.s *= 1.25; }); /* personne n'a marqué : photo de groupe, face à la salle */ autres.forEach((id, k) => { const a = this.acteurs.get(id); if (!a) return; a.p.passer('repos'); a.p.objet.visible = true; if (a.etat !== 'sol') { a.y = 0; a.s = L[k].s; a.etat = 'sol'; } this.sauter(a, { ...L[k], ry: tous ? -L[k].x * 0.05 : PI * 0.86 * Math.sign(L[k].x || 1) }, { retard: R() * 0.6, fin: () => { if (R() < 0.5) this.apres(R() * 6, () => a.p.faire('bis')); } }); });
-    const H = [3, 2, 1.25], X = [0, -3.35, 3.35], Cc = ['#FFC233', '#AFC1DE', '#D98A4B'], ordre = ids.map((_, i) => i).reverse();
+    const H = [3, 2, 1.25], X = [0, -3.35, 3.35], Cc = this.sobre ? ['#B58C3A', '#7F8B94', '#96613D'] : ['#FFC233', '#AFC1DE', '#D98A4B'], ordre = ids.map((_, i) => i).reverse();
     ids.forEach((id) => { const a = this.acteurs.get(id); if (a) { a.etat = 'cache'; a.file = []; a.saut = null; a.p.objet.visible = false; if (a.p.niveau > 1) this.refaire(a, a.p.f, 1); } }); // les trois premiers se voient de près
     if (!ids.length) this.apres(1.6, () => { this.fete = 1; autres.forEach((id) => this.acteurs.get(id)?.p.passer('joie')); surFin?.(); }); // personne n'a marqué : on fête tout le monde
     ordre.forEach((i, k) => this.apres(1 + k * 2.1, () => {
-      const t = this.tambour({ x: X[i], r: 1.4, h: H[i], c: Cc[i], marque: String(i + 1) }); t.y.k = 30; const a = this.acteurs.get(ids[i]); surMontee?.(i); this.surBruit?.('support');
-      this.apres(0.9, () => { if (!a) return; Object.assign(a, { x: X[i], z: 0.05, y: 9, s: 1.05, etat: 'sol', ry: 0, tambour: t, surTambour: false }); a.p.objet.visible = true; a.p.passer('repos'); this.sauter(a, { x: X[i], z: 0.05, y: H[i] + 0.01, s: i ? 1.05 : 1.25 }, { d: 0.55, h: 0.2, fin: () => { a.p.passer('joie'); a.p.emettre('confetti', 14, { v: 3 }); t.tj = 0; t.v.juste?.(t); this.lieu.celebrer(X[i], H[i] + 0.3, 0, i ? 0.5 : 1.4); if (!i) { this.fete = 2; this.surBruit?.(this.lieu.D.bruits.juste); this.feux.cible = 1.3; this.tous((q) => { if (q.p.mode !== 'joie') { q.p.passer('joie'); this.sauter(q, { x: q.x, z: q.z, s: q.s, ry: -q.x * 0.04 }, { d: 0.5, h: 0.9, retard: R() * 0.5 }); } }); surFin?.(); } } }); });
+      const t = this.tambour({ x: X[i], r: 1.4, h: H[i], c: Cc[i], marque: String(i + 1) }); t.y.k = 30; const a = this.acteurs.get(ids[i]); surMontee?.(i); this.surBruit?.('support'); if (this.sobre && a) this.lever(a, t, i, X[i], autres, surFin);
+      this.apres(0.9, () => { if (!a) return; if (this.sobre) return; /* déjà debout sur sa marche */ Object.assign(a, { x: X[i], z: 0.05, y: 9, s: 1.05, etat: 'sol', ry: 0, tambour: t, surTambour: false }); a.p.objet.visible = true; a.p.passer('repos'); this.sauter(a, { x: X[i], z: 0.05, y: H[i] + 0.01, s: i ? 1.05 : 1.25 }, { d: 0.55, h: 0.2, fin: () => { a.p.passer('joie'); a.p.emettre('confetti', 14, { v: 3 }); t.tj = 0; t.v.juste?.(t); this.lieu.celebrer(X[i], H[i] + 0.3, 0, i ? 0.5 : 1.4); if (!i) { this.fete = 2; this.surBruit?.(this.lieu.D.bruits.juste); this.feux.cible = 1.3; this.tous((q) => { if (q.p.mode !== 'joie') { q.p.passer('joie'); this.sauter(q, { x: q.x, z: q.z, s: q.s, ry: -q.x * 0.04 }, { d: 0.5, h: 0.9, retard: R() * 0.5 }); } }); surFin?.(); } } }); });
     }));
+  }
+
+  // Un lieu sobre : la marche se lève lentement avec sa pièce dessus, puis la lumière s'ouvre à son pied
+  lever(a, t, i, x, autres, surFin) {
+    t.porte = true; t.y.k = 9; t.y.c = 6.4; Object.assign(a, { x, z: 0.05, y: -2, s: i ? 1.12 : 1.3, etat: 'sol', ry: 0, rx: 0, rz: 0, saut: null, file: [], depart: null, porteurs: null, etage: 0, tambour: t, surTambour: true }); a.p.objet.visible = true; a.p.passer('repos');
+    this.apres(1.55, () => { a.p.passer('joie'); t.tj = 0; this.lieu.celebrer(x, t.h, 0, i ? 0.5 : 1); if (i) return; this.fete = 2; this.surBruit?.(this.lieu.D.bruits.juste); this.feux.cible = 1.2; autres.forEach((id) => this.acteurs.get(id)?.p.faire('salut')); surFin?.(); });
   }
 
   // ---------- la guirlande-chrono ----------
@@ -317,18 +330,18 @@ export class Piste {
   }
   cadrer(dt, t, lent) {
     const C = this.C, v = {}; for (const k in C) v[k] = C[k].tic(lent ? 0.05 : dt); const a = v.a + (lent ? 0 : S(t * 0.13) * this.balance), W = this.W, H = this.H, asp = W / H, d = v.l / (2 * Math.tan((FOV * PI) / 360) * Math.max(1.35, asp)) , e = v.e + (lent ? 0 : S(t * 0.19) * 0.008) - this.k * 0.02;
-    this.cam.position.set(v.x + S(a) * Math.cos(e) * d, Math.max(0.6, v.y + S(e) * d), v.z + Math.cos(a) * Math.cos(e) * d); this.cam.lookAt(v.x, v.y, v.z); if (this.secousse > 0) { this.secousse = Math.max(0, this.secousse - dt * 1.9); if (!lent) { this.cam.position.y += S(t * 71) * 0.07 * this.secousse ** 2; this.cam.rotation.z += S(t * 53) * 0.006 * this.secousse ** 2; } } if (this.k > 0.75 && !lent) this.cam.rotation.z += S(t * 26) * 0.0011 * (this.k - 0.75) * 4; this.cam.setViewOffset(W, H, -v.dx * W, v.dy * H, W, H);
+    this.cam.position.set(v.x + S(a) * Math.cos(e) * d, Math.max(0.6, v.y + S(e) * d), v.z + Math.cos(a) * Math.cos(e) * d); this.cam.lookAt(v.x, v.y, v.z); if (this.secousse > 0) { this.secousse = Math.max(0, this.secousse - dt * 1.9); if (!lent) { this.cam.position.y += S(t * 71) * 0.07 * this.secousse ** 2; this.cam.rotation.z += S(t * 53) * 0.006 * this.secousse ** 2; } } if (this.k > 0.75 && !lent && !this.sobre) this.cam.rotation.z += S(t * 26) * 0.0011 * (this.k - 0.75) * 4; this.cam.setViewOffset(W, H, -v.dx * W, v.dy * H, W, H);
   }
   allumer(dt, t, lent) {
     const L = this.lieu, D = L.D, Am = D.ampoule, c = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), E = new THREE.Vector3(), cp = L.halos.geometry.attributes.color, battement = this.alerte && S(t * 14) > 0, y = L.yAmpoule;
     this.A.forEach((a, i) => {
-      const vie = i >= N_AMPOULES - this.allumees; let v = vie ? 1 : 0; if (this.regime === 'fete') v = 0.45 + 0.55 * Math.max(0, S(t * 4 - i * 0.52)) ** 2; if (this.regime === 'veille') v = 0.35 + 0.1 * S(t * 1.5 + i); a.v += (v - a.v) * Math.min(1, dt * 9); a.r.cible = v > 0.2 ? 1 : 0.74;
-      if (this.regime === 'chrono' && vie && this.alerte) c.set(battement ? '#FF5A4E' : '#FFE3B0'); else c.set(Am.couleurs[i % Am.couleurs.length]);
+      const vie = i >= N_AMPOULES - this.allumees; let v = vie ? 1 : 0; if (this.regime === 'fete') v = 0.45 + 0.55 * Math.max(0, S(t * 4 - i * 0.52)) ** 2; if (this.regime === 'veille') v = 0.35 + 0.1 * S(t * 1.5 + i); if (Am.sobre && this.regime !== 'chrono') v = this.regime === 'fete' ? 0.86 + 0.14 * S(t * 0.8 - i * 0.105) : 0.5; /* une respiration, pas un chenillard */ a.v += (v - a.v) * Math.min(1, dt * 9); a.r.cible = v > 0.2 ? 1 : 0.74;
+      if (this.regime === 'chrono' && vie && this.alerte) c.set(Am.sobre ? '#E08A4A' : battement ? '#FF5A4E' : '#FFE3B0'); else c.set(Am.couleurs[i % Am.couleurs.length]);
       const h = a.v * (Am.halo ?? 0.8); cp.setXYZ(i, c.r * h, c.g * h, c.b * h); c.lerp(L.eteinte, (1 - a.v) ** 1.7); L.ampoules.setColorAt(i, c); const s = Math.max(0.4, a.r.tic(dt)); L.ampoules.setMatrixAt(i, M.compose(P.set(a.x, y + (Am.saute && !lent ? Math.max(0, S(t * 4 - i * 0.52)) * Am.saute * a.v : 0), a.z), Q.setFromAxisAngle(Y, PI / 2 - a.a), E.setScalar(s)));
     });
     cp.needsUpdate = true; L.ampoules.instanceColor.needsUpdate = true; L.ampoules.instanceMatrix.needsUpdate = true;
     const f = this.feux.tic(dt), k = this.k, o = this.ouverture.tic(dt), Lu = D.lumiere, joie = f > 0.9 && ['podium', 'resultat'].includes(this.vueNom); this.fete = Math.max(0, (this.fete || 0) - dt / 3.2); this.sursaut = Math.max(0, (this.sursaut || 0) - dt * 1.4);
-    this.soleil.intensity = lerp(Lu.soleil[1], Lu.soleil[2], borne(f)) * (1 - k * 0.12); this.hemi.color.set(Lu.ciel || '#FFFFFF').lerp(c.set('#FF9A7A'), k * 0.75); this.scene.environmentIntensity = lerp(Lu.env[0], Lu.env[1], borne(f)) * (1 - k * 0.2);
+    this.soleil.intensity = lerp(Lu.soleil[1], Lu.soleil[2], borne(f)) * (1 - k * 0.12); this.hemi.color.set(Lu.ciel || '#FFFFFF').lerp(c.set('#FF9A7A'), k * (this.sobre ? 0.12 : 0.75)); this.scene.environmentIntensity = lerp(Lu.env[0], Lu.env[1], borne(f)) * (1 - k * 0.2);
     L.tic(dt, t, { f, k, o, joie: joie && !lent, fete: lent ? 0 : Math.min(1, this.fete), lent, vue: this.vueNom, sursaut: this.sursaut });
   }
   bouger(a, dt) {
@@ -339,10 +352,10 @@ export class Piste {
       this.poser(a); return;
     }
     if (!a.saut && a.file.length) { const n = a.file[0]; if ((n.retard -= dt) <= 0) { a.file.shift(); a.etat = 'sol'; a.porteurs = n.c.y > 0.5 ? a.porteurs : null; a.saut = { ...n, t: 0, de: { x: a.x, y: a.y, z: a.z, s: a.s, ry: a.ry, rx: a.rx || 0, rz: a.rz || 0 } }; a.p.def.elan(0.9); } }
-    if (a.saut) { const q = a.saut; q.t += dt; const k = borne(q.t / q.d), b = q.de, c = q.c; a.x = lerp(b.x, c.x, k); a.z = lerp(b.z, c.z, k); a.y = lerp(b.y, c.y, k) + 4 * q.h * k * (1 - k); a.s = lerp(b.s, c.s, lisse(k)); a.ry = lerp(b.ry, c.ry, k); a.rx = b.rx * (1 - k); a.rz = b.rz * (1 - k); if (k >= 1) { a.saut = null; a.p.def.choc(1); a.surTambour = c.y > 0.5 && !!a.tambour && !a.tambour.sort; q.fin?.(a); } }
+    if (a.saut) { const q = a.saut, S1 = this.sobre; q.t += dt; const k1 = borne(q.t / (S1 ? q.d * 1.7 : q.d)), k = S1 ? k1 * k1 * k1 * (k1 * (6 * k1 - 15) + 10) : k1, b = q.de, c = q.c; /* un lieu sobre : on soulève, on glisse, on pose */ a.x = lerp(b.x, c.x, k); a.z = lerp(b.z, c.z, k); a.y = lerp(b.y, c.y, k) + 4 * (S1 ? 0.22 + 0.5 * Math.max(0, c.y - b.y) : q.h) * k1 * (1 - k1); a.s = lerp(b.s, c.s, lisse(k)); a.ry = lerp(b.ry, c.ry, k); a.rx = b.rx * (1 - k); a.rz = b.rz * (1 - k); if (k1 >= 1) { a.saut = null; a.p.def.choc(1); a.surTambour = c.y > 0.5 && !!a.tambour && !a.tambour.sort; q.fin?.(a); } }
     // Posé sur un support : les pieds restent exactement sur le dessus, même quand il monte ; à l'étage, on suit les bonds de ceux qui portent
     else if (a.tambour && a.surTambour && (a.tambour.sort ? a.tambour.retrait > 0 : !a.file.length)) { a.leve = a.porteurs?.length ? Math.max(0, ...a.porteurs.map((q) => (q.leve || 0) + Math.max(0, q.p.racine.position.y) * q.s)) : 0; a.y = a.tambour.h + a.tambour.g.position.y + 0.01 + (a.etage || 0) + a.leve; }
-    if (a.y < 0.3 && !a.saut && !a.file.length) a.tambour = null; this.poser(a); // (tant qu'un bond attend, on garde son support : sinon on resterait en bas quand il monte)
+    if (a.y < 0.3 && !a.saut && !a.file.length && !a.tambour?.porte) a.tambour = null; this.poser(a); // (tant qu'un bond attend, on garde son support : sinon on resterait en bas quand il monte)
   }
 }
 export { REPONSES };

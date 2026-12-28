@@ -608,6 +608,13 @@ export const AMBIANCES = {
   plateau: { fond: FONDS.projecteur, musiques: { morceaux: [AIRS.feelGoodRock, AIRS.discoLounge, AIRS.radioMartini, AIRS.montego] } },
   montage: { fond: FONDS.ville, musiques: { morceaux: [AIRS.drivingNight, AIRS.studyAndRelax, AIRS.backedVibes, AIRS.nightOnDocks] } },
   labophoto: { fond: FONDS.eau, musiques: { morceaux: [AIRS.gymnopedie1, AIRS.bathedLight, AIRS.nightOnDocks, AIRS.gnossienne1] } },
+  // Le rayon « Corporate » : une couleur de musique par lieu, jamais de voix ni de percussion appuyée
+  conseil: { fond: FONDS.etude, musiques: { morceaux: [AIRS.nightOnDocks, AIRS.backedVibes, AIRS.lobbyTime, AIRS.bossaAntigua] } },
+  atrium: { fond: FONDS.pas, musiques: { morceaux: [AIRS.aria, AIRS.schumannGensPays, AIRS.debussyDanseSacree, AIRS.variation13] } },
+  horizon: { fond: FONDS.etude, musiques: { morceaux: [AIRS.crescentMoon, AIRS.nightOwl, AIRS.newWorld, AIRS.dayBird] } },
+  studioblanc: { fond: FONDS.etude, musiques: { morceaux: [AIRS.september, AIRS.behindYourWindow, AIRS.april, AIRS.sunset] } },
+  mineral: { fond: FONDS.eau, musiques: { morceaux: [AIRS.gymnopedie1, AIRS.riverMeditation, AIRS.gymnopedie3, AIRS.acousticMeditation] } },
+  auditorium: { fond: FONDS.etude, musiques: { morceaux: [AIRS.daysGoneBy, AIRS.newWorld, AIRS.september, AIRS.studyAndRelax] } },
   galerie: { fond: FONDS.galerie, musiques: { morceaux: [AIRS.bossaAntigua, AIRS.misterExposition, AIRS.casaBossaNova, AIRS.gymnopedie3] } },
   museeart: { fond: FONDS.pas, musiques: { morceaux: [AIRS.debussyClairLune, AIRS.haendelSarabandeLaccordeon, AIRS.schumannReverie, AIRS.aria] } },
   museenature: { fond: FONDS.oiseaux, musiques: { morceaux: [AIRS.spyGlass, AIRS.amazingPlan, AIRS.pachelbelCanon, AIRS.crescentMoon] } },

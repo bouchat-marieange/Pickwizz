@@ -47,7 +47,7 @@ export class Foule {
   oublier(a) { if (a.place !== undefined) { this.libres.push(a.place); a.place = undefined; } a.plat = false; }
 
   choisir() {
-    const P = this.piste, n = P.acteurs.size; this.active = this.active ? n > PEINE - 2 : n > SEUIL || (n > PEINE && P.t > 6 && P.moy > 27); const L = [...P.acteurs.values()]; if (!this.active) { L.forEach((a) => this.enVrai(a)); return; } if (!this.planche) this.ouvrir();
+    const P = this.piste, n = P.acteurs.size; if ([...P.acteurs.values()].every((a) => a.p.pion)) { P.acteurs.forEach((a) => this.enVrai(a)); this.active = false; return; } /* une pièce de jeu est légère : cent d'entre elles restent en vraie 3D */ this.active = this.active ? n > PEINE - 2 : n > SEUIL || (n > PEINE && P.t > 6 && P.moy > 27); const L = [...P.acteurs.values()]; if (!this.active) { L.forEach((a) => this.enVrai(a)); return; } if (!this.planche) this.ouvrir();
     const k = (P.H * P.ratio) / (2 * Math.tan((P.cam.fov * Math.PI) / 360)); // pixels par mètre, à un mètre
     for (const a of L) a.gros = a.p.objet.visible ? ((a.p.hauteur * a.s) / P.cam.position.distanceTo(a.p.objet.position)) * k : 0;
     const plusGros = (x, y) => y.gros - x.gros + (y.plat ? 0 : 6) - (x.plat ? 0 : 6), vrais = new Set([...L.filter((a) => a.p.humeur && a.gros).sort(plusGros).slice(0, 6), ...L.filter((a) => a.gros > CASE * (a.plat ? 0.85 : 0.75)).sort(plusGros).slice(0, n > 50 ? 4 : 7)]); for (const a of L) if (vrais.has(a)) this.enVrai(a); else this.enImage(a);

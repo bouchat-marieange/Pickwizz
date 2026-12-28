@@ -9,7 +9,7 @@ const LIEUX_DE_BASE = { poils: ['campagne'], plumes: ['jungle'], mer: ['recif'],
 export const TOUS = [...DE_BASE, ...NOMS_PACKS];
 const PHRASES = { poils: 'Doudous à quatre pattes, ou presque', plumes: 'Tout ce qui pond, rampe ou butine', mer: 'Ils respirent mieux que toi sous l’eau', dinos: 'Éteints, mais motivés', rebelles: 'Mauvais genre et bon cœur', legendes: 'Personne ne les a vus, sauf ici', choses: 'Des frites, un chou, un nuage' };
 // Fiche commune aux familles de base et aux packs : { id, nom, phrase, c, ids, decors }
-export const pack = (id) => { const f = FAMILLES.find((x) => x.id === id); if (f) return { ...f, phrase: PHRASES[id], decors: LIEUX_DE_BASE[id] }; const k = PACKS[id]; return k ? { id, nom: k.nom, phrase: k.phrase, c: k.c, decors: k.decors, mesure: k.mesure, groupe: k.groupe, ids: Object.keys(k.persos) } : null; };
+export const pack = (id) => { const f = FAMILLES.find((x) => x.id === id); if (f) return { ...f, phrase: PHRASES[id], decors: LIEUX_DE_BASE[id] }; const k = PACKS[id]; return k ? { id, nom: k.nom, phrase: k.phrase, c: k.c, decors: k.decors, mesure: k.mesure, pions: k.pions, groupe: k.groupe, ids: Object.keys(k.persos) } : null; };
 // Un pack à thème, aux personnages déjà habillés, peut n'entrer qu'en partie dans un quiz : « parmi » donne alors les personnages gardés
 export const detaillable = (id) => Object.hasOwn(PACKS, id) && !PACKS[id].mesure;
 export const membres = (q, id) => { const l = pack(id)?.ids || [], c = detaillable(id) && q?.parmi && Object.hasOwn(q.parmi, id) && q.parmi[id]; return Array.isArray(c) ? l.filter((p) => c.includes(p)) : l; };
@@ -24,7 +24,7 @@ export function chargerPack(id) {
       if (suite) m = { CORPS: { ...m.CORPS, ...suite.CORPS }, ROBES: { ...m.ROBES, ...suite.ROBES }, CARACTERES: { ...m.CARACTERES, ...suite.CARACTERES } };
       const persos = PACKS[id].persos; for (const p of Object.keys(persos)) if (!m.CORPS[p] || !m.CARACTERES[p]) { console.warn(`Pack ${id} : ${p} n’est pas prêt`); delete persos[p]; }
       Object.assign(CORPS, m.CORPS); Object.assign(CARACTERES, m.CARACTERES); Object.assign(ROBES, m.ROBES); Object.assign(TRAITS, m.TRAITS || {}); Object.assign(PROPRES, m.PROPRES || {}); Object.assign(DEPARTS, m.DEPARTS || {});
-      for (const [p, x] of Object.entries(persos)) PERSONNAGES[p] = { ...x, fini: !PACKS[id].mesure && !x.libre }; travail.fini = true; return true; // libre : déjà costumé, mais tout se change
+      for (const [p, x] of Object.entries(persos)) PERSONNAGES[p] = { ...x, fini: !PACKS[id].mesure && !x.libre, ...(PACKS[id].pions && { pion: true }) }; travail.fini = true; return true; // libre : déjà costumé, mais tout se change
     }).catch((e) => { prets.delete(id); console.warn(`Pack ${id} indisponible`, e); return false; });
     prets.set(id, travail);
   }

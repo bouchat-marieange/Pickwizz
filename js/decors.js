@@ -22,8 +22,8 @@ export class Lieu {
     // le cyclorama : on voit le cylindre de l'intérieur, donc l'image est retournée
     const l = L_FOND / R_FOND, fg = new THREE.CylinderGeometry(R_FOND, R_FOND, H_FOND, 96, 1, true, PI - l / 2, l), uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
     this.fond = K.maille(fg, new THREE.MeshBasicMaterial({ map: K.toile(L_FOND, H_FOND, 4096 / L_FOND, (P) => D.fond(P)), side: THREE.BackSide, fog: false, toneMapped: false }), { p: [0, H_FOND / 2, 0] });
-    const disque = (r, px, f, y) => { const m = K.maille(new THREE.CircleGeometry(r, 72), new THREE.MeshLambertMaterial({ map: K.toile(2 * r, 2 * r, px / (2 * r), f, { sens: 1 }) }), { p: [0, y, 0], r: [-PI / 2, 0, 0] }); m.receiveShadow = true; return m; };
-    disque(R_FOND, 2048, (P) => { D.sol(P); P.rond(0, 0, R_FOND, ['r', voile(D.brume[0], 0), [0.74, voile(D.brume[0], 0)], voile(D.brume[0], D.lisiere ?? 0.75)]); P.ombre(0, 0.15, 7.9, 0.5); }, -0.02); disque(6.05, 1024, (P) => D.piste(P), 0);
+    const disque = (r, px, f, y, rug) => { const map = K.toile(2 * r, 2 * r, px / (2 * r), f, { sens: 1 }), m = K.maille(new THREE.CircleGeometry(r, 72), rug ? new THREE.MeshStandardMaterial({ map, roughness: rug }) : new THREE.MeshLambertMaterial({ map }), { p: [0, y, 0], r: [-PI / 2, 0, 0] }); m.receiveShadow = true; return m; };
+    disque(R_FOND, 2048, (P) => { D.sol(P); P.rond(0, 0, R_FOND, ['r', voile(D.brume[0], 0), [0.74, voile(D.brume[0], 0)], voile(D.brume[0], D.lisiere ?? 0.75)]); P.ombre(0, 0.15, 7.9, D.sobre ? 0.3 : 0.5); }, -0.02, D.poli?.sol); disque(6.05, D.sobre ? 2048 : 1024, (P) => D.piste(P), 0, D.poli?.piste); // poli : un sol qui prend la lumière
     // banc de piste
     const B = D.banc, prof = B.profil || PROFIL_BANC, bg = tour(prof, 120), bp = bg.attributes.position, bu = bg.attributes.uv, S0 = [0]; prof.forEach((q, i) => i && S0.push(S0[i - 1] + hypot(q[0] - prof[i - 1][0], q[1] - prof[i - 1][1]))); const long = S0[S0.length - 1], np = prof.length;
     for (let i = 0; i < bp.count; i++) { const v = S0[i % np] / long; bu.setY(i, v); if (B.bosse) { const a = (floor(i / np) / 120) * TAU, [dr, dy] = B.bosse(a, v), r = hypot(bp.getX(i), bp.getZ(i)) + dr; bp.setXYZ(i, S(a) * r, bp.getY(i) + dy, C(a) * r); } } if (B.bosse) bg.computeVertexNormals();
@@ -35,17 +35,17 @@ export class Lieu {
     // l'enseigne
     const E = D.enseigne, el = E.l || 8, eh = E.h || 2.25; this.enseigne = K.panneau(el, eh, K.toile(el, eh, 1024 / el, (P) => E.peindre(P, this.titre)), { p: [0, E.y ?? 6.55, E.z ?? -9.7] }); this.enseigne.material.alphaTest = 0.04; this.enseigne.renderOrder = 2; this.ye = this.enseigne.position.y;
     this.tE = D.entree?.(K, this); this.tB = D.batir?.(K, this);
-    if (!Lieu.polices) { const L = ['100px Shrikhand', '100px Gabarito']; Promise.all(L.map((f) => document.fonts.load(f))).then(() => { Lieu.polices = true; if (this.K.toiles.length) K.repeindre(); }).catch(() => {}); }
+    if (!Lieu.polices) { const L = ['100px Shrikhand', '100px Gabarito', '600 100px "Instrument Sans"']; Promise.all(L.map((f) => document.fonts.load(f))).then(() => { Lieu.polices = true; if (this.K.toiles.length) K.repeindre(); }).catch(() => {}); }
   }
   annoncer(t) { this.titre = t; this.enseigne.material.map.repeindre(); }
   // f : feux ; k : tension du chrono ; o : ouverture de l'entrée ; fete : 1 → 0 après une bonne réponse
   tic(dt, t, E) {
     if (E.lent) dt *= 0.15; const q = lerp(0.66, 1, borne(E.f)); this.fond.material.color.setRGB(q * (1 + E.k * 0.06), q * (1 - E.k * 0.06), q * (1 - E.k * 0.08));
-    this.tE?.(E.o, dt, t, E); this.tB?.(dt, t, E); this.K.gerbes.forEach((g) => g.tic(dt)); const e = this.enseigne, b = this.D.enseigne.balance ?? 0.012; e.rotation.z = S(t * 0.8) * b + S(t * 22) * 0.05 * E.sursaut; e.scale.setScalar(1 + 0.12 * E.sursaut * abs(S(t * 9)));
+    this.tE?.(E.o, dt, t, E); this.tB?.(dt, t, E); this.K.gerbes.forEach((g) => g.tic(dt)); const e = this.enseigne, b = this.D.enseigne.balance ?? 0.012; if (this.D.sobre) { e.material.opacity = 1 - 0.85 * E.sursaut ** 2; return; } /* un lieu sobre : l'annonce se fond, elle ne saute pas */ e.rotation.z = S(t * 0.8) * b + S(t * 22) * 0.05 * E.sursaut; e.scale.setScalar(1 + 0.12 * E.sursaut * abs(S(t * 9)));
   }
   // Un socle de réponse. Au podium, les plus hauts sont une pile du même objet.
   support({ x, r, h, c, marque }) {
-    this.K.cap = Math.atan2(-x, 12.5); /* tourné vers la caméra : la lettre reste bien en face */ const g = new THREE.Group(), n = h > 1.4 ? Math.round(h) : 1, e = h / n, L = Array.from({ length: n }, (_, i) => { const q = new THREE.Group(); q.position.y = i * e; g.add(q); return this.D.support(this.K, { x, r: r * (1 + (n - 1 - i) * 0.07), h: e, c, marque: i === n - 1 ? marque : '', g: q, haut: i === n - 1, bas: i === 0, L: this }) || {}; }), p = L[n - 1];
+    this.K.cap = Math.atan2(-x, 12.5); /* tourné vers la caméra : la lettre reste bien en face */ const g = new THREE.Group(), n = h > 1.4 && !this.D.sobre ? Math.round(h) : 1, e = h / n, L = Array.from({ length: n }, (_, i) => { const q = new THREE.Group(); q.position.y = i * e; g.add(q); return this.D.support(this.K, { x, r: r * (1 + (n - 1 - i) * 0.07), h: e, c, marque: i === n - 1 ? marque : '', g: q, haut: i === n - 1, bas: i === 0, L: this }) || {}; }), p = L[n - 1];
     return { g, get angle() { return p.angle; }, faux: (o) => p.faux?.(o), juste: (o) => p.juste?.(o), tic: (dt, t, o) => L.forEach((q) => q.tic?.(this.lent ? dt * 0.3 : dt, t, o)), detruire() { g.traverse((o) => { if (o.isInstancedMesh) o.dispose(); }); jeter(g); } };
   }
   celebrer(x, y, z, force = 1) { if (!this.lent) this.D.fete?.(this, x, y, z, force); }
@@ -55,7 +55,7 @@ export class Lieu {
 // Vignette du panneau de choix : le même fond, le même sol et la même enseigne, peints en petit, sans monter la 3D.
 const vignettes = new Map(); let attente = Promise.resolve();
 export async function vignetteDecor(id, { l = 320, h = 180 } = {}) {
-  const D = await chargerDecor(id), cle = `${id},${l},${h}`; if (!D) return null; if (!Lieu.polices) { await Promise.all(['100px Shrikhand', '100px Gabarito'].map((f) => document.fonts.load(f))).catch(() => {}); Lieu.polices = true; }
+  const D = await chargerDecor(id), cle = `${id},${l},${h}`; if (!D) return null; if (!Lieu.polices) { await Promise.all(['100px Shrikhand', '100px Gabarito', '600 100px "Instrument Sans"'].map((f) => document.fonts.load(f))).catch(() => {}); Lieu.polices = true; }
   if (!vignettes.has(cle)) { attente = attente.then(() => new Promise((ok) => setTimeout(ok))); await attente; } // une à la fois : la page reste fluide
   if (!vignettes.has(cle)) {
     const e = document.createElement('canvas'); e.width = l; e.height = h; const c = e.getContext('2d'), u = l / 21, y0 = h * 0.6, yc = h * 0.82, k = 0.3, sol = () => { c.setTransform(u, 0, 0, u * k, l / 2, yc); };

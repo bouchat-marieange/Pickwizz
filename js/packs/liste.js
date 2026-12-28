@@ -5,9 +5,57 @@
 const P = (nom, espece, trait, mot, c) => ({ nom, espece, trait, mot, c });
 const L = (...a) => ({ ...P(...a), libre: true }); // déjà costumé, mais tout se change encore (packs par discipline)
 // Les rayons du panneau de choix, dans l’ordre ; les familles de base vont dans le premier
-export const GROUPES = ['Toujours prêts', 'Fêtes et vacances', 'Drôles et étranges', 'Histoires et légendes', 'Grandes figures', 'Par discipline'];
+export const GROUPES = ['Toujours prêts', 'Fêtes et vacances', 'Drôles et étranges', 'Histoires et légendes', 'Grandes figures', 'Par discipline', 'Corporate'];
 const SPORTS_LIEUX = 'football volley basket natation athletisme gymnastique tennis pingpong judo escrime boxe equitation aviron tiralarc hockey rugby cyclisme escalade ski patinage bowling billard snooker flechettes petanque kitesurf planche voile courseauto golf skatepark'.split(' ');
+const BUREAUX = ['conseil', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'];
 export const PACKS = {
+  // Les pions : ni visage ni vêtement. Leur couleur et leur matière se choisissent parmi les finitions (finitions.js). pions : l'interface les présente autrement.
+  pions: { groupe: 'Corporate', pions: true, nom: 'Pions de jeu', phrase: 'Les formes tournées des plateaux classiques', c: '#1C5B69', decors: BUREAUX, persos: {
+    pion_classique: P('Classique', 'pion tourné', 'la forme que tout le monde reconnaît', 'Une case après l’autre.', '#1C5B69'),
+    pion_cone: P('Cône', 'pion conique', 'stable et direct', 'Droit au but.', '#C39238'),
+    pion_colonne: P('Colonne', 'pion cylindrique', 'solide, sans détour', 'On s’appuie dessus.', '#4C73A6'),
+    pion_quille: P('Quille', 'pion galbé', 'tout en équilibre', 'Toujours debout.', '#AD5238'),
+    pion_dome: P('Dôme', 'pion bombé', 'calme et ramassé', 'Le poids du concret.', '#7F9C87'),
+    pion_toupie: P('Toupie', 'pion pivot', 'vif et précis', 'Tout est dans l’élan.', '#594468'),
+    pion_jetons: P('Jetons', 'pile de jetons', 'avance pas à pas', 'Chaque point compte.', '#76293B'),
+    pion_diabolo: P('Diabolo', 'pion cintré', 'symétrique et net', 'Deux côtés, un centre.', '#1D2B38'),
+  } },
+  echecs: { groupe: 'Corporate', pions: true, nom: 'Pièces d’échecs', phrase: 'Six pièces, six façons d’avancer', c: '#2B211D', decors: BUREAUX, persos: {
+    echec_pion: P('Le pion', 'pièce d’échecs', 'patient et constant', 'Chaque pas compte.', '#6B432A'),
+    echec_tour: P('La tour', 'pièce d’échecs', 'franche, en ligne droite', 'Je garde la ligne.', '#5F676E'),
+    echec_fou: P('Le fou', 'pièce d’échecs', 'voit la diagonale', 'Il y a un autre angle.', '#C39238'),
+    echec_cavalier: P('Le cavalier', 'pièce d’échecs', 'contourne l’obstacle', 'Par un autre chemin.', '#1D2B38'),
+    echec_dame: P('La dame', 'pièce d’échecs', 'à l’aise partout', 'Toutes les options sont ouvertes.', '#76293B'),
+    echec_roi: P('Le roi', 'pièce d’échecs', 'mesuré, au centre du jeu', 'Un pas suffit.', '#C6A052'),
+  } },
+  formes: { groupe: 'Corporate', pions: true, nom: 'Formes pures', phrase: 'De la géométrie, et rien d’autre', c: '#1796A8', decors: BUREAUX, persos: {
+    forme_sphere: P('Sphère', 'forme pure', 'sans angle mort', 'La même vue de partout.', '#4C73A6'),
+    forme_cube: P('Cube', 'forme pure', 'carré en tout', 'Six faces, une réponse.', '#1D2B38'),
+    forme_pyramide: P('Pyramide', 'forme pure', 'une base large, un sommet clair', 'Vers le haut.', '#C39238'),
+    forme_hexagone: P('Hexagone', 'forme pure', 'fait pour s’assembler', 'Mieux à plusieurs.', '#7F9C87'),
+    forme_anneau: P('Anneau', 'forme pure', 'boucle la boucle', 'Rien ne se perd.', '#C6A052'),
+    forme_goutte: P('Goutte', 'forme pure', 'fluide et tendue', 'L’essentiel, en une ligne.', '#1796A8'),
+    forme_monolithe: P('Monolithe', 'forme pure', 'un seul bloc', 'Sobre et sûr.', '#3C4248'),
+    forme_gemme: P('Gemme', 'forme pure', 'taillée avec soin', 'Question de facettes.', '#0E7A57'),
+  } },
+  silhouettes: { groupe: 'Corporate', pions: true, nom: 'Silhouettes', phrase: 'Des personnes réduites à une ligne', c: '#AD5238', decors: BUREAUX, persos: {
+    figure_droite: P('Droite', 'silhouette', 'posée et attentive', 'Je vous écoute.', '#4C73A6'),
+    figure_epaules: P('Buste', 'silhouette', 'présent dans la discussion', 'Parlons-en.', '#1C5B69'),
+    figure_robe: P('Évasée', 'silhouette', 'légère et assurée', 'Avançons.', '#76293B'),
+    figure_carrure: P('Carrure', 'silhouette', 'les épaules larges', 'Je prends.', '#1D2B38'),
+    figure_arche: P('Arche', 'silhouette', 'fait le lien', 'Passez, c’est ouvert.', '#C39238'),
+    figure_duo: P('Duo', 'deux silhouettes', 'mieux à deux', 'On en parle ensemble.', '#7F9C87'),
+  } },
+  emblemes: { groupe: 'Corporate', pions: true, nom: 'Emblèmes', phrase: 'De petites sculptures de bureau', c: '#C6A052', decors: BUREAUX, persos: {
+    embleme_ampoule: P('Ampoule', 'emblème', 'l’idée claire', 'J’ai une piste.', '#C6A052'),
+    embleme_engrenage: P('Engrenage', 'emblème', 'tout s’enclenche', 'Un cran de plus.', '#5F676E'),
+    embleme_sablier: P('Sablier', 'emblème', 'chaque seconde à sa place', 'Le bon moment.', '#C98A3C'),
+    embleme_sommet: P('Sommet', 'emblème', 'regarde loin', 'Encore un palier.', '#4C73A6'),
+    embleme_phare: P('Phare', 'emblème', 'garde le cap', 'Par ici.', '#AD5238'),
+    embleme_arbre: P('Arbre', 'emblème', 'grandit avec le temps', 'Des racines d’abord.', '#2C5545'),
+    embleme_voilier: P('Voilier', 'emblème', 'suit le vent, choisit la route', 'Cap maintenu.', '#1C5B69'),
+    embleme_boussole: P('Boussole', 'emblème', 'sait où est le nord', 'Bonne direction.', '#76293B'),
+  } },
   annees80: { groupe: 'Drôles et étranges', nom: 'Années 80', phrase: 'Fluo, laque et cassettes', c: '#FF3D9A', decors: ['lunapark', 'arcade', 'videoclub', 'skatepark'], persos: {
     patineuse: P('Dolly Roule', 'reine du roller', 'ne marche jamais, glisse', 'Freiner ? Jamais appris.', '#FF4FA3'),
     laque: P('Jean-Laque', 'chanteur de rock à crinière', 'trois heures de coiffure', 'Pas touche aux cheveux.', '#F2C230'),

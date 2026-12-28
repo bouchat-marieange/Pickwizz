@@ -1,0 +1,23 @@
+// L'atrium : une halle de pierre claire en plein jour, des arches, des oliviers et de longues ombres douces.
+import { lieu, marbre, poli, filet, mobilier, voile, teinte, THREE, geo, PI, S, C, TAU } from './sobre.js';
+const PIERRE = '#D9D6CF', GRIS = '#8C9196', VERT = '#5E7A66';
+const arche = (P, x, l, h, f) => { const c = P.c; c.beginPath(); c.moveTo(x - l / 2, 0); c.lineTo(x - l / 2, -(h - l / 2)); c.arc(x, -(h - l / 2), l / 2, PI, 0); c.lineTo(x + l / 2, 0); c.closePath(); c.fillStyle = P.encre(f, x - l / 2, -h, l, h); c.fill(); };
+export default lieu({
+  brume: ['#D5D8DA', 32, 70], lisiere: 0.62, lumiere: { soleil: ['#FFF4E4', 1.15, 1.95], ciel: '#EDF3F8', sol: '#A9A59C', env: [0.34, 0.54] },
+  fond(P) {
+    P.rect(-38, 0, 76, 18, ['v', '#C3CAD0', [0.5, '#DDDEDC'], '#CFCDC7']); marbre(P, -38, 0, 76, 12.6, { l: 5.2, e: 3.15, fond: PIERRE, veine: '#8A8E92', force: 0.7, n: 4 });
+    for (let i = -4; i <= 4; i++) { const x = i * 8.2; arche(P, x + 0.16, 5.9, 10.3, 'rgba(60,64,70,.2)'); arche(P, x, 5.7, 10.2, ['v', '#F4F7F8', [0.4, '#E3EAED'], [0.75, '#C9D3D4'], '#AEB9B6']);
+      P.c.save(); P.c.beginPath(); P.c.rect(x - 2.85, -10.2, 5.7, 10.2); P.c.clip(); P.halo(x + 0.6, 6.4, 3.4, '#FFFFFF', 0.4, 1.1); P.avec(0.5, () => { P.rond(x - 1.8, 0.6, 2.6, ['r', '#7E9A86', [0.7, '#8FA795'], 'rgba(143,167,149,0)'], 1.9); P.rond(x + 1.7, 0.4, 2.4, ['r', '#6E8C78', [0.7, '#86A08C'], 'rgba(134,160,140,0)'], 1.5); }); P.poly([[x - 2.85, 0], [x + 0.6, 0], [x + 2.85, 6.4], [x + 2.85, 10.2], [x - 0.6, 10.2], [x - 2.85, 5]], 'rgba(255,250,238,.16)'); P.c.restore();
+      const c = P.c; c.strokeStyle = 'rgba(90,94,100,.4)'; c.lineWidth = 0.09; c.beginPath(); c.moveTo(x - 2.85, 0); c.lineTo(x - 2.85, -7.35); c.arc(x, -7.35, 2.85, PI, 0); c.lineTo(x + 2.85, 0); c.stroke(); P.rect(x - 4.45, 0, 0.7, 12.6, ['h', 'rgba(70,74,80,.16)', 'rgba(255,255,255,.35)', 'rgba(70,74,80,.12)']); }
+    P.rect(-38, 12.5, 76, 5.5, ['v', '#EEF2F4', '#D6D8D7']); P.rect(-38, 12.4, 76, 0.24, ['v', '#F2F1ED', '#A9A9A6']); for (let x = -36; x < 38; x += 3) P.rect(x, 12.9, 0.08, 5, 'rgba(110,118,124,.35)'); P.rect(-38, 14.8, 76, 0.07, 'rgba(110,118,124,.35)');
+    P.rect(-38, 0, 76, 0.5, '#BDB9B0'); P.rect(-38, 0.48, 76, 0.03, '#8D8B86'); P.rect(-38, 0, 76, 5, ['v', 'rgba(60,62,66,0)', 'rgba(60,62,66,.16)']); P.grain(0.02);
+  },
+  sol(P) { marbre(P, -20, -20, 40, 40, { l: 3.4, e: 3.4, fond: '#BDBAB3', veine: '#7E8288', force: 0.7, n: 3 }); P.avec(0.55, () => { const c = P.c; for (let i = -2; i <= 2; i++) { c.save(); c.translate(i * 7 + 2, -7); c.transform(1, 0, -0.45, 1, 0, 0); const g = c.createLinearGradient(0, -10, 0, 16); g.addColorStop(0, 'rgba(255,250,238,.75)'); g.addColorStop(1, 'rgba(255,250,238,0)'); c.fillStyle = g; c.fillRect(-1.9, -10, 3.8, 26); c.restore(); } }); P.grain(0.02); },
+  piste(P) { P.rond(0, 0, 6.1, '#E4E2DD'); P.decoupe(-6.1, -6.1, 12.2, 12.2, () => marbre(P, -6.1, -6.1, 12.2, 12.2, { l: 12.2, e: 12.2, fond: '#D3D0CA', veine: '#7D8288', joint: null, force: 1, n: 11 }), 6.1); filet(P, 5.55, '#50585E', 0.09); filet(P, 5.36, '#B59A5E', 0.03); P.rond(0, 0, 1.6, '#50585E'); P.rond(0, 0, 1.5, '#E9E7E2'); filet(P, 1.3, '#B59A5E', 0.03); P.rond(0, 0, 6.1, ['r', 'rgba(255,255,255,.12)', [0.6, 'rgba(255,255,255,0)'], 'rgba(60,62,70,.16)']); },
+  poli: { sol: 0.34, piste: 0.2 }, chant: { bois: '#B7B4AD', filet: '#85888B', veine: false, rug: 0.3, mini: ['#C9C6BF', '#DAD7D0'] }, plaque: { fond: '#F3F1EC', bord: '#8C9196', encre: '#27323A' }, traits: { c: '#2F5A6B', eteinte: '#B9BABA', halo: 0 }, socle: { corps: '#D8D5CF', dessus: '#E3E1DC', rug: 0.34, lueur: 0.3 }, onde: '#FFFFFF',
+  batir(K) {
+    // Deux colonnes, quatre oliviers en pot : des volumes simples, tenus dans deux tons
+    mobilier(K, (M) => { for (const x of [-12.4, 12.4]) { M.add(geo.cyl(1, 1, 40), '#DAD7D0', { p: [x, 6.2, -7.6], s: [0.72, 12.4, 0.72], bas: 0.12 }); M.add(geo.boite(0.08), '#CBC8C0', { p: [x, 0.16, -7.6], s: [1.9, 0.32, 1.9] }); M.add(geo.boite(0.08), '#CBC8C0', { p: [x, 12.2, -7.6], s: [1.9, 0.4, 1.9] }); }
+      for (const [x, z, s] of [[-9.4, -8.7, 1], [9.4, -8.7, 1.08], [-15.2, -5.4, 0.9], [15.2, -5.4, 0.94]]) { M.add(geo.cyl(1, 0.8, 32), '#6D7378', { p: [x, 0.62 * s, z], s: [0.92 * s, 1.24 * s, 0.92 * s], bas: 0.3 }); M.add(geo.cyl(1, 1, 12), '#6E5A46', { p: [x, 2.3 * s, z], s: [0.09 * s, 2.4 * s, 0.09 * s] }); for (const [a, b, c, r] of [[0, 3.95, 0, 1.12], [-0.72, 3.5, 0.2, 0.74], [0.74, 3.62, 0.1, 0.8], [0.1, 4.6, -0.1, 0.72]]) M.add(geo.boule(28), r > 1 ? VERT : teinte(VERT, 0.04), { p: [x + a * s, b * s, z + c * s], s: r * s, bas: 0.4 }); } }, { rug: 0.7 });
+  },
+});

@@ -135,11 +135,19 @@ export const NOMS_DECORS = {
   planche: { nom: 'Planche à voile', phrase: 'Un lagon rose, des voiles multicolores et un dauphin jaloux.', c: '#FF5A8A' },
   voile: { nom: 'Voile au vieux port', phrase: 'Un voilier qui gîte, un phare et un goéland capitaine.', c: '#1F4E9E' },
   courseauto: { nom: 'Course automobile', phrase: 'Trois bolides, un arrêt au stand et le drapeau à damier.', c: '#E8303A' },
+  // Le rayon « Corporate ». sobre : ce lieu habille aussi l'écran, les téléphones, les sons et les gestes (voir style.js) ; clair : le texte posé dessus est sombre
+  conseil: { nom: 'Salle du conseil', phrase: 'Noyer, laiton et la ville au crépuscule', c: '#6A4730', sobre: true },
+  atrium: { nom: 'Atrium', phrase: 'Pierre claire, arches et lumière du jour', c: '#8C9196', sobre: true, clair: true },
+  horizon: { nom: 'Dernier étage', phrase: 'Les lumières de la ville, la nuit', c: '#1B3850', sobre: true },
+  studioblanc: { nom: 'Studio blanc', phrase: 'Un fond sans fin, trois volumes, rien d’autre', c: '#5E8288', sobre: true, clair: true },
+  mineral: { nom: 'Jardin minéral', phrase: 'Terre battue, sable ratissé et pierres', c: '#A98A6B', sobre: true, clair: true },
+  auditorium: { nom: 'Auditorium', phrase: 'Une scène de conférence et son écran géant', c: '#2E6F86', sobre: true },
 };
 export const LIEUX = Object.keys(NOMS_DECORS);
 // Les catégories de la fenêtre de choix, dans l’ordre où elles s’affichent. Un lieu peut en avoir plusieurs : avec « Tous les décors », il se range dans la première.
 // mots : ce qu’on peut aussi taper dans la recherche. Un lieu qui n’existe pas (encore) est simplement ignoré.
 export const CATEGORIES = [
+  { id: 'corporate', nom: 'Corporate', c: '#2C3A44', mots: 'entreprise sobre premium réunion séminaire formation équipe client professionnel bureau élégant', lieux: 'conseil atrium horizon studioblanc mineral auditorium' },
   { id: 'belgique', nom: 'Belgitude', c: '#F2B51D', mots: 'belgique belge bruxelles wallonie flandre', lieux: 'friterie bar plage salon absurdie' },
   { id: 'primaire', nom: 'Classes primaires', c: '#2F9E6B', mots: 'école primaire maternelle classe cours', lieux: 'classe ecriture francais anglais neerlandais allemand espagnol latin maths physique chimie biologie geographie histoire scienceseco economie sociologie psychologie philosophie morale religion musique arts medias informatique ia video audio' },
   { id: 'secondaire', nom: 'Classes secondaires', c: '#2F6FD8', mots: 'école secondaire athénée collège lycée classe cours ado', lieux: 'secondaire sec_francais sec_anglais sec_neerlandais sec_allemand sec_espagnol sec_latin sec_maths sec_sciences sec_physique sec_chimie sec_biologie sec_geographie sec_histoire sec_scienceseco sec_economie sec_sociologie sec_psychologie sec_philosophie sec_morale sec_religion sec_musique sec_arts sec_medias sec_informatique sec_ia sec_technologie sec_video sec_audio' },
@@ -189,6 +197,7 @@ export const MOTS_CLES = {
   bibliotheque: 'livre lecture littérature écrivain',
   gala: 'tapis rouge star oscar festival',
   concert: 'musique chanson scène rock',
+  conseil: 'bois table direction comité soir', atrium: 'marbre hall pierre lumière', horizon: 'nuit ville verre tour skyline', studioblanc: 'minimal épuré blanc photo', mineral: 'zen sable calme japonais nature', auditorium: 'conférence keynote scène écran présentation',
   classe: 'école tableau cahier général',
   ecriture: 'écrire lettre alphabet cursive cahier',
   scienceseco: 'argent offre demande',

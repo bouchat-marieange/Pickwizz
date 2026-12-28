@@ -125,9 +125,21 @@ Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moon
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec 134 lieux, rangés en douze catégories : Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec 140 lieux, rangés en treize catégories : Corporate, Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
 
 Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
+
+## Style corporate
+
+Pour une réunion, une formation ou un événement, le bouton « Style du jeu » (la palette, à l'accueil, ou « Préparer » au salon) bascule tout le jeu en version sobre. Le bouton ramène au style festif de la même façon, et le jeu retient le dernier choix.
+
+- **Six lieux** : salle du conseil, atrium, dernier étage la nuit, studio blanc, jardin minéral, auditorium. Choisir l'un d'eux dans « Décor » suffit aussi à changer de style.
+- **36 pièces sans visage**, en cinq packs : pions de jeu, pièces d'échecs, formes pures, silhouettes, emblèmes. Sur son GSM, chaque personne choisit la forme, puis la matière et la teinte parmi 53 finitions : laque, bois, verre transparent, verre dépoli, métal, métaux précieux, pierre.
+- **Des gestes posés** : les pièces se soulèvent, glissent et se reposent. Une mauvaise réponse descend, la bonne se lève. Ni confettis pendant le jeu, ni super moods : six réactions au trait à la place.
+- **Des sons feutrés** : quelques notes de vibraphone, le bruit de la pièce posée selon sa matière, et une musique propre à chaque lieu (jazz, piano, guitare classique, Bach). La musique choisie en style corporate est retenue à part de celle du style festif.
+- **Un texte au vouvoiement** sur les GSM, et des mots de salle de réunion plutôt que de cirque.
+
+Les pions existent aussi dans le style festif : ils sont au bout du panneau « Personnages ».
 
 ## Écrire ou modifier un questionnaire
 
@@ -264,7 +276,8 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/moods.js` : les émotions et leurs objets
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
-- `js/decors/` : les 134 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
+- `js/decors/` : les 140 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
+- `js/style.js` et `css/sobre.css` : le style corporate, qui suit le décor ; `js/decors/sobre.js` : la boîte à outils de ses lieux ; `js/avatar/pions.js` : pièces, matières et gestes ; `js/packs/finitions.js` : les 53 finitions
 - `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
 - `js/medias.js` : images, vidéos et sons d'illustration, caches et rideau
 - `js/bibliotheque.js` : recherche, filtres et fiches des quiz ; `js/identite.js` : thèmes, niveaux et âges ; `js/affiche.js` et `js/vedette.js` : l'affiche et sa vedette

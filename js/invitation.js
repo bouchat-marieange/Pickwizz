@@ -1,21 +1,22 @@
 // Inviter des amis à jouer chacun chez soi : un lien et un code à envoyer, puis ce que leurs écrans demandent pendant la partie.
+import { enSobre, selon } from './style.js';
 import { h, ico, bouton, feuillet } from './ui.js';
 import { youtube } from './partie.js';
 import { adresse, titreDe } from './fiches/rendu.js';
 import { plein, blocNu } from './fiches/modele.js';
 
 // ================= le message =================
-export const message = (lien, code, court) => `Viens jouer avec moi sur Pickwizz !\nOuvre ce lien : ${lien}\nOu va sur ${court} et tape le code ${code}.`;
-export const envois = (lien, code, court) => { const m = encodeURIComponent(message(lien, code, court)); return { whatsapp: `https://wa.me/?text=${m}`, courriel: `mailto:?subject=${encodeURIComponent('Une partie de Pickwizz ?')}&body=${m}`, sms: `sms:?&body=${m}` }; };
+export const message = (lien, code, court) => (enSobre() ? `Bonjour,\nVous êtes invité·e à une partie de quiz en ligne.\nOuvrez ce lien : ${lien}\nOu rendez-vous sur ${court} et saisissez le code ${code}.` : `Viens jouer avec moi sur Pickwizz !\nOuvre ce lien : ${lien}\nOu va sur ${court} et tape le code ${code}.`);
+export const envois = (lien, code, court) => { const m = encodeURIComponent(message(lien, code, court)); return { whatsapp: `https://wa.me/?text=${m}`, courriel: `mailto:?subject=${encodeURIComponent(selon('Une partie de Pickwizz ?', 'Invitation à un quiz en ligne'))}&body=${m}`, sms: `sms:?&body=${m}` }; };
 // Le bouton dit lui-même que c'est copié : un avis passerait derrière la fenêtre
 async function copier(e, texte) { const b = e.currentTarget, s = b.querySelector('span:last-child'), avant = s.textContent; try { await navigator.clipboard.writeText(texte); } catch { const z = h('textarea', { style: { position: 'fixed', opacity: 0 } }); z.value = texte; b.closest('dialog').append(z); z.select(); document.execCommand('copy'); z.remove(); } s.textContent = 'Copié !'; b.classList.add('copie'); clearTimeout(b.m); b.m = setTimeout(() => { s.textContent = b.dit || avant; b.classList.remove('copie'); }, 2200); b.dit ||= avant; }
 export function panneauInvitation({ lien, code, court, local = false }) {
   const E = envois(lien, code, court), m = message(lien, code, court), tel = matchMedia('(pointer: coarse)').matches, vers = (t, i, url, page) => h('a.btn.papier', { href: url, ...(page && { target: '_blank', rel: 'noopener' }) }, ico(i), h('span', {}, t));
   const partager = navigator.share && bouton('Partager…', () => navigator.share({ title: 'Pickwizz', text: m }).catch(() => {}), { icone: 'envoyer', classe: 'papier' });
-  return feuillet('Inviter des amis', [
+  return feuillet(selon('Inviter des amis', 'Partager le lien'), [
     h('div.invite-code', {}, h('span', {}, 'Le code de la partie'), h('b.code', { 'aria-label': [...code].join(' ') }, code), bouton('Copier l’invitation', (e) => copier(e, m), { icone: 'dupliquer', classe: 'grand', son: null })),
     h('div.invite-envois', {}, vers('WhatsApp', 'bulle', E.whatsapp, true), vers('E-mail', 'lettre', E.courriel), tel && vers('SMS', 'gsm', E.sms), partager, bouton('Le lien seul', (e) => copier(e, lien), { icone: 'lien', classe: 'papier' })),
-    h('ul.invite-aide', {}, h('li', {}, 'Le lien contient déjà le code : il suffit de l’ouvrir et de choisir un personnage. Pas de compte, pas d’application.'), h('li', {}, 'Chez eux, les images, les extraits, les fiches et le classement s’affichent sur leur propre écran.'), h('li', {}, 'Garde cette page ouverte jusqu’au podium : c’est elle qui mène la partie. Pour t’entendre avec eux, lancez un appel à côté.')),
+    h('ul.invite-aide', {}, h('li', {}, 'Le lien contient déjà le code : il suffit de l’ouvrir et de choisir un personnage ou un pion. Pas de compte, pas d’application.'), h('li', {}, 'Chez eux, les images, les extraits, les fiches et le classement s’affichent sur leur propre écran.'), h('li', {}, 'Garde cette page ouverte jusqu’au podium : c’est elle qui mène la partie. Pour t’entendre avec eux, lancez un appel à côté.')),
     local && h('p.aide', {}, 'Cette partie est en mode local : le lien ne marche que dans ce navigateur.')], { classe: 'invite' });
 }
 

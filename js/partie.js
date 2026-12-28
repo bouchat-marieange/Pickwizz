@@ -4,6 +4,7 @@ import { identite } from './identite.js';
 import { valider, simple, hasard, PERSONNAGES, EMPLACEMENTS } from './avatar/catalogue.js';
 import { TENUES_LIEU } from './packs/tenues-lieu.js';
 import { MOODS, SUPERS } from './moods.js';
+import { estSobre, PACKS_SOBRES } from './style.js';
 import { DE_BASE, TOUS, pack, famille, membres, detaillable } from './packs/charger.js';
 import { nettoyerFiche, nettoyerLibres, dureeLecture, plein } from './fiches/modele.js';
 
@@ -45,7 +46,8 @@ export const PACKS_DEPART = [...DE_BASE, 'humain'];
 // Dans ces lieux, on ne croise que des humains : les packs du lieu, puis ceux du quiz qui ne comptent aucun animal ni monstre
 export const DU_LIEU = { cinema: [], bibliotheque: ['ecrivains', 'lettres'] };
 const GENS = ['genies', 'ecrivains', 'lettres', 'humain'];
-export const packsDuLieu = (packs, lieu) => (Object.hasOwn(DU_LIEU, lieu ?? '') ? [...new Set([...DU_LIEU[lieu], ...packs.filter((k) => GENS.includes(k)), 'humain'])] : packs);
+// Un lieu sobre se joue avec des pions : ceux que le quiz a déjà choisis, sinon les cinq collections
+export const packsDuLieu = (packs, lieu) => (estSobre(lieu) ? ((l) => (l.length ? l : [...PACKS_SOBRES]))(packs.filter((k) => PACKS_SOBRES.includes(k))) : Object.hasOwn(DU_LIEU, lieu ?? '') ? [...new Set([...DU_LIEU[lieu], ...packs.filter((k) => GENS.includes(k)), 'humain'])] : packs);
 export const QUAND = { defi: 'À chaque question', manche: 'Au podium', deux: 'Les deux' };
 export const GAGNANTS = { meilleur: 'La meilleure réponse', trois: 'Les trois meilleures', justes: 'Toutes les bonnes réponses' };
 const estAccessoire = (x) => /^[a-z]+:[a-z0-9]+$/i.test(x) && EMPLACEMENTS.some((e) => x.startsWith(`${e.id}:`));
@@ -116,10 +118,11 @@ export class Partie {
   // Les petits gestes partagent la même pause que les moods
   souffle(pid) { const j = this.joueurs.get(pid), t = this.t(); if (!j || this.gel || t - (j.mood ?? -1e9) < REPOS_MOOD) return false; j.mood = t; return true; }
   // Un super mood se gagne : le défi vient d'être relevé, ou il l'avait été lors d'une autre partie
-  aSuper(j, q) { return this.reglages.supers !== false && Object.hasOwn(SUPERS, q) && j.acquis.has(`mood:${q}`); }
+  get supers() { return this.reglages.supers !== false && !estSobre(this.lieu); } // pas de cabrioles dans une salle de réunion
+  aSuper(j, q) { return this.supers && Object.hasOwn(SUPERS, q) && j.acquis.has(`mood:${q}`); }
   fort(pid) { const j = this.joueurs.get(pid); return !!j && j.score > 0 && (j.rang === 1 || (this.phase === 'resultat' && j.part === 1)); } // la masse du barbare n'obéit qu'à qui vient de gagner
   defier(fin = false) {
-    if (this.reglages.supers === false) return; const L = [...this.joueurs.values()], c = { q: this.q, fin, n: L.length, duree: this.duree * 1000, justes: L.filter((j) => j.part === 1).sort((a, b) => a.delai - b.delai) };
+    if (!this.supers) return; const L = [...this.joueurs.values()], c = { q: this.q, fin, n: L.length, duree: this.duree * 1000, justes: L.filter((j) => j.part === 1).sort((a, b) => a.delai - b.delai) };
     // Une seule récompense par question : les autres défis réussis attendent leur tour, et tout ce qui reste tombe à la fin
     for (const j of L) {
       if (!fin && !j.rep) continue; for (const [id, s] of Object.entries(SUPERS)) if (!j.acquis.has(`mood:${id}`) && !j.promis.includes(id) && s.defi.si(j, c)) j.promis.push(id);
@@ -237,7 +240,7 @@ export class Partie {
   // ---------- ce que chaque GSM a le droit de savoir ----------
   vue(pid) {
     const j = this.joueurs.get(pid); if (!j) return { phase: this.exclus.has(pid) ? 'exclu' : 'dehors', titre: this.quiz.titre };
-    const v = { phase: this.phase, nom: j.nom, avatar: j.tenue || j.avatar, score: j.score, ...(j.gagne.length && { gagne: j.gagne }), titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length, moods: this.moodsOuverts, gel: !!this.gel, supers: this.reglages.supers !== false, fort: this.fort(pid) };
+    const v = { phase: this.phase, nom: j.nom, avatar: j.tenue || j.avatar, score: j.score, ...(j.gagne.length && { gagne: j.gagne }), titre: this.quiz.titre, i: this.i, n: this.quiz.questions.length, moods: this.moodsOuverts, gel: !!this.gel, supers: this.supers, fort: this.fort(pid) };
     if (this.phase === 'salon') return v; const q = this.q;
     const ill = q.image ? 'image' : q.video ? (q.video.son ? 'son' : 'video') : ''; if (this.phase === 'intro') return { ...v, texte: q.texte, type: q.type, x: q.x, ill };
     if (this.phase === 'question') return { ...v, texte: q.texte, type: q.type, x: q.x, choix: this.ordre.map((k) => q.choix[k]), reste: this.reste(), duree: this.duree, pause: !!(this.pause || this.gel), extrait: this.extrait, son: !!q.video?.son, ill, lu: !!this.lu, repondu: j.rep ? j.rep.map((k) => this.ordre.indexOf(k)) : null, envoi: j.envoi || 0 };
