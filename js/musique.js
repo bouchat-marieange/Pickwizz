@@ -1,10 +1,11 @@
 // Les musiques d'ambiance : de vrais enregistrements sous licence libre, lus en direct depuis Wikimedia Commons.
-// Aucun fichier audio dans le projet. Les musiciens et les licences s'affichent dans le panneau « Son et musique ».
+// Cinq morceaux seulement sont dans le projet (dossier son/) : ils ont été composés pour les lieux nobles par outils/musiques.py. Les musiciens et les licences s'affichent dans le panneau « Son et musique ».
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons/';
 const nomDe = (f) => f.split('/')[2];
 // La version MP3 d'abord, lisible partout ; le fichier d'origine en secours.
-export const adresses = (f) => (f.endsWith('.mp3') ? [COMMONS + f] : [`${COMMONS}transcoded/${f}/${nomDe(f)}.mp3`, COMMONS + f]);
-export const fiche = (f) => 'https://commons.wikimedia.org/wiki/File:' + nomDe(f);
+const local = (f) => f.startsWith('son/');
+export const adresses = (f) => (local(f) ? [new URL('../' + f, import.meta.url).href] : f.endsWith('.mp3') ? [COMMONS + f] : [`${COMMONS}transcoded/${f}/${nomDe(f)}.mp3`, COMMONS + f]);
+export const fiche = (f) => (local(f) ? null : 'https://commons.wikimedia.org/wiki/File:' + nomDe(f));
 
 export const LICENCES = {
   dp: { nom: 'domaine public' },
@@ -12,6 +13,7 @@ export const LICENCES = {
   by3: { nom: 'CC BY 3.0', url: 'https://creativecommons.org/licenses/by/3.0/deed.fr' },
   by3us: { nom: 'CC BY 3.0 US', url: 'https://creativecommons.org/licenses/by/3.0/us/deed.fr' },
   by4: { nom: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/deed.fr' },
+  pw: { nom: 'libre, comme le jeu' },
 };
 
 // Un morceau : [fichier, titre, réglage du volume en dB, début en secondes (pour sauter un silence)].
@@ -56,6 +58,10 @@ export const PISTES = {
   meuse: {
     nom: 'Lever du jour sur la Meuse', style: 'Orchestre', ambiance: 'flûte, hautbois et cordes', qui: 'orchestre symphonique pour Musopen', oeuvre: 'Edvard Grieg, Peer Gynt', licence: 'dp',
     morceaux: [['1/1a/Musopen_-_Morning.ogg', 'Au matin', -2.1, 0]],
+  },
+  galeries: {
+    nom: 'Galeries Saint-Hubert', style: 'Piano, harpe et cordes', ambiance: 'feutrée, pour réfléchir à plusieurs', qui: 'composé pour Pickwizz', licence: 'pw',
+    morceaux: [['son/lin.mp3', 'Lin et travertin', 0, 0], ['son/ligne.mp3', 'Ligne claire', 0, 0], ['son/reflets.mp3', 'Reflets', 0, 0], ['son/cristal.mp3', 'Cristal', 0, 0], ['son/echappement.mp3', 'Échappement', 0, 0]],
   },
 };
 export const ORDRE = Object.keys(PISTES);

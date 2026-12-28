@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pickwizz</title>
-<meta name="description" content="Le quiz de classe en 3D : un grand écran, un GSM par joueur, plus de 400 personnages et 140 décors.">
+<meta name="description" content="Le quiz de classe en 3D : un grand écran, un GSM par joueur, plus de 400 personnages et 145 décors.">
 <meta property="og:title" content="Pickwizz, le quiz de classe en 3D">
-<meta property="og:description" content="Un grand écran, un GSM par joueur, plus de 400 personnages et 140 décors.">
+<meta property="og:description" content="Un grand écran, un GSM par joueur, plus de 400 personnages et 145 décors.">
 <meta property="og:image" content="https://bouchat-marieange.github.io/Pickwizz/img/partage.jpg">
 <meta property="og:locale" content="fr_BE">
 <meta name="theme-color" content="#141B4D">
@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/sobre.css">
 <script>
   // Le dernier décor choisi est sobre : la page s'ouvre tout de suite dans ce style, sans l'animation de fête (la liste suit js/decors-liste.js)
-  try { var d = new URLSearchParams(location.search).get('decor') || JSON.parse(localStorage.getItem('kwizz-reglages') || '{}').decor; if (['conseil', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'].indexOf(d) >= 0) document.documentElement.classList.add('sobre'); } catch (e) { /* navigation privée */ }
+  try { var d = new URLSearchParams(location.search).get('decor') || JSON.parse(localStorage.getItem('kwizz-reglages') || '{}').decor; if (['conseil', 'reunion', 'soiree', 'resultats', 'horlogerie', 'pavillon', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'].indexOf(d) >= 0) document.documentElement.classList.add('sobre'); } catch (e) { /* navigation privée */ }
 </script>
 <script type="importmap">
 {

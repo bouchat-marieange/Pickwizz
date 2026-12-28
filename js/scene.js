@@ -109,12 +109,13 @@ const VUES = { accueil: { l: 30, y: 2.7, e: 0.25, dx: 0.245, dy: 0.0 }, salon: {
 
 const souffler = () => new Promise((r) => setTimeout(r)); // on rend la main au navigateur
 
+const puceModeste = (r) => { try { const g = r.getContext(), x = g.getExtension('WEBGL_debug_renderer_info'); return !x || /Intel|SwiftShader|llvmpipe|Basic Render|Mali|Adreno|PowerVR/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)); } catch { return true; } };
 export class Piste {
   constructor(canvas, etiquettes, { surSon = () => {}, surBruit = null, ratio = 2, decor = 'chapiteau' } = {}) {
     this.canvas = canvas; this.zone = etiquettes; this.surSon = surSon; this.surBruit = surBruit; this.acteurs = new Map(); this.t = 0; this.minuteurs = []; this.k = 0;
-    this.rendu = creerRendu(canvas, { alpha: false, ratio }); this.ratio = Math.min(ratio, devicePixelRatio || 1);
+    this.rendu = creerRendu(canvas, { alpha: false, ratio }); this.ratio = this.ratioMax = Math.min(ratio, devicePixelRatio || 1); this.modeste = puceModeste(this.rendu);
     this.scene = new THREE.Scene(); this.scene.background = new THREE.Color(); this.scene.fog = new THREE.Fog('#141B4D', 34, 62);
-    this.soleil = eclairer(this.scene, this.rendu, { taille: 8.5, carte: 2048, env: 0.42, cle: 2.5, sol: '#C58A6A' }); this.soleil.position.set(5, 13, 9);
+    this.soleil = eclairer(this.scene, this.rendu, { taille: 8.5, carte: 2048, env: 0.42, cle: 2.5, sol: '#C58A6A' }); this.soleil.position.set(5, 13, 9); this.envBase = this.scene.environment;
     this.hemi = this.scene.children.find((x) => x.isHemisphereLight);
     this.cam = new THREE.PerspectiveCamera(FOV, 16 / 9, 0.5, 120);
     this.C = { l: new Ressort(24, 26, 9.5), x: new Ressort(0, 26, 9.5), y: new Ressort(1, 26, 9.5), z: new Ressort(0, 26, 9.5), e: new Ressort(0.36, 26, 9.5), a: new Ressort(0, 26, 9.5), dx: new Ressort(0.2, 26, 9.5), dy: new Ressort(0, 26, 9.5) }; this.balance = 0.05;
@@ -134,10 +135,12 @@ export class Piste {
   construire(id) { return new Lieu(id, { lent: calme(), surBruit: (n) => this.surBruit?.(n), titre: this.titre }); }
   installer(id, L = this.construire(id)) {
     const vieux = this.lieu; this.lieu = L; if (L.titre !== this.titre) L.annoncer(this.titre); this.scene.add(L.g); const D = L.D;
-    this.taches.material.map = this.ombresSol[D.sobre ? 1 : 0]; this.scene.background.set(D.brume[0]); this.scene.fog.color.set(D.brume[0]); this.scene.fog.near = D.brume[1]; this.scene.fog.far = D.brume[2]; this.soleil.color.set(D.lumiere.soleil[0]); this.hemi.groundColor.set(D.lumiere.sol); this.enseigne = L.enseigne; this.enseigne.visible = this.vueNom !== 'atelier';
+    this.taches.material.map = this.ombresSol[D.sobre ? 1 : 0]; this.scene.background.set(D.brume[0]); this.scene.fog.color.set(D.brume[0]); this.scene.fog.near = D.brume[1]; this.scene.fog.far = D.brume[2]; this.scene.environment = L.ambiance(this.rendu) || this.envBase; this.soleil.position.set(...(D.lumiere.pos || [5, 13, 9])); this.soleil.color.set(D.lumiere.soleil[0]); this.hemi.groundColor.set(D.lumiere.sol); this.enseigne = L.enseigne; this.enseigne.visible = this.vueNom !== 'atelier';
     this.tambours = this.tambours.filter((t) => { this.scene.remove(t.g); return !t.sort; }).map((t) => { const n = this.lieu.support({ x: t.x, r: t.r, h: t.h, c: t.c, marque: t.marque }); n.g.position.copy(t.g.position); this.scene.add(n.g); return Object.assign(t, { g: n.g, v: n, tf: undefined, tj: undefined }); });
-    vieux?.detruire(); this.compter?.(); return L;
+    if (!!L.miroir !== !!vieux?.miroir) this.doser(!!L.miroir); vieux?.detruire(); this.compter?.(); return L;
   }
+  // Un lieu noble calcule ses matières pixel par pixel. Sur une puce graphique d'entrée de gamme, on part d'une image un peu moins fine plutôt que de perdre les reflets
+  doser(noble) { const c = this.canvas, px = (c.clientWidth || innerWidth) * (c.clientHeight || innerHeight); this.ratio = noble && this.modeste ? Math.min(this.ratioMax, Math.max(0.7, Math.sqrt(1.3e6 / px))) : this.ratioMax; this.sansReflet = this.fige = false; this.palier = null; this.lentes = 0; this.moy = 16; this.repit = (this.t || 0) + 8; /* le temps que les matières se préparent */ this.sale = true; }
   get decor() { return this.vise || this.lieu.id; }
   get sobre() { return !!this.lieu?.D.sobre; }
   // Change de lieu à chaud. Le nouveau se prépare en coulisse (une toile par image, pour ne pas figer l'écran), puis un fondu très court cache l'échange.
@@ -186,7 +189,7 @@ export class Piste {
     const a = this.acteurs.get(id); if (!a) return; if (nom !== undefined && a.nom !== nom) { a.nom = nom; a.e.textContent = nom; } if (JSON.stringify(a.p.f) === JSON.stringify(fiche)) return;
     const p = this.refaire(a, fiche, this.niveau); p.faitsMode = new Set(); this.ombrer(a); p.def.etire.v = 0.6; p.def.choc(0.8); p.emettre('etoile', 6, { r: 0.8, v: 1.6 });
   }
-  ombrer() { this.soleil.castShadow = this.ombres !== false && this.acteurs.size <= 14; } // à partir de quinze, les taches au sol suffisent
+  ombrer() { this.soleil.castShadow = this.ombres !== false && this.acteurs.size <= (this.sobre ? 40 : 14); } // à partir de quinze, les taches au sol suffisent
   retirer(id) { const a = this.acteurs.get(id); if (!a) return; this.acteurs.delete(id); this.foule.oublier(a); a.e.remove(); a.p.emettre('fumee', 5); this.scene.remove(a.p.objet); a.p.detruire(); }
   vider() { [...this.acteurs.keys()].forEach((k) => this.retirer(k)); }
   poser(a) {
@@ -316,16 +319,18 @@ export class Piste {
       if (i < 120) this.taches.setMatrixAt(i++, M.compose(v.set(a.x, sol + (a.tambour ? a.tambour.g.position.y * (sol ? 1 : 0) : 0) + 0.03, a.z), Q, new THREE.Vector3(g, 1, g * 0.8)));
       if (noms) { v.set(a.x, a.y + (a.p.hauteur + 0.28) * a.s + a.p.racine.position.y * a.s, a.z).project(this.cam); const vu = !a.muet && (!foule || a.dit > t) && a.p.objet.visible && a.y > -0.4 && Math.abs(v.x) < 1.05; const ou = vu ? `translate(-50%,-100%) translate(${((v.x + 1) / 2) * W}px,${((1 - v.y) / 2) * H}px) scale(${borne(0.62 + a.s * 0.36, 0.7, 1.15)})` : 'translate(-200vw,0)'; if (ou !== a.ou) { a.ou = a.e.style.transform = ou; a.e.style.zIndex = Math.round((a.z + 12) * 10); } }
     }
-    this.taches.count = i; this.taches.instanceMatrix.needsUpdate = true; this.foule.image(dt); this.rendu.render(this.scene, this.cam);
+    this.taches.count = i; this.taches.instanceMatrix.needsUpdate = true; this.foule.image(dt); this.refleter(t, W, H, lent); this.rendu.render(this.scene, this.cam);
     if (vrai < 400 && !document.hidden) { this.moy += (vrai - this.moy) * 0.03; this.alleger(vrai); }
   }
+  // Le sol d'un lieu noble : la salle vue de dessous, à demi-définition. Sous le voile d'une question, inutile
+  refleter(t, W, H, lent) { const M = this.lieu.miroir; if (!M) return; const oui = !this.sansReflet && !this.voile; M.u.uMirOn.value = oui ? 1 : 0; M.u.uMirT.value = t; if (!oui) return; const foule = this.acteurs.size > 24; if (M.fait && !lent && (this.unSurDeux = !this.unSurDeux)) return; M.fait = true; /* une image sur deux suffit : la vue bouge lentement, et le sol relit le reflet avec la matrice de l'image qui l'a produit. À plus de 24, le miroir ne garde que la salle */ M.rendre(this.rendu, this.scene, this.cam, [...this.lieu.sols, this.taches, ...(foule ? [...this.acteurs.values()].map((a) => a.p.objet) : [])], Math.min(900, W * this.ratio * 0.5), Math.min(506, H * this.ratio * 0.5)); }
   // Machine un peu juste : on allège par paliers, et on revient en arrière si le palier ne change rien
   // (certains navigateurs plafonnent simplement à 30 images par seconde).
   alleger(ms) {
-    if (this.fige || this.t < 5) return; this.lentes = this.moy > 36 || this.palier ? (this.lentes || 0) + ms : 0; if (this.lentes < 2600) return; this.lentes = 0; const n = this.acteurs.size;
+    if (this.fige || this.t < 5 || this.t < this.repit) return; this.lentes = this.moy > 36 || this.palier ? (this.lentes || 0) + ms : 0; if (this.lentes < 2600) return; this.lentes = 0; const n = this.acteurs.size;
     if (this.palier && this.moy > this.palier.moy * 0.92) { Object.assign(this, this.palier.avant); this.sale = true; this.ombrer(); this.palier = null; this.fige = true; return; }
-    this.palier = null; if (this.moy <= 36) return; const avant = { ombres: this.ombres, ratio: this.ratio };
-    if (this.ombres !== false && n <= 14) this.ombres = false; else if (this.ratio > 0.7) this.ratio = Math.max(0.7, this.ratio * 0.78); else { this.fige = true; return; }
+    this.palier = null; if (this.moy <= 36) return; const avant = { ombres: this.ombres, ratio: this.ratio, sansReflet: this.sansReflet };
+    if (this.lieu.miroir && this.ratio > 0.85) this.ratio = Math.max(0.78, this.ratio * 0.8); else if (this.lieu.miroir && !this.sansReflet) this.sansReflet = true; else if (this.ombres !== false && n <= 14) this.ombres = false; else if (this.ratio > 0.7) this.ratio = Math.max(0.7, this.ratio * 0.78); else { this.fige = true; return; }
     this.palier = { moy: this.moy, avant }; this.sale = true; this.ombrer();
   }
   cadrer(dt, t, lent) {

@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Banc d'essai des lieux</title><link rel="stylesheet" href="../css/commun.css"><link rel="stylesheet" href="../css/ecran.css"><script type="importmap">
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Banc d'essai des lieux</title><link rel="stylesheet" href="../css/commun.css"><link rel="stylesheet" href="../css/ecran.css"><link rel="stylesheet" href="../css/sobre.css"><script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
@@ -24,7 +24,7 @@ const { chargerPacks, pack } = await import('../js/packs/charger.js'), { habille
 const n = +(q.get('n') || 8), t0 = performance.now(), P = (window.P = new Piste(document.getElementById('piste'), document.getElementById('etiquettes'), { decor: q.get('decor') || 'chapiteau', surBruit: (b) => (window.bruits ||= []).push(b) })); window.montage = performance.now() - t0; window.R = REPONSES; window.DECORS = DECORS; window.vignetteDecor = vignetteDecor;
 const ids = K.length ? K.flatMap((k) => pack(k).ids) : Object.keys(PERSONNAGES); window.peupler = (n) => { P.vider(); for (let i = 0; i < n; i++) P.ajouter('j' + i, hasard(ids[(i * 7) % Math.min(36, ids.length)]), PERSONNAGES[ids[(i * 7) % Math.min(36, ids.length)]].nom, { entree: false }); }; peupler(n);
 P.vue(q.get('vue') || 'accueil', {}, true); P.ronde(undefined, { net: q.get('net') !== '0' }); if (q.get('noms')) P.noms(true); if (q.get('k')) P.chrono(+q.get('k'));
-window.avance = async (s, dt = 1 / 60) => { const r = P.rendu.render; P.rendu.render = () => {}; for (let t = 0; t < s; t += dt) P.image(dt, 16); P.rendu.render = r; P.image(0.0001, 16); await new Promise((f) => raf(() => raf(f))); };
+window.avance = async (s, dt = 1 / 60) => { const r = P.rendu.render; P.rendu.render = () => {}; for (let t = 0; t < s; t += dt) P.image(dt, 16); P.rendu.render = r; if (P.lieu.miroir) P.lieu.miroir.fait = false; /* le reflet se redessine aussi */ P.image(0.0001, 16); await new Promise((f) => raf(() => raf(f))); };
 // Répartit les joueurs sur les réponses : repartir([3, 8, 0, 1], 1) = trois A, huit B (la bonne), personne en C, un D
 window.repartir = (L, bonne = 1) => { let k = 0; const J = [...P.acteurs.keys()], G = L.map((m, i) => ({ ids: J.slice(k, (k += m)), bon: bonne === null ? null : i === bonne, c: teinteDe(REPONSES[i], i).c, marque: REPONSES[i].l })); P.verdict(G, J.slice(k)); };
 window.info = () => { const i = P.rendu.info; return `${i.render.calls} appels, ${i.render.triangles} triangles, ${P.moy.toFixed(1)} ms, ratio ${P.ratio}, ombres ${P.ombres}, ${i.memory.geometries} géométries, ${i.memory.textures} textures`; };

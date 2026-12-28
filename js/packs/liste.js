@@ -7,7 +7,7 @@ const L = (...a) => ({ ...P(...a), libre: true }); // déjà costumé, mais tout
 // Les rayons du panneau de choix, dans l’ordre ; les familles de base vont dans le premier
 export const GROUPES = ['Toujours prêts', 'Fêtes et vacances', 'Drôles et étranges', 'Histoires et légendes', 'Grandes figures', 'Par discipline', 'Corporate'];
 const SPORTS_LIEUX = 'football volley basket natation athletisme gymnastique tennis pingpong judo escrime boxe equitation aviron tiralarc hockey rugby cyclisme escalade ski patinage bowling billard snooker flechettes petanque kitesurf planche voile courseauto golf skatepark'.split(' ');
-const BUREAUX = ['conseil', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'];
+const BUREAUX = ['conseil', 'reunion', 'soiree', 'resultats', 'horlogerie', 'pavillon', 'atrium', 'horizon', 'studioblanc', 'mineral', 'auditorium'];
 export const PACKS = {
   // Les pions : ni visage ni vêtement. Leur couleur et leur matière se choisissent parmi les finitions (finitions.js). pions : l'interface les présente autrement.
   pions: { groupe: 'Corporate', pions: true, nom: 'Pions de jeu', phrase: 'Les formes tournées des plateaux classiques', c: '#1C5B69', decors: BUREAUX, persos: {

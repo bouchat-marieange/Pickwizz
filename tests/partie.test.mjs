@@ -72,9 +72,9 @@ test('chaque musique a son musicien, sa licence, une adresse sûre et un volume 
   const vus = new Set();
   for (const [id, P] of Object.entries(PISTES)) {
     assert.ok(P.nom && P.style && P.ambiance && P.qui, id); assert.ok(LICENCES[P.licence], `licence de ${id}`); assert.ok(P.morceaux.length, id);
-    for (const m of P.morceaux) { assert.equal(m.length, 4); assert.ok(!vus.has(m[0]), `en double : ${m[1]}`); vus.add(m[0]); assert.ok(gainDe(m) > 0.1 && gainDe(m) < 4, m[1]); assert.ok(m[3] >= 0 && m[3] < 20, m[1]); assert.ok(fiche(m[0]).startsWith('https://commons.wikimedia.org/wiki/File:')); }
+    for (const m of P.morceaux) { assert.equal(m.length, 4); assert.ok(!vus.has(m[0]), `en double : ${m[1]}`); vus.add(m[0]); assert.ok(gainDe(m) > 0.1 && gainDe(m) < 4, m[1]); assert.ok(m[3] >= 0 && m[3] < 20, m[1]); if (m[0].startsWith('son/')) assert.ok(existsSync(new URL('../' + m[0], import.meta.url)) && fiche(m[0]) === null && P.licence === 'pw', m[1]); else assert.ok(fiche(m[0]).startsWith('https://commons.wikimedia.org/wiki/File:')); }
   }
-  for (const f of [...vus, ...Object.values(BRUITS).map((b) => b.fichier)]) { assert.match(f, /^([0-9a-f])\/\1[0-9a-f]\/[^/]+\.(ogg|mp3|flac)$/); for (const u of adresses(f)) assert.ok(u.startsWith('https://upload.wikimedia.org/wikipedia/commons/') && !/\s/.test(u), u); assert.match(adresses(f)[0], /\.mp3$/); }
+  for (const f of [...vus, ...Object.values(BRUITS).map((b) => b.fichier)]) { if (f.startsWith('son/')) { assert.equal(adresses(f).length, 1); assert.ok(adresses(f)[0].endsWith('/' + f)); continue; } assert.match(f, /^([0-9a-f])\/\1[0-9a-f]\/[^/]+\.(ogg|mp3|flac)$/); for (const u of adresses(f)) assert.ok(u.startsWith('https://upload.wikimedia.org/wikipedia/commons/') && !/\s/.test(u), u); assert.match(adresses(f)[0], /\.mp3$/); }
   for (const b of Object.values(BRUITS)) assert.ok(b.qui && b.titre && LICENCES[b.licence]);
 });
 test('un joueur retiré ne revient pas quand la piste est fermée, les autres gardent leur place', () => {
@@ -126,8 +126,13 @@ test('illustrations : images, fichiers vidéo et liens YouTube reconnus', () => 
   for (const u of ['https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQ?t=3', 'https://www.youtube.com/watch?list=x&v=dQw4w9WgXcQ', 'youtube.com/shorts/dQw4w9WgXcQ']) assert.equal(youtube(u), 'dQw4w9WgXcQ', u); assert.equal(youtube('https://exemple.be/watch?v=dQw4w9WgXcQ'), null); assert.equal(youtube('https://exemple.be/?u=youtube.com/embed/dQw4w9WgXcQ'), null);
 });
 
-test('décors : cent quarante lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
-  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 140);
+test('lieux nobles : chacun ouvre sur le morceau composé pour lui, et le fichier est dans le projet', async () => {
+  const { LIEUX, NOMS_DECORS } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'), L = LIEUX.filter((id) => NOMS_DECORS[id].noble), premiers = L.map((id) => AMBIANCES[id].musiques.morceaux[0]);
+  assert.deepEqual([...L].sort(), ['horlogerie', 'pavillon', 'resultats', 'reunion', 'soiree']); assert.equal(new Set(premiers.map((m) => m[0])).size, 5); for (const id of L) assert.ok(NOMS_DECORS[id].sobre, id);
+  for (const m of premiers) { assert.ok(m[0].startsWith('son/') && m[5] === 'pw', m[1]); assert.ok(readFileSync(new URL('../' + m[0], import.meta.url)).length > 5e5, m[1]); assert.equal(fiche(m[0]), null); }
+});
+test('décors : cent quarante-cinq lieux, chacun avec son fichier, sa vignette, son fond sonore et ses musiques', async () => {
+  const { LIEUX, NOMS_DECORS, CATEGORIES } = await import('../js/decors-liste.js'), { AMBIANCES } = await import('../js/ambiances.js'); assert.equal(LIEUX.length, 145);
   const ranges = new Set(CATEGORIES.flatMap((c) => c.lieux)); assert.deepEqual(LIEUX.filter((id) => !ranges.has(id)), [], 'sans catégorie'); assert.deepEqual([...ranges].filter((id) => !LIEUX.includes(id)), [], 'catégorie sans lieu');
   for (const id of LIEUX) {
     assert.ok(NOMS_DECORS[id].nom && NOMS_DECORS[id].phrase, id); assert.ok(existsSync(new URL(`../js/decors/${id}.js`, import.meta.url)), `fichier ${id}`); assert.ok(existsSync(new URL(`../img/decors/${id}.webp`, import.meta.url)), `vignette ${id}`); const A = AMBIANCES[id]; assert.ok(A.musiques.morceaux.length >= 3, id);
@@ -180,7 +185,7 @@ test('bruits : chaque bruit appelé par un lieu existe, et chaque enregistrement
   for (const f of readdirSync('js/decors')) for (const m of readFileSync(`js/decors/${f}`, 'utf8').matchAll(/(?:parfois\(L, |gag\(L, |surBruit\?*\.?\()'([a-z_]+)'/g)) assert.ok(m[1] in LIEU, `${f} : ${m[1]}`);
 });
 test('style corporate : un lieu sobre habille le jeu, propose des pions et range les cabrioles', async () => {
-  const { estSobre, habiller, enSobre, selon, sobrement, teinteDe, DECORS_SOBRES, PACKS_SOBRES } = await import('../js/style.js'), { FINITIONS, MATIERES_PION } = await import('../js/packs/finitions.js'); assert.equal(DECORS_SOBRES.length, 6);
+  const { estSobre, habiller, enSobre, selon, sobrement, teinteDe, DECORS_SOBRES, PACKS_SOBRES } = await import('../js/style.js'), { FINITIONS, MATIERES_PION } = await import('../js/packs/finitions.js'); assert.equal(DECORS_SOBRES.length, 11);
   assert.ok(estSobre('conseil') && !estSobre('chapiteau') && !estSobre(null) && !estSobre('constructor')); const page = readFileSync('index.html', 'utf8'); for (const d of DECORS_SOBRES) assert.ok(page.includes(`'${d}'`), `index.html ne connaît pas ${d}`);
   assert.deepEqual(packsDuLieu(PACKS_DEPART, 'atrium'), PACKS_SOBRES); assert.deepEqual(packsDuLieu(['mer', 'echecs'], 'atrium'), ['echecs']); // un choix de pions déjà fait est gardé
   for (const k of PACKS_SOBRES) for (const p of pack(k).ids) { assert.ok(existsSync(new URL(`../img/persos/${p}.webp`, import.meta.url)), `portrait ${p}`); const x = PACKS[k].persos[p]; assert.ok(x.nom && x.espece && x.trait && x.mot, p); }
@@ -190,7 +195,7 @@ test('style corporate : un lieu sobre habille le jeu, propose des pions et range
 });
 test('décors : la recherche ne craint ni les accents ni les majuscules', async () => {
   const { chercher } = await import('../js/decors-choix.js'), trouve = (t) => chercher(t);
-  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 140); assert.ok(trouve('entreprise').includes('conseil')); assert.ok(trouve('sobre').length >= 6);
+  assert.equal(trouve('géographie')[0], 'geographie'); assert.deepEqual(trouve('GEOGRAPHIE'), trouve('géographie')); assert.ok(trouve('foot').includes('football')); assert.ok(trouve('mer').includes('plage')); assert.ok(trouve('château').includes('chateau')); assert.deepEqual(trouve('xylophonie'), []); assert.equal(trouve('  ').length, 145); assert.ok(trouve('entreprise').includes('conseil')); assert.ok(trouve('sobre').length >= 11);
 });
 test('extraits à écouter, anecdote et crédit : gardés et bornés', () => {
   const lire = (x) => verifierQuiz({ questions: [{ texte: 'Un ?', choix: ['a', 'b'], bonnes: [0], ...x }] }).quiz.questions[0];

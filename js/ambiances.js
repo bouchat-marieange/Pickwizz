@@ -1,5 +1,5 @@
 // L’ambiance sonore de chaque décor : un fond qui tourne en boucle, et des musiques qui vont avec le lieu.
-// Tout vient de Wikimedia Commons, sous licence libre ; f se lit avec adresses(f) et fiche(f) de musique.js, l est une clé de LICENCES.
+// Presque tout vient de Wikimedia Commons, sous licence libre (les airs en son/… sont composés pour le jeu) ; f se lit avec adresses(f) et fiche(f) de musique.js, l est une clé de LICENCES.
 // fond : à lire en boucle entre debut et fin (secondes), avec un fondu enchaîné d’environ 2 s pour ne pas entendre la couture.
 // fond2 (facultatif) : une petite touche à relancer de temps en temps (toutes les 30 à 60 s), avec des fondus, pas en boucle serrée.
 // db : amène le fond vers -34 dB RMS et fond2 vers -38 ; un peu moins quand des crépitements ou des vagues ressortent.
@@ -39,6 +39,11 @@ const FONDS = {
   cafe: { f: '5/54/Cafe_ambiance.ogg', titre: 'Cafe ambiance', qui: 'Marble Toast', l: 'cc0', db: -13, debut: 2, fin: 60 },
 };
 const AIRS = {
+lin: ['son/lin.mp3', 'Lin et travertin', 0, 0, 'composé pour Pickwizz', 'pw'],
+cristal: ['son/cristal.mp3', 'Cristal', 0, 0, 'composé pour Pickwizz', 'pw'],
+ligne: ['son/ligne.mp3', 'Ligne claire', 0, 0, 'composé pour Pickwizz', 'pw'],
+echappement: ['son/echappement.mp3', 'Échappement', 0, 0, 'composé pour Pickwizz', 'pw'],
+reflets: ['son/reflets.mp3', 'Reflets', 0, 0, 'composé pour Pickwizz', 'pw'],
   carefree: ['f/f5/Carefree_%28ISRC_USUAN1400037%29.mp3', 'Carefree', 0.4, 0, 'Kevin MacLeod', 'by3'],
   studyAndRelax: ['9/9c/Study_And_Relax_by_Kevin_MacLeod.ogg', 'Study and Relax', -0.4, 0, 'Kevin MacLeod', 'by4'],
   n12Mornings: ['4/47/Jason_Shaw_-_12_MORNINGS.ogg', '12 Mornings', -8.4, 0, 'Jason Shaw', 'by3us'],
@@ -615,6 +620,11 @@ export const AMBIANCES = {
   studioblanc: { fond: FONDS.etude, musiques: { morceaux: [AIRS.september, AIRS.behindYourWindow, AIRS.april, AIRS.sunset] } },
   mineral: { fond: FONDS.eau, musiques: { morceaux: [AIRS.gymnopedie1, AIRS.riverMeditation, AIRS.gymnopedie3, AIRS.acousticMeditation] } },
   auditorium: { fond: FONDS.etude, musiques: { morceaux: [AIRS.daysGoneBy, AIRS.newWorld, AIRS.september, AIRS.studyAndRelax] } },
+  reunion: { fond: FONDS.etude, musiques: { morceaux: [AIRS.lin, AIRS.september, AIRS.aria, AIRS.april] } },
+  soiree: { fond: FONDS.etude, musiques: { morceaux: [AIRS.cristal, AIRS.lobbyTime, AIRS.nightOnDocks, AIRS.bossaAntigua] } },
+  resultats: { fond: FONDS.etude, musiques: { morceaux: [AIRS.ligne, AIRS.newWorld, AIRS.daysGoneBy, AIRS.lin] } },
+  horlogerie: { fond: FONDS.etude, musiques: { morceaux: [AIRS.echappement, AIRS.debussyDanseSacree, AIRS.variation13, AIRS.reflets] } },
+  pavillon: { fond: FONDS.eau, musiques: { morceaux: [AIRS.reflets, AIRS.riverMeditation, AIRS.gymnopedie1, AIRS.acousticMeditation] } },
   galerie: { fond: FONDS.galerie, musiques: { morceaux: [AIRS.bossaAntigua, AIRS.misterExposition, AIRS.casaBossaNova, AIRS.gymnopedie3] } },
   museeart: { fond: FONDS.pas, musiques: { morceaux: [AIRS.debussyClairLune, AIRS.haendelSarabandeLaccordeon, AIRS.schumannReverie, AIRS.aria] } },
   museenature: { fond: FONDS.oiseaux, musiques: { morceaux: [AIRS.spyGlass, AIRS.amazingPlan, AIRS.pachelbelCanon, AIRS.crescentMoon] } },

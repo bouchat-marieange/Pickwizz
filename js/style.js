@@ -5,7 +5,7 @@ export const DECORS_SOBRES = Object.keys(NOMS_DECORS).filter(estSobre), PACKS_SO
 let sobre = false; const abonnes = new Set(); export const surStyle = (f) => { abonnes.add(f); f(sobre); return () => abonnes.delete(f); };
 export const enSobre = () => sobre;
 export function habiller(id) {
-  const oui = estSobre(id), change = oui !== sobre; sobre = oui; if (globalThis.document?.documentElement?.classList) { document.documentElement.classList.toggle('sobre', oui); document.documentElement.classList.toggle('decor-clair', oui && NOMS_DECORS[id].clair === true); const m = document.querySelector?.('meta[name=theme-color]'); if (m) m.content = oui ? '#10181D' : '#141B4D'; }
+  const oui = estSobre(id), change = oui !== sobre; sobre = oui; if (globalThis.document?.documentElement?.classList) { document.documentElement.classList.toggle('sobre', oui); document.documentElement.classList.toggle('decor-clair', oui && NOMS_DECORS[id].clair === true); document.documentElement.classList.toggle('decor-noble', oui && NOMS_DECORS[id].noble === true); const m = document.querySelector?.('meta[name=theme-color]'); if (m) m.content = oui ? '#10181D' : '#141B4D'; }
   if (change) abonnes.forEach((f) => f(oui)); return oui;
 }
 // Les mots du jeu : ceux de la piste, ou ceux d'une salle de réunion

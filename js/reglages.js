@@ -6,8 +6,8 @@ import { AMBIANCES } from './ambiances.js';
 import { CRIS, BRUITAGES } from './cris.js';
 import { NOMS_DECORS } from './decors-liste.js';
 
-const lien = (url, t) => h('a', { href: url, target: '_blank', rel: 'noopener' }, t), licence = (l) => (LICENCES[l].url ? lien(LICENCES[l].url, LICENCES[l].nom) : LICENCES[l].nom);
-const credits = () => h('details.credits', {}, h('summary', {}, 'Musiciens et licences'), h('p', {}, 'De vrais enregistrements, lus depuis Wikimedia Commons. Le jeu les enchaîne en fondu et les accélère un peu en fin de chrono.'),
+const lien = (url, t) => !url ? t : h('a', { href: url, target: '_blank', rel: 'noopener' }, t), licence = (l) => (LICENCES[l].url ? lien(LICENCES[l].url, LICENCES[l].nom) : LICENCES[l].nom);
+const credits = () => h('details.credits', {}, h('summary', {}, 'Musiciens et licences'), h('p', {}, 'De vrais enregistrements, lus depuis Wikimedia Commons, et cinq morceaux composés pour le jeu. Le jeu les enchaîne en fondu et les accélère un peu en fin de chrono.'),
   h('ul', {}, Object.values(PISTES).map((p) => h('li', {}, h('b', {}, p.nom), ' : ', p.qui, p.oeuvre && ` (${p.oeuvre})`, ', ', p.morceaux.flatMap((m, i) => [i ? ', ' : '', lien(fiche(m[0]), m[1])]), ', ', licence(p.licence), '.')),
     h('li', {}, h('b', {}, 'Tension'), ' : ', Object.values(BRUITS).flatMap((b, i) => [i ? ', ' : '', lien(fiche(b.fichier), b.titre), ` par ${b.qui}, `, licence(b.licence)]), '.')));
 // Les décors, puis les cris et bruitages : chaque enregistrement une seule fois

@@ -2,6 +2,7 @@
 // scene.js s'occupe des avatars et de la caméra ; ici : la liste des lieux déjà chargés, et la machine qui en monte un.
 import { THREE, jeter, N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet, PI, TAU, S, C, abs, min, floor, hypot, borne, lerp, R_FOND, L_FOND, H_FOND, teinte, voile, Pinceau, tour, Kit } from './decors/outils.js';
 import { NOMS_DECORS } from './decors-liste.js';
+import { Miroir } from './decors/miroir.js';
 
 export { N_AMPOULES, RAYON, H_SUPPORT, trajetCrochet };
 export const DECORS = {}; // rempli par chargerDecor
@@ -22,12 +23,15 @@ export class Lieu {
     // le cyclorama : on voit le cylindre de l'intérieur, donc l'image est retournée
     const l = L_FOND / R_FOND, fg = new THREE.CylinderGeometry(R_FOND, R_FOND, H_FOND, 96, 1, true, PI - l / 2, l), uv = fg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
     this.fond = K.maille(fg, new THREE.MeshBasicMaterial({ map: K.toile(L_FOND, H_FOND, 4096 / L_FOND, (P) => D.fond(P)), side: THREE.BackSide, fog: false, toneMapped: false }), { p: [0, H_FOND / 2, 0] });
-    const disque = (r, px, f, y, rug) => { const map = K.toile(2 * r, 2 * r, px / (2 * r), f, { sens: 1 }), m = K.maille(new THREE.CircleGeometry(r, 72), rug ? new THREE.MeshStandardMaterial({ map, roughness: rug }) : new THREE.MeshLambertMaterial({ map }), { p: [0, y, 0], r: [-PI / 2, 0, 0] }); m.receiveShadow = true; return m; };
-    disque(R_FOND, 2048, (P) => { D.sol(P); P.rond(0, 0, R_FOND, ['r', voile(D.brume[0], 0), [0.74, voile(D.brume[0], 0)], voile(D.brume[0], D.lisiere ?? 0.75)]); P.ombre(0, 0.15, 7.9, D.sobre ? 0.3 : 0.5); }, -0.02, D.poli?.sol); disque(6.05, D.sobre ? 2048 : 1024, (P) => D.piste(P), 0, D.poli?.piste); // poli : un sol qui prend la lumière
+    this.sols = []; this.miroir = D.miroir ? new Miroir() : null; const disque = (r, px, f, y, rug, mir, taille) => { const map = K.toile(2 * r, 2 * r, px / (2 * r), f, { sens: 1 });
+      // taille : une vraie matière (marbre, bois…) fait le sol ; la peinture ne pose plus dessus que des joints et des ombres
+      if (taille) { const b = taille(K); if (mir) this.miroir.equiper(b, mir); const q = K.maille(new THREE.CircleGeometry(r, 96), b, { p: [0, y, 0], r: [-PI / 2, 0, 0] }); q.receiveShadow = true; const v = K.maille(new THREE.CircleGeometry(r, 96), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false }), { p: [0, y + 0.004, 0], r: [-PI / 2, 0, 0] }); v.renderOrder = 1; this.sols.push(q, v); return q; }
+      const m = K.maille(new THREE.CircleGeometry(r, 72), mir ? this.miroir.equiper(new THREE.MeshStandardMaterial({ map, roughness: rug || 0.3 }), mir) : rug ? new THREE.MeshStandardMaterial({ map, roughness: rug }) : new THREE.MeshLambertMaterial({ map }), { p: [0, y, 0], r: [-PI / 2, 0, 0] }); m.receiveShadow = true; this.sols.push(m); return m; };
+    disque(R_FOND, 2048, (P) => { D.sol(P); P.rond(0, 0, R_FOND, ['r', voile(D.brume[0], 0), [0.74, voile(D.brume[0], 0)], voile(D.brume[0], D.lisiere ?? 0.75)]); P.ombre(0, 0.15, 7.9, D.sobre ? 0.3 : 0.5); }, -0.02, D.poli?.sol, D.miroir?.sol, D.taille?.sol); disque(6.05, D.sobre ? 2048 : 1024, (P) => D.piste(P), 0, D.poli?.piste, D.miroir?.piste, D.taille?.piste); // poli : un sol qui prend la lumière
     // banc de piste
     const B = D.banc, prof = B.profil || PROFIL_BANC, bg = tour(prof, 120), bp = bg.attributes.position, bu = bg.attributes.uv, S0 = [0]; prof.forEach((q, i) => i && S0.push(S0[i - 1] + hypot(q[0] - prof[i - 1][0], q[1] - prof[i - 1][1]))); const long = S0[S0.length - 1], np = prof.length;
     for (let i = 0; i < bp.count; i++) { const v = S0[i % np] / long; bu.setY(i, v); if (B.bosse) { const a = (floor(i / np) / 120) * TAU, [dr, dy] = B.bosse(a, v), r = hypot(bp.getX(i), bp.getZ(i)) + dr; bp.setXYZ(i, S(a) * r, bp.getY(i) + dy, C(a) * r); } } if (B.bosse) bg.computeVertexNormals();
-    const tl = (TAU * 6.9) / B.tuiles; this.banc = K.maille(bg, new THREE.MeshStandardMaterial({ map: K.toile(tl, long, min(150, 1024 / tl), (P, w, h) => B.peindre(P, w, h), { centre: false, repete: [B.tuiles, 1] }), roughness: B.rug ?? 0.36 }), { ombre: true }); this.banc.receiveShadow = true;
+    const tl = (TAU * 6.9) / B.tuiles; this.banc = K.maille(bg, new THREE.MeshStandardMaterial({ map: K.toile(tl, long, min(150, 1024 / tl), (P, w, h) => B.peindre(P, w, h), { centre: false, repete: [B.tuiles, 1] }), roughness: B.rug ?? 0.36, metalness: B.metal || 0 }), { ombre: true }); this.banc.receiveShadow = true;
     // les soixante lumières du chrono
     this.yAmpoule = (B.haut ?? 0.55) + (D.ampoule.y ?? 0.13); this.ampoules = new THREE.InstancedMesh(D.ampoule.g(), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), N_AMPOULES); this.ampoules.frustumCulled = false; K.g.add(this.ampoules);
     const pos = [], col = []; for (let i = 0; i < N_AMPOULES; i++) { const a = -PI / 2 + ((i + 0.5) / N_AMPOULES) * TAU; pos.push(C(a) * (RAYON + 0.2), this.yAmpoule + 0.03, S(a) * (RAYON + 0.2)); col.push(1, 1, 1); } const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
@@ -49,7 +53,9 @@ export class Lieu {
     return { g, get angle() { return p.angle; }, faux: (o) => p.faux?.(o), juste: (o) => p.juste?.(o), tic: (dt, t, o) => L.forEach((q) => q.tic?.(this.lent ? dt * 0.3 : dt, t, o)), detruire() { g.traverse((o) => { if (o.isInstancedMesh) o.dispose(); }); jeter(g); } };
   }
   celebrer(x, y, z, force = 1) { if (!this.lent) this.D.fete?.(this, x, y, z, force); }
-  detruire() { this.g.removeFromParent(); this.K.detruire(); this.tE = this.tB = null; }
+  // La lumière propre au lieu : ses panneaux lumineux se reflètent dans le métal, le verre et les sols
+  ambiance(rendu) { if (!this.D.studio) return null; if (!this.env) { const s = this.D.studio(), g = new THREE.PMREMGenerator(rendu); this.envR = g.fromScene(s, 0.02, 0.1, 100); this.env = this.envR.texture; g.dispose(); s.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); } return this.env; }
+  detruire() { this.miroir?.detruire(); this.envR?.dispose(); this.g.removeFromParent(); this.K.detruire(); this.tE = this.tB = null; }
 }
 
 // Vignette du panneau de choix : le même fond, le même sol et la même enseigne, peints en petit, sans monter la 3D.

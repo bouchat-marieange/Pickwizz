@@ -37,7 +37,7 @@ function tailler(id, faire, niveau) { const k = `${id}.${niveau}`; if (!taillees
 const TETE = /* glsl */ `varying vec3 vP; uniform highp sampler3D uGrain; uniform vec3 uA; uniform vec3 uB; uniform vec4 uQ; uniform float uReflet; vec4 gr(vec3 p) { return texture(uGrain, p); }`;
 const COULEUR = {
   bois: /* glsl */ `{ vec3 q = vP; q.xz = mat2(0.8, -0.6, 0.6, 0.8) * q.xz; float w = gr(vec3(q.x * 0.45, q.y * 0.15, q.z * 0.45) + 0.2).g;
-    float r = length(vec2(q.x + 0.2 * q.y + 0.85, q.z * 0.8 + 0.3)) * 8.5 + w * 2.4, a = fract(r), cerne = smoothstep(0.0, 0.74, a) * (1.0 - smoothstep(0.88, 1.0, a));
+    float r = length(vec2(q.x + uQ.x * q.y + 0.85, q.z * 0.8 + 0.3)) * 8.5 + w * 2.4, a = fract(r), cerne = smoothstep(0.0, 0.74, a) * (1.0 - smoothstep(0.88, 1.0, a));
     float fibre = gr(vec3(q.x * 3.3, q.y * 0.2, q.z * 3.3)).b, pore = smoothstep(0.62, 0.95, gr(vec3(q.x * 4.6, q.y * 0.3, q.z * 4.6)).r);
     diffuseColor.rgb = max(vec3(0.0), mix(uA, uB, clamp(cerne * 0.6 + (fibre - 0.5) * 0.5, 0.0, 1.0)) * (1.0 - 0.2 * pore)); }`,
   marbre: /* glsl */ `{ float n = gr(vP * 0.24).g, m = gr(vP * 0.55 + 0.3).g, c = gr(vP * 1.3).b - 0.5, v = 1.0 - abs(sin((vP.x * 1.3 + vP.y * 1.9 + vP.z * 0.9) * 2.7 + (n - 0.5) * 8.0 + (m - 0.5) * 2.2 + c * 0.4)), f = 1.0 - abs(sin((vP.y * 1.5 - vP.x * 1.7 + vP.z) * 3.4 + (m - 0.5) * 5.0 + c * 0.5));
@@ -61,24 +61,26 @@ const VERRE = /* glsl */ `
 const PIERRES = { carrare: ['marbre', 0.85, 6], marquina: ['marbre', 0.95, 22], guatemala: ['marbre', 0.62, 9], jade: ['marbre', 0.5, 2.6], bleue: ['granit', 0.5, 2.6], granit: ['granit', 1, 1.9], travertin: ['strates', 0.8, 0.35], onyx: ['strates', 0.9, 0], lapis: ['lapis', 1, 0] };
 const REGLAGES = {
   laque: () => ({ o: { roughness: 0.42, clearcoat: 0.55, clearcoatRoughness: 0.26 }, reflet: 1.1 }),
-  bois: () => ({ o: { roughness: 0.5, clearcoat: 0.28, clearcoatRoughness: 0.34 }, couleur: 'bois', reflet: 1 }),
+  bois: () => ({ o: { roughness: 0.5, clearcoat: 0.28, clearcoatRoughness: 0.34 }, couleur: 'bois', q: [0.2, 0, 0, 0], reflet: 1 }),
   verre: (F) => ({ o: { roughness: 0.03, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true }, verre: true, q: [0.06, F.clair ? 1.15 : 2.2, F.clair ? 0.42 : 0.86, 0.9], reflet: 1.5 }),
   depoli: () => ({ o: { roughness: 0.42, clearcoat: 0.2, clearcoatRoughness: 0.4, transparent: true }, verre: true, q: [0.62, 1.25, 0.88, 0.5], reflet: 1 }),
   metal: () => ({ o: { roughness: 0.3, metalness: 1 }, brosse: true, q: [0.24, 0, 0, 0], reflet: 1.9 }),
   precieux: () => ({ o: { roughness: 0.13, metalness: 1 }, reflet: 2.1 }),
-  pierre: (F) => { const [couleur, x, y] = PIERRES[F.id.split('-')[1]] || PIERRES.carrare; return { o: { roughness: couleur === 'strates' ? 0.42 : 0.26, clearcoat: 0.35, clearcoatRoughness: 0.16 }, couleur, q: [x, y, 0, 0], reflet: 1.2 }; },
+  pierre: (F) => { const [couleur, x, y] = PIERRES[F.id.split('-')[1]] || PIERRES[F.comme] || PIERRES.carrare; return { o: { roughness: couleur === 'strates' ? 0.42 : 0.26, clearcoat: 0.35, clearcoatRoughness: 0.16 }, couleur, q: [x, y, 0, 0], reflet: 1.2 }; },
 };
 const matieres = new Map();
-export function matiere(F, hd = true) {
-  const k = `${F.id}.${hd}`; if (matieres.has(k)) return matieres.get(k); const { o, couleur, brosse, verre, q = [0, 0, 0, 0], reflet = 1 } = REGLAGES[F.m](F), leger = !hd && !verre && !o.metalness;
-  if (leger) { delete o.clearcoat; delete o.clearcoatRoughness; } const m = new (leger || !o.clearcoat ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial)({ ...o, color: verre ? '#0A0C0E' : couleur ? '#FFFFFF' : F.a });
-  const u = { uGrain: { value: grain() }, uA: { value: new THREE.Color(F.a) }, uB: { value: new THREE.Color(F.b) }, uQ: { value: new THREE.Vector4(...q) }, uReflet: { value: reflet } };
+// ech : échelle des veines. Au-dessus de 0, la matière se pose dans l'espace de la salle : un mur de plusieurs blocs garde une veine continue.
+// F peut aussi être une finition sur mesure : { id, m, a, b, o : réglages three.js, q : réglages du motif, reflet }
+export function matiere(F, hd = true, ech = 0, neuve = false) {
+  const k = `${F.id}.${hd}.${ech}`; if (matieres.has(k) && !neuve) return matieres.get(k); const { o, couleur, brosse, verre, q = [0, 0, 0, 0], reflet = 1 } = REGLAGES[F.m](F), leger = !hd && !verre && !o.metalness;
+  if (leger) { delete o.clearcoat; delete o.clearcoatRoughness; } if (F.o) { Object.assign(o, F.o); if (leger || !o.clearcoat) { delete o.clearcoat; delete o.clearcoatRoughness; } } if (F.q) F.q.forEach((x, i) => { if (x !== null) q[i] = x; }); const m = new (leger || !o.clearcoat ? THREE.MeshStandardMaterial : THREE.MeshPhysicalMaterial)({ ...o, color: verre ? '#0A0C0E' : couleur ? '#FFFFFF' : F.a });
+  const u = { uGrain: { value: grain() }, uA: { value: new THREE.Color(F.a) }, uB: { value: new THREE.Color(F.b) }, uQ: { value: new THREE.Vector4(...q) }, uReflet: { value: F.reflet ?? reflet }, uEch: { value: ech || 1 }, uLum: { value: F.lum || 0 } };
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position;');
+    Object.assign(s.uniforms, u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP; uniform float uEch;').replace('#include <begin_vertex>', ech ? '#include <begin_vertex>\n#ifdef USE_INSTANCING\nvP = (modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz * uEch;\n#else\nvP = (modelMatrix * vec4(position, 1.0)).xyz * uEch;\n#endif' : '#include <begin_vertex>\nvP = position;');
     let f = s.fragmentShader.replace('#include <common>', `#include <common>\n${TETE}`).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n#if defined( RE_IndirectSpecular )\nradiance *= uReflet;\n#endif');
-    if (couleur) f = f.replace('#include <color_fragment>', `#include <color_fragment>\n${COULEUR[couleur]}`); if (brosse) f = f.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${BROSSE}`); if (verre) f = f.replace('#include <opaque_fragment>', VERRE); s.fragmentShader = f;
+    if (couleur) f = f.replace('#include <color_fragment>', `#include <color_fragment>\n${COULEUR[couleur]}`); if (brosse) f = f.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${BROSSE}`); if (verre) f = f.replace('#include <opaque_fragment>', VERRE); if (F.lum) f = f.replace('#include <common>', '#include <common>\nuniform float uLum;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * uLum;'); s.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => `pion.${couleur || ''}.${brosse ? 1 : 0}.${verre ? 1 : 0}`; m.userData.partage = true; matieres.set(k, m); return m;
+  m.customProgramCacheKey = () => `pion.${couleur || ''}.${brosse ? 1 : 0}.${verre ? 1 : 0}.${ech ? 1 : 0}.${F.lum ? 1 : 0}`; if (neuve) return m; m.userData.partage = true; matieres.set(k, m); return m;
 }
 
 // ================= la gestuelle =================

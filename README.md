@@ -125,7 +125,7 @@ Les **super moods** (35 : lévitation, bâton fluo, ninja, téléportation, moon
 
 ## Décors
 
-« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec 140 lieux, rangés en treize catégories : Corporate, Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
+« Décor », à l'accueil ou au salon, ouvre une grande fenêtre avec 145 lieux, rangés en treize catégories : Corporate, Belgitude, classes primaires, classes secondaires, enseignement supérieur, fêtes, quiz thématiques, studios et ateliers, musées, sports, loisirs, contes et nature. Un champ de recherche retrouve un lieu par un mot (« mer », « chimie », « foot »). On peut aussi prendre une surprise, ou le décor prévu par le questionnaire (`"decor": "noel"` dans le fichier). Chaque lieu a son fond sonore, ses musiques, ses supports de réponses, ses surprises et ses animations de bonne et de mauvaise réponse. Le même décor sert du début à la fin du quiz.
 
 Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les personnages proposés et leurs voix. À la bibliothèque, les bruitages se font plus discrets.
 
@@ -133,7 +133,8 @@ Au cinéma et à la bibliothèque, il n'y a que des humains : le public, les per
 
 Pour une réunion, une formation ou un événement, le bouton « Style du jeu » (la palette, à l'accueil, ou « Préparer » au salon) bascule tout le jeu en version sobre. Le bouton ramène au style festif de la même façon, et le jeu retient le dernier choix.
 
-- **Six lieux** : salle du conseil, atrium, dernier étage la nuit, studio blanc, jardin minéral, auditorium. Choisir l'un d'eux dans « Décor » suffit aussi à changer de style.
+- **Onze lieux** : salle du conseil, salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau, atrium, dernier étage la nuit, studio blanc, jardin minéral, auditorium. Choisir l'un d'eux dans « Décor » suffit aussi à changer de style.
+- **Cinq d'entre eux sont plus travaillés** (salle de réunion, grande soirée, présentation des résultats, haute horlogerie, pavillon sur l'eau) : architecture en 3D, marbre, onyx, chêne, laiton et velours, sols qui reflètent la salle, et un morceau composé pour chacun. Ils demandent plus à la carte graphique : sur une puce d'entrée de gamme, le jeu calcule une image un peu moins fine pour garder les reflets et la fluidité.
 - **36 pièces sans visage**, en cinq packs : pions de jeu, pièces d'échecs, formes pures, silhouettes, emblèmes. Sur son GSM, chaque personne choisit la forme, puis la matière et la teinte parmi 53 finitions : laque, bois, verre transparent, verre dépoli, métal, métaux précieux, pierre.
 - **Des gestes posés** : les pièces se soulèvent, glissent et se reposent. Une mauvaise réponse descend, la bonne se lève. Ni confettis pendant le jeu, ni super moods : six réactions au trait à la place.
 - **Des sons feutrés** : quelques notes de vibraphone, le bruit de la pièce posée selon sa matière, et une musique propre à chaque lieu (jazz, piano, guitare classique, Bach). La musique choisie en style corporate est retenue à part de celle du style festif.
@@ -226,9 +227,11 @@ Au-delà de 22 joueurs (ou de 12 si l'ordinateur peine), la piste passe en **mod
 
 Les cris des personnages, les bruitages et les fonds sonores sont de vrais enregistrements, réglés au même volume. Seul le robot garde une voix fabriquée. Un fond ou un cri déplaît ? Coupe « Fond sonore du lieu » dans « Son et musique », ou retire la ligne dans `js/cris.js` ou `js/ambiances.js`.
 
-Par défaut, le jeu s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique. On peut aussi suivre les musiques du décor, ou choisir parmi neuf autres ambiances de réflexion, faites de vrais enregistrements : piano, guitare classique et acoustique, lo-fi, Bach, bossa, jazz, folk, orchestre. On en choisit une avec le bouton haut-parleur, ou on laisse le jeu varier. Un morceau interrompu reprend plus tard là où il s'était arrêté.
+Par défaut, le jeu s'ouvre sur « Serres de Laeken », quatre morceaux paisibles de guitare acoustique. On peut aussi suivre les musiques du décor, ou choisir parmi dix autres ambiances de réflexion : piano, guitare classique et acoustique, lo-fi, Bach, bossa, jazz, folk, orchestre. On en choisit une avec le bouton haut-parleur, ou on laisse le jeu varier. Un morceau interrompu reprend plus tard là où il s'était arrêté.
 
-Les morceaux sont lus en direct depuis [Wikimedia Commons](https://commons.wikimedia.org/), donc il faut une connexion sur le grand écran (les GSM ne jouent que les bruitages). Tous sont dans le domaine public ou sous licence Creative Commons sans restriction commerciale. Les auteurs, les titres et les licences s'affichent dans « Son et musique » : garde ces listes si tu réutilises le projet, les licences CC BY le demandent.
+Cinq morceaux calmes (piano, harpe, cordes, contrebasse) ont été composés pour les lieux corporate : c'est l'ambiance « Galeries Saint-Hubert ». Ils sont dans le dossier `son/`, calculés note à note par `outils/musiques.py`, donc sans droits à payer et lisibles sans Wikimedia.
+
+Tous les autres morceaux sont de vrais enregistrements, lus en direct depuis [Wikimedia Commons](https://commons.wikimedia.org/), donc il faut une connexion sur le grand écran (les GSM ne jouent que les bruitages). Tous sont dans le domaine public ou sous licence Creative Commons sans restriction commerciale. Les auteurs, les titres et les licences s'affichent dans « Son et musique » : garde ces listes si tu réutilises le projet, les licences CC BY le demandent.
 
 Pour ajouter un morceau, complète `PISTES` dans `js/musique.js`, puis ouvre `outils/sons.html?quoi=mus` : la page calcule le réglage de volume à recopier.
 
@@ -276,8 +279,8 @@ Aucun compte, aucune base de données : la partie vit dans la page du grand écr
 - `js/moods.js` : les émotions et leurs objets
 - `js/cris.js` et `js/ambiances.js` : cris, bruitages, fonds et musiques de chaque lieu
 - `js/packs/` : packs de personnages ; `liste.js` les décrit, `charger.js` ne charge que ceux du quiz
-- `js/decors/` : les 140 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
-- `js/style.js` et `css/sobre.css` : le style corporate, qui suit le décor ; `js/decors/sobre.js` : la boîte à outils de ses lieux ; `js/avatar/pions.js` : pièces, matières et gestes ; `js/packs/finitions.js` : les 53 finitions
+- `js/decors/` : les 145 lieux, un fichier chacun ; `js/decors-liste.js` : leurs noms et leurs catégories ; `js/scene.js` : la piste et les mouvements de groupe ; `js/foule.js` : le mode foule
+- `js/style.js` et `css/sobre.css` : le style corporate, qui suit le décor ; `js/decors/sobre.js` : la boîte à outils de ses lieux ; `js/decors/noble.js` et `js/decors/miroir.js` : architecture en 3D, matières nobles et sols qui reflètent, pour cinq d'entre eux ; `js/avatar/pions.js` : pièces, matières et gestes ; `js/packs/finitions.js` : les 53 finitions
 - `js/editeur.js` : écriture des questionnaires ; `js/voix.js` : lecture à voix haute et son panneau, `js/studio.js` : voix enregistrées de Microsoft et de Gemini
 - `js/medias.js` : images, vidéos et sons d'illustration, caches et rideau
 - `js/bibliotheque.js` : recherche, filtres et fiches des quiz ; `js/identite.js` : thèmes, niveaux et âges ; `js/affiche.js` et `js/vedette.js` : l'affiche et sa vedette
